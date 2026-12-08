@@ -1,45 +1,45 @@
 # capsule-cinema
 
-开源的本地生成流程：https://github.com/JuneYaooo/capsule-cinema
+An open-source local generation workflow: https://github.com/JuneYaooo/capsule-cinema
 
-## 能做什么
+## What It Can Do
 
-rea-video 负责拆解和复刻方案，capsule-cinema 负责生成、拼接和验收。`rea-video remake` / `remake-run` / `assemble` 会转交给它。
+rea-video handles the breakdown and remake plan; capsule-cinema handles generation, assembly, and acceptance checks. `rea-video remake` / `remake-run` / `assemble` delegate to it.
 
-## 费用
+## Cost
 
-- capsule-cinema 本身免费开源，本地部署。
-- 模型和密钥用户自己配，按模型调用计费，费用付给模型平台。
-- 生成前先 `--dry-run` 给用户看调用次数和费用，用户同意再跑。
+- capsule-cinema itself is free and open source; it runs locally.
+- Users configure models and keys themselves; model calls are billed by the model platform.
+- Before generating, run `--dry-run` to show the user the number and cost of calls; proceed only after they agree.
 
-## 用户要用时：帮他装好接上
+## When the User Wants to Use It: Set It Up and Connect It
 
-由你帮用户装好、接上，做到用户能直接开始。装之前说清装什么、从哪装；花钱的事由用户决定。已经知道的（参考视频、报告、要换成什么）不要再问。
+Set it up and connect it for the user so they can start directly. Before installing, explain what will be installed and where it comes from; the user decides about paid actions. Do not ask again for information already known (reference video, report, what to replace).
 
-1. 没装（`rea-video remake-plan` 报找不到仓库）：读 https://raw.githubusercontent.com/JuneYaooo/capsule-cinema/main/docs/install.md 照着装；装好后 `rea-video prefs capsule_root <安装目录>` 记下，`remake-run` 用装了它依赖的那个 Python（`--python`）。
-2. 密钥让用户自己填进安装目录的 `.env`，只告诉用户要填哪几个变量名，不要让用户把密钥贴进对话。
-3. 按 SKILL.md「复刻」问模型、要换什么，`rea-video plan` 出方案，再按下面出任务、dry-run、跑、拼回原时间线。
+1. If it is not installed (`rea-video remake-plan` reports that the repository cannot be found), follow the installation instructions at https://raw.githubusercontent.com/JuneYaooo/capsule-cinema/main/docs/install.md; after installation, run `rea-video prefs capsule_root <installation directory>` to record the location. Use the Python environment with its dependencies installed for `remake-run` (`--python`).
+2. Ask the user to enter their own keys in `.env` in the installation directory. Tell them only which variable names to set; do not ask them to paste keys into the conversation.
+3. Ask which model and what they want to replace, following “Remake” in SKILL.md; generate a plan with `rea-video plan`, then create jobs, run dry-run, generate, and assemble them back into the original timeline as described below.
 
-## 怎么跑
+## Running It
 
-`prepare` 调 `rea-video remake-plan` 照报告第二部分的方案出任务和交接文件 `remake/handoff.json`（一个单元的每次调用一个任务，用 `remake/prompts.json` 里的最终提示词），方案检查有 ❌ 时不出任务；`run` 生成，`assemble` 按原片切点拆回各镜头、拼回并验收结构。方案不迁就执行端：capsule-cinema 还没接的模型会在 `remake-run` 时报错，这时把提示词和 `remake/refs/` 里的参考交给用户在模型自己的平台上生成。
+`prepare` calls `rea-video remake-plan` to create jobs and the handoff file `remake/handoff.json` from the plan in the report's second part (one job per call for each unit, using the final prompts in `remake/prompts.json`). If the plan check contains ❌, it will not create jobs. `run` generates; `assemble` splits the output back into individual shots at the original cut points, assembles it, and validates the structure. The plan does not accommodate the execution environment: if capsule-cinema does not yet support a model, `remake-run` will error. In that case, give the prompts and references in `remake/refs/` to the user to generate on the model's own platform.
 
-生成要用 capsule-cinema 自己的 Python 环境。`rea-video remake-run` / `capsule-draft` 会自动找 `$CAPSULE_CINEMA_PYTHON` 或 `<capsule-root>/.venv/bin/python`，也可以用 `--python` 指定。
+Generation must use capsule-cinema's own Python environment. `rea-video remake-run` / `capsule-draft` automatically searches `$CAPSULE_CINEMA_PYTHON` or `<capsule-root>/.venv/bin/python`; you can also specify it with `--python`.
 
 ```bash
-CC=$CAPSULE_CINEMA_ROOT   # capsule-cinema 仓库路径
+CC=$CAPSULE_CINEMA_ROOT   # capsule-cinema repository path
 cd $CC
-python3.12 scripts/remake_reference.py recipes /abs/out/ref                 # 先看有没有合适的配方；有就按配方做，没有再走下面的通用流程
-python3.12 scripts/remake_reference.py prepare /abs/out/ref                 # 出任务和交接文件，不计费
-python3.12 scripts/remake_reference.py run /abs/out/ref/remake/jobs.json --dry-run   # 先给用户看任务；--only G2 只跑一个单元
-python3.12 scripts/remake_reference.py run /abs/out/ref/remake/jobs.json    # 用户确认后再跑（计费）
-python3.12 scripts/remake_reference.py assemble /abs/out/ref                # 拼回原时间线 + compare.mp4 + 结构验收
+python3.12 scripts/remake_reference.py recipes /abs/out/ref                 # First check whether there is a suitable recipe; if so, use it; otherwise continue with the general workflow below
+python3.12 scripts/remake_reference.py prepare /abs/out/ref                 # Create jobs and handoff files; no charge
+python3.12 scripts/remake_reference.py run /abs/out/ref/remake/jobs.json --dry-run   # Show the user the jobs first; --only G2 runs just one unit
+python3.12 scripts/remake_reference.py run /abs/out/ref/remake/jobs.json    # Run after user approval (billed)
+python3.12 scripts/remake_reference.py assemble /abs/out/ref                # Reassemble on the original timeline + compare.mp4 + structural validation
 rea-video capsule-draft out/ref/breakdown.json --capsule-root $CC --capsule-name xxx [--write-capsule]
 ```
 
-- jobs.json 里每个任务的 `executor` 取值：
-  - `capsule_cinema`：调模型生成
-  - `local_ffmpeg`：静态图本地重建
-  - `keep_original`：保留原片，比如代码渲染、录屏、真实素材
-- `user_assets`：这个镜头需要用户提供的真实素材。生成结果只是近似，要提醒用户。
-- `capsule-draft`：通过 capsule-cinema 自带的 `tool_factory` 注入拆解结果，不改 capsule-cinema 代码，生成的配方草稿默认是 `review_required`。
+- The `executor` values in jobs.json:
+  - `capsule_cinema`: call a model to generate
+  - `local_ffmpeg`: rebuild a still image locally
+  - `keep_original`: retain the original, e.g. code-rendered visuals, screen recordings, or real materials
+- `user_assets`: real materials the user needs to provide for this shot. Generation results are approximations; remind the user of this.
+- `capsule-draft`: injects breakdown results through capsule-cinema's built-in `tool_factory` without modifying capsule-cinema code; generated recipe drafts default to `review_required`.

@@ -1,17 +1,17 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/brand/logo-light.svg">
-  <img src="../docs/brand/logo-dark.svg" width="400" alt="rea-video">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-light.svg">
+  <img src="docs/brand/logo-dark.svg" width="400" alt="rea-video">
 </picture>
 
-Ingeniería inversa para cualquier vídeo.
+Reverse-engineer any video.
 
-Plano a plano: si se grabó, se generó con IA o se hizo con código, y cómo volver a hacerlo.
+Shot by shot: was it filmed, AI-generated or coded, and how to remake it.
 
-Cada análisis se escribe en **[VIDEO.md](https://videomd.github.io/videomd/)**, un formato abierto que los agentes leen por niveles.
+Every breakdown is written in **[VIDEO.md](https://videomd.github.io/videomd/)**, an open format that agents read layer by layer.
 
-[Sitio web](https://www.reavideo.ai) | [中文](README_zh.md) | [English](../README.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | Español | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Tiếng Việt](README_vi.md) | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
+[Website](https://www.reavideo.ai) | [Chinese](i18n/README_zh.md) | English | [Русский](i18n/README_ru.md) | [日本語](i18n/README_ja.md) | [한국어](i18n/README_ko.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Tiếng Việt](i18n/README_vi.md) | [বাংলা](i18n/README_bn.md) | [Türkçe](i18n/README_tr.md)
 
 **⚠️ Notice: rea-video is an open-source project. I have not launched and will not launch any cryptocurrency token. Any token using this project’s name is not affiliated with me, and I do not endorse it or accept fees from it. Please be cautious of scams.**
 
@@ -22,242 +22,279 @@ Cada análisis se escribe en **[VIDEO.md](https://videomd.github.io/videomd/)**,
 
 <a href="https://trendshift.io/repositories/334878" target="_blank"><img src="https://trendshift.io/api/badge/trendshift/repositories/334878/daily" alt="JuneYaooo/rea-video | Trendshift" width="250" height="55"></a>
 
-[![Visit our website](https://img.shields.io/badge/Visit%20our%20website-6644D8?style=for-the-badge)](https://www.reavideo.ai) [![Join our Discord](https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/dZj8D3GqWT) [![Follow on X](https://img.shields.io/badge/Follow%20%40yao__june12106-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yao_june12106)
+[![Visit our website](https://img.shields.io/badge/Visit%20our%20website-6644D8?style=for-the-badge)](https://www.reavideo.ai) [![Join our Discord](https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/dZj8D3GqWT) [![WeChat group](https://img.shields.io/badge/WeChat%20group-07C160?style=for-the-badge&logo=wechat&logoColor=white)](i18n/README_zh.md#社区) [![Follow on X](https://img.shields.io/badge/Follow%20%40yao__june12106-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yao_june12106)
 
-⭐ *Si te sirve, dale una estrella: así más gente encuentra rea-video.*
+⭐ *Help more people find rea-video. Star this repo!*
 
-<img src="../docs/cases/demo.gif" width="440" alt="Izquierda: original de TikTok grabado con un móvil; derecha: el remake con IA que hizo otra persona con un producto distinto">
+<img src="docs/cases/demo.gif" width="440" alt="Left: TikTok original shot on a phone; right: someone's AI remake with a different product">
 
-A la izquierda, un anuncio de TikTok grabado con el móvil; a la derecha, un remake con IA y otro producto. Según rea-video, el de la izquierda es todo imagen real, con un solo decorado y dos posiciones de cámara; el de la derecha es todo IA: 8 planos en 3 generaciones.
+Left: a TikTok ad shot on a phone. Right: an AI remake with another product. rea-video's verdict: the left is all live footage, one set and two camera positions; the right is all AI, 8 shots across 3 generations.
 
 </div>
 
-## Inicio rápido
+## Quick start
 
-rea-video está pensado para usarse desde un agente de IA. En Claude Code, Codex o cualquier agente que pueda ejecutar comandos, escribe:
+rea-video is built for AI agents. In Claude Code, Codex or any agent that can run commands, say:
 
 ```text
-Instala https://github.com/JuneYaooo/rea-video y luego analiza este vídeo: /path/to/video.mp4
+Install https://github.com/JuneYaooo/rea-video, then break down this video: /path/to/video.mp4
 ```
 
-El agente instala la CLI, aprende el flujo de trabajo y se encarga del resto. Solo necesitas ffmpeg y Python 3.10+.
+The agent installs the CLI, learns the workflow and runs the whole thing. You need ffmpeg and Python 3.10+.
 
-Los análisis se han renovado por completo. Cada uno te da dos resultados:
+You can also install rea-video as an agent plugin, which adds its skill to your agent:
 
-- **Informe** (`report.html` / PDF), para ti: más fácil de leer, con una estructura más clara, para aprender y entender cómo se hizo el vídeo y cómo rehacerlo.
-- **[VIDEO.md](https://videomd.github.io/videomd/)**, para tu IA: organizado por niveles, así la IA lee solo lo que necesita la pregunta y gasta menos tokens.
+```bash
+# Codex
+codex plugin marketplace add JuneYaooo/rea-video
+codex plugin add rea-video@rea-video
 
-Si añades un modelo que entienda vídeo (vale Gemini o Doubao), basta con pasarle al agente el endpoint y la clave. Con él acierta más al distinguir entre imagen real, IA y 3D, y reconstruye el prompt de cada plano. Sin él también funciona: si tu agente puede ver imágenes, revisa él mismo los planos dudosos.
+# Claude Code
+claude plugin marketplace add JuneYaooo/rea-video
+claude plugin install rea-video@rea-video
 
-> El informe sale en el idioma en que lo pidas (chino o inglés). Los informes de ejemplo de más abajo están en inglés.
+# Antigravity
+npx skills add JuneYaooo/rea-video -g -a antigravity -y
+```
 
-## Qué tipo de vídeos analiza
+`.agents/plugins/marketplace.json` is the agent-agnostic marketplace entry. The agent still installs the CLI the first time it runs a breakdown.
 
-| Tipo de vídeo | Ejemplos | Qué obtienes |
+Breakdowns are fully upgraded. Each one gives you two outputs:
+
+- **Report** (`report.html` / PDF), for you: more reader-friendly, with a clearer structure, easier to learn from and to understand how the video was made and how to remake it.
+- **[VIDEO.md](https://videomd.github.io/videomd/)**, for your AI: layered, so the AI reads only what a question needs and uses fewer tokens.
+
+You can also hook up a video-capable model (Gemini or Doubao both work) by giving the agent its endpoint and key. That makes the live/AI/3D calls more accurate and adds a reverse-engineered prompt for every shot. It works fine without one; if your agent can see images, it checks the uncertain shots itself.
+
+> Reports are written in whichever language you ask in (Chinese or English). The example reports below are in English.
+
+## Updates
+
+- **2026-11-21**: Clearer report layout. Remake plans default to the official MiniMax H3 and follow the model you name.
+- **2026-11-19**: Magic videos: finds the reveal of each trick, frame by frame with a slow-motion clip. Highlights (twists, climaxes, goofs) when you ask for them.
+- **2026-11-17**: Better timing of cuts and moves.
+- **2026-11-15**: Remake plans are made for the model you choose. The report is split into a breakdown part and a remake part.
+- **2026-11-11**: VIDEO.md breakdown package, rewritten report, sound effects separated on their own track.
+
+## What it can break down
+
+| Video type | Examples | What you get |
 |---|---|---|
-| Imagen real | Vídeo a cámara, tabletop, demo de producto en mano, vlog, visita a tienda | Montajes de rodaje y posiciones de cámara, encuadre, movimientos de cámara, iluminación (12 esquemas, cada uno con su lista de equipo), etalonaje |
-| Vídeo con IA | Texto/imagen a vídeo, microdramas con IA, videoclips con IA | Evidencias, el prompt reconstruido de cada plano, cómo agruparlos en generaciones y qué modelo usar |
-| Avatar | Un retrato animado a partir de audio, sincronización labial | Qué planos son de avatar y qué retrato y audio necesitas |
-| 3D / animación | Vídeos explicativos en Blender / C4D, animación de producto, animación 2D, stop-motion | Si conviene generarlo con un modelo de vídeo o renderizarlo con código 3D |
-| Código / plantilla | Tipografía cinética, demos de UI, gráficos, tarjetas tipo diapositiva | Texto, maquetación y tiempos de animación, listos para rehacerlo como proyecto de Remotion |
-| Grabación de pantalla | Tutoriales de software, demos web | Qué partes son material real que tendrás que grabar tú |
-| Mixto / montajes | Personajes de IA + UI en código + captura de pantalla real; imagen real con retoques de IA | Cada plano se analiza por separado y después todo se vuelve a montar sobre la línea de tiempo original |
+| Live footage | Talking-head, tabletop, handheld product demo, vlog, store visit | Setups and camera positions, framing, camera moves, lighting (12 setups with gear lists), color grade |
+| AI video | Text/image-to-video, AI short drama, AI music video | Evidence, a reverse-engineered prompt per shot, how to batch into generations and which model to use |
+| Avatar | A portrait driven by audio, lip-sync | Which shots are avatar shots, what portrait and audio you need |
+| 3D / animation | Blender / C4D explainers, product animation, 2D animation, stop-motion | Whether to generate with a video model or render from 3D code |
+| Code / template | Kinetic type, UI demos, charts, slide-style cards | Text, layout and motion timing, ready to rebuild as a Remotion project |
+| Screen recording | Software tutorials, web demos | Which parts are real material you'll need to record yourself |
+| Mixed / edits | AI characters + code UI + real screen capture; live footage with AI edits | Each shot judged separately, then reassembled on the original timeline |
 
-Además de cómo se hizo la imagen, de cada vídeo se analiza:
+Besides how the visuals were made, every breakdown also covers:
 
-- Subtítulos y rótulos: dónde empieza y termina cada línea (se puede exportar a SRT / ASS), además del color, el contorno y cómo entra el texto
-- Stickers, emojis, picture-in-picture: dónde aparecen y cuánto duran
-- Montaje: dónde están los cortes, a qué ritmo van y si caen a tempo
-- Audio: si la voz es humana o de IA, si la música es de IA o de biblioteca y a cuántos BPM va, y dónde cae cada efecto de sonido
-- El material que tendrás que poner tú: grabaciones de pantalla, capturas, fotos de producto
+- Captions and styled text: start and end of each line (exports to SRT / ASS), plus color, outline and how the text comes in
+- Stickers, emoji, picture-in-picture: where they sit and how long they stay
+- Editing: where the cuts are, how fast, whether they hit the beat
+- Audio: human or AI voice, AI or library music and its BPM, where each sound effect lands
+- Material you'll need to supply yourself: screen recordings, screenshots, product photos
 
-## Ejemplos
+For magic videos it also finds the reveal of each trick: when and how the object changes, laid out frame by frame and zoomed in, plus a slow-motion clip. Ask for highlights and it pulls out twists, climaxes and goofs too.
 
-Los vídeos de ejemplo de `docs/cases/videos/` están recomprimidos para que el repo no pese tanto, y eso borra las etiquetas de TikTok / Douyin. Si los pasas tú, te saldrán resultados distintos a los de los informes de abajo, sobre todo sin un modelo de visión. Para reproducirlos, usa la descarga original de la plataforma.
+## Examples
+
+The sample videos in `docs/cases/videos/` are re-compressed to keep the repo small, which strips the TikTok / Douyin platform tags. So if you run them yourself, you'll get different results from the reports below, especially without a vision model. To reproduce them, use the original downloads from the platform.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="../docs/cases.md#2-混合片ai-人物对话--代码界面--真实录屏"><img src="../docs/cases/dual_role/thumb.jpg"></a><br>
-<b>Clip mixto</b> · 19 s · 10 planos<br>
-Personajes de IA conversando + UI hecha en código + 8 s de grabación de pantalla real. Los 5 planos de diálogo están intercalados con tramos de UI, pero comparten decorado, así que salen todos de una sola generación.<br>
-<a href="../docs/cases/videos/dual_role.mp4">Vídeo</a> · <a href="../docs/cases/dual_role/report_en.md">Informe</a>
+<a href="docs/cases.md#2-混合片ai-人物对话--代码界面--真实录屏"><img src="docs/cases/dual_role/thumb.jpg"></a><br>
+<b>Mixed-media clip</b> · 19 s · 10 shots<br>
+AI characters talking + code-built UI + 8 s of real screen recording. The 5 dialogue shots are broken up by UI segments but share one set, so a single generation covers all of them.<br>
+<a href="docs/cases/videos/dual_role.mp4">Video</a> · <a href="docs/cases/dual_role/report_en.md">Report</a>
 </td>
 <td width="50%" valign="top">
-<a href="../docs/cases.md#3-3d-科普片咸鸭蛋为什么会流油"><img src="../docs/cases/salted_egg/thumb.jpg"></a><br>
-<b>Vídeo explicativo en 3D</b> · 67 s · 21 planos<br>
-Todo en 3D, con narración de IA. Se puede sacar en 10 generaciones de vídeo, o pedirle a un LLM que escriba el código en Blender / Three.js.<br>
-<a href="../docs/cases/videos/salted_egg.mp4">Vídeo</a> · <a href="../docs/cases/salted_egg/report_en.md">Informe</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="../docs/cases.md#4-代码-ui-动效产品宣传片"><img src="../docs/cases/v10/thumb.jpg"></a><br>
-<b>Vídeo promocional de producto</b> · 70 s · 12 planos<br>
-83 % motion graphics generados por código, 12 % grabación de pantalla. No hace falta ningún modelo de vídeo: con un proyecto de Remotion basta.<br>
-<a href="../docs/cases/videos/v10_oiioii_gen_coding_first.mp4">Vídeo</a> · <a href="../docs/cases/v10/report_en.md">Informe</a>
-</td>
-<td width="50%" valign="top">
-<a href="../docs/cases.md#5-ai-音乐-mv歌是-ai-写的还是曲库的"><img src="../docs/cases/qing_mv/thumb.jpg"></a><br>
-<b>Videoclip con IA</b> · 165 s · 86 planos<br>
-Detecta bien que la canción es de IA (se hizo con Suno). El modelo de visión tomó algunos planos por "drama de imagen real"; el agente vio caracteres chinos inventados en un pergamino y los marcó como IA.<br>
-<a href="../docs/cases/videos/qing_mv.mp4">Vídeo</a> · <a href="../docs/cases/qing_mv/report_en.md">Informe</a>
+<a href="docs/cases.md#3-3d-科普片咸鸭蛋为什么会流油"><img src="docs/cases/salted_egg/thumb.jpg"></a><br>
+<b>3D explainer</b> · 67 s · 21 shots<br>
+All 3D, AI narration. You can do it in 10 video generations, or have an LLM write Blender / Three.js code.<br>
+<a href="docs/cases/videos/salted_egg.mp4">Video</a> · <a href="docs/cases/salted_egg/report_en.md">Report</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="../docs/cases.md#6-实拍带货沉浸式开箱"><img src="../docs/cases/unboxing/thumb.jpg"></a><br>
-<b>Unboxing con imagen real</b> · 72 s · 29 planos<br>
-Todo es imagen real: el móvil en un soporte cenital, una alfombra, una sola posición de cámara, sin voz en off, solo sonido ambiente y música de fondo de biblioteca. Por la recompresión de la plataforma, la herramienta offline dio un 35 % como IA; tras la revisión del agente, quedó en un 97 % de imagen real.<br>
-<a href="../docs/cases/videos/unboxing.mp4">Vídeo</a> · <a href="../docs/cases/unboxing/report_en.md">Informe</a>
+<a href="docs/cases.md#4-代码-ui-动效产品宣传片"><img src="docs/cases/v10/thumb.jpg"></a><br>
+<b>Product promo</b> · 70 s · 12 shots<br>
+83% code-driven motion graphics, 12% screen recording. No video model needed; one Remotion project does it.<br>
+<a href="docs/cases/videos/v10_oiioii_gen_coding_first.mp4">Video</a> · <a href="docs/cases/v10/report_en.md">Report</a>
+</td>
+<td width="50%" valign="top">
+<a href="docs/cases.md#5-ai-音乐-mv歌是-ai-写的还是曲库的"><img src="docs/cases/qing_mv/thumb.jpg"></a><br>
+<b>AI music video</b> · 165 s · 86 shots<br>
+Correctly flags the song as AI-generated (it was made with Suno). The vision model called some shots "live-action drama"; the agent spotted fake Chinese characters on a scroll and ruled them AI.<br>
+<a href="docs/cases/videos/qing_mv.mp4">Video</a> · <a href="docs/cases/qing_mv/report_en.md">Report</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/cases.md#6-实拍带货沉浸式开箱"><img src="docs/cases/unboxing/thumb.jpg"></a><br>
+<b>Live-action unboxing</b> · 72 s · 29 shots<br>
+All real footage: an overhead phone rig, one rug, one camera position, no voice-over, room sound plus library BGM. After platform transcoding, the offline tools called 35% of it AI; after agent review it came out 97% live-action.<br>
+<a href="docs/cases/videos/unboxing.mp4">Video</a> · <a href="docs/cases/unboxing/report_en.md">Report</a>
 </td>
 </tr>
 </table>
 
 ## Remakes
 
-Una vez que rea-video ha analizado un vídeo, la receta de remake de [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) genera una versión nueva: la cámara, el movimiento, el ritmo y las transiciones son los del original, y solo cambian los elementos que tú elijas.
-Estos resultados salen de un MiniMax H3 autoalojado: el plano original hace de referencia de movimiento, y los fotogramas clave con los elementos ya cambiados (gpt-image-2) marcan el aspecto.
-Abajo hay tres remakes que OiiOii enseñó en sus artículos de WeChat. De cada uno hicimos dos versiones: una con el mismo cambio que hizo OiiOii y otra que además cambia el protagonista, el escenario y el atrezo.
-Cada GIF muestra las cuatro versiones a la vez: original, remake de OiiOii, nuestro remake y la versión con los elementos cambiados.
+After rea-video breaks a video down, the remake recipe in [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) generates a new version that keeps the original's camera, motion, pacing and transitions and swaps only the elements you pick.
+These were made with a self-hosted MiniMax H3, using the original shot as the motion reference and keyframes with the swapped elements (gpt-image-2) for the look.
+Remake plans use the official MiniMax H3 specs by default. Name another model, or set the one you usually use, and the plan follows that model instead.
+Below are three remakes OiiOii showed in its WeChat articles. We made two versions of each: one with the same swap as OiiOii, and one that also swaps the subject, setting and props.
+Each GIF plays four versions in sync: the original, OiiOii's remake, our remake and the element-swap version.
 
 <table>
 <tr><td>
-<b>Cambio de ropa en plano cenital</b> · 12 s<br>
-Mismo cambio: mujer → hombre, tres conjuntos → su equivalente en ropa de hombre. Cambio de elementos: una chica con tres trajes tradicionales Hanfu en un estudio de estilo chino; el mando a distancia se convierte en un abanico redondo.<br>
-<img src="../docs/cases/remake/outfit.gif"><br>
-<a href="../docs/cases/remake/outfit_compare.mp4">Vídeo comparativo en HD (con audio)</a> · <a href="../docs/cases/remake/outfit_sheet.jpg">fotogramas del mismo instante</a>
+<b>Overhead outfit change</b> · 12 s<br>
+Same swap: woman → man, three outfits → matching menswear. Element swap: a girl in three historical Hanfu outfits in a Chinese study; the remote becomes a round fan.<br>
+<img src="docs/cases/remake/outfit.gif"><br>
+<a href="docs/cases/remake/outfit_compare.mp4">HD comparison video (with audio)</a> · <a href="docs/cases/remake/outfit_sheet.jpg">same-moment stills</a>
 </td></tr>
 <tr><td>
-<b>Animación de papel / acuarela</b> · 30 s<br>
-Mismo cambio: otra chica de plastilina como protagonista. Cambio de elementos: un zorro; bosque → arrecife de coral, nubes → cielo estrellado, atardecer → aurora.<br>
-<img src="../docs/cases/remake/paper.gif"><br>
-<a href="../docs/cases/remake/paper_compare.mp4">Vídeo comparativo en HD (con audio)</a> · <a href="../docs/cases/remake/paper_sheet.jpg">fotogramas del mismo instante</a>
+<b>Paper-craft / watercolor animation</b> · 30 s<br>
+Same swap: new clay girl as the lead. Element swap: a fox; forest → coral reef, clouds → starry sky, sunset → aurora.<br>
+<img src="docs/cases/remake/paper.gif"><br>
+<a href="docs/cases/remake/paper_compare.mp4">HD comparison video (with audio)</a> · <a href="docs/cases/remake/paper_sheet.jpg">same-moment stills</a>
 </td></tr>
 <tr><td>
-<b>Vídeo de producto en mano</b> · 21 s · 11 planos<br>
-Mismo cambio: un producto nuevo y propio, sticker en inglés → subtítulo en chino. Cambio de elementos: producto rosa, cocina → mesa de camping, ingredientes nuevos.<br>
-<img src="../docs/cases/remake/juicer.gif"><br>
-<a href="../docs/cases/remake/juicer_compare.mp4">Vídeo comparativo en HD (con audio)</a> · <a href="../docs/cases/remake/juicer_sheet.jpg">fotogramas del mismo instante</a>
+<b>Handheld product video</b> · 21 s · 11 shots<br>
+Same swap: an original new product, English sticker → Chinese caption. Element swap: pink product, kitchen → camping table, new ingredients.<br>
+<img src="docs/cases/remake/juicer.gif"><br>
+<a href="docs/cases/remake/juicer_compare.mp4">HD comparison video (with audio)</a> · <a href="docs/cases/remake/juicer_sheet.jpg">same-moment stills</a>
 </td></tr>
 </table>
 
-Los vídeos comparativos en HD llevan el audio original. Los originales y las versiones de OiiOii salen de esos artículos y se incluyen solo para comparar.
+The HD comparison videos use the original audio. The originals and OiiOii versions come from the articles and are shown for comparison only.
 
-También puedes hacer el remake en [ChatCut](https://chatcut.io/r/github-e4rd), un editor de vídeo con IA en la nube: no hay que configurar ningún modelo y las tomas generadas van directas a una línea de tiempo que puedes seguir editando. <sub>Patrocinador</sub>
+You can also do the remake in [ChatCut](https://chatcut.io/r/github-e4rd), a hosted AI video editor: there is no model to set up, and the generated shots land on a timeline you can keep editing. <sub>Sponsor</sub>
 
-## Patrocinadores
+## Sponsors
 
-rea-video es gratuito y de código abierto. Los patrocinadores ayudan a mantenerlo.
+rea-video is free and open source. Sponsors help keep it maintained.
 
 <table><tr>
 <td align="center" width="200"><a href="https://chatcut.io/r/github-e4rd"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/brand/chatcut-logo-light.svg">
-  <img src="../docs/brand/chatcut-logo-dark.svg" height="32" alt="ChatCut">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/chatcut-logo-light.svg">
+  <img src="docs/brand/chatcut-logo-dark.svg" height="32" alt="ChatCut">
 </picture></a></td>
-<td><b><a href="https://chatcut.io/r/github-e4rd">ChatCut</a></b> es un editor de vídeo con IA para Claude Code y Codex que genera las tomas, las monta en una línea de tiempo y exporta el vídeo final.<br>
-<a href="https://chatcut.io/r/github-e4rd">Prueba ChatCut gratis</a></td>
+<td><b><a href="https://chatcut.io/r/github-e4rd">ChatCut</a></b> is an AI video editor for Claude Code and Codex that generates the shots, cuts them on a timeline and exports the finished video.<br>
+<a href="https://chatcut.io/r/github-e4rd">Try ChatCut for free</a></td>
+</tr><tr>
+<td align="center" width="200"><a href="https://www.doubao.com/download/desktop?ug_apk_token=2NKHb"><img src="docs/brand/doubao-logo.png" height="80" alt="Doubao"></a></td>
+<td><b><a href="https://www.doubao.com/download/desktop?ug_apk_token=2NKHb">Doubao</a></b> is ByteDance's AI assistant. Its desktop app has a work mode that installs skills and runs tasks on your computer, with Seedance video and Seedream image generation built in, so you can go from a breakdown to script, storyboard and shots without setting up a model. Doubao is currently available to users in China only.<br>
+New users get 30 days of membership free, plus 8,800 credits from daily check-ins.<br>
+<a href="https://www.doubao.com/download/desktop?ug_apk_token=2NKHb">Download Doubao for desktop</a></td>
 </tr></table>
 
-<sub>Patrocinado · <a href="https://reavideo.ai/en/contact/">Hazte patrocinador</a></sub>
+<sub>Sponsored · <a href="https://reavideo.ai/en/contact/">Become a sponsor</a></sub>
 
-## Precisión
+## Accuracy
 
-Precisión al identificar cómo se hizo cada plano, ponderada por su duración:
+Accuracy of the how-it-was-made call, weighted by shot duration:
 
-| | Conjunto de ajuste (15) | Holdout (16) | Vídeos de WeChat recodificados (10) |
+| | Tuning set (15) | Holdout (16) | Re-encoded WeChat videos (10) |
 |---|---|---|---|
-| Solo herramientas (offline, gratis) | 98.3% | 99.6% / 98.9% | 88.6% |
-| + modelo de visión (Gemini) | — | 99.6% / 99.8% | 99.6% |
-| + revisión visual del agente | — | 99.6% / 99.8% | 100% |
+| Tools only (offline, free) | 98.3% | 99.6% / 98.9% | 88.6% |
+| + vision model (Gemini) | — | 99.6% / 99.8% | 99.6% |
+| + agent visual review | — | 99.6% / 99.8% | 100% |
 
-En la columna de holdout, la primera cifra es holdout (9 vídeos) y la segunda, holdout2 (7 vídeos).
+The Holdout column shows two numbers: holdout (9 videos) and holdout2 (7 videos).
 
-Con los archivos originales, las herramientas solas suelen bastar. Los vídeos descargados de plataformas vienen recomprimidos y pierden la evidencia del ruido, así que para volver a pasar del 99 % hace falta una revisión visual.
+On original files, the tools alone are usually enough. Videos downloaded from platforms have been recompressed, which wipes out the noise evidence, so you need a visual check to get back above 99%.
 
-La detección de material real acierta entre un 97 y un 99 %; en nueve clips anotados a mano, los cortes entre planos se detectan con un 95 % de recall y un 94 % de precisión. Las cifras y cómo reproducirlas, en [eval/RESULTS.md](../eval/RESULTS.md).
+Real-asset detection is 97–99%; on nine hand-labelled clips, shot boundaries reach 95% recall and 94% precision. Numbers and how to reproduce them: [eval/RESULTS.md](eval/RESULTS.md).
 
-## Cómo funciona
+## How it works
 
-![Pipeline de rea-video](../docs/flow/rea-flow_es.svg)
+![rea-video pipeline](docs/flow/rea-flow_en.svg)
 
-1. Separar: corta el vídeo en planos y divide el audio en voz, música y efectos.
-2. Reunir evidencias: mide los fotogramas (cadencia, ruido del sensor, si toda la imagen se desplaza como un único plano, etiquetas AIGC en los metadatos), mira las imágenes (manos, texto, física) y escucha el audio (BPM, tonalidad, si se canta o se habla).
-3. Decidir: las pruebas objetivas, como las etiquetas AIGC o la cadencia de fotogramas, pesan más que un "parece que". Cuando hay contradicciones, se marcan para que el agente las revise a ojo.
-4. Planificar el remake: agrupa los planos según lo que de verdad puede hacer el modelo de vídeo que vayas a usar: duración máxima del clip, si admite varios planos seguidos y cuántas imágenes de referencia acepta.
+1. Split: cut the video into shots and split the audio into voice, music and effects.
+2. Gather evidence: measure (frame cadence, sensor noise, whether the whole image moves as one flat plane, AIGC tags in the metadata), look (hands, text, physics) and listen (BPM, key, singing vs speech).
+3. Decide: hard evidence like AIGC tags and frame cadence beats "looks like". Conflicts get flagged for the agent to check visually.
+4. Plan the remake: batch shots according to what the target video model can actually do, such as max clip length, multi-shot support and how many reference images it takes.
 
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=JuneYaooo/rea-video&type=Date)](https://star-history.com/#JuneYaooo/rea-video&Date)
 
-## Preguntas frecuentes
+## FAQ
 
 <details>
-<summary>¿En qué se diferencia de herramientas de remake en un clic como Hypit?</summary>
+<summary>How is this different from one-click remake tools like Hypit?</summary>
 
-[Hypit](https://github.com/hypit-ai/hypit) parte de un vídeo de referencia y hace uno nuevo: el agente lee cuadrículas de fotogramas para entender el original, genera las imágenes con los modelos que soporta (Seedance, PixVerse, MiniMax, Wan y otros) y renderiza los subtítulos y los motion graphics en HTML.
+[Hypit](https://github.com/hypit-ai/hypit) takes a reference video and makes a new one: the agent reads frame grids to understand the original, generates footage with the models it supports (Seedance, PixVerse, MiniMax, Wan and others), and renders captions and motion graphics in HTML.
 
-No se plantea cómo se hizo el original. Un vídeo de imagen real pasa por el mismo pipeline, así que no te va a decir cuántas cámaras había ni cómo se iluminó. Qué vídeos de IA puede igualar depende de los modelos que tiene: no incluye Kling ni Veo, no tiene una vía propia para avatares o 3D, y tampoco hace música con IA: esa la pones tú. Va mejor con vídeos a cámara, podcasts y entrevistas que siguen un guion, y peor con montajes que van al ritmo de la música, motion graphics de producto y cortos de estilo cinematográfico.
+It doesn't ask how the original was made. A live-action source goes through the same pipeline; it won't tell you how many cameras were used or how it was lit. What AI video it can match depends on the models it supports: no Kling or Veo, no dedicated avatar or 3D path, and no AI music (you bring your own). It's strongest on talking-head, podcast and interview videos that follow a script, and weaker on music-driven edits, product motion graphics and cinematic shorts.
 
-rea-video no renderiza vídeo. Averigua plano a plano si se grabó, se generó con IA o se hizo con código, y para cada uno te da un plan de rodaje, prompts o cómo enfocarlo en código. Si lo que buscas es un vídeo parecido cuanto antes, Hypit va más rápido. Si quieres entender cómo se hizo el original y rehacerlo gastando poco, usa rea-video. Se pueden usar juntos sin problema.
+rea-video doesn't render a video. It works out shot by shot whether something was filmed, AI-generated or built in code, then gives a shooting plan, prompts or a code approach for each. For a quick lookalike, Hypit is faster. To understand how the original was made and remake it cheaply, use rea-video. They work fine together.
 
 </details>
 
 <details>
-<summary>¿Necesito un modelo que entienda vídeo? ¿Cuánto cuesta?</summary>
+<summary>Do I need a video-capable model? What does it cost?</summary>
 
-No. El modo solo con herramientas funciona offline, es gratis y con archivos originales ya acierta mucho. Para vídeos descargados de plataformas, que vienen recomprimidos, añade un modelo que entienda vídeo (vale Gemini o Doubao) o usa un agente que pueda ver imágenes; pagas lo que cobre ese servicio. La generación automática de vídeo (capsule-cinema) hace primero una simulación gratis y no llama a ningún modelo de pago hasta que tú lo confirmes.
-
-</details>
-
-<details>
-<summary>¿Puede rehacer el vídeo entero de forma automática?</summary>
-
-En parte. Si tienes instalado [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema), los planos de IA se generan y se colocan solos en la línea de tiempo original. Los de imagen real los grabas tú siguiendo el plan de rodaje, y los de código los escribe el agente como proyecto de Remotion. Más detalles en [docs/replicate.md](../docs/replicate.md).
+No. Tools-only mode is offline and free, and already accurate on original files. For recompressed platform downloads, add a video-capable model (Gemini or Doubao both work) or use an agent that can see images; you pay whatever that service charges. Automatic video generation (capsule-cinema) does a free dry run first and only calls paid models after you confirm.
 
 </details>
 
 <details>
-<summary>¿Puede analizar un microdrama de varios episodios?</summary>
+<summary>Can it remake the whole video automatically?</summary>
 
-rea-video trabaja con un solo vídeo cada vez. Para microdramas con una historia que sigue a lo largo de varios episodios, consulta [rea-toon](https://github.com/JuneYaooo/rea-toon).
-
-</details>
-
-<details>
-<summary>¿Qué es VIDEO.md y por qué lo genera rea-video?</summary>
-
-Cada skill tiene su `SKILL.md`; cada vídeo, su `VIDEO.md`. Es un formato abierto para análisis de vídeo, pensado para que el modelo lea solo lo que necesita la pregunta. Un análisis completo ocupa cientos de miles de tokens; VIDEO.md lo organiza por niveles: una ficha de unos cientos de tokens, un resumen con mapa, una línea de tiempo con una línea por plano y un archivo por plano. Cada archivo indica su tamaño, y lo que se ve en pantalla va separado de lo que infieren las herramientas.
-
-rea-video escribe uno en cada carpeta de salida (`out/ref/VIDEO.md`) y su skill de agente lo lee en lugar de los datos en bruto. Otros agentes y herramientas pueden leerlo sin conocer rea-video: `pip install videomd` y luego `videomd check out/ref`. La especificación y las guías están en [videomd.github.io/videomd](https://videomd.github.io/videomd/).
+Partly. With [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) installed, AI shots are generated and placed back on the original timeline automatically. You film the live shots from the shooting plan, and the agent writes the code shots as a Remotion project. See [docs/replicate.md](docs/replicate.md).
 
 </details>
 
 <details>
-<summary>¿Puedo resubir sin más el vídeo de otra persona?</summary>
+<summary>Can it break down a multi-episode short drama?</summary>
 
-No. rea-video sirve para aprender de un vídeo su estructura, su ritmo y sus técnicas, y luego rehacerlo con material sobre el que tengas derechos. No reutilices las imágenes, la música, los personajes ni la imagen de otras personas. Cuando publiques, cumple las normas de la plataforma y lo que exija la ley de tu país sobre etiquetar contenido generado con IA.
+rea-video works on one video at a time. For multi-episode short dramas with a running story, see [rea-toon](https://github.com/JuneYaooo/rea-toon).
 
 </details>
 
-## Documentación
+<details>
+<summary>What is VIDEO.md, and why does rea-video write one?</summary>
 
-- [docs/what-it-detects.md](../docs/what-it-detects.md): todo lo que detecta (10 tipos de imagen, cámara, iluminación, etalonaje, audio)
-- [docs/replicate.md](../docs/replicate.md): cómo rehacer el vídeo a partir del informe
-- [docs/cases.md](../docs/cases.md): detalles de los casos
-- [docs/decompose.md](../docs/decompose.md): reglas de detección
-- [docs/cli.md](../docs/cli.md): uso de la CLI e integración con capsule-cinema
-- [rea_video/capabilities/](../rea_video/capabilities/README.md): tablas de capacidades de modelos de vídeo / imagen / audio, que se usan para elegir modelo en el plan de remake
-- [eval/RESULTS.md](../eval/RESULTS.md): resultados de la evaluación
+Every skill has a `SKILL.md`; every video gets a `VIDEO.md`. It is an open format for video breakdowns, made so that models read only what a question needs. A full breakdown runs to hundreds of thousands of tokens; VIDEO.md lays it out in levels: a card of a few hundred tokens, an overview and map, a timeline with one line per shot, then one file per shot. Every file states its size, and what is seen on screen is kept apart from what the tools infer.
 
-De momento, la documentación solo está en chino.
+rea-video writes one into every output folder (`out/ref/VIDEO.md`), and its agent skill reads it instead of the raw data. Other agents and tools can read it without knowing rea-video: `pip install videomd`, then `videomd check out/ref`. The spec and guides are at [videomd.github.io/videomd](https://videomd.github.io/videomd/).
 
-## Comunidad
+</details>
 
-Para dudas, análisis e ideas de remake: [GitHub Discussions](https://github.com/JuneYaooo/rea-video/discussions). También estamos en [Discord](https://discord.gg/dZj8D3GqWT), y si hablas chino, en [linux.do](https://linux.do/).
+<details>
+<summary>Can I just repost someone else's video?</summary>
 
-¿Quieres que analicemos un vídeo? Abre una [issue de solicitud](https://github.com/JuneYaooo/rea-video/issues/new?template=request_breakdown.yml) con el enlace y publicaremos el resultado como un caso más.
+No. rea-video is for learning a video's structure, pacing and techniques, then remaking it with material you have the rights to. Don't reuse other people's footage, music, characters or likeness. Follow platform rules and local AI-content labeling requirements when you publish.
 
-## Créditos
+</details>
 
-Inspirado en [REA (Reverse Engineer Anything)](https://github.com/morluto/rea): partir de lo que se ve para llegar a cómo se hizo, respaldar cada afirmación con pruebas y comprobarlo midiendo.
+## Docs
+
+- [docs/en/workflow.md](docs/en/workflow.md): the full path in English, from install to remake plan
+- [docs/en/what-it-detects.md](docs/en/what-it-detects.md): everything it detects (10 visual types, camera, lighting, grade, audio)
+- [docs/en/replicate.md](docs/en/replicate.md): how to remake from the report
+- [docs/en/cases.md](docs/en/cases.md): details on each example
+- [docs/en/decompose.md](docs/en/decompose.md): detection rules
+- [docs/en/cli.md](docs/en/cli.md): CLI usage and capsule-cinema integration
+- [docs/en/videomd.md](docs/en/videomd.md): VIDEO.md, the standard breakdown package that agents and downstream tools read (open format: [videomd/videomd](https://github.com/videomd/videomd))
+- [rea_video/capabilities/](rea_video/capabilities/README.md): capability tables for video / image / audio models, used to pick models for the remake plan
+- [eval/RESULTS.md](eval/RESULTS.md): eval results
+
+Run `rea-video prefs lang en` for English reports, CLI help and messages. The capability tables, eval results and agent skill are in Chinese.
+
+## Community
+
+Questions, breakdowns and remake ideas: [GitHub Discussions](https://github.com/JuneYaooo/rea-video/discussions). Chat with us on [Discord](https://discord.gg/dZj8D3GqWT). Chinese speakers can also find us on [linux.do](https://linux.do/).
+
+Want a video broken down? Open a [request issue](https://github.com/JuneYaooo/rea-video/issues/new?template=request_breakdown.yml) with the link and we'll publish the result as a case.
+
+## Credits
+
+Inspired by [REA (Reverse Engineer Anything)](https://github.com/morluto/rea): work back from what you see to how it was made, back every claim with evidence, and verify by measuring.
+
+Sound separation uses [UVR MDX-Net](https://github.com/TRvlvr/model_repo) for voice and music, and [BandIt v2](https://github.com/kwatcharasupat/bandit-v2) (Watcharasupat, Wu and Orife; weights CC BY-SA 4.0) for sound effects. Both models are downloaded on first use and are not part of this repo.

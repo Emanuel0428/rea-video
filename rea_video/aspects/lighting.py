@@ -118,31 +118,31 @@ def words(m: dict) -> dict:
     """Plain-language reading of measurements (one shot, or a video's medians)."""
     if not m or m.get("ratio") is None:
         return {}
-    r, side = m["ratio"], {"left": T("画面左侧", "frame left"), "right": T("画面右侧", "frame right")}.get(m.get("key_side"), "?")
-    key = (T("正面（光从镜头方向来，主体两侧亮度接近）", "frontal (from the camera side; both sides of the subject about equally bright)") if r < 1.35
-           else (T("{side}偏前方", "{side}, three-quarter front", side=side) if r < 2.5 else T("{side}（侧光）", "{side} (side light)", side=side)))
+    r, side = m["ratio"], {"left": T("frame left", "frame left"), "right": T("frame right", "frame right")}.get(m.get("key_side"), "?")
+    key = (T("frontal (from the camera side; both sides of the subject about equally bright)", "frontal (from the camera side; both sides of the subject about equally bright)") if r < 1.35
+           else (T("{side}, three-quarter front", "{side}, three-quarter front", side=side) if r < 2.5 else T("{side} (side light)", "{side} (side light)", side=side)))
     tb = m.get("top_bottom") or 1.0
-    vert = (T("从下往上（屏幕/桌面反光/低位光源）", "from below (screen / desk bounce / low source)") if from_below(m)
-            else (T("从上往下（顶灯/路灯/高位光源）", "from above (ceiling light / street lamp / high source)") if tb > 1.35 else T("与主体同高", "at subject height")))
+    vert = (T("from below (screen / desk bounce / low source)", "from below (screen / desk bounce / low source)") if from_below(m)
+            else (T("from above (ceiling light / street lamp / high source)", "from above (ceiling light / street lamp / high source)") if tb > 1.35 else T("at subject height", "at subject height")))
     tr = m.get("transition")
-    quality = ((T("柔光（几乎没有明暗分界）", "soft light (almost no lit / shadow edge)") if r < 1.35 else T("无法判断", "unclear")) if tr is None
-               else T("柔光（明暗过渡宽）", "soft light (wide lit-to-shadow ramp)") if tr >= 0.32
-               else T("硬光（明暗分界清楚）", "hard light (sharp shadow edge)") if hard_light(m) else T("中等柔度", "medium-soft"))
+    quality = ((T("soft light (almost no lit / shadow edge)", "soft light (almost no lit / shadow edge)") if r < 1.35 else T("unclear", "unclear")) if tr is None
+               else T("soft light (wide lit-to-shadow ramp)", "soft light (wide lit-to-shadow ramp)") if tr >= 0.32
+               else T("hard light (sharp shadow edge)", "hard light (sharp shadow edge)") if hard_light(m) else T("medium-soft", "medium-soft"))
     warm = m.get("warmth") or 0.0
-    ct = (T("偏暖（约 3000–4000K）", "warm (about 3000–4000K)") if warm > 14
-          else (T("偏冷（日光/冷白 LED）", "cool (daylight / cool-white LED)") if warm < 4 else T("中性（约 5000K）", "neutral (about 5000K)")))
+    ct = (T("warm (about 3000–4000K)", "warm (about 3000–4000K)") if warm > 14
+          else (T("cool (daylight / cool-white LED)", "cool (daylight / cool-white LED)") if warm < 4 else T("neutral (about 5000K)", "neutral (about 5000K)")))
     blur = m.get("bg_blur")
-    depth = None if blur is None else (T("背景明显虚化（浅景深/人像模式）", "background clearly blurred (shallow depth of field / portrait mode)") if blur < 0.45
-                                       else T("背景略虚", "background slightly soft") if blur < 0.8 else T("背景清晰", "background sharp"))
+    depth = None if blur is None else (T("background clearly blurred (shallow depth of field / portrait mode)", "background clearly blurred (shallow depth of field / portrait mode)") if blur < 0.45
+                                       else T("background slightly soft", "background slightly soft") if blur < 0.8 else T("background sharp", "background sharp"))
     sep = None
     if m.get("bg_luma") is not None and m.get("subject_luma") is not None:
         d = m["subject_luma"] - m["bg_luma"]
-        sep = (T("主体比背景亮", "subject brighter than background") if d > 25
-               else (T("背景比主体亮（逆光/背景灯更亮）", "background brighter than subject (backlit / background lights brighter)") if d < -25
-                     else T("主体和背景亮度接近", "subject and background about equally bright")))
+        sep = (T("subject brighter than background", "subject brighter than background") if d > 25
+               else (T("background brighter than subject (backlit / background lights brighter)", "background brighter than subject (backlit / background lights brighter)") if d < -25
+                     else T("subject and background about equally bright", "subject and background about equally bright")))
     low = (m.get("subject_luma", 255) < 95 and (m.get("dark_share") or 0) > 0.25) or (m.get("bg_luma") is not None and m["bg_luma"] < 35)
     return {"key_direction": key, "vertical": vert,
-            "ratio": T("约 {r:.1f}:1（相差 {st:.1f} 档）", "about {r:.1f}:1 ({st:.1f} stops)", r=r, st=math.log2(max(r, 1.0))),
+            "ratio": T("about {r:.1f}:1 ({st:.1f} stops)", "about {r:.1f}:1 ({st:.1f} stops)", r=r, st=math.log2(max(r, 1.0))),
             "quality": quality, "color_temp": ct, "depth": depth, "separation": sep, "low_light": bool(low),
             "mixed_color": m.get("bg_warmth") is not None and abs(m["bg_warmth"] - warm) > 10,
             "point_lights": int(m.get("point_lights") or 0)}
@@ -268,11 +268,11 @@ def setup_for(m: dict, w: dict, subject_kind: str = "face", location: str | None
     notes = []
     g = grade or {}
     if s["key"] == "ambient_low_light" and g.get("bright_sat", 0) > 0.5 and (g.get("hue_bins") or 0) >= 2:
-        notes.append(T("暗处的光带明显颜色：霓虹招牌或 RGB 氛围灯", "the light in the dark carries strong colour: neon signs or RGB mood lights"))
+        notes.append(T("the light in the dark carries strong colour: neon signs or RGB mood lights", "the light in the dark carries strong colour: neon signs or RGB mood lights"))
     if from_below(m):
-        notes.append(T("主体下半部偏亮：可能有来自下方的光（屏幕、桌面反光）", "lower half of the subject is brighter: likely light from below (screen, desk bounce)"))
+        notes.append(T("lower half of the subject is brighter: likely light from below (screen, desk bounce)", "lower half of the subject is brighter: likely light from below (screen, desk bounce)"))
     if w["mixed_color"]:
-        notes.append(T("主体和背景色温不一致：混合光源（例如暖色灯 + 冷色窗光/屏幕）",
+        notes.append(T("subject and background differ in colour temperature: mixed sources (e.g. warm lamp + cool window light / screen)",
                        "subject and background differ in colour temperature: mixed sources (e.g. warm lamp + cool window light / screen)"))
     if w.get("depth"):
         notes.append(w["depth"])
@@ -342,11 +342,11 @@ class Lighting(Aspect):
         gm = [(((r.get("aspects") or {}).get("grade") or {}).get("measured") or {}, r["duration"]) for r in main]
         g = {k: weighted_median([(x.get(k), d) for x, d in gm]) for k in ("mean_l", "dark_share", "bright_sat", "hue_bins")}
         st = setup_for(med, w, kind or "face", loc.get("agent") or loc.get("vlm"), {k: v for k, v in g.items() if v is not None})
-        lines = [T("打光：{n}。主光 {k}，{v}；光比 {r}；{q}；色温{c}", "Lighting: {n}. Key light {k}, {v}; lighting ratio {r}; {q}; colour temperature {c}",
+        lines = [T("Lighting: {n}. Key light {k}, {v}; lighting ratio {r}; {q}; colour temperature {c}", "Lighting: {n}. Key light {k}, {v}; lighting ratio {r}; {q}; colour temperature {c}",
                    n=st["name"], k=w["key_direction"], v=w["vertical"], r=w["ratio"], q=w["quality"], c=w["color_temp"])
                  + (semi() + semi().join(st["notes"]) if st.get("notes") else "")]
         if not own:
-            lines.append(T("（原片非实拍：以上按画面光影反推真机实拍布光方案）",
+            lines.append(T("(source is not live footage: lighting setup translated from the picture for a live shoot)",
                            "(source is not live footage: lighting setup translated from the picture for a live shoot)"))
         return {"result": {"setup": st["key"]}, "measured": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in med.items()},
                 "words": w, "setup": st, "filmed": True, "lines": lines,

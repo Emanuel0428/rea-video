@@ -1,8 +1,8 @@
 """Report language.
 
-Chinese is the source language of every user-facing string; English sits next to it. Two helpers:
+The report language is selected once per run. Two helpers:
 
-  T("中文", "English")          pick the string for the current report language (optional .format kwargs)
+  T("Text", "English")          pick the string for the current report language (optional .format kwargs)
   LangDict(zh={...}, en={...})  a code -> text mapping that resolves per language, so existing `X_ZH[code]`
                                 lookups (and the `*_zh` fields they fill in breakdown.json) follow the language
 
@@ -18,7 +18,7 @@ from collections.abc import Mapping
 from typing import Iterator
 
 LANGS = ("zh", "en")
-LANG_NAMES = {"zh": "中文", "en": "English"}
+LANG_NAMES = {"zh": "Chinese", "en": "English"}
 _lang: contextvars.ContextVar[str] = contextvars.ContextVar("rea_video_lang", default="zh")
 _ui_lang: contextvars.ContextVar[str] = contextvars.ContextVar("rea_video_ui_lang", default="zh")
 

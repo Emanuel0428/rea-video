@@ -1,17 +1,17 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/brand/logo-light.svg">
-  <img src="../docs/brand/logo-dark.svg" width="400" alt="rea-video">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-light.svg">
+  <img src="docs/brand/logo-dark.svg" width="400" alt="rea-video">
 </picture>
 
-Phân tích ngược mọi video.
+Reverse-engineer any video.
 
-Soi từng shot xem cảnh đó quay thật, tạo bằng AI hay render từ code — và chỉ cách làm lại.
+Shot by shot: was it filmed, AI-generated or coded, and how to remake it.
 
-Mỗi bản phân tích được ghi theo định dạng **[VIDEO.md](https://videomd.github.io/videomd/)**, một định dạng mở mà agent đọc theo từng tầng.
+Every breakdown is written in **[VIDEO.md](https://videomd.github.io/videomd/)**, an open format that agents read layer by layer.
 
-[Trang web](https://www.reavideo.ai) | [中文](README_zh.md) | [English](../README.md) | [Русский](README_ru.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Português](README_pt.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | Tiếng Việt | [বাংলা](README_bn.md) | [Türkçe](README_tr.md)
+[Website](https://www.reavideo.ai) | [Chinese](i18n/README_zh.md) | English | [Русский](i18n/README_ru.md) | [日本語](i18n/README_ja.md) | [한국어](i18n/README_ko.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Tiếng Việt](i18n/README_vi.md) | [বাংলা](i18n/README_bn.md) | [Türkçe](i18n/README_tr.md)
 
 **⚠️ Notice: rea-video is an open-source project. I have not launched and will not launch any cryptocurrency token. Any token using this project’s name is not affiliated with me, and I do not endorse it or accept fees from it. Please be cautious of scams.**
 
@@ -22,242 +22,279 @@ Mỗi bản phân tích được ghi theo định dạng **[VIDEO.md](https://vi
 
 <a href="https://trendshift.io/repositories/334878" target="_blank"><img src="https://trendshift.io/api/badge/trendshift/repositories/334878/daily" alt="JuneYaooo/rea-video | Trendshift" width="250" height="55"></a>
 
-[![Visit our website](https://img.shields.io/badge/Visit%20our%20website-6644D8?style=for-the-badge)](https://www.reavideo.ai) [![Join our Discord](https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/dZj8D3GqWT) [![Follow on X](https://img.shields.io/badge/Follow%20%40yao__june12106-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yao_june12106)
+[![Visit our website](https://img.shields.io/badge/Visit%20our%20website-6644D8?style=for-the-badge)](https://www.reavideo.ai) [![Join our Discord](https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/dZj8D3GqWT) [![WeChat group](https://img.shields.io/badge/WeChat%20group-07C160?style=for-the-badge&logo=wechat&logoColor=white)](i18n/README_zh.md#社区) [![Follow on X](https://img.shields.io/badge/Follow%20%40yao__june12106-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yao_june12106)
 
-⭐ *Thấy hữu ích thì tặng repo một Star để nhiều người biết đến rea-video hơn nhé!*
+⭐ *Help more people find rea-video. Star this repo!*
 
-<img src="../docs/cases/demo.gif" width="440" alt="Trái: video gốc trên TikTok quay bằng điện thoại; phải: bản làm lại bằng AI với sản phẩm khác">
+<img src="docs/cases/demo.gif" width="440" alt="Left: TikTok original shot on a phone; right: someone's AI remake with a different product">
 
-Bên trái là quảng cáo TikTok quay bằng điện thoại. Bên phải là bản remake bằng AI với một sản phẩm khác. Kết luận của rea-video: bên trái 100% quay thật với 1 bối cảnh và 2 góc máy; bên phải 100% là AI, gồm 8 shot trong 3 lần tạo.
+Left: a TikTok ad shot on a phone. Right: an AI remake with another product. rea-video's verdict: the left is all live footage, one set and two camera positions; the right is all AI, 8 shots across 3 generations.
 
 </div>
 
-## Bắt đầu nhanh
+## Quick start
 
-rea-video được thiết kế cho AI agent. Trong Claude Code, Codex hoặc bất kỳ agent nào chạy được lệnh terminal, bạn chỉ cần nhắn:
+rea-video is built for AI agents. In Claude Code, Codex or any agent that can run commands, say:
 
 ```text
-Cài https://github.com/JuneYaooo/rea-video rồi phân tích video này giúp tôi: /path/to/video.mp4
+Install https://github.com/JuneYaooo/rea-video, then break down this video: /path/to/video.mp4
 ```
 
-Agent sẽ tự cài CLI, đọc quy trình làm việc và chạy trọn bộ từ đầu đến cuối. Bạn chỉ cần cài sẵn ffmpeg và Python 3.10+.
+The agent installs the CLI, learns the workflow and runs the whole thing. You need ffmpeg and Python 3.10+.
 
-Kết quả phân tích được nâng cấp toàn diện. Mỗi lần phân tích cho ra hai thứ:
+You can also install rea-video as an agent plugin, which adds its skill to your agent:
 
-- **Báo cáo** (`report.html` / PDF), cho bạn: dễ đọc hơn, cấu trúc rõ ràng hơn, dễ học và dễ hiểu video được làm thế nào, làm lại ra sao.
-- **[VIDEO.md](https://videomd.github.io/videomd/)**, cho AI của bạn: chia theo tầng, AI chỉ đọc phần câu hỏi cần nên tốn ít token hơn.
+```bash
+# Codex
+codex plugin marketplace add JuneYaooo/rea-video
+codex plugin add rea-video@rea-video
 
-Bạn cũng có thể đấu nối thêm một model hiểu video (cả Gemini lẫn Doubao đều dùng được) bằng cách đưa endpoint và API key cho agent. Khi có model này, kết quả phân loại quay thật / AI / 3D sẽ chính xác hơn và mỗi shot đều được suy ngược ra prompt gốc. Không gắn thêm vẫn chạy tốt — nếu agent của bạn xem được ảnh, nó sẽ tự kiểm tra lại những shot chưa chắc chắn.
+# Claude Code
+claude plugin marketplace add JuneYaooo/rea-video
+claude plugin install rea-video@rea-video
 
-> Báo cáo được xuất theo ngôn ngữ bạn yêu cầu (tiếng Trung hoặc tiếng Anh). Các báo cáo ví dụ bên dưới là bản tiếng Anh.
+# Antigravity
+npx skills add JuneYaooo/rea-video -g -a antigravity -y
+```
 
-## Phân tích được những gì
+`.agents/plugins/marketplace.json` is the agent-agnostic marketplace entry. The agent still installs the CLI the first time it runs a breakdown.
 
-| Loại video | Ví dụ | Kết quả nhận được |
+Breakdowns are fully upgraded. Each one gives you two outputs:
+
+- **Report** (`report.html` / PDF), for you: more reader-friendly, with a clearer structure, easier to learn from and to understand how the video was made and how to remake it.
+- **[VIDEO.md](https://videomd.github.io/videomd/)**, for your AI: layered, so the AI reads only what a question needs and uses fewer tokens.
+
+You can also hook up a video-capable model (Gemini or Doubao both work) by giving the agent its endpoint and key. That makes the live/AI/3D calls more accurate and adds a reverse-engineered prompt for every shot. It works fine without one; if your agent can see images, it checks the uncertain shots itself.
+
+> Reports are written in whichever language you ask in (Chinese or English). The example reports below are in English.
+
+## Updates
+
+- **2026-11-21**: Clearer report layout. Remake plans default to the official MiniMax H3 and follow the model you name.
+- **2026-11-19**: Magic videos: finds the reveal of each trick, frame by frame with a slow-motion clip. Highlights (twists, climaxes, goofs) when you ask for them.
+- **2026-11-17**: Better timing of cuts and moves.
+- **2026-11-15**: Remake plans are made for the model you choose. The report is split into a breakdown part and a remake part.
+- **2026-11-11**: VIDEO.md breakdown package, rewritten report, sound effects separated on their own track.
+
+## What it can break down
+
+| Video type | Examples | What you get |
 |---|---|---|
-| Quay thật | Talking-head, quay trên bàn (tabletop), cầm tay giới thiệu sản phẩm, vlog, review cửa hàng | Số bối cảnh và vị trí đặt máy, cỡ cảnh, chuyển động máy, ánh sáng (12 kiểu setup kèm danh sách thiết bị), chỉnh màu (color grade) |
-| Video AI | Text/image-to-video, phim ngắn AI, MV nhạc AI | Bằng chứng nhận định, prompt suy ngược cho từng shot, cách gộp shot theo từng lượt tạo và nên dùng model nào |
-| Avatar | Chân dung nói theo file âm thanh, khớp môi (lip-sync) | Xác định shot nào là avatar, cần chuẩn bị ảnh chân dung và file âm thanh gì |
-| 3D / hoạt hình | Video giải thích bằng Blender / C4D, animation sản phẩm, hoạt hình 2D, stop-motion | Nên tạo bằng model video hay render từ code 3D |
-| Code / template | Chữ động (kinetic type), demo UI, biểu đồ, thẻ kiểu slide | Nội dung chữ, bố cục và nhịp chuyển động, sẵn sàng dựng lại thành project Remotion |
-| Quay màn hình | Video hướng dẫn phần mềm, demo web | Chỉ rõ đoạn nào là tư liệu thật bạn phải tự quay lấy |
-| Hỗn hợp / cắt ghép | Nhân vật AI + UI viết bằng code + quay màn hình thật; cảnh quay thật có chèn hiệu ứng AI | Đánh giá riêng từng shot rồi ghép lại đúng theo timeline gốc |
+| Live footage | Talking-head, tabletop, handheld product demo, vlog, store visit | Setups and camera positions, framing, camera moves, lighting (12 setups with gear lists), color grade |
+| AI video | Text/image-to-video, AI short drama, AI music video | Evidence, a reverse-engineered prompt per shot, how to batch into generations and which model to use |
+| Avatar | A portrait driven by audio, lip-sync | Which shots are avatar shots, what portrait and audio you need |
+| 3D / animation | Blender / C4D explainers, product animation, 2D animation, stop-motion | Whether to generate with a video model or render from 3D code |
+| Code / template | Kinetic type, UI demos, charts, slide-style cards | Text, layout and motion timing, ready to rebuild as a Remotion project |
+| Screen recording | Software tutorials, web demos | Which parts are real material you'll need to record yourself |
+| Mixed / edits | AI characters + code UI + real screen capture; live footage with AI edits | Each shot judged separately, then reassembled on the original timeline |
 
-Ngoài cách tạo phần hình ảnh, mỗi lượt phân tích còn bóc tách thêm:
+Besides how the visuals were made, every breakdown also covers:
 
-- Phụ đề và text hiệu ứng: thời điểm bắt đầu và kết thúc từng câu (xuất ra SRT / ASS), kèm màu sắc, viền chữ và kiểu xuất hiện
-- Sticker, emoji, hình trong hình (PiP): nằm ở đâu và hiển thị bao lâu
-- Dựng phim: vị trí các điểm cắt, nhịp cắt nhanh hay chậm, cắt có khớp nhịp nhạc không
-- Âm thanh: giọng người thật hay AI, nhạc nền do AI tạo hay lấy từ kho nhạc kèm BPM, vị trí từng hiệu ứng âm thanh (SFX)
-- Tư liệu bạn cần tự chuẩn bị: đoạn quay màn hình, ảnh chụp màn hình, ảnh sản phẩm
+- Captions and styled text: start and end of each line (exports to SRT / ASS), plus color, outline and how the text comes in
+- Stickers, emoji, picture-in-picture: where they sit and how long they stay
+- Editing: where the cuts are, how fast, whether they hit the beat
+- Audio: human or AI voice, AI or library music and its BPM, where each sound effect lands
+- Material you'll need to supply yourself: screen recordings, screenshots, product photos
 
-## Các ví dụ
+For magic videos it also finds the reveal of each trick: when and how the object changes, laid out frame by frame and zoomed in, plus a slow-motion clip. Ask for highlights and it pulls out twists, climaxes and goofs too.
 
-Các video mẫu trong `docs/cases/videos/` đã được nén lại để giữ repo gọn nhẹ, nên các thẻ metadata của TikTok / Douyin không còn nữa. Vì vậy nếu bạn tự chạy lại trên các file này, kết quả sẽ khác với báo cáo bên dưới, nhất là khi không bật vision model. Muốn tái hiện đúng kết quả, hãy dùng file gốc tải trực tiếp từ nền tảng.
+## Examples
+
+The sample videos in `docs/cases/videos/` are re-compressed to keep the repo small, which strips the TikTok / Douyin platform tags. So if you run them yourself, you'll get different results from the reports below, especially without a vision model. To reproduce them, use the original downloads from the platform.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="../docs/cases.md#2-混合片ai-人物对话--代码界面--真实录屏"><img src="../docs/cases/dual_role/thumb.jpg"></a><br>
-<b>Video hỗn hợp</b> · 19 giây · 10 shot<br>
-Nhân vật AI nói chuyện + UI dựng bằng code + 8 giây quay màn hình thật. 5 shot đối thoại bị ngắt quãng bởi các đoạn UI nhưng chung 1 bối cảnh, nên chỉ cần 1 lượt tạo là phủ trọn tất cả.<br>
-<a href="../docs/cases/videos/dual_role.mp4">Video</a> · <a href="../docs/cases/dual_role/report_en.md">Báo cáo</a>
+<a href="docs/cases.md#2-混合片ai-人物对话--代码界面--真实录屏"><img src="docs/cases/dual_role/thumb.jpg"></a><br>
+<b>Mixed-media clip</b> · 19 s · 10 shots<br>
+AI characters talking + code-built UI + 8 s of real screen recording. The 5 dialogue shots are broken up by UI segments but share one set, so a single generation covers all of them.<br>
+<a href="docs/cases/videos/dual_role.mp4">Video</a> · <a href="docs/cases/dual_role/report_en.md">Report</a>
 </td>
 <td width="50%" valign="top">
-<a href="../docs/cases.md#3-3d-科普片咸鸭蛋为什么会流油"><img src="../docs/cases/salted_egg/thumb.jpg"></a><br>
-<b>Video giải thích 3D</b> · 67 giây · 21 shot<br>
-Toàn bộ là 3D kèm lời bình AI. Bạn có thể tạo trong 10 lượt video AI, hoặc nhờ LLM viết code Blender / Three.js.<br>
-<a href="../docs/cases/videos/salted_egg.mp4">Video</a> · <a href="../docs/cases/salted_egg/report_en.md">Báo cáo</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="../docs/cases.md#4-代码-ui-动效产品宣传片"><img src="../docs/cases/v10/thumb.jpg"></a><br>
-<b>Video quảng bá sản phẩm</b> · 70 giây · 12 shot<br>
-83% là motion graphics chạy bằng code, 12% quay màn hình. Không cần dùng model tạo video; chỉ một project Remotion là xử lý xong.<br>
-<a href="../docs/cases/videos/v10_oiioii_gen_coding_first.mp4">Video</a> · <a href="../docs/cases/v10/report_en.md">Báo cáo</a>
-</td>
-<td width="50%" valign="top">
-<a href="../docs/cases.md#5-ai-音乐-mv歌是-ai-写的还是曲库的"><img src="../docs/cases/qing_mv/thumb.jpg"></a><br>
-<b>MV nhạc AI</b> · 165 giây · 86 shot<br>
-Bắt đúng bài hát do AI tạo (làm bằng Suno). Vision model từng nhận nhầm vài shot là "phim cổ trang người đóng"; agent soi ra chữ Hán giả trên cuộn giấy nên kết luận là AI.<br>
-<a href="../docs/cases/videos/qing_mv.mp4">Video</a> · <a href="../docs/cases/qing_mv/report_en.md">Báo cáo</a>
+<a href="docs/cases.md#3-3d-科普片咸鸭蛋为什么会流油"><img src="docs/cases/salted_egg/thumb.jpg"></a><br>
+<b>3D explainer</b> · 67 s · 21 shots<br>
+All 3D, AI narration. You can do it in 10 video generations, or have an LLM write Blender / Three.js code.<br>
+<a href="docs/cases/videos/salted_egg.mp4">Video</a> · <a href="docs/cases/salted_egg/report_en.md">Report</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="../docs/cases.md#6-实拍带货沉浸式开箱"><img src="../docs/cases/unboxing/thumb.jpg"></a><br>
-<b>Mở hộp quay thật</b> · 72 giây · 29 shot<br>
-100% quay thật: điện thoại gắn giá quay từ trên xuống, một tấm thảm, một góc máy, không thu lời bình, chỉ có tiếng phòng và nhạc nền từ kho. Sau khi bị nền tảng nén lại, công cụ offline đoán nhầm 35% là AI; qua bước agent rà soát ảnh thì kết quả về đúng 97% quay thật.<br>
-<a href="../docs/cases/videos/unboxing.mp4">Video</a> · <a href="../docs/cases/unboxing/report_en.md">Báo cáo</a>
+<a href="docs/cases.md#4-代码-ui-动效产品宣传片"><img src="docs/cases/v10/thumb.jpg"></a><br>
+<b>Product promo</b> · 70 s · 12 shots<br>
+83% code-driven motion graphics, 12% screen recording. No video model needed; one Remotion project does it.<br>
+<a href="docs/cases/videos/v10_oiioii_gen_coding_first.mp4">Video</a> · <a href="docs/cases/v10/report_en.md">Report</a>
+</td>
+<td width="50%" valign="top">
+<a href="docs/cases.md#5-ai-音乐-mv歌是-ai-写的还是曲库的"><img src="docs/cases/qing_mv/thumb.jpg"></a><br>
+<b>AI music video</b> · 165 s · 86 shots<br>
+Correctly flags the song as AI-generated (it was made with Suno). The vision model called some shots "live-action drama"; the agent spotted fake Chinese characters on a scroll and ruled them AI.<br>
+<a href="docs/cases/videos/qing_mv.mp4">Video</a> · <a href="docs/cases/qing_mv/report_en.md">Report</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/cases.md#6-实拍带货沉浸式开箱"><img src="docs/cases/unboxing/thumb.jpg"></a><br>
+<b>Live-action unboxing</b> · 72 s · 29 shots<br>
+All real footage: an overhead phone rig, one rug, one camera position, no voice-over, room sound plus library BGM. After platform transcoding, the offline tools called 35% of it AI; after agent review it came out 97% live-action.<br>
+<a href="docs/cases/videos/unboxing.mp4">Video</a> · <a href="docs/cases/unboxing/report_en.md">Report</a>
 </td>
 </tr>
 </table>
 
-## Kết quả remake
+## Remakes
 
-Sau khi rea-video bóc tách xong, công thức remake trong [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) sẽ tạo ra phiên bản mới giữ nguyên góc máy, chuyển động, nhịp điệu và chuyển cảnh của bản gốc, chỉ thay những thành phần bạn chọn.
-Các bản dưới đây được tạo bằng MiniMax H3 tự triển khai, lấy shot gốc làm tham chiếu chuyển động và dùng các keyframe đã thay đổi thành phần (gpt-image-2) để định hình phần nhìn.
-Dưới đây là 3 bài remake mà OiiOii từng giới thiệu trong các bài viết WeChat. Chúng tôi làm 2 phiên bản cho mỗi bài: một bản thay đúng thành phần như OiiOii, và một bản thay luôn cả chủ thể, bối cảnh lẫn đạo cụ.
-Mỗi ảnh GIF phát đồng bộ 4 phiên bản: bản gốc, bản remake của OiiOii, bản remake của chúng tôi và bản thay đổi thành phần.
+After rea-video breaks a video down, the remake recipe in [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) generates a new version that keeps the original's camera, motion, pacing and transitions and swaps only the elements you pick.
+These were made with a self-hosted MiniMax H3, using the original shot as the motion reference and keyframes with the swapped elements (gpt-image-2) for the look.
+Remake plans use the official MiniMax H3 specs by default. Name another model, or set the one you usually use, and the plan follows that model instead.
+Below are three remakes OiiOii showed in its WeChat articles. We made two versions of each: one with the same swap as OiiOii, and one that also swaps the subject, setting and props.
+Each GIF plays four versions in sync: the original, OiiOii's remake, our remake and the element-swap version.
 
 <table>
 <tr><td>
-<b>Thay trang phục góc quay từ trên xuống</b> · 12 giây<br>
-Thay tương đương: nữ → nam, 3 bộ đồ → trang phục nam tương ứng. Thay thành phần: cô gái mặc 3 bộ Hán phục cổ trang trong thư phòng Trung Hoa; điều khiển từ xa biến thành quạt tròn.<br>
-<img src="../docs/cases/remake/outfit.gif"><br>
-<a href="../docs/cases/remake/outfit_compare.mp4">Video đối chiếu HD (có âm thanh)</a> · <a href="../docs/cases/remake/outfit_sheet.jpg">ảnh cắt cùng thời điểm</a>
+<b>Overhead outfit change</b> · 12 s<br>
+Same swap: woman → man, three outfits → matching menswear. Element swap: a girl in three historical Hanfu outfits in a Chinese study; the remote becomes a round fan.<br>
+<img src="docs/cases/remake/outfit.gif"><br>
+<a href="docs/cases/remake/outfit_compare.mp4">HD comparison video (with audio)</a> · <a href="docs/cases/remake/outfit_sheet.jpg">same-moment stills</a>
 </td></tr>
 <tr><td>
-<b>Hoạt hình cắt giấy / màu nước</b> · 30 giây<br>
-Thay tương đương: cô bé đất sét mới làm nhân vật chính. Thay thành phần: một chú cáo; rừng → rạn san hô, mây → bầu trời sao, hoàng hôn → cực quang.<br>
-<img src="../docs/cases/remake/paper.gif"><br>
-<a href="../docs/cases/remake/paper_compare.mp4">Video đối chiếu HD (có âm thanh)</a> · <a href="../docs/cases/remake/paper_sheet.jpg">ảnh cắt cùng thời điểm</a>
+<b>Paper-craft / watercolor animation</b> · 30 s<br>
+Same swap: new clay girl as the lead. Element swap: a fox; forest → coral reef, clouds → starry sky, sunset → aurora.<br>
+<img src="docs/cases/remake/paper.gif"><br>
+<a href="docs/cases/remake/paper_compare.mp4">HD comparison video (with audio)</a> · <a href="docs/cases/remake/paper_sheet.jpg">same-moment stills</a>
 </td></tr>
 <tr><td>
-<b>Video sản phẩm cầm tay</b> · 21 giây · 11 shot<br>
-Thay tương đương: một sản phẩm mới hoàn toàn, nhãn dán tiếng Anh → chú thích tiếng Trung. Thay thành phần: sản phẩm màu hồng, nhà bếp → bàn cắm trại, nguyên liệu mới.<br>
-<img src="../docs/cases/remake/juicer.gif"><br>
-<a href="../docs/cases/remake/juicer_compare.mp4">Video đối chiếu HD (có âm thanh)</a> · <a href="../docs/cases/remake/juicer_sheet.jpg">ảnh cắt cùng thời điểm</a>
+<b>Handheld product video</b> · 21 s · 11 shots<br>
+Same swap: an original new product, English sticker → Chinese caption. Element swap: pink product, kitchen → camping table, new ingredients.<br>
+<img src="docs/cases/remake/juicer.gif"><br>
+<a href="docs/cases/remake/juicer_compare.mp4">HD comparison video (with audio)</a> · <a href="docs/cases/remake/juicer_sheet.jpg">same-moment stills</a>
 </td></tr>
 </table>
 
-Các video đối chiếu HD sử dụng âm thanh gốc. Bản gốc và các bản của OiiOii được trích từ bài viết để tiện đối chiếu.
+The HD comparison videos use the original audio. The originals and OiiOii versions come from the articles and are shown for comparison only.
 
-Bạn cũng có thể remake bằng [ChatCut](https://chatcut.io/r/github-e4rd), công cụ dựng video AI chạy sẵn trên đám mây: không cần tự cấu hình mô hình, các cảnh quay tạo ra được đưa thẳng lên timeline để bạn dựng tiếp. <sub>Nhà tài trợ</sub>
+You can also do the remake in [ChatCut](https://chatcut.io/r/github-e4rd), a hosted AI video editor: there is no model to set up, and the generated shots land on a timeline you can keep editing. <sub>Sponsor</sub>
 
-## Nhà tài trợ
+## Sponsors
 
-rea-video miễn phí và mã nguồn mở. Nhà tài trợ giúp dự án được duy trì.
+rea-video is free and open source. Sponsors help keep it maintained.
 
 <table><tr>
 <td align="center" width="200"><a href="https://chatcut.io/r/github-e4rd"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/brand/chatcut-logo-light.svg">
-  <img src="../docs/brand/chatcut-logo-dark.svg" height="32" alt="ChatCut">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/chatcut-logo-light.svg">
+  <img src="docs/brand/chatcut-logo-dark.svg" height="32" alt="ChatCut">
 </picture></a></td>
-<td><b><a href="https://chatcut.io/r/github-e4rd">ChatCut</a></b> là công cụ dựng video AI dùng trong Claude Code và Codex: tạo các cảnh quay, sắp lên timeline và xuất video hoàn chỉnh.<br>
-<a href="https://chatcut.io/r/github-e4rd">Dùng thử ChatCut miễn phí</a></td>
+<td><b><a href="https://chatcut.io/r/github-e4rd">ChatCut</a></b> is an AI video editor for Claude Code and Codex that generates the shots, cuts them on a timeline and exports the finished video.<br>
+<a href="https://chatcut.io/r/github-e4rd">Try ChatCut for free</a></td>
+</tr><tr>
+<td align="center" width="200"><a href="https://www.doubao.com/download/desktop?ug_apk_token=2NKHb"><img src="docs/brand/doubao-logo.png" height="80" alt="Doubao"></a></td>
+<td><b><a href="https://www.doubao.com/download/desktop?ug_apk_token=2NKHb">Doubao</a></b> is ByteDance's AI assistant. Its desktop app has a work mode that installs skills and runs tasks on your computer, with Seedance video and Seedream image generation built in, so you can go from a breakdown to script, storyboard and shots without setting up a model. Doubao is currently available to users in China only.<br>
+New users get 30 days of membership free, plus 8,800 credits from daily check-ins.<br>
+<a href="https://www.doubao.com/download/desktop?ug_apk_token=2NKHb">Download Doubao for desktop</a></td>
 </tr></table>
 
-<sub>Được tài trợ · <a href="https://reavideo.ai/en/contact/">Trở thành nhà tài trợ</a></sub>
+<sub>Sponsored · <a href="https://reavideo.ai/en/contact/">Become a sponsor</a></sub>
 
-## Độ chính xác
+## Accuracy
 
-Độ chính xác khi kết luận cách dựng video, tính trọng số theo thời lượng từng shot:
+Accuracy of the how-it-was-made call, weighted by shot duration:
 
-| | Tập tinh chỉnh (15) | Tập kiểm thử (16) | Video WeChat bị nén lại (10) |
+| | Tuning set (15) | Holdout (16) | Re-encoded WeChat videos (10) |
 |---|---|---|---|
-| Chỉ dùng công cụ (offline, miễn phí) | 98.3% | 99.6% / 98.9% | 88.6% |
+| Tools only (offline, free) | 98.3% | 99.6% / 98.9% | 88.6% |
 | + vision model (Gemini) | — | 99.6% / 99.8% | 99.6% |
-| + agent rà soát bằng ảnh | — | 99.6% / 99.8% | 100% |
+| + agent visual review | — | 99.6% / 99.8% | 100% |
 
-Cột Tập kiểm thử hiển thị hai con số: holdout (9 video) và holdout2 (7 video).
+The Holdout column shows two numbers: holdout (9 videos) and holdout2 (7 videos).
 
-Với file gốc, riêng bộ công cụ thường đã đủ chuẩn. Video tải từ các nền tảng mạng xã hội đã bị nén lại làm mất dấu vết nhiễu cảm biến, nên cần kiểm tra thêm bằng hình ảnh để đưa độ chính xác lên lại trên 99%.
+On original files, the tools alone are usually enough. Videos downloaded from platforms have been recompressed, which wipes out the noise evidence, so you need a visual check to get back above 99%.
 
-Nhận diện tư liệu thật đạt 97–99%; trên 9 clip gắn nhãn thủ công, nhận diện điểm cắt cảnh đạt recall 95% và precision 94%. Chi tiết số liệu và cách chạy lại phép đo: [eval/RESULTS.md](../eval/RESULTS.md).
+Real-asset detection is 97–99%; on nine hand-labelled clips, shot boundaries reach 95% recall and 94% precision. Numbers and how to reproduce them: [eval/RESULTS.md](eval/RESULTS.md).
 
-## Cơ chế hoạt động
+## How it works
 
-![Quy trình rea-video](../docs/flow/rea-flow_vi.svg)
+![rea-video pipeline](docs/flow/rea-flow_en.svg)
 
-1. Tách lớp: cắt video thành từng shot và tách âm thanh thành 3 track gồm lời thoại, nhạc nền và hiệu ứng.
-2. Thu thập bằng chứng: đo đạc thông số (nhịp lặp khung hình, nhiễu cảm biến, xem toàn khung hình có chuyển động như một mặt phẳng hay không, thẻ AIGC trong metadata), nhìn ảnh (bàn tay, chữ viết, quy luật vật lý) và lắng nghe âm thanh (BPM, giọng điệu, hát hay nói).
-3. Kết luận: bằng chứng cứng như thẻ AIGC hay nhịp khung hình luôn được ưu tiên hơn cảm giác "trông giống". Những chỗ các nguồn cho kết quả trái ngược sẽ được đánh dấu để agent xem ảnh kiểm tra lại.
-4. Lên kế hoạch remake: gom nhóm các shot theo đúng giới hạn thực tế của model video mục tiêu — như thời lượng tối đa mỗi clip, khả năng xuất đa shot và số ảnh tham chiếu đầu vào.
+1. Split: cut the video into shots and split the audio into voice, music and effects.
+2. Gather evidence: measure (frame cadence, sensor noise, whether the whole image moves as one flat plane, AIGC tags in the metadata), look (hands, text, physics) and listen (BPM, key, singing vs speech).
+3. Decide: hard evidence like AIGC tags and frame cadence beats "looks like". Conflicts get flagged for the agent to check visually.
+4. Plan the remake: batch shots according to what the target video model can actually do, such as max clip length, multi-shot support and how many reference images it takes.
 
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=JuneYaooo/rea-video&type=Date)](https://star-history.com/#JuneYaooo/rea-video&Date)
 
-## Câu hỏi thường gặp
+## FAQ
 
 <details>
-<summary>Công cụ này khác gì với các công cụ remake một chạm như Hypit?</summary>
+<summary>How is this different from one-click remake tools like Hypit?</summary>
 
-[Hypit](https://github.com/hypit-ai/hypit) lấy một video tham chiếu rồi dựng ngay thành video mới: agent đọc lưới khung hình để hiểu bản gốc, tạo cảnh bằng các model mà nó hỗ trợ (Seedance, PixVerse, MiniMax, Wan...), rồi render phụ đề và motion graphics bằng HTML.
+[Hypit](https://github.com/hypit-ai/hypit) takes a reference video and makes a new one: the agent reads frame grids to understand the original, generates footage with the models it supports (Seedance, PixVerse, MiniMax, Wan and others), and renders captions and motion graphics in HTML.
 
-Nó không quan tâm bản gốc được làm bằng cách nào. Một video quay thật cũng đi qua đúng một quy trình đó; nó sẽ không cho bạn biết cảnh gốc dùng mấy góc máy hay đánh đèn ra sao. Mức độ khớp với bản gốc của phần video AI phụ thuộc vào các model nó tích hợp: chưa có Kling hay Veo, không có luồng riêng cho avatar hay 3D, và không tạo nhạc AI (bạn phải tự chuẩn bị nhạc). Hypit làm tốt nhất với video nói trước ống kính, podcast và phỏng vấn bám sát kịch bản; còn với video cắt dựng theo nhạc, motion graphics sản phẩm hay phim ngắn mang chất điện ảnh thì yếu hơn.
+It doesn't ask how the original was made. A live-action source goes through the same pipeline; it won't tell you how many cameras were used or how it was lit. What AI video it can match depends on the models it supports: no Kling or Veo, no dedicated avatar or 3D path, and no AI music (you bring your own). It's strongest on talking-head, podcast and interview videos that follow a script, and weaker on music-driven edits, product motion graphics and cinematic shorts.
 
-rea-video không trực tiếp xuất ra video. Nó phân tích từng shot xem cảnh nào được quay thật, tạo bằng AI hay dựng bằng code, rồi đưa ra phương án quay, bộ prompt hoặc hướng viết code cho từng phần. Nếu chỉ muốn nhái nhanh một bản na ná, Hypit sẽ nhanh hơn. Còn muốn hiểu rõ bản gốc được làm thế nào và remake với chi phí tối ưu, hãy dùng rea-video. Cả hai kết hợp với nhau rất ổn.
+rea-video doesn't render a video. It works out shot by shot whether something was filmed, AI-generated or built in code, then gives a shooting plan, prompts or a code approach for each. For a quick lookalike, Hypit is faster. To understand how the original was made and remake it cheaply, use rea-video. They work fine together.
 
 </details>
 
 <details>
-<summary>Có bắt buộc phải dùng model hiểu video không? Chi phí thế nào?</summary>
+<summary>Do I need a video-capable model? What does it cost?</summary>
 
-Không. Chế độ chỉ dùng công cụ chạy hoàn toàn offline, miễn phí và đã rất chính xác trên file gốc. Với các video tải từ nền tảng đã qua nén lại, bạn nên gắn thêm một model hiểu video (Gemini hoặc Doubao đều được) hoặc dùng agent có khả năng xem ảnh; khi đó bạn chỉ trả phí theo mức giá của dịch vụ bạn chọn. Tính năng tự động tạo video (capsule-cinema) luôn chạy thử miễn phí (dry run) trước và chỉ gọi các model trả phí sau khi bạn xác nhận.
-
-</details>
-
-<details>
-<summary>Nó có tự động remake toàn bộ video được không?</summary>
-
-Một phần. Khi cài thêm [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema), các shot AI sẽ được tạo và đặt lại đúng vị trí trên timeline gốc một cách tự động. Các shot quay thật bạn sẽ tự quay theo kế hoạch quay, còn các shot dựng bằng code sẽ do agent viết thành project Remotion. Xem thêm [docs/replicate.md](../docs/replicate.md).
+No. Tools-only mode is offline and free, and already accurate on original files. For recompressed platform downloads, add a video-capable model (Gemini or Doubao both work) or use an agent that can see images; you pay whatever that service charges. Automatic video generation (capsule-cinema) does a free dry run first and only calls paid models after you confirm.
 
 </details>
 
 <details>
-<summary>Có phân tích được phim ngắn nhiều tập không?</summary>
+<summary>Can it remake the whole video automatically?</summary>
 
-rea-video chỉ xử lý từng video một. Với phim ngắn nhiều tập có cốt truyện nối tiếp, hãy xem [rea-toon](https://github.com/JuneYaooo/rea-toon).
-
-</details>
-
-<details>
-<summary>VIDEO.md là gì, và vì sao rea-video tạo ra nó?</summary>
-
-Mỗi skill có một `SKILL.md`, mỗi video có một `VIDEO.md`. Đây là định dạng mở cho kết quả phân tích video, làm ra để mô hình chỉ đọc phần câu hỏi cần. Một bản phân tích đầy đủ lên tới hàng trăm nghìn token; VIDEO.md chia nó thành nhiều tầng: một thẻ vài trăm token, phần tổng quan kèm bản đồ tệp, dòng thời gian mỗi cảnh quay một dòng, rồi mỗi cảnh quay một tệp. Mỗi tệp ghi rõ kích thước của nó, và những gì thấy trên màn hình được tách khỏi những gì công cụ suy ra.
-
-rea-video ghi một gói vào mỗi thư mục kết quả (`out/ref/VIDEO.md`), và skill cho agent đọc gói này thay vì dữ liệu thô. Agent và công cụ khác có thể đọc mà không cần biết rea-video: `pip install videomd`, rồi `videomd check out/ref`. Đặc tả và hướng dẫn có tại [videomd.github.io/videomd](https://videomd.github.io/videomd/).
+Partly. With [capsule-cinema](https://github.com/JuneYaooo/capsule-cinema) installed, AI shots are generated and placed back on the original timeline automatically. You film the live shots from the shooting plan, and the agent writes the code shots as a Remotion project. See [docs/replicate.md](docs/replicate.md).
 
 </details>
 
 <details>
-<summary>Tôi có thể lấy video của người khác rồi đăng lại nguyên bản không?</summary>
+<summary>Can it break down a multi-episode short drama?</summary>
 
-Không. rea-video sinh ra để bạn học hỏi cấu trúc, nhịp dựng và kỹ thuật của một video, sau đó tự làm lại bằng tư liệu mà bạn có bản quyền. Đừng tái sử dụng cảnh quay, âm nhạc, nhân vật hay hình ảnh cá nhân của người khác. Khi xuất bản, hãy tuân thủ quy định của nền tảng và yêu cầu gắn nhãn nội dung AI tại địa phương.
+rea-video works on one video at a time. For multi-episode short dramas with a running story, see [rea-toon](https://github.com/JuneYaooo/rea-toon).
 
 </details>
 
-## Tài liệu
+<details>
+<summary>What is VIDEO.md, and why does rea-video write one?</summary>
 
-- [docs/what-it-detects.md](../docs/what-it-detects.md): mọi thứ công cụ phát hiện được (10 loại hình ảnh, góc máy, ánh sáng, chỉnh màu, âm thanh)
-- [docs/replicate.md](../docs/replicate.md): hướng dẫn remake từ báo cáo
-- [docs/cases.md](../docs/cases.md): chi tiết từng ví dụ mẫu
-- [docs/decompose.md](../docs/decompose.md): bộ quy tắc phân tích
-- [docs/cli.md](../docs/cli.md): cách dùng CLI và tích hợp capsule-cinema
-- [rea_video/capabilities/](../rea_video/capabilities/README.md): bảng năng lực các model video / ảnh / âm thanh dùng để chọn model cho kế hoạch remake
-- [eval/RESULTS.md](../eval/RESULTS.md): kết quả đánh giá
+Every skill has a `SKILL.md`; every video gets a `VIDEO.md`. It is an open format for video breakdowns, made so that models read only what a question needs. A full breakdown runs to hundreds of thousands of tokens; VIDEO.md lays it out in levels: a card of a few hundred tokens, an overview and map, a timeline with one line per shot, then one file per shot. Every file states its size, and what is seen on screen is kept apart from what the tools infer.
 
-Hiện tại bộ tài liệu chi tiết mới có bản tiếng Trung.
+rea-video writes one into every output folder (`out/ref/VIDEO.md`), and its agent skill reads it instead of the raw data. Other agents and tools can read it without knowing rea-video: `pip install videomd`, then `videomd check out/ref`. The spec and guides are at [videomd.github.io/videomd](https://videomd.github.io/videomd/).
 
-## Cộng đồng
+</details>
 
-Đặt câu hỏi, trao đổi case phân tích và ý tưởng remake tại [GitHub Discussions](https://github.com/JuneYaooo/rea-video/discussions). Bạn cũng có thể trò chuyện trên [Discord](https://discord.gg/dZj8D3GqWT). Cộng đồng tiếng Trung có thể ghé qua [linux.do](https://linux.do/).
+<details>
+<summary>Can I just repost someone else's video?</summary>
 
-Muốn nhờ bóc tách một video nào đó? Hãy mở một [issue yêu cầu](https://github.com/JuneYaooo/rea-video/issues/new?template=request_breakdown.yml) kèm đường link, chúng tôi sẽ công bố kết quả thành một case mẫu.
+No. rea-video is for learning a video's structure, pacing and techniques, then remaking it with material you have the rights to. Don't reuse other people's footage, music, characters or likeness. Follow platform rules and local AI-content labeling requirements when you publish.
 
-## Ghi nhận
+</details>
 
-Lấy cảm hứng từ [REA (Reverse Engineer Anything)](https://github.com/morluto/rea): đi ngược từ những gì quan sát được để truy ra cách chế tác, mọi kết luận đều có bằng chứng đi kèm và được kiểm chứng bằng đo đạc.
+## Docs
+
+- [docs/en/workflow.md](docs/en/workflow.md): the full path in English, from install to remake plan
+- [docs/en/what-it-detects.md](docs/en/what-it-detects.md): everything it detects (10 visual types, camera, lighting, grade, audio)
+- [docs/en/replicate.md](docs/en/replicate.md): how to remake from the report
+- [docs/en/cases.md](docs/en/cases.md): details on each example
+- [docs/en/decompose.md](docs/en/decompose.md): detection rules
+- [docs/en/cli.md](docs/en/cli.md): CLI usage and capsule-cinema integration
+- [docs/en/videomd.md](docs/en/videomd.md): VIDEO.md, the standard breakdown package that agents and downstream tools read (open format: [videomd/videomd](https://github.com/videomd/videomd))
+- [rea_video/capabilities/](rea_video/capabilities/README.md): capability tables for video / image / audio models, used to pick models for the remake plan
+- [eval/RESULTS.md](eval/RESULTS.md): eval results
+
+Run `rea-video prefs lang en` for English reports, CLI help and messages. The capability tables, eval results and agent skill are in Chinese.
+
+## Community
+
+Questions, breakdowns and remake ideas: [GitHub Discussions](https://github.com/JuneYaooo/rea-video/discussions). Chat with us on [Discord](https://discord.gg/dZj8D3GqWT). Chinese speakers can also find us on [linux.do](https://linux.do/).
+
+Want a video broken down? Open a [request issue](https://github.com/JuneYaooo/rea-video/issues/new?template=request_breakdown.yml) with the link and we'll publish the result as a case.
+
+## Credits
+
+Inspired by [REA (Reverse Engineer Anything)](https://github.com/morluto/rea): work back from what you see to how it was made, back every claim with evidence, and verify by measuring.
+
+Sound separation uses [UVR MDX-Net](https://github.com/TRvlvr/model_repo) for voice and music, and [BandIt v2](https://github.com/kwatcharasupat/bandit-v2) (Watcharasupat, Wu and Orife; weights CC BY-SA 4.0) for sound effects. Both models are downloaded on first use and are not part of this repo.

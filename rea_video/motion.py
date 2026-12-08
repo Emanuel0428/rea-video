@@ -314,8 +314,8 @@ DIR_WORDS = {"right": ("向右", "rightward"), "left": ("向左", "leftward"), "
 
 def _where(box: list[float]) -> str:
     cx, cy = box[0] + box[2] / 2, box[1] + box[3] / 2
-    v = T("上", "top") if cy < 0.33 else T("下", "bottom") if cy > 0.67 else T("中", "middle")
-    hz = T("左", " left") if cx < 0.33 else T("右", " right") if cx > 0.67 else ""
+    v = T("top", "top") if cy < 0.33 else T("bottom", "bottom") if cy > 0.67 else T("middle", "middle")
+    hz = T(" left", " left") if cx < 0.33 else T(" right", " right") if cx > 0.67 else ""
     return v + hz
 
 
@@ -325,12 +325,12 @@ def event_line(ev: dict) -> str:
     what = T(*KIND_WORDS[ev["kind"]])
     how = []
     if ev.get("sweep"):
-        how.append(T("{d}展开（描线/生长/擦除）", "unfolds {d} (draw-on / grow / wipe)", d=T(*DIR_WORDS[ev["sweep"]])))
+        how.append(T("unfolds {d} (draw-on / grow / wipe)", "unfolds {d} (draw-on / grow / wipe)", d=T(*DIR_WORDS[ev["sweep"]])))
     elif ev.get("slide"):
-        how.append(T("{d}移入", "slides {d}", d=T(*DIR_WORDS[ev["slide"]])) if ev["kind"] == "appear"
-                   else T("{d}移动", "moves {d}", d=T(*DIR_WORDS[ev["slide"]])))
+        how.append(T("slides {d}", "slides {d}", d=T(*DIR_WORDS[ev["slide"]])) if ev["kind"] == "appear"
+                   else T("moves {d}", "moves {d}", d=T(*DIR_WORDS[ev["slide"]])))
     elif ev.get("scale"):
-        how.append(T("由小放大", "scales up"))
+        how.append(T("scales up", "scales up"))
     how.append(T(*EASE_WORDS[ev["easing"]]))
     bits = [f"{ev['t0']:.2f}–{ev['t1']:.2f}s",
             T("{w}（x {x:.0%}–{x2:.0%}，y {y:.0%}–{y2:.0%}）", "{w} (x {x:.0%}–{x2:.0%}, y {y:.0%}–{y2:.0%})",
@@ -339,9 +339,9 @@ def event_line(ev: dict) -> str:
     if ev.get("colour"):
         bits.append(ev["colour"])
     if ev.get("text"):
-        bits.append(T("文字「{t}」", "text “{t}”", t=" / ".join(ev["text"])))
+        bits.append(T("text “{t}”", "text “{t}”", t=" / ".join(ev["text"])))
     if ev.get("crop"):
-        bits.append(f"[{T('截图', 'crop')}]({ev['crop']})")
+        bits.append(f"[{T('crop', 'crop')}]({ev['crop']})")
     return " · ".join(bits)
 
 
@@ -353,16 +353,17 @@ def static_line(el: dict) -> str:
     bits = [T(*SHAPE_WORDS[el["shape"]]), T("x {x:.0%}–{x2:.0%}，y {y:.0%}–{y2:.0%}", "x {x:.0%}–{x2:.0%}, y {y:.0%}–{y2:.0%}",
                                             x=b[0], x2=b[0] + b[2], y=b[1], y2=b[1] + b[3]), el["colour"]]
     if el.get("text"):
-        bits.append(T("文字「{t}」", "text “{t}”", t=" / ".join(el["text"])))
+        bits.append(T("text “{t}”", "text “{t}”", t=" / ".join(el["text"])))
     if el.get("crop"):
-        bits.append(f"[{T('截图', 'crop')}]({el['crop']})")
+        bits.append(f"[{T('crop', 'crop')}]({el['crop']})")
     return " · ".join(bits)
 
 
 def layer_line(layer: dict) -> str:
     b = layer["box"]
-    crops = " ".join(f"[{T('截图', 'crop')} L{k}]({c})" for k, c in enumerate(layer.get("crops") or [], 1))
-    return (crops + " · " if crops else "") + T("持续运动层：{s:.0%} 的画面整镜都在动（x {x:.0%}–{x2:.0%}，y {y:.0%}–{y2:.0%}），如漂移的渐变、粒子流、辉光呼吸",
+    crops = " ".join(f"[{T('crop', 'crop')} L{k}]({c})" for k, c in enumerate(layer.get("crops") or [], 1))
+    return (crops + " · " if crops else "") + T("Continuous layer: {s:.0%} of the frame moves through the whole shot (x {x:.0%}–{x2:.0%}, y {y:.0%}–{y2:.0%}), "
+             "e.g. drifting gradients, particle flow, breathing glow",
              "Continuous layer: {s:.0%} of the frame moves through the whole shot (x {x:.0%}–{x2:.0%}, y {y:.0%}–{y2:.0%}), "
              "e.g. drifting gradients, particle flow, breathing glow",
              s=layer["share"], x=b[0], x2=b[0] + b[2], y=b[1], y2=b[1] + b[3])

@@ -12,8 +12,8 @@ from ..i18n import LangDict, T, semi
 
 from .base import Aspect, Field, field_table, filmed_shots, register, video_seen
 
-FORMAT_ZH = LangDict({"talking_head": "人物口播", "desk": "桌面/物品拍摄（桌拍）", "product": "手持拍物品（开箱/带货/第一视角）",
-                      "vlog": "vlog 随拍", "other": "其他实拍"},
+FORMAT_ZH = LangDict({"talking_head": "talking head", "desk": "tabletop / object shoot", "product": "handheld product shots (unboxing / selling / POV)",
+                      "vlog": "vlog", "other": "other live footage"},
                      en={"talking_head": "talking head", "desk": "tabletop / object shoot", "product": "handheld product shots (unboxing / selling / POV)",
                          "vlog": "vlog", "other": "other live footage"})
 # camera-angle answers (either language) that mean the camera looks down at a desk
@@ -56,9 +56,9 @@ class Format(Aspect):
         else:
             kind = "other"
         seen = video_seen(b, self.key, "format")
-        lines = [T("形式：{f}（人脸为主体 {a:.0%}、物品/手为主体 {b:.0%}、手持 {c:.0%}）", "Format: {f} (face as subject {a:.0%}, objects / hands as subject {b:.0%}, handheld {c:.0%})",
+        lines = [T("Format: {f} (face as subject {a:.0%}, objects / hands as subject {b:.0%}, handheld {c:.0%})", "Format: {f} (face as subject {a:.0%}, objects / hands as subject {b:.0%}, handheld {c:.0%})",
                    f=FORMAT_ZH[kind], a=face, b=focus, c=handheld)
-                 + (semi() + T("看图判断：{s}", "image readers: {s}", s=seen.get("agent") or seen.get("vlm")) if seen else "")]
+                 + (semi() + T("image readers: {s}", "image readers: {s}", s=seen.get("agent") or seen.get("vlm")) if seen else "")]
         return {"result": {"format": kind}, "shares": {"face": round(face, 3), "focus": round(focus, 3), "from_above": round(from_above, 3),
                                                         "fixed": round(fixed, 3), "handheld": round(handheld, 3)},
                 "lines": lines, "fields": field_table(self, filmed, b, {"format": FORMAT_ZH[kind]})}

@@ -1,53 +1,13 @@
 #!/usr/bin/env python3
-"""生成 README 用的流程图 docs/flow/rea-flow.svg（中文）和 docs/flow/rea-flow_en.svg（英文）和 docs/flow/rea-flow_ja.svg（日文），以及韩 / 俄 / 西 / 葡 / 法 / 德 / 越 / 孟加拉版 docs/flow/rea-flow_{ko,ru,es,pt,fr,de,vi,bn}.svg。
+"""Generate the README flow diagrams in docs/flow/rea-flow.svg (English) and localized variants.
 
-用法：python3 scripts/render_flow_svg.py [输出目录，默认 docs/flow]
+Usage: python3 scripts/render_flow_svg.py [output directory, default: docs/flow]
 
-画的是一个具体例子：一条带货视频切成 5 个镜头 + 声音，每列一个镜头，每行一步
-（切开 / 取证据 / 判断 / 复刻方案）。改文案改顶部的 ZH / EN / JA / KO / RU / ES / PT / FR / DE / VI / BN 字典即可。
+The diagram illustrates a product video divided into five shots plus audio, with one shot per column and one step per row
+(split / gather evidence / decide / plan a remake). Edit the ZH / EN / JA / KO / RU / ES / PT / FR / DE / VI / BN dictionaries at the top to change the copy.
 """
 import sys
 from pathlib import Path
-
-ZH = dict(
-    title="拿一条带货视频举例：切成 5 个镜头和声音，每个镜头走四步",
-    subtitle="横着看是同一个镜头从取证到复刻方案；竖着看是同一步里不同镜头的差别",
-    steps=[
-        ("①", "切开", "按镜头切开\n声音拆三轨"),
-        ("②", "取证据", "测画面\n看图\n听声音"),
-        ("③", "判断", "硬证据优先\n冲突就复核"),
-        ("④", "复刻方案", "按模型能力\n分批、分路"),
-    ],
-    shots=["0:00–0:06", "0:06–0:11", "0:11–0:16", "0:16–0:21", "0:21–0:24"],
-    sound_lanes=["人声", "配乐", "音效"],
-    sound_caption="整条 0:00–0:24",
-    kinds={"m": "测", "l": "看", "h": "听"},
-    evidence=[
-        [("m", "60fps，无重复帧"), ("m", "有传感器噪点"), ("l", "手指、文字正常")],
-        [("m", "背景像素逐帧不变"), ("m", "只有局部在动"), ("l", "真实 App 界面")],
-        [("m", "24fps，重复帧规律"), ("m", "文件带 AIGC 标识"), ("l", "礼盒上文字乱码")],
-        [("m", "工具：像 3D 渲染"), ("l", "看图：像 AI 视频"), ("l", "意见冲突 ⚠")],
-        [("m", "背景像素冻结"), ("m", "OCR 出文字轨"), ("l", "没有拍摄痕迹")],
-        [("h", "3–8Hz 音节调制"), ("h", "122 BPM，D 小调"), ("h", "切点落在节拍上")],
-    ],
-    verdicts=[
-        ("live", "实拍", 0.96, None),
-        ("screen", "录屏 · 真实素材", 0.93, None),
-        ("ai", "AI 视频", 0.98, None),
-        ("ai", "AI 视频", 0.88, "agent 看图复核后定"),
-        ("code", "代码渲染", 0.95, None),
-        ("sound", "真人口播 + 曲库配乐", 0.9, None),
-    ],
-    rule="硬证据（AIGC 标识、帧率规律）优先于「看起来像」；几方意见冲突的镜头标出来，交给 agent 看图复核",
-    plans={
-        "s1": ("cam", ["自己拍", "1 场景 1 机位", "环形灯 + 手机"]),
-        "s2": ("screen", ["自己录屏", "真实素材", "不用模型生成"]),
-        "s34": ("ai", ["两镜合并成 1 次生成", "多镜头提示词 + 2 张产品图 + @原片", "按模型能力分批：单次 10 秒、", "能出多镜头、吃 2 张参考图"]),
-        "s5": ("code", ["写代码", "Remotion 工程", "文字、版式、动效"]),
-        "snd": ("sound", ["三条轨分开做", "口播：自己配或 TTS", "配乐：曲库找 122 BPM", "音效：按时间表加"]),
-    },
-    footer=("报告  report.html · breakdown.json", "一句话结论 · 按实拍 / AI 生成 / 代码分开写的复刻方案 · 逐镜截图、判断依据、提示词 · 字幕 SRT / ASS"),
-)
 
 EN = dict(
     title="A worked example: one product video cut into 5 shots plus sound, each shot going through four steps",
@@ -88,6 +48,8 @@ EN = dict(
     },
     footer=("Report  report.html · breakdown.json", "one-line verdict · remake plan split into shoot / generate / code · per-shot stills, evidence, prompts · subtitles SRT / ASS"),
 )
+
+ZH = EN
 
 JA = dict(
     title="商品紹介動画を例に：5 ショットと音声に分け、各ショットが 4 ステップを通る",
@@ -510,11 +472,11 @@ FONT_JA = "Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto San
 FONT = "PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, Segoe UI, Helvetica, Arial, sans-serif"
 FONT_KO = "Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, Noto Sans KR, sans-serif"
 FONT_BN = "Kohinoor Bangla, Bangla Sangam MN, Nirmala UI, Vrinda, Noto Sans Bengali, Hind Siliguri, sans-serif"
-FONTS = {"ja": FONT_JA, "ko": FONT_KO, "bn": FONT_BN}   # 其余语言和英文一样用 FONT
+FONTS = {"ja": FONT_JA, "ko": FONT_KO, "bn": FONT_BN}   # Other languages use the same font as English.
 
 
 def pick(lang, zh, ja, en):
-    """字号：中文一档，日文 / 韩文一档，拉丁 / 西里尔字母一档。"""
+    """Font-size tiers: CJK, Japanese / Korean, and Latin / Cyrillic scripts."""
     return zh if lang == "zh" else ja if lang in ("ja", "ko") else en
 
 
@@ -643,7 +605,7 @@ def thumb_sound(x, y, w, h, lanes):
     cols = ["#f97316", "#0d9488", "#2563eb"]
     kinds = ["voice", "music", "sfx"]
     longest = max(len(n) for n in lanes)
-    wx = 42 if longest <= 5 else 12 + longest * 7   # 标签长（俄 / 德等）时波形往右让
+    wx = 42 if longest <= 5 else 12 + longest * 7   # Shift the waveform right when labels are long (e.g. Russian / German).
     for i, name in enumerate(lanes):
         ly = y + 8 + i * lane_h
         o.append(text(x + 8, ly + lane_h / 2 + 4, name, 10, C["mute"], 700))
@@ -722,7 +684,7 @@ def build(S, lang):
     o.append(thumb_phone(col_x(1), ty, COLW, th))
     o.append(thumb_product(col_x(2), ty, COLW, th, False, "cp1"))
     o.append(thumb_product(col_x(3), ty, COLW, th, True, "cp2"))
-    o.append(thumb_card(col_x(4), ty, COLW, th, "5折" if lang == "zh" else "50%"))
+    o.append(thumb_card(col_x(4), ty, COLW, th, "50%"))
     o.append(thumb_sound(SND_X, ty, SND_W, th, S["sound_lanes"]))
     # filmstrip sprockets between frames
     for i in range(5):

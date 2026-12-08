@@ -1,106 +1,106 @@
-# 这条视频是怎么做的：v12_oiioii_juicer_remake.mp4
+# How this video was made: v12_oiioii_juicer_remake.mp4
 
-**一句话**：一条 21 秒的便携榨汁杯种草短片（整条由 AI 生成，复刻了一条实拍原片），靠「放料 → 合盖 → 拿在手里打 → 倒杯」一镜一步的完整制作过程，让观众 20 秒内看到整块水果变成一杯奶昔。
-**怎么做的**：混合制作：AI 生成视频 100%
+**In one sentence**: A 21-second product promo for a portable blender, fully AI-generated as a remake of a live-action original. Its step-by-step sequence—add ingredients → close the lid → blend by hand → pour—shows whole fruit becoming a shake in 20 seconds.
+**How it was made**: Mixed production: 100% AI-generated video
 
-- 0:21 · 竖屏 9:16 · 8 个镜头，平均 2.6 秒一个
-- 判断可靠度 82%，依据：工具测量 + AI 助手看图复核 8 镜
-- ⚠️ 有 1 处拿不准，见「不确定点」
+- 0:21 · vertical 9:16 · 8 shots, averaging 2.6 seconds each
+- 82% confidence, based on tool measurements and an AI assistant visually reviewing all 8 shots
+- ⚠️ 1 uncertain point; see “Uncertainties”
 
 <!--mix-->
 
 ![storyboard](storyboard.jpg)
 
-## 核心看点
+## Highlights
 
-- **开头怎么抓人**：0–1.8 秒：画面一开始就是榨汁杯立在台面上，上方白底黑字标题「这个榨汁杯真的绝了」先下结论；同时一只手把一整盒红草莓推进画面放在杯旁，产品和鲜艳的食材同框，观众马上知道接下来要做什么。
-- 1.8–6.2 秒：三个 1–2.5 秒的短镜头依次放草莓、猕猴桃、倒牛奶，机位不动、只换食材，配方一眼看清，又不拖时间。
-- 6.2–9.0 秒：合盖后单手把杯子整个倒过来握在手里，直接把「不用底座、拿着就能打」的卖点演出来，比口头讲更有说服力。
-- 9.0–14.6 秒：全片唯一的长镜头（5.5 秒）对着手里的杯子，水果在一秒内打成粉色奶昔，配电机声，用前后对比当效果证据。
-- 14.6–21.0 秒：倒进玻璃杯再端到镜头前看泡沫和厚度，结尾停在成品上，观众最后记住的是「做好了马上能喝」。
+- **The hook**: From 0–1.8s, the blender is already on the counter beneath a black-on-white headline—“This blender is amazing”—that states the verdict. A hand slides a full box of bright red strawberries into frame beside it, making the upcoming demonstration obvious.
+- From 1.8–6.2s, three short 1–2.5-second shots add strawberries, kiwi, and milk. The camera stays put and only the ingredients change, making the recipe easy to follow without slowing down.
+- From 6.2–9.0s, the lid is secured and the blender is turned upside down in one hand, demonstrating “no base needed; blend while holding it” rather than just saying so.
+- From 9.0–14.6s, the only long shot (5.5s) stays on the blender in hand as the fruit becomes a pink shake in a second, accompanied by the motor sound. The before-and-after provides proof.
+- From 14.6–21.0s, the shake is poured into a glass and brought close to the camera to show its foam and thickness. The ending holds on the finished drink: ready to enjoy immediately.
 
-## 一眼看懂：画面、包装、声音三层
+## At a glance: visuals, overlays, and sound
 
-短视频都可以拆成三层：底下是画面本身，上面叠字幕、花字、贴纸，再配上声音。复刻时一层一层做。
+Short videos can be broken into three layers: the footage itself, subtitles and graphic overlays on top, and sound. Recreate them one layer at a time.
 
-| 层 | 这条视频里是什么 | 怎么做 | 细节 |
+| Layer | What this video uses | How to make it | Details |
 |---|---|---|---|
-| **画面**（底层） | AI 生成视频 8 镜 | AI 分 3 次生成 | 「自己复刻」 |
-| **包装**（叠在画面上） | 文字 | 剪辑软件里加：字幕、花字、贴纸照时间轴摆 | 「剪辑包装层」 |
-| **声音** | 人声（TTS 配音） | 人声：TTS 配音 | 「声音」 |
+| **Visuals** (base layer) | 8 AI-generated shots | Generate in 3 batches | “Recreate it yourself” |
+| **Overlays** | Text | Add subtitles, graphic text, and stickers in the editor along the timeline | “Editing and overlays” |
+| **Sound** | Voice (TTS) | Generate the voiceover with TTS | “Sound” |
 
-## 内容与结构
+## Content and structure
 
-- 下面的叙事线来自逐镜看图；台词没有单独整理，字幕原文见「剪辑包装层」
+- The narrative line below is based on reviewing each shot. Dialogue has not been transcribed separately; see “Editing and overlays” for the original subtitles.
 
-**叙事线**
+**Narrative line**
 
-复刻时保留这条线：每一步的顺序和作用照搬，讲的那一点换成自己的案例、数据和素材，就不只是换个主角。
+Keep this sequence and each step’s purpose when recreating the video. Replace the example, figures, and footage with your own so the result is more than a simple subject swap.
 
-| 时间 | 镜头 | 作用 | 在讲什么 |
+| Time | Shots | Role | What it communicates |
 |---|---|---|---|
-| 0.0–1.8s | #1 | 抓注意 | 开场用一句下结论的标题配产品和鲜艳食材同框 |
-| 1.8–9.0s | #2–#5 | 补信息 | 第一步放主料，一个动作一个镜头 → 第二步加配料，同机位只换食材 → 第三步加液体，配方三步讲完 → 合盖后单手倒置，演示不用底座、拿在手里就能打 |
-| 9.0–14.6s | #6 | 给证据 | 拿在手里直接打出成品，用前后对比证明效果 |
-| 14.6–21.0s | #7、#8 | 给结论 | 把成品倒出来，结果揭晓 → 成品凑近镜头展示质感收尾 |
+| 0.0–1.8s | #1 | Hook | Open with a verdict-style headline, the product, and bright ingredients in the same frame. |
+| 1.8–9.0s | #2–#5 | Add information | Add the main ingredient, one action per shot → add the next ingredient from the same angle → add liquid to complete the recipe → turn the sealed blender upside down in one hand to show it blends without a base. |
+| 9.0–14.6s | #6 | Provide evidence | Blend it by hand and use the before-and-after to prove the result. |
+| 14.6–21.0s | #7, #8 | State the result | Pour out the finished drink → bring it close to the camera to show its texture. |
 
-## 分镜表
+## Shot table
 
-「画面」「运镜」「叠加层」是画面里看得到的；「制作方式」「素材来源」是工具推断的，依据见附录逐镜取证。
+“Visuals,” “camera movement,” and “overlays” are directly observable. “Production method” and “source material” are tool inferences; see the shot-by-shot evidence appendix.
 
-| # | 截图 | 时间 | 时长 | 在讲什么 | 画面 | 运镜 | 叠加层 | 制作方式（推断） | 素材来源（推断） | 复刻 |
+| # | Frame | Time | Duration | Narrative role | Visuals | Camera movement | Overlays | Production method (inferred) | Source material (inferred) | Remake |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 1.8s | 抓注意：开场用一句下结论的标题配产品和鲜艳食材同框 | 近景略俯拍台面：深蓝色硅胶套便携榨汁杯立在大理石台面左侧，一只手把一整盒红草莓从… | 手持晃动 | 文字 | AI 生成视频 72% | AI 生成 | AI 生成 · G1 |
-| 2 | ![#2](shots/shot_002_first.jpg) | 0:01.8 | 1.0s | 补信息：第一步放主料，一个动作一个镜头 | 近景略俯拍：一只手握着切块草莓悬在榨汁杯口上方松开，草莓块落进杯底；右侧盒里是切… | 平滑运镜 | — | AI 生成视频 90% | AI 生成 | AI 生成 · G1 |
-| 3 | ![#3](shots/shot_003_first.jpg) | 0:02.8 | 0.9s | 补信息：第二步加配料，同机位只换食材 | 同机位近景：手抓一把切块猕猴桃在杯口松开，猕猴桃落在草莓上面，手移出画面。 | 平滑运镜 | — | AI 生成视频 90% | AI 生成 | AI 生成 · G1 |
-| 4 | ![#4](shots/shot_004_first.jpg) | 0:03.7 | 2.5s | 补信息：第三步加液体，配方三步讲完 | 同机位近景：手从画面右上方拿白色塑料牛奶壶，往杯里倒牛奶，杯底的草莓猕猴桃被牛奶… | 平滑运镜 | — | AI 生成视频 90% | AI 生成 | AI 生成 · G1 |
-| 5 | ![#5](shots/shot_005_first.jpg) | 0:06.2 | 2.8s | 补信息：合盖后单手倒置，演示不用底座、拿在手里就能打 | 近景：手把带挂绳的深蓝色刀座盖扣到杯口并拧紧，然后单手拿起杯子整个倒过来，刀座朝… | 平滑运镜 | — | AI 生成视频 89% | AI 生成 | AI 生成 · G1 |
-| 6 | ![#6](shots/shot_006_first.jpg) | 0:09.0 | 5.5s | 给证据：拿在手里直接打出成品，用前后对比证明效果 | 近景平视：一只手握着倒置的榨汁杯（刀座在下、挂绳垂在左侧）举在画面中央，杯里的水… | 手持晃动 | — | AI 生成视频 78% | AI 生成 | AI 生成 · G2 |
-| 7 | ![#7](shots/shot_007_first.jpg) | 0:14.6 | 4.3s | 给结论：把成品倒出来，结果揭晓 | 近景略俯拍：台面左边放着一个底部带竖棱的空玻璃杯，手拿起右边装满粉色奶昔的榨汁杯… | 固定 | — | AI 生成视频 81% | AI 生成 | AI 生成 · G3 |
-| 8 | ![#8](shots/shot_008_first.jpg) | 0:18.9 | 2.2s | 给结论：成品凑近镜头展示质感收尾 | 近景：手从台面拿起装满粉色奶昔的玻璃杯，举到镜头前微微倾斜，露出表面的细泡；背景… | 手持晃动 | — | AI 生成视频 75% | AI 生成 | AI 生成 · G3 |
+| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 1.8s | Hook: Open on a verdict-style headline with the product and bright ingredients in the same frame. | Close, slightly high-angle view of the counter: the portable blender with a dark-blue silicone sleeve stands on the left side of the marble counter; a hand slides a full box of red strawberries in from… | Handheld sway | Text | AI-generated video 72% | AI-generated | AI generation · G1 |
+| 2 | ![#2](shots/shot_002_first.jpg) | 0:01.8 | 1.0s | Add information: Add the main ingredient, one action per shot. | Close, slightly high-angle view: a hand releases strawberry pieces above the blender opening; they fall to the bottom. The box on the right contains cut… | Smooth move | — | AI-generated video 90% | AI-generated | AI generation · G1 |
+| 3 | ![#3](shots/shot_003_first.jpg) | 0:02.8 | 0.9s | Add information: Add the second ingredient from the same camera position. | Close shot from the same angle: a hand releases a handful of diced kiwi into the cup; it falls onto the strawberries, and the hand leaves the frame. | Smooth move | — | AI-generated video 90% | AI-generated | AI generation · G1 |
+| 4 | ![#4](shots/shot_004_first.jpg) | 0:03.7 | 2.5s | Add information: Add liquid for the third step, completing the three-part recipe. | Close shot from the same angle: a hand enters from the upper right with a white plastic milk jug and pours milk into the cup, covering the strawberries and kiwi… | Smooth move | — | AI-generated video 90% | AI-generated | AI generation · G1 |
+| 5 | ![#5](shots/shot_005_first.jpg) | 0:06.2 | 2.8s | Add information: Secure the lid, then turn the blender upside down in one hand to show it blends without a base. | Close shot: a hand fits and tightens the dark-blue blade lid with its lanyard, then lifts and turns the cup upside down, blade assembly facing… | Smooth move | — | AI-generated video 89% | AI-generated | AI generation · G1 |
+| 6 | ![#6](shots/shot_006_first.jpg) | 0:09.0 | 5.5s | Provide evidence: Blend it in hand and use the before-and-after to prove the result. | Close, eye-level shot: a hand holds the inverted blender (blade assembly at the bottom, lanyard hanging on the left) in the center; the liquid inside… | Handheld sway | — | AI-generated video 78% | AI-generated | AI generation · G2 |
+| 7 | ![#7](shots/shot_007_first.jpg) | 0:14.6 | 4.3s | State the result: Pour out the finished drink. | Close, slightly high-angle view: an empty ribbed glass sits on the left side of the counter; a hand lifts the blender full of pink smoothie on the right… | Static | — | AI-generated video 81% | AI-generated | AI generation · G3 |
+| 8 | ![#8](shots/shot_008_first.jpg) | 0:18.9 | 2.2s | State the result: Bring the finished drink close to the camera to show its texture. | Close shot: a hand lifts the glass of pink smoothie from the counter, brings it toward the camera, and tilts it slightly to reveal the fine bubbles; the background… | Handheld sway | — | AI-generated video 75% | AI-generated | AI generation · G3 |
 
-## 自己复刻：按这个顺序做
+## Recreate it yourself: follow these steps
 
-复刻的是做法和节奏，不是照抄画面。
+Recreate the approach and pacing, not the exact visuals.
 
-1. **定内容**：照「内容与结构」的叙事线写自己的脚本
-2. **AI 生成**：3 次生成，见下方「AI 生成」
-3. **剪辑**：见下方「剪辑」
-4. **包装**：字幕文件 `packaging/overlays.ass` 可以直接导入剪辑软件；样式和时间轴见「剪辑包装层」
-5. **声音**：见「声音」，每处音效都能先试听
-6. **对照检查**：成片和原片并排看一遍：镜头长短、字幕位置、音乐起落对不对得上
+1. **Plan the content**: Write your own script using the narrative line in “Content and structure.”
+2. **Generate with AI**: Use three generations; see “AI generation” below.
+3. **Edit**: See “Editing” below.
+4. **Add overlays**: Import `packaging/overlays.ass` into your editor; see “Editing and overlays” for styles and timing.
+5. **Sound**: See “Sound”; preview each sound effect first.
+6. **Compare**: View your result beside the original and check shot lengths, subtitle placement, and music cues.
 
-### AI 生成
+### AI generation
 
-**AI 视频 8 镜 → 3 个生成单元、3 次 Seedance 2.0（含 Mini / Fast） 调用**
+**8 AI video shots → 3 generation units, 3 Seedance 2.0 calls (including Mini / Fast)**
 
-- 分组规则：同场景、硬切相连的 AI 镜头合并为一次生成；单次 ≤15s；单元内连续硬切尽量 ≤8s、最多 10s；在叠化/淡入淡出和换场景处切开
-- 声音：模型可以同时生成动作音效和环境声；口播建议单独 TTS 再混进去，方便改文案和卡时间
-- 包装层：生成单元镜头上的标题属于后期包装，不写进提示词；参考帧上带着的先擦掉，生成后按「剪辑包装层」的时间轴叠回
+- Grouping: Combine AI shots in the same scene that are joined by hard cuts into one generation; up to 15s per call; keep consecutive hard cuts within a unit to 8s where possible and no more than 10s; split at dissolves, fades, or scene changes.
+- Audio: The model can generate action sound effects and ambience along with the video; generate voiceover separately with TTS and mix it in so copy and timing remain editable.
+- Packaging: Titles over generated shots are post-production overlays; leave them out of prompts, erase them from reference frames, then add them back on the “Editing and overlays” timeline.
 
-AI 视频模型能吃这几种输入，每个生成单元下面写了要喂哪些、从哪来：
-- **文字提示词**：必需，描述画面、动作、运镜
-- **首帧图**：锁住第一帧的构图和主体。不给就是纯文生，构图每次都不一样
-- **尾帧图**：再锁住最后一帧，模型只补中间过程。适合单个有运镜或动作的镜头
-- **参考图**：商品、人物的样子，让多个镜头里长得一样（提示词里用 `@图片1` 指代）
-- **参考视频**：照着学动作、运镜和节奏，不复制画面（`@视频1`）；不是每个模型都支持
+An AI video model can take the following inputs; each generation unit below lists what to provide and where it comes from:
+- **Text prompt**: Required; describes the visuals, action, and camera movement.
+- **First frame**: Locks the composition and subject of the opening frame. Without it, text-to-video composition varies from generation to generation.
+- **Last frame**: Also locks the final frame so the model fills only the middle; useful for a single shot with a camera move or action.
+- **Reference image**: Keeps products and people consistent across shots (refer to it as `@图片1` in the prompt).
+- **Reference video**: Provides action, camera movement, and pacing to follow without copying the visuals (`@视频1`); not all models support this.
 
-每个单元一次生成。表里是要喂给模型的东西，展开单元看来源和提示词。
+Generate each unit once. The table lists the inputs; expand a unit to see their sources and its prompt.
 
-| 单元 | 镜头 | 时间 | 时长 | 方式 | 要喂的 | 衔接 |
+| Unit | Shots | Time | Duration | Mode | Inputs | Continuity |
 |---|---|---|---|---|---|---|
 | G1 | #1–#5 | 0.0–9.0s | 9.0s | 一次多镜头 | 首帧图 | — |
 | G2 | #6 | 9.0–14.6s | 5.5s | 单镜 | 首帧图 + 尾帧图 | 首帧用 G1 的尾帧，接上动作 |
 | G3 | #7–#8 | 14.6–21.0s | 6.5s | 一次多镜头 | 首帧图 | 首帧用 G2 的尾帧，接上动作 |
 
-<details><summary>G1 · 镜头 #1–#5 · 9.0s · 首帧图生视频</summary>
+<details><summary>G1 · shots #1–#5 · 9.0s · first-frame-to-video</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | Source | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 要 | 原片 `shots/shot_001_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考视频 | 不用 | — | 这一单元用首尾帧锁构图，这个模型在首尾帧模式下不收参考视频，动作和运镜写进提示词 |
+| Text prompt | Yes | See below | Describes the visuals, action, and camera movement; the other inputs only constrain it. |
+| First frame | Yes | Original `shots/shot_001_first.jpg` (to change the product, person, or style, redraw it with an image model using the first-frame prompt below) | Locks composition, shot size, and subject position; with text alone, each generation frames it differently. |
+| Last frame | No | — | This unit contains several shots; a last frame would constrain only the final shot and is not needed. |
+| Reference video | No | — | This unit locks composition with first and last frames; this model does not accept a reference video in that mode, so describe the action and camera movement in the prompt. |
 
 - 首帧图像提示词：竖屏 9:16，近景略俯拍，灰白大理石纹台面，画面左侧偏中立着一个空的便携榨汁杯：透明杯身、深蓝色横纹硅胶杯套、杯套上白色椭圆框竖排品牌字，背景是灰棕木纹墙板和一只银灰色复古挂钟的下半部分，室内白天柔和光，写实手机实拍质感
 
@@ -127,12 +127,12 @@ Shot 5 (6.2-9.0s): Close shot, slightly high angle. A hand screws the dark blue 
 
 <details><summary>G2 · 镜头 #6 · 5.5s · 首尾帧生视频</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | Source | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 要 | G1 生成结果的最后一帧 | 和上一段硬切相连，同一场景，首帧接上才不会跳 |
-| 尾帧图 | 建议 | 原片 `shots/shot_006_last.jpg`，处理方式同首帧 | 镜头有运镜或动作，给定终点画面，模型只补中间过程，动作和落幅更接近原片 |
-| 参考视频 | 不用 | — | 这一单元用首尾帧锁构图，这个模型在首尾帧模式下不收参考视频，动作和运镜写进提示词 |
+| Text prompt | Yes | See below | Describes the visuals, action, and camera movement; the other inputs only constrain it. |
+| First frame | Yes | Last frame of G1's generated result | The next segment is a hard cut in the same scene; matching the first frame avoids a visual jump. |
+| Last frame | Recommended | Original `shots/shot_006_last.jpg`, prepared as for the first frame | For a shot with movement or action, specifying the endpoint lets the model fill only the middle and better match the action and final composition. |
+| Reference video | No | — | This unit locks composition with first and last frames; this model does not accept a reference video in that mode, so describe the action and camera movement in the prompt. |
 
 - 首帧图像提示词：竖屏 9:16，近景平视，一只手握着倒置的便携榨汁杯举在画面中央：深蓝色横纹硅胶杯套、白色椭圆框竖排品牌字，刀座底盖朝下带黑色挂绳，透明杯里是泡在牛奶里的草莓块和猕猴桃片，背景是虚化的木纹墙和银灰色复古挂钟，室内柔和光，写实
 
@@ -149,14 +149,14 @@ Close shot at eye level. A hand holds the inverted blender cup in the center. Th
 
 </details>
 
-<details><summary>G3 · 镜头 #7、#8 · 6.5s · 首帧图生视频</summary>
+<details><summary>G3 · shots #7 and #8 · 6.5s · first-frame-to-video</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | Source | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 要 | G2 生成结果的最后一帧 | 和上一段硬切相连，同一场景，首帧接上才不会跳 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考视频 | 不用 | — | 这一单元用首尾帧锁构图，这个模型在首尾帧模式下不收参考视频，动作和运镜写进提示词 |
+| Text prompt | Yes | See below | Describes the visuals, action, and camera movement; the other inputs only constrain it. |
+| First frame | Yes | Last frame of G2's generated result | The next segment is a hard cut in the same scene; matching the first frame avoids a visual jump. |
+| Last frame | No | — | This unit contains several shots; a last frame would constrain only the final shot and is not needed. |
+| Reference video | No | — | This unit locks composition with first and last frames; this model does not accept a reference video in that mode, so describe the action and camera movement in the prompt. |
 
 - 首帧图像提示词：竖屏 9:16，近景略俯拍，大理石台面左侧是一个底部带竖棱的空玻璃杯，右侧一只手握着装满粉色奶昔的便携榨汁杯，木纹墙背景，室内柔和光，写实
 
@@ -175,44 +175,44 @@ Shot 2 (4.3-6.5s): Close shot. A hand lifts the glass of pink smoothie off the c
 
 </details>
 
-### 剪辑
+### Editing
 
-- 按「分镜表」的顺序和时长剪
-- 手法：8 个镜头全部硬切，一个动作一个镜头；前 9 秒 5 刀快切，搅打用 5.5 秒长镜头，最后两镜收在成品上
-- 节奏：每分钟 20.0 刀，平均镜头 2.63s；没有实拍镜头；转场 硬切×6、跳剪×1
+- Edit in the order and durations in the shot table.
+- Technique: all 8 shots use hard cuts, one action per shot; 5 quick cuts in the first 9 seconds, a 5.5-second long shot for blending, and the final two shots hold on the finished drink.
+- Pace: 20.0 cuts per minute; 2.63s average shot; no live-action shots; transitions: 6 hard cuts and 1 jump cut.
 
-## 角色、场景与道具
+## Cast, settings, and props
 
-| 编号 | 称呼 | 类型 | 外观 | 作用 | 声音 | 出场 |
+| ID | Name | Type | Appearance | Role | Voice | Appears |
 |---|---|---|---|---|---|---|
-| A | 操作的手 | 真人 | 成年男性的右手（有时左手），肤色偏白，指甲短，无饰品，只出现手和小臂 | 放料、合盖、搅打、倒杯的操作者 | 男声旁白，青年，语气轻快（未做语音识别，旁白内容待确认） | #1–#8 |
-| B | 便携榨汁杯 | 商品 | 圆柱形透明杯身，中段套深蓝色横纹硅胶杯套，杯套上白色圆角椭圆框内竖排白色品牌字；深蓝色刀座底盖带黑色挂绳，倒置时刀座在下 | 主角商品 | — | #1–#8 |
+| A | Operating hands | Person | Right hand (sometimes left) of an adult man, light skin, short nails, no accessories; only hands and forearms appear | Adds ingredients, closes the lid, blends, and pours | Young male voice-over, upbeat (not transcribed; narration content unverified) | #1–#8 |
+| B | Portable blender | Product | Cylindrical transparent cup with a dark-blue ribbed silicone sleeve around the middle; vertically arranged white brand text inside a rounded white oval on the sleeve; dark-blue blade base with a black lanyard, with the blade assembly at the bottom when inverted | Featured product | — | #1–#8 |
 
-**场景**
+**Setting**
 
-| 场景 | 地点 | 时间 | 布景 / 光线 | 镜头 |
+| Setting | Location | Time | Set / lighting | Shots |
 |---|---|---|---|---|
-| S1 | 厨房台面 | 白天室内 | 灰白大理石纹台面，背后灰棕色木纹墙板，墙上挂一只银灰色复古大挂钟（露出 8 7 6 5 4 的数字） | #1–#8 |
+| S1 | Kitchen counter | Daytime, indoors | Grey-white marble-pattern counter; grey-brown wood-grain wall panel behind it; large silver-grey vintage clock on the wall (digits 8 7 6 5 4 visible) | #1–#8 |
 
-**道具 / 商品 / Logo**
+**Props / products / logos**
 
-- 透明塑料盒装草莓（镜头 #1–#3）：#1 是整颗草莓，#2 起盒里变成切块草莓和猕猴桃（前后不连贯）
-- 切块猕猴桃（镜头 #2、#3）：绿色果肉带黑籽
-- 白色塑料牛奶壶（镜头 #4）：带彩色标签（字不可读）
-- 底部带竖棱的玻璃杯（镜头 #7、#8）：装粉色奶昔，#8 里杯形有变化
-- 品牌 Logo（镜头 #1–#6）：杯套上的 morphy richards 字样在画面里是乱码，复刻要用真实 Logo 和产品图做参考
+- Clear plastic box of strawberries (shots #1–#3): whole strawberries in shot #1; from shot #2 onward, the box contains cut strawberries and kiwi (continuity mismatch).
+- Diced kiwi (shots #2 and #3): green flesh with black seeds.
+- White plastic milk jug (shot #4): colourful label with unreadable text.
+- Ribbed glass (shots #7 and #8): holds pink smoothie; its shape changes in shot #8.
+- Brand logo (shots #1–#6): “morphy richards” on the sleeve appears garbled; use the real logo and product image as references when recreating.
 
-## 拍法与打光
+## Camera setup and lighting
 
-- 视觉风格：写实手机实拍风格的厨房桌面，室内柔和自然光，原色调色，草莓红、奶昔粉和杯套深蓝撞色
-- 取景：景别 近景 91%、中景 9%；机位角度 略俯拍；主体是画面清晰区域（没有人脸，景别为估算）
-- 机位：手持 45%、移动机位（稳定器/手持平移） 34%、固定机位（三脚架/支架/放在桌上） 20%；常见运镜 拉
-- 打光：室内白天柔和的顶光/窗光，正面平光，台面有轻微反光，无可见光源（AI 画面里的光影，用于写提示词）（看图判断；像素测量见下方折叠）
-- 调色：自然（接近原色）；饱和度正常、对比正常、黑位正常、整体中性
+- Visual style: realistic phone-shot kitchen tabletop, soft natural indoor light, natural colour, with contrasting strawberry red, smoothie pink, and dark-blue sleeve.
+- Framing: close-up 91%, medium shot 9%; slightly high angle; subject is the in-focus area (estimated because no face is shown).
+- Camera: handheld 45%, moving camera (gimbal / handheld pan) 34%, locked camera (tripod / stand / tabletop) 20%; common movement: pull.
+- Lighting: soft daytime indoor top / window light, frontal flat lighting, slight counter reflection, no visible light source (lighting in AI-generated visuals, described for prompting; visual assessment, pixel measurements below).
+- Colour grading: natural, close to original; normal saturation and contrast, normal blacks, neutral overall.
 
-<details class="ref"><summary>逐项测量与看图结果（19 项）</summary>
+<details class="ref"><summary>Measurements and visual assessment by dimension (19 items)</summary>
 
-| 维度 | 项目 | 结论 | 来源 |
+| Dimension | Item | Finding | Source |
 |---|---|---|---|
 | 取景 | 景别 | 近景 | 测量；看图 |
 | 取景 | 机位角度 | 略俯拍 | 看图 |
@@ -236,9 +236,9 @@ Shot 2 (4.3-6.5s): Close shot. A hand lifts the glass of pink smoothie off the c
 
 </details>
 
-- 说明：光比、软硬、色温、景别由主体像素测得（有人脸用人脸，没有用画面清晰区域，后者是估算）；平台转码会压暗部，软硬和补光偏保守；机位角度、光源种类、眼神光、轮廓光以看图结果为准。测量和看图不一致时两者都列出。
+- Note: Contrast ratio, light softness, colour temperature, and shot size are measured from subject pixels (face pixels when available, otherwise the in-focus area, which is an estimate). Platform transcoding can darken shadows, so softness and fill-light estimates are conservative. Camera angle, light-source type, catchlights, and rim light are assessed visually. Both results are listed when measurement and visual assessment differ.
 
-## 剪辑包装层（字幕 / 花字 / 贴纸 / 音效卡点）
+## Editing and overlays (subtitles / graphic text / stickers / sound cues)
 
 - 标题 1 处：「这个榨汁杯真的绝了」
 - 导出：`packaging/overlays.ass`、`packaging/timeline.json`（SRT 是字幕时间轴；ASS 带颜色、描边、位置和入场动画，字体需要换成原片字体；timeline.json 是完整时间轴）
@@ -249,7 +249,7 @@ Shot 2 (4.3-6.5s): Close shot. A hand lifts the glass of pink smoothie off the c
 
 复刻：字幕和花字用 `packaging/overlays.ass` 直接压制（ffmpeg -vf ass=overlays.ass），或按 timeline.json 在剪映 / Remotion 里重建；贴纸和动图要找同款素材（表情包库 / GIF 库），截图在 packaging/ 下。
 
-## 声音
+## Sound
 
 ![audio](audio.png)
 
@@ -274,13 +274,13 @@ Shot 2 (4.3-6.5s): Close shot. A hand lifts the glass of pink smoothie off the c
 - 分离出的音轨：`stems/original.wav`（原声）、`stems/vocals.wav`（人声干声）、`stems/music.wav`（配乐 + 环境声）、`stems/effects.wav`（音效轨）
 <!--stems-->
 
-## 不确定点
+## Uncertainties
 
 - 声音没有 AI 听过（复核只看了画面）：人声是真人还是 TTS 是按波形推断的；音效是从单独分离出的音效轨里找的，类型是按声音特征估的。可以在「声音」里试听分轨和每处音效核对
 
-## 附录
+## Appendix
 
-### 逐镜取证
+### Shot-by-shot evidence
 
 每个镜头分两块：画面里看得到的，和工具推断的制作方式（附判断依据）；最后是复刻提示词。默认折叠，点开看。
 
@@ -488,11 +488,11 @@ Shot 2 (4.3-6.5s): Close shot. A hand lifts the glass of pink smoothie off the c
 
 </details>
 
-### 元数据线索
+### Metadata clues
 
 - 编码器：`Lavf61.7.100`
 
-### 说明
+### Notes
 
 - 确定性取证对「是否在动、是否整图推拉、是否渲染纹理、是否 24→30 帧率转换」很可靠；对实拍 / AI / 3D 的区分要靠看图（看图模型或 AI 助手复核），最好再自己对照截图看一眼。
 - 元数据经平台转码常被清除，缺失不代表没有。

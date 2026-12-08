@@ -64,69 +64,69 @@ KEY_MAX = 12               # key frames per shot at most
 DROP_TOOL_CUT_P = 0.85     # a detector cut is dropped only when its gap is explicitly answered "same" this sure
 
 GAP_CRITERIA = {
-    "same": "同一个镜头在继续：画面延续，只有小幅运动",
-    "busy": "还是同一个主体 / 场景，只是变化多：动了、变大变小、变形、多了或少了小元素、镜头推近拉远但还是那个东西",
-    "cut": "一刀硬切成了另一个主体 / 场景",
-    "transition": "逐渐变成了另一个主体 / 场景（不是硬切）：A 形变成 B、推进到某处出现新场景、叠化、划像、甩镜等",
-    "unsure": "看不出来，要在这段加密抽帧再看",
+    "same": "The same shot continues: the picture carries on with only minor movement",
+    "busy": "The same subject / scene remains, but changes more: movement, scaling, deformation, small elements appearing or disappearing, or a push-in / pull-out while the subject stays the same",
+    "cut": "A hard cut to a different subject / scene",
+    "transition": "Gradually changes into a different subject / scene (not a hard cut): A morphs into B, a new scene appears during a push-in, dissolve, wipe, whip-pan, etc.",
+    "unsure": "Cannot tell; sample this section more densely in the next round",
 }
 KEY_ROLES = {
-    "first": "镜头 / 场景的第一帧",
-    "last": "镜头的最后一帧（和下一镜衔接的样子）",
-    "move_start": "动作或运镜开始",
-    "move_end": "动作或运镜停下、到位",
-    "extreme": "动作的转折 / 极值：反向、最远、最高、落地、最歪的那一下",
-    "enter": "新元素（图形、人、物、文字、贴纸）出现，或刚完全展开",
-    "exit": "元素离开 / 消失",
-    "framing": "构图或景别变了（推近 / 拉远到位、主体换位置）",
-    "expression": "表情或姿态的峰值",
-    "transition_mid": "转场 / 形变进行到一半的样子",
-    "light": "颜色、光线、底色突变（闪白、换底色、亮起）",
-    "beat": "卡在节拍 / 音效上的画面变化",
+    "first": "First frame of the shot / scene",
+    "last": "Last frame of the shot (how it connects to the next shot)",
+    "move_start": "Action or camera movement begins",
+    "move_end": "Action or camera movement stops / settles",
+    "extreme": "Turning point / extreme of the action: reversal, farthest / highest point, landing, most tilted moment",
+    "enter": "A new element (graphic, person, object, text, sticker) appears or finishes entering",
+    "exit": "An element leaves / disappears",
+    "framing": "Composition or shot size changes (push-in / pull-out settles, subject changes position)",
+    "expression": "Peak facial expression or pose",
+    "transition_mid": "Midpoint of a transition / morph",
+    "light": "Sudden change in color, lighting, or background (flash, background change, lights up)",
+    "beat": "Picture change timed to a beat / sound effect",
 }
-DETAIL_INSTRUCTIONS = """你是动画原画师，在挑关键帧。图里每一块是一个镜头（标题写着 shot 编号和时间），格子是它的候选帧，左上角是格子编号（时间在 state 里）。
-关键帧 = 用最少的帧把这段画面定下来，其余帧都能从它们插值出来：状态的起点、终点和转折点，不是"变了多少就取一张"。
-格子多的镜头是工具认为动作多、要挑的；只有一两格的镜头一般直接接受。
+DETAIL_INSTRUCTIONS = """You are an animation storyboard artist selecting keyframes. Each block is one shot (the title gives its shot number and time); the tiles are candidate frames, and the number at top left is the tile ID (timestamps are in `state`).
+A keyframe set uses as few frames as possible to define the shot, with the remaining frames interpolated from them: the start, end, and turning points of a state—not simply one frame for every visible change.
+Shots with many tiles are ones the tool considers action-heavy; they need keyframe selection. Shots with only one or two tiles can usually be accepted as-is.
 
-按 JEV 格式回答，只回 JSON，不写解释：{"look": "code_render .9", "shots": {"shot_001": {...}, ...}}
-- look：这张图上多数镜头的底层画面是怎么做出来的，从 looks 里选，写一次；个别镜头不一样，在那个镜头里写 "look": "ai_video .7"。
-  这一步格子比总览大，看清楚质感：手绘描边是否逐帧抖动、纹理是否闪烁、物理是否合理、是不是同一套矢量风格。
-- 候选帧已经够用、look 也和整张一样的镜头不用写（等于接受）。
-- 要改的镜头写 frames 和 missing：frames 只写是关键帧的格子，"格子编号": "角色 概率"，例如 {"02": "extreme .8", "05": "enter"}，
-  角色从 roles 里选；missing 写漏了关键帧的相邻两格，例如 ["03-04"]（动作在两格之间转折了、有元素一闪而过）。
-- 第一格一般是 first；动作的转折和极值最重要，宁多勿漏。"""
-ZOOM_INSTRUCTIONS = """你是视频节奏审阅员，这一轮是放大细看：图里每一块（标题写着段编号和时间范围）是上一轮要细看的地方，按变化最大的帧密集抽取，
-转场里基本逐帧。格子左上角是编号（时间在 state 里），底部橙色条是到下一格画面变化多大，右边红色竖线是切镜检测器的切点。
-gap 编号写成 段编号.NN，例如 r2_01.03 是这一段第 03 格和第 04 格之间。
-先按顺序数清每一块里出现了哪几个主体 / 场景，写进 scenes：每一块一行，"格子编号 名称"，逗号分开，格子编号是这个东西第一次完整出现的那格，
-例如 {"r2_03": "00 螺旋, 05 粒子圈, 11 向日葵"}；只有一个场景就写一个。再按它填 gaps：每换一次东西，换的那几个 gap 写 cut / transition。
+Answer in JEV format. Return JSON only, with no explanation: {"look": "code_render .9", "shots": {"shot_001": {...}, ...}}
+- `look`: choose how most shots in this image were made from `looks`, and provide it once. For an exception, include `"look": "ai_video .7"` in that shot.
+  Tiles are larger than in the overview, so inspect the visual texture: whether hand-drawn outlines jitter frame to frame, textures flicker, physics look plausible, and the same vector style is used throughout.
+- Omit shots whose candidate frames are sufficient and whose `look` matches the overall image (accept them as-is).
+- For shots to change, provide `frames` and `missing`: `frames` includes only keyframe tiles, using `"tile ID": "role probability"`, for example `{"02": "extreme .8", "05": "enter"}`.
+  Choose roles from `roles`. For `missing`, give the adjacent tile IDs between which a keyframe was missed, for example `["03-04"]` (an action turns between the frames or an element flashes by).
+- The first tile is usually `first`; action turns and extremes are most important, so err on the side of including them."""
+ZOOM_INSTRUCTIONS = """You are reviewing video rhythm. This round is a closer look: each block (titled with its segment number and time range) is an area selected in the previous round, with dense sampling around the greatest changes,
+and nearly every frame through transitions. The tile ID is at top left (timestamps are in `state`); the orange bar at the bottom shows how much the picture changes before the next tile, and a red line at the right marks a cut detected by the tool.
+Write gap IDs as segment_number.NN, for example `r2_01.03` is the gap between tiles 03 and 04 in that segment.
+First count the subjects / scenes in each block in order and write them in `scenes`: one line per block as `"tile ID name"`, separated by commas. Use the tile where an element first appears in full,
+for example `{"r2_03": "00 spiral, 05 particle ring, 11 sunflower"}`. Use one entry if there is only one scene. Then fill in `gaps`: for each change, mark the relevant gaps as `cut` or `transition`.
 
 """
 SOURCE_CRITERIA = {
-    "live_action": "真实摄像机 / 手机实拍", "ai_video": "AI 生成视频（形变、纹理闪烁、物理不合理）", "avatar": "数字人口播",
-    "cg_3d": "3D 渲染（Blender / C4D / UE，几何干净、光影一致）",
-    "code_render": "代码 / 模板渲染：MG 动效、矢量图形、粒子、图表、按参数生成的动画（含手绘质感的矢量动画）",
-    "screen_capture": "录屏 / 截图", "still_motion": "一张静图推拉", "static_hold": "静帧", "anim_2d": "2D 逐帧手绘 / 骨骼动画",
-    "stop_motion": "定格动画（实物逐帧拍）", "film_footage": "剪进来的影视片段",
+    "live_action": "Live action filmed with a camera / phone", "ai_video": "AI-generated video (morphing, texture flicker, implausible physics)", "avatar": "Talking digital human",
+    "cg_3d": "3D render (Blender / C4D / UE; clean geometry and consistent lighting)",
+    "code_render": "Code / template render: motion graphics, vector graphics, particles, charts, parameterized animation (including vector animation with a hand-drawn look)",
+    "screen_capture": "Screen recording / screenshot", "still_motion": "Still image with camera movement", "static_hold": "Static frame", "anim_2d": "2D hand-drawn frame-by-frame / skeletal animation",
+    "stop_motion": "Stop motion (physical objects filmed frame by frame)", "film_footage": "Film / TV footage edited into the video",
 }
-KINDS = {"cut": "硬切", "dissolve": "叠化", "morph": "形变：上一画面的图形直接变成下一画面", "zoom": "推进 / 拉出进入新画面",
-         "wipe": "划像", "slide": "推移", "whip": "甩镜", "fade": "经黑场 / 白场", "match": "匹配剪辑（形状或动作接上）",
-         "effect": "其他转场特效"}
+KINDS = {"cut": "Hard cut", "dissolve": "Dissolve", "morph": "Morph: a graphic in one image transforms directly into the next",
+         "zoom": "Zoom into / pull out to enter a new image", "wipe": "Wipe", "slide": "Slide", "whip": "Whip pan",
+         "fade": "Fade through black / white", "match": "Match cut (matching shape or movement)", "effect": "Other transition effect"}
 
-INSTRUCTIONS = """你是视频节奏审阅员。这一步只找镜头怎么切分：有多少个镜头 / 场景、在哪里换、怎么换；不判断画面是怎么做出来的（后面逐镜细看时再判断）。
-图里是按时间排开的帧，格子故意很小，够分辨场景就行；每格左上角是编号（时间在 state.times 里）。格子不是等距的：画面变化多的地方密，
-平稳的地方稀。格子之间叫 gap，
-编号 gNN 表示第 NN 格和下一格之间。格子底部的橙色条是这段里画面变化有多大（越长越大），右边红色竖线表示切镜检测器在这段里找到了切点。
+INSTRUCTIONS = """You are reviewing video rhythm. This step only determines how shots are divided: how many shots / scenes there are, where they change, and how; do not judge how the picture was made (that comes during the later per-shot review).
+Frames are arranged in time order. Tiles are intentionally small—large enough to distinguish scenes. Each tile's top-left corner shows its ID (timestamps are in `state.times`). Tiles are not evenly spaced: they are dense where the picture changes a lot
+and sparse in stable sections. A gap is the interval between tiles;
+ID `gNN` means the gap between tile NN and the next one. The orange bar at the bottom shows how much the picture changes in this gap (longer means more change); the red line at the right indicates a cut detected in the gap.
 
-按 JEV 格式回答：只回 JSON，不写解释。
-- gaps：每个 gap 从 criteria 里选一项，简写成 "选项 [kind] 概率"，例如 {"g06": "transition zoom .85", "g09": "cut", "g12": "busy .7"}；
-  是 "same" 的 gap 不用写，但画了红线的 gap 必须写。选 cut / transition 的，kind 从 kinds 里选（太小看不出是哪种就写 unsure，下一轮放大看）。
-  一个转场跨几个 gap 时，这几个 gap 的 kind 写成一样；紧接着又是另一个转场（A 变成 B，B 马上又变成 C），换一个 kind，或者在 B 停留的那格写 busy。
-- busy 还是 transition，只问一句：这段结束时画面的主体或场景，还是开始时那个东西吗？还是同一个（只是动了、变大、变形、多了点东西）→ busy；
-  变成了另一个东西（向日葵变成鸟群、地球变成细胞、人物换成产品）→ transition。连着几次变成新东西，每次都算一次。
-- 拿不准就选 unsure，会在那里逐帧放大再看一轮；不要猜。
-- 宁可多报 transition / unsure，也不要漏掉换场景的地方：每个场景的第一帧都是关键帧。"""
-GAP_RULES = INSTRUCTIONS[INSTRUCTIONS.index("按 JEV 格式回答"):].replace("（太小看不出是哪种就写 unsure，下一轮放大看）", "")
+Answer in JEV format: return JSON only, with no explanation.
+- `gaps`: choose one option from `criteria` for each gap, in the short form `"option [kind] probability"`, for example `{"g06": "transition zoom .85", "g09": "cut", "g12": "busy .7"}`.
+  Omit gaps labeled `same`, but include every gap marked with a red line. For `cut` / `transition`, choose a `kind` from `kinds` (if it is too small to identify, use `unsure` and inspect it closer in the next round).
+  If a transition spans several gaps, use the same kind for each. If another transition immediately follows (A changes into B, then B immediately changes into C), use a different kind, or mark the gap where B appears as `busy`.
+- To distinguish `busy` from `transition`, ask: at the end of this section, is the subject or scene still the same as at the beginning? If it is the same (just moving, scaling, morphing, or gaining elements), choose `busy`.
+  If it has become something else (a sunflower becomes a flock of birds, Earth becomes a cell, or a person changes into a product), choose `transition`. Count every successive change into something new.
+- If unsure, choose `unsure`; the section will be inspected frame by frame in the next round. Do not guess.
+- Prefer reporting extra `transition` / `unsure` gaps to missing a scene change: the first frame of every scene is a keyframe."""
+GAP_RULES = INSTRUCTIONS[INSTRUCTIONS.index("Answer in JEV format:"):].replace(" (if it is too small to identify, use `unsure` and inspect it closer in the next round)", "")
 
 
 # ------------------------------------------------------------------ measurements -----------------------------------
@@ -434,7 +434,7 @@ def overview_task(video: str, info: VideoInfo, track: FrameTrack, shots: list[Sh
                   "tool_cuts": [round(s.start, 3) for s in shots[1:]],
                   "tool_cut_gaps": [g for g, c in zip(gaps, cuts) if c]},
         "questions": {
-            "shots_estimate": {"type": "integer", "instructions": "整条视频大约有多少个镜头 / 场景（数换场景的次数 + 1）；同时给 range"},
+            "shots_estimate": {"type": "integer", "instructions": "Estimate the number of shots / scenes in the full video (count scene changes + 1); also provide a range"},
             "gaps": {"type": "choice", "per": "gap", "ids": list(gaps), "criteria": GAP_CRITERIA, "kinds": KINDS},
         },
         "answer_template": {"shots_estimate": {"answer": None, "range": [None, None]}, "gaps": {}},
@@ -499,7 +499,7 @@ def zoom_tasks(video: str, info: VideoInfo, track: FrameTrack, shots: list[Shot]
             "id": tid, "round": rnd, "images": [f"survey/zoom/{tid}.jpg"], "instructions": ZOOM_INSTRUCTIONS + GAP_RULES,
             "state": {"windows": [meta[k][1] for k in ks]},
             "questions": {"scenes": {"type": "list", "per": "block", "ids": [meta[k][1]["id"] for k in ks],
-                                     "instructions": "每块里按顺序出现的主体 / 场景：\"格子编号 名称, ...\""},
+                                     "instructions": "List the subjects / scenes in each block in order as \"tile ID name, ...\""},
                           "gaps": {"type": "choice", "per": "gap", "ids": list(gaps), "criteria": GAP_CRITERIA, "kinds": KINDS}},
             "answer_template": {"scenes": {}, "gaps": {}}, "_gaps": gaps,
         })
@@ -555,7 +555,7 @@ def detail_tasks(video: str, info: VideoInfo, track: FrameTrack, sdir: Path, spa
                                 "pick_key_frames": [rows_meta[k][0] for k in ks if rows_meta[k][3]]},
                       "questions": {"look": {"type": "choice", "per": "sheet, a shot may differ", "criteria": SOURCE_CRITERIA},
                                     "shots": {"type": "per_shot", "frames": {"type": "choice", "per": "tile", "criteria": KEY_ROLES},
-                                              "missing": {"type": "multi_choice", "instructions": "漏了关键帧的相邻两格，写成 \"03-04\""}}},
+                                              "missing": {"type": "multi_choice", "instructions": "Give the adjacent tile IDs between which a keyframe is missing, e.g. \"03-04\""}}},
                       "answer_template": {"look": None, "shots": {}},
                       "_frames": {rows_meta[k][0]: rows_meta[k][2] for k in ks}})
     return tasks
@@ -1109,8 +1109,8 @@ def load_timeline(out: Path, video: str | Path, info: VideoInfo) -> dict | None:
 def vlm_asker(client, lang_note: str = "") -> Asker:
     def ask(task: dict, images: list[Path]) -> dict:
         q = {k: task[k] for k in ("state", "questions")}
-        prompt = (f"{task['instructions']}\n\n{lang_note}\n请求：\n{json.dumps(q, ensure_ascii=False)}\n\n"
-                  f"只输出 JSON，形如 {json.dumps(task['answer_template'], ensure_ascii=False)}，gaps 里按 gap 编号填。")
+        prompt = (f"{task['instructions']}\n\n{lang_note}\nRequest:\n{json.dumps(q, ensure_ascii=False)}\n\n"
+                  f"Return JSON only, in this form: {json.dumps(task['answer_template'], ensure_ascii=False)}. In `gaps`, use gap IDs as keys.")
         got = client.ask_json(prompt, [(p, "image/jpeg") for p in images], max_tokens=2048)
         return got if isinstance(got, dict) else {}
     return ask

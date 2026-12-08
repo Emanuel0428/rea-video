@@ -1,7 +1,7 @@
 """How each line is said, measured: speaking rate, pitch movement, loudness against the other lines, the pause
 before it, and the emotion the speech recognizer hears.
 
-A reader writing "急促" or "带笑" guesses; a TTS voice needs numbers it can follow (rate, where to pause, which line
+A reader writing "fast-paced" or "smiling delivery" guesses; a TTS voice needs numbers it can follow (rate, where to pause, which line
 is louder or higher). Pitch and loudness are only measured on the separated vocal track: music under the voice
 gives a wrong pitch and a wrong level. Rate and pauses come from the line timings and hold on the mix too.
 """
@@ -18,7 +18,7 @@ SLOW, FAST = {"zh": 3.5, "en": 2.0}, {"zh": 6.5, "en": 3.3}  # characters / word
 FLAT_ST, WIDE_ST = 2.5, 10.0  # pitch spread inside a line (10th to 90th percentile, semitones); voiced cartoons sit at 8-11
 SPREAD_ST = 3.0  # spread against the median line: what sets one line apart in an already lively voice
 LOUD_DB, HIGH_ST, PAUSE_S = 4.0, 2.0, 0.6  # against the median line (same speaker for pitch)
-EMOTION = LangDict({"happy": "开心", "sad": "难过", "angry": "生气", "fearful": "害怕", "surprised": "惊讶", "disgusted": "厌恶"},
+EMOTION = LangDict({"happy": "happy", "sad": "sad", "angry": "angry", "fearful": "fearful", "surprised": "surprised", "disgusted": "disgusted"},
                    en={"happy": "happy", "sad": "sad", "angry": "angry", "fearful": "fearful", "surprised": "surprised",
                        "disgusted": "disgusted"})
 _CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
@@ -119,35 +119,35 @@ def _relative(ms: list[dict], lines: list[dict]) -> None:
 
 
 def describe(m: dict | None, emotion: str = "", pause: bool = True) -> str:
-    """The measured delivery in a few words: "实测：语速快（6.8 字/秒），音调起伏大，句前停 0.8 秒；语音模型听着偏开心".
+    """The measured delivery in a few words: "Measured: fast speech (6.8 characters/s), wide pitch variation, 0.8s pause before line; the speech model sounds slightly happy".
     Only what stands out is named, except the rate, which a voice always needs."""
     m = m or {}
     bits = []
     if m.get("rate"):
         u = m.get("unit", "zh")
-        speed = (T("快", "fast") if m["rate"] > FAST[u] else T("慢", "slow") if m["rate"] < SLOW[u] else T("正常", "normal"))
-        bits.append(T("语速{s}（{r} 字/秒）", "rate {s} ({r} words/s)", s=speed, r=m["rate"]) if u == "zh"
-                    else T("语速{s}（{r} 词/秒）", "rate {s} ({r} words/s)", s=speed, r=m["rate"]))
+        speed = (T("fast", "fast") if m["rate"] > FAST[u] else T("slow", "slow") if m["rate"] < SLOW[u] else T("normal", "normal"))
+        bits.append(T("rate {s} ({r} words/s)", "rate {s} ({r} words/s)", s=speed, r=m["rate"]) if u == "zh"
+                    else T("rate {s} ({r} words/s)", "rate {s} ({r} words/s)", s=speed, r=m["rate"]))
     if "range_st" in m:
         if m["range_st"] >= WIDE_ST:
-            bits.append(T("音调起伏大", "wide pitch movement"))
+            bits.append(T("wide pitch movement", "wide pitch movement"))
         elif m["range_st"] <= FLAT_ST:
-            bits.append(T("音调平", "flat pitch"))
+            bits.append(T("flat pitch", "flat pitch"))
         elif m.get("range_rel_st", 0) >= SPREAD_ST:
-            bits.append(T("起伏比别的句子大", "more pitch movement than the other lines"))
+            bits.append(T("more pitch movement than the other lines", "more pitch movement than the other lines"))
         elif m.get("range_rel_st", 0) <= -SPREAD_ST:
-            bits.append(T("起伏比别的句子平", "flatter than the other lines"))
+            bits.append(T("flatter than the other lines", "flatter than the other lines"))
     if m.get("pitch_rel_st", 0) >= HIGH_ST:
-        bits.append(T("比这人别的句子高", "higher than this speaker's other lines"))
+        bits.append(T("higher than this speaker's other lines", "higher than this speaker's other lines"))
     elif m.get("pitch_rel_st", 0) <= -HIGH_ST:
-        bits.append(T("比这人别的句子低", "lower than this speaker's other lines"))
+        bits.append(T("lower than this speaker's other lines", "lower than this speaker's other lines"))
     if m.get("level_rel", 0) >= LOUD_DB:
-        bits.append(T("比别的句子响", "louder than the other lines"))
+        bits.append(T("louder than the other lines", "louder than the other lines"))
     elif m.get("level_rel", 0) <= -LOUD_DB:
-        bits.append(T("比别的句子轻", "quieter than the other lines"))
+        bits.append(T("quieter than the other lines", "quieter than the other lines"))
     if pause and m.get("pause_before"):
-        bits.append(T("句前停 {p} 秒", "{p}s pause before", p=m["pause_before"]))
+        bits.append(T("{p}s pause before", "{p}s pause before", p=m["pause_before"]))
     text = T("，", ", ").join(bits)
     if emotion in EMOTION:
-        text += (T("；", "; ") if text else "") + T("语音模型听着偏{e}", "speech model hears {e}", e=EMOTION[emotion])
-    return T("实测：", "measured: ") + text if text else ""
+        text += (T("；", "; ") if text else "") + T("speech model hears {e}", "speech model hears {e}", e=EMOTION[emotion])
+    return T("measured: ", "measured: ") + text if text else ""

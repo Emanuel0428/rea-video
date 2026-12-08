@@ -61,29 +61,29 @@ def words(m: dict) -> dict:
     if not m:
         return {}
     sat, con, black = m["sat"], m["contrast"], m["black"]
-    sat_w = (T("接近黑白", "near monochrome") if sat < 0.06 else T("低饱和", "low saturation") if sat < 0.2
-             else T("高饱和", "high saturation") if sat > 0.45 else T("饱和度正常", "normal saturation"))
-    con_w = T("低对比", "low contrast") if con < 0.16 else T("高对比", "high contrast") if con > 0.28 else T("对比正常", "normal contrast")
+    sat_w = (T("near monochrome", "near monochrome") if sat < 0.06 else T("low saturation", "low saturation") if sat < 0.2
+             else T("high saturation", "high saturation") if sat > 0.45 else T("normal saturation", "normal saturation"))
+    con_w = T("low contrast", "low contrast") if con < 0.16 else T("high contrast", "high contrast") if con > 0.28 else T("normal contrast", "normal contrast")
     lifted = black > 12
     split = m["shadow_b"] < -5 and m["highlight_b"] > 8  # strict: dark blue / green objects tint shadows a little too
     warm = m["mean_b"] > 12
-    tone = T("偏暖", "warm") if warm else T("偏冷", "cool") if m["mean_b"] < 2 else T("中性", "neutral")
+    tone = T("warm", "warm") if warm else T("cool", "cool") if m["mean_b"] < 2 else T("neutral", "neutral")
     if sat < 0.06:
-        look = T("黑白", "black and white")
+        look = T("black and white", "black and white")
     elif split:
-        look = T("青橙电影感（暗部偏青、亮部偏暖）", "teal-orange cinematic (teal shadows, warm highlights)")
+        look = T("teal-orange cinematic (teal shadows, warm highlights)", "teal-orange cinematic (teal shadows, warm highlights)")
     elif lifted and m["mean_l"] > 55 and sat < 0.3:
-        look = T("日系清新（明亮、低饱和、黑位抬高）", "airy Japanese-style (bright, low saturation, lifted blacks)")
+        look = T("airy Japanese-style (bright, low saturation, lifted blacks)", "airy Japanese-style (bright, low saturation, lifted blacks)")
     elif lifted and warm:
-        look = T("复古胶片（黑位抬高、偏暖）", "vintage film (lifted blacks, warm)")
+        look = T("vintage film (lifted blacks, warm)", "vintage film (lifted blacks, warm)")
     elif m["mean_l"] < 35 and sat < 0.3:
-        look = T("暗调低饱和（电影感）", "dark and desaturated (cinematic)")
+        look = T("dark and desaturated (cinematic)", "dark and desaturated (cinematic)")
     elif sat > 0.45 and con > 0.2:
-        look = T("高饱和鲜艳", "vivid, high saturation")
+        look = T("vivid, high saturation", "vivid, high saturation")
     else:
-        look = T("自然（接近原色）", "natural (close to the original colours)")
+        look = T("natural (close to the original colours)", "natural (close to the original colours)")
     return {"look": look, "saturation": sat_w, "contrast": con_w,
-            "black": T("黑位抬高（发灰的暗部）", "lifted blacks (greyish shadows)") if lifted else T("黑位正常", "normal blacks"), "tone": tone}
+            "black": T("lifted blacks (greyish shadows)", "lifted blacks (greyish shadows)") if lifted else T("normal blacks", "normal blacks"), "tone": tone}
 
 
 class Grade(Aspect):
@@ -110,7 +110,7 @@ class Grade(Aspect):
         ms = [(r["aspects"][self.key]["measured"], r["duration"]) for r in main]
         med = {k: weighted_median([(m.get(k), w) for m, w in ms]) for k in MEASURES}
         w = words(med)
-        lines = [T("调色：{l}", "Grade: {l}", l=w["look"]) + semi() + join((w["saturation"], w["contrast"], w["black"], T("整体{t}", "overall {t}", t=w["tone"])))]
+        lines = [T("Grade: {l}", "Grade: {l}", l=w["look"]) + semi() + join((w["saturation"], w["contrast"], w["black"], T("overall {t}", "overall {t}", t=w["tone"])))]
         return {"result": {"look": w["look"].split("（")[0].split(" (")[0]}, "measured": {k: round(v, 3) for k, v in med.items() if v is not None},
                 "words": w, "lines": lines, "fields": field_table(self, main, b, {"color_grade": w["look"]})}
 

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""校验 rea-video 能力地图，并可生成能力矩阵。
+"""Validate the rea-video capability map and optionally generate the capability matrix.
 
-用法:
-  python3 scripts/validate_capabilities.py            # 只校验
-  python3 scripts/validate_capabilities.py --matrix   # 校验并写出 rea_video/capabilities/MATRIX.md
+Usage:
+  python3 scripts/validate_capabilities.py            # Validate only
+  python3 scripts/validate_capabilities.py --matrix   # Validate and write rea_video/capabilities/MATRIX.md
 
-检查项:
-  1. 每个模型条目符合 rea_video/capabilities/schema.json
-  2. 模型 id 全局唯一；primitives 引用都存在
-  3. 每个原语至少有一个可用（非 shutdown）模型，分析/渲染类除外的空缺会报 warning
-  4. routing.yaml 中 signals/route/prefer/verify 引用都存在
-  5. prefer 中的每个模型至少支持 route 链中的一个原语
-  6. verified.date 超过 90 天给 warning（提示需要复核）
-  7. prompting.yaml（各模型的提示词写法）里的模型 id、字段和来源
+Checks:
+  1. Each model entry conforms to rea_video/capabilities/schema.json
+  2. Model IDs are globally unique and all primitive references exist
+  3. Every primitive has at least one available (non-shutdown) model; missing analysis / rendering models produce warnings
+  4. All signal / route / prefer / verify references in routing.yaml exist
+  5. Every model in prefer supports at least one primitive in its route
+  6. verified.date older than 90 days produces a warning for review
+  7. Model IDs, fields, and sources in prompting.yaml (prompt-writing guidance for each model)
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 try:
     from jsonschema import Draft202012Validator as SchemaValidator
-except ImportError:  # 旧版 jsonschema
+except ImportError:  # Older jsonschema
     from jsonschema import Draft7Validator as SchemaValidator
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,7 @@ STALE_DAYS = 90
 
 
 def _normalize(x):
-    """YAML 会把 2026-10-29 解析成 date，这里统一转回字符串。"""
+    """YAML parses dates such as 2026-10-29 as date objects; convert them back to strings."""
     if isinstance(x, (dt.date, dt.datetime)):
         return x.isoformat()
     if isinstance(x, dict):
@@ -59,11 +59,11 @@ def main() -> int:
     metrics = set(prim_doc["metrics"].keys())
     primitives = {p["id"]: p for p in prim_doc["primitives"]}
     if len(primitives) != len(prim_doc["primitives"]):
-        errors.append("primitives.yaml 中存在重复的原语 id")
+        errors.append("Duplicate primitive IDs in primitives.yaml")
     for p in prim_doc["primitives"]:
         for m in p.get("metrics", []):
             if m not in metrics:
-                errors.append(f"原语 {p['id']} 引用了未定义的指标 {m}")
+                errors.append(f"Primitive {p['id']} references undefined metric {m}")
 
     models: dict[str, dict] = {}
     model_file: dict[str, str] = {}
@@ -73,19 +73,19 @@ def main() -> int:
             mid = m.get("id", "<missing id>")
             for e in validator.iter_errors(m):
                 loc = "/".join(str(x) for x in e.absolute_path)
-                errors.append(f"{f.name}:{mid}: schema 错误 {loc}: {e.message}")
+                errors.append(f"{f.name}:{mid}: schema error {loc}: {e.message}")
             if mid in models:
-                errors.append(f"模型 id 重复: {mid}（{model_file[mid]} 与 {f.name}）")
+                errors.append(f"Duplicate model ID: {mid} ({model_file[mid]} and {f.name})")
             models[mid] = m
             model_file[mid] = f.name
             for pid in m.get("primitives", []):
                 if pid not in primitives:
-                    errors.append(f"{f.name}:{mid}: 未知原语 {pid}")
+                    errors.append(f"{f.name}:{mid}: unknown primitive {pid}")
             d = m.get("verified", {}).get("date")
             if d:
                 age = (dt.date.today() - dt.date.fromisoformat(d)).days
                 if age > STALE_DAYS:
-                    warnings.append(f"{mid}: 验证日期 {d} 已超过 {STALE_DAYS} 天，需要复核")
+                    warnings.append(f"{mid}: verification date {d} is more than {STALE_DAYS} days old; review recommended")
 
     live = {k: v for k, v in models.items() if v.get("status") != "shutdown"}
     by_prim: dict[str, list[str]] = {p: [] for p in primitives}
@@ -95,59 +95,59 @@ def main() -> int:
                 by_prim[pid].append(mid)
     for pid, ms in by_prim.items():
         if not ms:
-            warnings.append(f"原语 {pid} 目前没有可用模型")
+            warnings.append(f"Primitive {pid} currently has no available model")
 
     routing = load_yaml(CAP / "routing.yaml")
     signals = set(routing.get("signals", {}).keys())
     for sname, s in routing.get("signals", {}).items():
         for pid in s.get("detected_by", []):
             if pid not in primitives:
-                errors.append(f"signal {sname}: 未知原语 {pid}")
+                errors.append(f"signal {sname}: unknown primitive {pid}")
 
     def check_rule(r: dict, kind: str) -> None:
         rid = r.get("id", "<no id>")
         for s in (r.get("when") if isinstance(r.get("when"), list) else []):
             if s not in signals:
-                errors.append(f"{kind} {rid}: 未知 signal {s}")
+                errors.append(f"{kind} {rid}: unknown signal {s}")
         route = r.get("route", [])
         for pid in route:
             if pid not in primitives:
-                errors.append(f"{kind} {rid}: 未知原语 {pid}")
+                errors.append(f"{kind} {rid}: unknown primitive {pid}")
         for mid in r.get("prefer", []):
             if mid not in models:
-                errors.append(f"{kind} {rid}: 未知模型 {mid}")
+                errors.append(f"{kind} {rid}: unknown model {mid}")
                 continue
             if models[mid].get("status") == "shutdown":
-                errors.append(f"{kind} {rid}: 引用了已关停模型 {mid}")
+                errors.append(f"{kind} {rid}: references shut-down model {mid}")
             if not set(models[mid]["primitives"]) & set(route):
-                errors.append(f"{kind} {rid}: 模型 {mid} 不支持 route 中任何原语 {route}")
+                errors.append(f"{kind} {rid}: model {mid} supports none of the primitives in route {route}")
         for met in r.get("verify", []):
             if met not in metrics:
-                errors.append(f"{kind} {rid}: 未知指标 {met}")
+                errors.append(f"{kind} {rid}: unknown metric {met}")
         for pid in route:
             if pid in by_prim and not by_prim[pid]:
-                errors.append(f"{kind} {rid}: 原语 {pid} 没有任何可用模型")
+                errors.append(f"{kind} {rid}: primitive {pid} has no available models")
 
     for key in ("rules", "audio_rules", "post_rules"):
         ids = [r.get("id") for r in routing.get(key, [])]
         if len(ids) != len(set(ids)):
-            errors.append(f"routing.{key} 中存在重复 id")
+            errors.append(f"Duplicate IDs in routing.{key}")
         for r in routing.get(key, []):
             check_rule(r, key)
 
-    # ---------- 提示词写法 ----------
+    # ---------- Prompt-writing guidance ----------
     notes = load_yaml(CAP / "prompting.yaml") or {}
     text_keys = {"structure", "language", "length", "multi_shot", "references", "dialogue", "negatives", "camera", "frame_mode", "frames", "rewriter"}
     list_keys = {"pitfalls", "unverified", "sources"}
     if not all(isinstance(x, str) for x in notes.get("keyframes", [])):
-        errors.append("prompting.yaml: keyframes 每一条都应是字符串")
+        errors.append("prompting.yaml: every keyframes entry must be a string")
     for mid, n in (notes.get("models") or {}).items():
         if mid not in models:
-            errors.append(f"prompting.yaml: 未知模型 {mid}")
+            errors.append(f"prompting.yaml: unknown model {mid}")
         if n.get("basis") not in ("probe", "user", "vendor", "third-party", "knowledge"):
-            errors.append(f"prompting.yaml:{mid}: basis 缺失或取值不对")
+            errors.append(f"prompting.yaml:{mid}: basis is missing or invalid")
         if not n.get("sources") or not all(str(u).startswith("http") for u in n["sources"]):
-            errors.append(f"prompting.yaml:{mid}: sources 至少一个 http(s) 链接")
+            errors.append(f"prompting.yaml:{mid}: sources must contain at least one http(s) link")
         for k, x in n.items():
             if k == "basis":
                 continue
@@ -156,7 +156,7 @@ def main() -> int:
                     isinstance(f, dict) and f.get("re") and f.get("why") and set(f) <= {"re", "why", "when", "level"}
                     and f.get("when") in (None, "refs") and f.get("level") in (None, "error", "warn") for f in x.get("forbid") or [])
                 if not ok:
-                    errors.append(f"prompting.yaml:{mid}: lint 格式不对")
+                    errors.append(f"prompting.yaml:{mid}: invalid lint format")
                 continue
             if k == "draft":  # the layout of the tool's prompt draft for this model (rea_video/generation.py _draft)
                 keys = {"lang", "head", "shot", "first_shot", "remix_shot", "join", "image_tag", "video_tag",
@@ -175,26 +175,26 @@ def main() -> int:
                         except (KeyError, IndexError, ValueError):
                             ok = False
                 if not ok:
-                    errors.append(f"prompting.yaml:{mid}: draft 格式不对")
+                    errors.append(f"prompting.yaml:{mid}: invalid draft format")
                 continue
             if k in text_keys and not isinstance(x, str) or k in list_keys and not (isinstance(x, list) and all(isinstance(i, str) for i in x)):
-                errors.append(f"prompting.yaml:{mid}: 字段 {k} 类型不对")
+                errors.append(f"prompting.yaml:{mid}: invalid type for field {k}")
             elif k not in text_keys | list_keys:
-                errors.append(f"prompting.yaml:{mid}: 未知字段 {k}")
+                errors.append(f"prompting.yaml:{mid}: unknown field {k}")
         if mid in models:
             m_aud = (models[mid].get("audio") or {}).get("native")
             dlg = str(n.get("dialogue") or "")
             if m_aud is True and ("没有音频" in dlg or "没有原生音频" in dlg):
-                errors.append(f"{mid}: models 标了 audio.native=true，但 prompting.yaml 写无原生音频")
+                errors.append(f"{mid}: models declares audio.native=true, but prompting.yaml says there is no native audio")
             if m_aud is False and "video.native_audio" in (models[mid].get("primitives") or []):
-                errors.append(f"{mid}: audio.native=false 但 primitives 含 video.native_audio")
+                errors.append(f"{mid}: audio.native=false, but primitives includes video.native_audio")
     for mid, m in live.items():
         if m.get("category") == "video" and mid not in (notes.get("models") or {}):
-            warnings.append(f"{mid}: 还没有提示词写法（prompting.yaml）")
+            warnings.append(f"{mid}: no prompt-writing guidance yet (prompting.yaml)")
 
-    # ---------- 输出 ----------
-    print(f"原语 {len(primitives)} 个，指标 {len(metrics)} 个，模型 {len(models)} 个（可用 {len(live)}），"
-          f"画面规则 {len(routing.get('rules', []))} 条，音频规则 {len(routing.get('audio_rules', []))} 条")
+    # ---------- Output ----------
+    print(f"{len(primitives)} primitives, {len(metrics)} metrics, {len(models)} models ({len(live)} available), "
+          f"{len(routing.get('rules', []))} visual rules, {len(routing.get('audio_rules', []))} audio rules")
     for w in warnings:
         print(f"WARN  {w}")
     for e in errors:
@@ -202,35 +202,35 @@ def main() -> int:
 
     if "--matrix" in sys.argv and not errors:
         write_matrix(primitives, models, by_prim)
-        print("已写出 rea_video/capabilities/MATRIX.md")
+        print("Wrote rea_video/capabilities/MATRIX.md")
 
     if errors:
-        print(f"\n校验失败：{len(errors)} 个错误")
+        print(f"\nValidation failed: {len(errors)} errors")
         return 1
-    print("\n校验通过")
+    print("\nValidation passed")
     return 0
 
 
 def write_matrix(primitives: dict, models: dict, by_prim: dict) -> None:
     conf = {"high": "●", "medium": "◐", "low": "○"}
     lines = [
-        "# 能力矩阵（自动生成，请勿手改）",
+        "# Capability Matrix (generated automatically; do not edit by hand)",
         "",
-        "由 `python3 scripts/validate_capabilities.py --matrix` 根据 `rea_video/capabilities/` 生成。",
-        "置信度：● high ◐ medium ○ low。已关停的模型不列出。",
+        "Generated from `rea_video/capabilities/` with `python3 scripts/validate_capabilities.py --matrix`.",
+        "Confidence: ● high ◐ medium ○ low. Shut-down models are omitted.",
         "",
-        "| 原语 | 名称 | 可用模型 |",
+        "| Primitive | Name | Available models |",
         "|---|---|---|",
     ]
     for pid, p in primitives.items():
         ms = sorted(by_prim[pid])
-        cell = "、".join(f"{conf[models[m]['confidence']]} `{m}`" for m in ms) or "—（空缺）"
+        cell = ", ".join(f"{conf[models[m]['confidence']]} `{m}`" for m in ms) or "— (none)"
         lines.append(f"| `{pid}` | {p['name']} | {cell} |")
-    lines += ["", "## 模型一览", "", "| 模型 | 厂商 | 类别 | 状态 | 时长上限(s) | 原生音频 | 商用 | 验证依据 |", "|---|---|---|---|---|---|---|---|"]
+    lines += ["", "## Model Overview", "", "| Model | Vendor | Category | Status | Max duration (s) | Native audio | Commercial | Verification basis |", "|---|---|---|---|---|---|---|---|"]
     for mid, m in sorted(models.items(), key=lambda kv: (kv[1]["category"], kv[0])):
         dur = (m.get("limits", {}).get("duration_s") or {}).get("max", "")
-        aud = {True: "是", False: "否"}.get((m.get("audio") or {}).get("native"), "")
-        com = {True: "是", False: "否", "conditional": "有条件"}[m["license"]["commercial"]]
+        aud = {True: "Yes", False: "No"}.get((m.get("audio") or {}).get("native"), "")
+        com = {True: "Yes", False: "No", "conditional": "Conditional"}[m["license"]["commercial"]]
         lines.append(f"| {m['name']} | {m['vendor']} | {m['category']} | {m['status']} | {dur} | {aud} | {com} | {m['verified']['basis']} {m['verified']['date']} |")
     (CAP / "MATRIX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

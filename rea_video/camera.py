@@ -21,13 +21,13 @@ SLOW = 2.0
 MIN_SECONDS = 1.0
 MAX_SECONDS = 60.0
 
-PROMPT = """这个视频是原片一个镜头放慢 {slow:g} 倍后的样子（共 {seconds:.1f} 秒）。只分析摄像机（镜头）怎么动，不管内容讲什么。
-按时间顺序分段写出整段的运镜：
-- 每段写起止秒数（就用这个放慢后视频里的秒数）、运镜（可以组合，例如「推近+环绕」「拉远+升起」「下摇+横移」；可用：固定、推、拉、左右摇、上下摇、左右移、升、降、环绕（写顺/逆时针和大约绕了多少度）、跟随、滚转、变焦、手持晃动、甩镜）、方向和幅度（例如「推到脸部大特写」「绕到主体背后约 180 度」）、速度（慢/中/快/加速/减速）、这段开始和结束时的景别与机位角度。
-- 主体自己在动、镜头没动的，写固定；画面完全不动（定格）的写「定格」。
-- 中间有切镜或转场就在那里分段并写明；没有就是一镜到底。
-最后用一句英文写出整段运镜路线（给视频生成模型照着做的，秒数换算回原速，即除以 {slow:g}）。
-只输出 JSON：{{"one_take": true/false, "segments": [{{"start": 0, "end": 0, "move": "…", "detail": "…", "speed": "…", "from": "景别/角度", "to": "景别/角度"}}], "path_en": "…"}}"""
+PROMPT = """This video is a single shot from the original slowed down by {slow:g}x ({seconds:.1f} seconds total). Analyze only camera movement, not the content.
+Describe the camera movement for the entire clip in chronological segments:
+- For each segment, give its start and end times (use the slowed video's timestamps), movement (combine types if needed, e.g. "push in + orbit" or "pull out + rise"; options include static, push, pull, pan left/right, tilt up/down, truck left/right, rise, descend, orbit (specify clockwise/counterclockwise and approximate degrees), follow, roll, zoom, handheld shake, whip pan), direction and extent (e.g. "push in to an extreme close-up of the face", "orbit about 180 degrees behind the subject"), speed (slow/medium/fast/accelerating/decelerating), and the shot size and camera angle at the start and end.
+- If only the subject moves and the camera does not, write "static"; if the image is completely still, write "freeze".
+- Split at cuts or transitions and identify them; otherwise mark it as one continuous take.
+- Finally, describe the full camera path in one English sentence for a video-generation model (convert timestamps back to original speed by dividing by {slow:g}).
+Output JSON only: {{"one_take": true/false, "segments": [{{"start": 0, "end": 0, "move": "…", "detail": "…", "speed": "…", "from": "shot size/angle", "to": "shot size/angle"}}], "path_en": "…"}}"""
 
 
 def _slowed(video: Path, start: float, end: float, out: Path) -> Path:
@@ -56,6 +56,13 @@ def _clean(raw: dict, start: float) -> dict | None:
             "path_en": str(raw.get("path_en") or "").strip(), "by": raw.get("_model", "")}
 
 
+def _output_language_note() -> str:
+    from .i18n import lang
+
+    language = "English" if lang() == "en" else "Chinese"
+    return f"\n\nWrite move, detail, speed, from, to, and why in {language}; path_en must always be in English."
+
+
 def read_paths(reader, video: Path, shots: list[dict], out: Path, workers: int = 3) -> dict:
     """Sets ``shot["camera_path"]`` on every shot long enough to move; returns counts for the analysis block."""
 
@@ -67,7 +74,8 @@ def read_paths(reader, video: Path, shots: list[dict], out: Path, workers: int =
         tag = hashlib.sha1(f"{video.resolve()}:{start:.3f}:{end:.3f}".encode()).hexdigest()[:10]
         clip = _slowed(video, start, end, out / "camera" / f"{shot.get('id', tag)}_{tag}.mp4")
         try:
-            raw = reader.ask_json(PROMPT.format(slow=SLOW, seconds=(end - start) * SLOW), [(clip, "video/mp4")])
+            raw = reader.ask_json(PROMPT.format(slow=SLOW, seconds=(end - start) * SLOW) + _output_language_note(),
+                                  [(clip, "video/mp4")])
         except Exception as exc:  # noqa: BLE001  the breakdown goes on without the path
             errors.append(f"{shot.get('id')}: {str(exc)[:160]}")
             return
@@ -82,9 +90,9 @@ def read_paths(reader, video: Path, shots: list[dict], out: Path, workers: int =
     return {"asked": len(asked), "ok": sum(1 for s in asked if s.get("camera_path")), "by": reader.describe(), "errors": errors}
 
 
-CUT_PROMPT = """这个视频是原片一段放慢 {slow:g} 倍后的样子（共 {seconds:.1f} 秒）。看图片的人怀疑下面这些时间点（放慢后视频里的秒数）有切镜：{points}。
-逐个判断：那里是真的切镜/转场（画面换成另一个机位或另一场戏，中间没有连续的过渡），还是同一个镜头里摄像机在快速运动（推拉、环绕、甩镜、升降），画面连续变过去的。快速运镜会让前后两帧差很多，但中间是连着的，不算切镜。
-只输出 JSON：{{"points": [{{"t": 秒数, "cut": true/false, "why": "一句话"}}]}}"""
+CUT_PROMPT = """This video is a segment from the original slowed down by {slow:g}x ({seconds:.1f} seconds total). A visual inspection flagged these timestamps (in the slowed video's timebase) as possible cuts: {points}.
+For each, decide whether it is a genuine cut/transition (the image switches to another camera angle or scene without a continuous transition) or rapid camera movement within the same shot (push/pull, orbit, whip pan, rise/descend) with continuous imagery. Fast camera movement can make consecutive frames look very different, but if the motion is continuous it is not a cut.
+Output JSON only: {{"points": [{{"t": timestamp, "cut": true/false, "why": "brief explanation"}}]}}"""
 CUT_PAD = 1.5
 CUT_SPAN = 8.0
 
@@ -113,7 +121,8 @@ def check_cuts(reader, video: Path, cuts: list[dict], duration: float, out: Path
         clip = _slowed(video, a, b, out / "camera" / f"cuts_{tag}.mp4")
         points = "、".join(f"{(c['t'] - a) * SLOW:.1f}" for c in group)
         try:
-            raw = reader.ask_json(CUT_PROMPT.format(slow=SLOW, seconds=(b - a) * SLOW, points=points), [(clip, "video/mp4")])
+            raw = reader.ask_json(CUT_PROMPT.format(slow=SLOW, seconds=(b - a) * SLOW, points=points) + _output_language_note(),
+                                  [(clip, "video/mp4")])
         except Exception as exc:  # noqa: BLE001  unchecked cuts stand
             errors.append(str(exc)[:160])
             return

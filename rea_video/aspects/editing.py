@@ -103,15 +103,16 @@ class Editing(Aspect):
                    avg_filmed_shot_s=round(f_dur / len(filmed), 2), jump_cuts=jump, punch_ins=punch,
                    filmed_joins=joins, cuts_in_pauses=round(in_gap / joins, 3) if joins and voice else None,
                    beat_synced=bool((b.get("audio") or {}).get("beat_synced_edit")))
-        line = T("剪辑：每分钟 {c} 刀，实拍镜头平均 {a}s；机位/场景 {n} 个；同机位跳切 {j} 处、推近切 {p} 处；插入画面（截图/录屏/卡片/素材）占 {i:.0%}",
+        line = T("Editing: {c} cuts per minute, {a}s average live-action shot; {n} camera set-up(s) / location(s); {j} jump cut(s) and {p} punch-in(s) "
+                 "within the same set-up; inserts (screenshots / screen recordings / cards / stock) take {i:.0%}",
                  "Editing: {c} cuts per minute, {a}s average live-action shot; {n} camera set-up(s) / location(s); {j} jump cut(s) and {p} punch-in(s) "
                  "within the same set-up; inserts (screenshots / screen recordings / cards / stock) take {i:.0%}",
                  c=out["cuts_per_min"], a=out["avg_filmed_shot_s"], n=n_pos, j=jump, p=punch, i=out["insert_share"])
         if out["cuts_in_pauses"] is not None and joins >= 3:
-            line += (semi() + T("{r:.0%} 的切点落在说话停顿处", "{r:.0%} of cuts land in pauses of the speech", r=out["cuts_in_pauses"])
-                     + (T("（剪气口）", " (cutting on breaths)") if out["cuts_in_pauses"] >= 0.6 else ""))
+            line += (semi() + T("{r:.0%} of cuts land in pauses of the speech", "{r:.0%} of cuts land in pauses of the speech", r=out["cuts_in_pauses"])
+                     + (T(" (cutting on breaths)", " (cutting on breaths)") if out["cuts_in_pauses"] >= 0.6 else ""))
         if out["beat_synced"]:
-            line += semi() + T("切镜卡在音乐节拍上", "cuts land on the music beat")
+            line += semi() + T("cuts land on the music beat", "cuts land on the music beat")
         out["lines"] = [line]
         out["result"] = {"positions": n_pos, "jump_cuts": jump > 0}
         out["fields"] = field_table(self, filmed, b, {})

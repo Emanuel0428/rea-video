@@ -1,620 +1,618 @@
-# この動画はどう作られたか：v10_oiioii_gen_coding_first.mp4
+# How this video was made: v10_oiioii_gen_coding_first.mp4
 
-> [report.md](report.md)（rea-video がこの動画について生成した Markdown レポート）の日本語訳です。セクションの順序と内容はツールの出力に従います。画面に映っているテキスト（「テキストトラック」の行や「」で引用した画面上の文字）は、原文の中国語のままにしています。
+**In one line**: Launch promo for OiiOi's Video Remake feature: no voice-over, just one set of code-built UI animations that walks through "upload a hit → rewrite it in one sentence → batch out videos".
+**How it was made**: code / template render 100%
 
-**ひとことで**：OiiOi「视频复刻」機能のローンチ告知動画。ナレーションに頼らず、コードで作った UI アニメーションで「バズ動画をアップロード → 一文で書き換え → 一括で動画を出力」という流れを一通り実演している。
-**作り方**：コード／テンプレートレンダリング 100%
-
-- 1:10 · 横長 16:9 · 9 ショット、1 ショット平均 7.8 秒
-- 判定の信頼度 89%、根拠：ツールによる計測 + AI アシスタントによる画像確認 9 ショット
-- ⚠️ 判断しきれない箇所が 4 つあり、「不確定な点」を参照
+- 1:10 · horizontal 16:9 · 9 shots, 7.8s each on average
+- Confidence 89%, based on: tool measurements + AI assistant reviewed 9 shots
+- ⚠️ 4 points are uncertain, see “Open questions”
 
 <!--mix-->
 
-![storyboard](storyboard.jpg)
+![storyboard](storyboard_en.jpg)
 
-## 見どころ
+## What makes it work
 
-- **冒頭でどう注意を引くか**：0–4 秒は白背景に淡い紫の「OiiOi 视频复刻 现已上线」が一行だけ単語ごとに浮かび上がり、4.4 秒でソフトの画面が斜めにスライドイン、カーソルがすぐに「视频复刻」を選んで「开始复刻」へ移動する。冒頭でまず製品名を示し、すぐに操作に入る。
-- 19–26 秒、入力欄にプロンプト全文「参考这条带货视频，把产品换成我的保温杯……」を一文字ずつ入力する。見終わった視聴者は、一文で伝えるだけでよく、ソフトの使い方を覚える必要はないと分かる
-- 35–37 秒でこの一文を「再現スクリプト」のコード（shot_01…shot_05、generate、variants）に変え、38.9–41 秒で 3 枚のカードの進捗数値が「✓ 已完成」に切り替わる。目に見えない AI の処理を、目に見えるステップと結果として見せている
-- 41–44 秒、参考動画（モノクロ）と再現した完成動画（カラー）を左右に並べ、中央に「钩子 / 卖点 / 证明 / 促单」を表示する。色を抜いた対比でどちらが元動画か一目で分かり、ラベルで構成がそのまま保たれていることを示す
-- 47–55 秒、一括出稿フォームにバージョン A / B の尺、訴求ポイント、画角、予測完全視聴率 31% / 38% が入力されていく。「生成できる」とだけ言うのではなく、運用担当者が気にする指標を直接見せている
+- **The hook**: 0–4 s: a white screen with only the pale-purple line "OiiOi 视频复刻 现已上线" surfacing word by word; at 4.4 s the app UI slides in at an angle and the cursor immediately picks "视频复刻" and heads for "开始复刻": t
+- 19–26 s the full prompt types out letter by letter in the input box ("参考这条带货视频，把产品换成我的保温杯……"): viewers learn that one sentence is all it takes, no software to learn
+- 35–37 s that sentence becomes a "remake script" in code (shot_01…shot_05, generate, variants), and 38.9–41 s the progress numbers on three cards jump to "✓ 已完成": the invisible AI process becomes visib
+- 41–44 s the reference (black-and-white) and the remake (color) sit side by side with "钩子 / 卖点 / 证明 / 促单" between them: desaturation tells you at a glance which is the original, and the tags show the s
+- 47–55 s the batch form fills in versions A / B with length, selling point, aspect ratio and predicted completion rates of 31% / 38%: it speaks the metrics media buyers care about instead of just sayin
 
-## ひと目で分かる：映像・パッケージ・音声の 3 層
+## At a glance: picture, packaging, sound
 
-ショート動画はどれも 3 層に分解できる。土台が映像そのもので、その上に字幕・装飾テキスト・ステッカーを重ね、さらに音声を付ける。再現するときは 1 層ずつ作る。
+Any short video splits into three layers: the picture, what is laid on top of it (subtitles, styled text, stickers), and the sound. Remake it one layer at a time.
 
-| 層 | この動画では何か | 作り方 | 詳細 |
+| Layer | In this video | How to make it | Detail |
 |---|---|---|---|
-| **映像**（土台） | コード／テンプレートレンダリング 9 ショット | 画面録画／コードでモーション作成 | 「自分で再現」 |
-| **パッケージ**（映像の上に重ねる） | なし | — | 「編集パッケージ層」 |
-| **音声** | BGM（112 BPM、要確認）、効果音 1 か所 | BGM：テンポとムードで似た曲を探す；効果音：タイミングに合わせて効果音ライブラリから追加する | 「音声」 |
+| **Picture** (base) | code / template render 9 shots | screen recording / motion graphics in code | “Remake it yourself” |
+| **Packaging** (on top) | none | — | “Packaging layer” |
+| **Sound** | music (112 BPM, to confirm), 1 sound effects | music: find a track with the same tempo and mood; effects: add from a library at the listed times | “Sound” |
 
-## 内容と構成
+## Content and structure
 
-- 以下のストーリーラインはショットごとの画像確認によるもの。セリフは別途まとめておらず、字幕の原文は「編集パッケージ層」を参照
+- The narrative line below comes from reading each shot; the lines were not transcribed separately, subtitle text is under “Packaging layer”
 
-**ストーリーライン**
+**Narrative line**
 
-再現するときはこの流れを残す。各ステップの順序と役割はそのまま踏襲し、語る中身を自分の事例・データ・素材に置き換えれば、単に主役を差し替えただけにはならない。
+Keep this line in a remake: same order, same job at each step, with the point refilled from your own cases, numbers and material, so it is more than a change of subject.
 
-| 時間 | ショット | 役割 | 何を伝えているか |
+| Time | Shots | Job | What it says |
 |---|---|---|---|
-| 0.0–8.8s | #1 | 注意を引く | まず製品名と「リリース済み」を見せ、すぐに最初の操作を実演して、今すぐ使えるツールだと伝える |
-| 8.8–26.6s | #2 | 情報補足 | ツールの仕組みを説明する：まず参考動画をショットごとに分解し、次にどう変えたいかを一文で伝える |
-| 26.6–28.4s | #3 | 転換 | 明から暗への場面転換で指示が送信されたことを表し、「入力」から「生成」へ移る |
-| 28.4–38.9s | #4 | 情報補足 | 一文の指示を目に見える「再現スクリプト」に翻訳し、ツールが元動画の構成どおりにショットごとに生成し、複数バージョンを一度に出せることを示す |
-| 38.9–44.5s | #5、#6 | 根拠提示 | 1 つの入力から用途の異なる 3 本の完成動画が同時に生まれ、進捗数値が「完了」に変わることで結果を示す → 元動画と再現動画を並べ、中央にフック・訴求ポイント・証明・購入後押しを表示して、元動画の構成が保たれていることを証明する |
-| 44.5–55.5s | #7、#8 | 情報補足 | つなぎの一文で次の機能、一括での出稿用バージョン出力を導入する → 尺・訴求ポイント・画角ごとに複数の出稿用バージョンを一括で作れることを見せ、予測完全視聴率も示す |
-| 55.5–70.0s | #9 | 結論 | 「もっと簡単に」の一文で訴求をまとめ、カラフルなドットが再生ボタンに集まってから製品画面に戻り、最後はブランドマークで止まる |
+| 0.0–8.8s | #1 | grab attention | Show the product name and "now live" first, then the first click right away, so viewers see a tool they can use today |
+| 8.8–26.6s | #2 | add information | Explain how the tool works: break the reference video down shot by shot, then say in one sentence what to change |
+| 26.6–28.4s | #3 | turn | A light-to-dark change of scene signals the instruction has been sent: from "input" to "generating" |
+| 28.4–38.9s | #4 | add information | Turn the one-line instruction into a visible "remake script", showing the tool rebuilds the original's structure shot by shot and can output several versions at once |
+| 38.9–44.5s | #5, #6 | show evidence | One input yields finished videos for three different uses, and progress numbers jumping to "done" deliver the result → Put the original and the remake side by side with hook, selling point, proof and close marked between them, proving the structure was kept |
+| 44.5–55.5s | #7, #8 | add information | A bridging line introduces the next capability: batch-producing ad versions → Show that versions can be configured in batches by length, selling point and aspect ratio, with a predicted completion rate |
+| 55.5–70.0s | #9 | deliver the conclusion | Close the pitch with "easier", turn colored dots into a play button that lands back on the product UI, and end on the brand mark |
 
-## ショット表
+## Shot list
 
-「映像」「カメラワーク」「オーバーレイ」は画面上で確認できる内容、「制作方法」「素材の出所」はツールによる推定で、根拠は付録のショット別の根拠を参照。
+Picture, Camera and Overlays are what is visible on screen; Made with and Material are the tools' inference, with the basis in the shot-by-shot appendix.
 
-| # | スクリーンショット | 時間 | 尺 | 何を伝えているか | 映像 | カメラワーク | オーバーレイ | 制作方法（推定） | 素材の出所（推定） | 再現 |
+| # | Frames | Time | Length | What it says | Picture | Camera | Overlays | Made with (inferred) | Material (inferred) | Remake |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 8.8s | 注意を引く：まず製品名と「リリース済み」を見せ、すぐに最初の操作を実演して、今すぐ使えるツールだと伝える | 白背景。1–4 秒、中央に淡い紫の一行テキスト「OiiOi 视频复刻 现已上线」が単語ごとにフェードインした後フェード… | スムーズなカメラワーク | — | コード／テンプレートレンダリング 90% | 制作側でレンダリング | コードレンダリング · セグメント1 |
-| 2 | ![#2](shots/shot_002_first.jpg) | 0:08.8 | 17.8s | 情報補足：ツールの仕組みを説明する：まず参考動画をショットごとに分解し、次にどう変えたいかを一文で伝える | 4 つのパートをディゾルブでつないだコードモーション：①白背景のキャッチコピー「开启 一种 复刻爆款 的新方式」が単語ごとにフェードイン… | 固定 | — | コード／テンプレートレンダリング 92% | ロゴ／ブランドマーク | コードレンダリング · セグメント1 |
-| 3 | ![#3](shots/shot_003_first.jpg) | 0:26.6 | 1.8s | 転換：明から暗への場面転換で指示が送信されたことを表し、「入力」から「生成」へ移る | 黒に近い濃紺の背景に細いグリッド線。中央にグレーがかった白の「OiiOi」ロゴタイプ、その下の角丸入力欄にはプロンプト全文… | 固定 | — | コード／テンプレートレンダリング 94% | 制作側でレンダリング | コードレンダリング · セグメント1 |
-| 4 | ![#4](shots/shot_004_first.jpg) | 0:28.4 | 10.5s | 情報補足：一文の指示を目に見える「再現スクリプト」に翻訳し、ツールが元動画の構成どおりにショットごとに生成し、複数バージョンを一度に出せることを示す | 黒に近い濃紺の背景に細いグリッド線。28.4–30 秒、数十個の淡い紫の小さな文字が画面の四方から中央へ飛んできて組み… | 固定 | — | コード／テンプレートレンダリング 94% | 制作側でレンダリング | コードレンダリング · セグメント1 |
-| 5 | ![#5](shots/shot_005_first.jpg) | 0:38.9 | 2.3s | 根拠提示：1 つの入力から用途の異なる 3 本の完成動画が同時に生まれ、進捗数値が「完了」に変わることで結果を示す | 濃紺のグリッド背景に 3 枚のカードが横並び：左の縦型カード「电商带货」は保温ボトルを掲げる女性配信者、中央の横型… | 固定 | — | コード／テンプレートレンダリング 85% | 制作側でレンダリング；実素材か要確認：埋め込み動画クリップ | コードレンダリング · セグメント1 |
-| 6 | ![#6](shots/shot_006_first.jpg) | 0:41.2 | 3.3s | 根拠提示：元動画と再現動画を並べ、中央にフック・訴求ポイント・証明・購入後押しを表示して、元動画の構成が保たれていることを証明する | 白背景の UI：左上に「OiiOi 视频复刻 · 保温杯带货」、右上の薄紫の吹き出しにはユーザーのプロンプト… | 画面全体のズーム／パン | — | コード／テンプレートレンダリング 55% | 制作側でレンダリング | コードレンダリング · セグメント1 |
-| 7 | ![#7](shots/shot_007_first.jpg) | 0:44.5 | 2.4s | 情報補足：つなぎの一文で次の機能、一括での出稿用バージョン出力を導入する | 真っ白な背景の中央に淡い紫の一行テキスト「以及 按需 批量生成的 投放版本」が左から右へ単語ごとにフェード… | 固定 | — | コード／テンプレートレンダリング 90% | 制作側でレンダリング | コードレンダリング · セグメント1 |
-| 8 | ![#8](shots/shot_008_first.jpg) | 0:46.9 | 8.6s | 情報補足：尺・訴求ポイント・画角ごとに複数の出稿用バージョンを一括で作れることを見せ、予測完全視聴率も示す | 白背景の UI。まず参考動画 / 再現動画の比較ページ、続いてページ全体が上にスクロール：上部に「批量投放版本」の見出し… | 固定 | — | コード／テンプレートレンダリング 79% | 制作側でレンダリング | コードレンダリング · セグメント1 |
-| 9 | ![#9](shots/shot_009_first.jpg) | 0:55.5 | 14.5s | 結論：「もっと簡単に」の一文で訴求をまとめ、カラフルなドットが再生ボタンに集まってから製品画面に戻り、最後はブランドマークで止まる | 真っ白な背景。55.5–58 秒、淡い紫のテキスト「现在， 复刻任何爆款 都更简单」が単語ごとに現れ… | スムーズなカメラワーク | — | コード／テンプレートレンダリング 94% | ロゴ／ブランドマーク | コードレンダリング · セグメント1 |
+| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 8.8s | grab attention: Show the product name and "now l… | White background; 1–4 s a pale-purple li… | smooth move | — | code / template render 90% | rendered by the creator | code render · Part 1 |
+| 2 | ![#2](shots/shot_002_first.jpg) | 0:08.8 | 17.8s | add information: Explain how the tool works: bre… | Four code-animated segments joined by di… | static | — | code / template render 92% | logo / brand mark | code render · Part 1 |
+| 3 | ![#3](shots/shot_003_first.jpg) | 0:26.6 | 1.8s | turn: A light-to-dark change of scene signals th… | Navy-black background with fine grid lin… | static | — | code / template render 94% | rendered by the creator | code render · Part 1 |
+| 4 | ![#4](shots/shot_004_first.jpg) | 0:28.4 | 10.5s | add information: Turn the one-line instruction i… | Navy-black background with fine grid lin… | static | — | code / template render 94% | rendered by the creator | code render · Part 1 |
+| 5 | ![#5](shots/shot_005_first.jpg) | 0:38.9 | 2.3s | show evidence: One input yields finished videos … | Three cards in a row on the navy grid: a… | static | — | code / template render 85% | rendered by the creator; real or not, to confirm: embedded video clip | code render · Part 1 |
+| 6 | ![#6](shots/shot_006_first.jpg) | 0:41.2 | 3.3s | show evidence: Put the original and the remake s… | White UI: "OiiOi 视频复刻 · 保温杯带货" top left,… | whole-frame zoom / pan | — | code / template render 55% | rendered by the creator | code render · Part 1 |
+| 7 | ![#7](shots/shot_007_first.jpg) | 0:44.5 | 2.4s | add information: A bridging line introduces the … | Plain white background; one pale-purple … | static | — | code / template render 90% | rendered by the creator | code render · Part 1 |
+| 8 | ![#8](shots/shot_008_first.jpg) | 0:46.9 | 8.6s | add information: Show that versions can be confi… | White UI, first the reference / remake c… | static | — | code / template render 79% | rendered by the creator | code render · Part 1 |
+| 9 | ![#9](shots/shot_009_first.jpg) | 0:55.5 | 14.5s | deliver the conclusion: Close the pitch with "ea… | Plain white background; 55.5–58 s the pa… | smooth move | — | code / template render 94% | logo / brand mark | code render · Part 1 |
 
-## 自分で再現：この順番で作る
+## Remake it yourself: do it in this order
 
-再現するのは作り方とテンポであって、画面をそのまま写すことではない。
+Copy the method and the rhythm, not the pictures.
 
-1. **内容を決める**：「内容と構成」のストーリーラインに沿って自分の台本を書く
-2. **素材を用意する**：下の「用意する素材」を参照
-3. **画面録画とモーション**：下の「コード合成」を参照
-4. **編集**：下の「編集」を参照
-5. **音声**：「音声」を参照。効果音はどれも先に試聴できる
-6. **見比べてチェック**：完成動画と元動画を並べて一通り見て、ショットの長さ、字幕の位置、音楽の盛り上がりと引きが合っているか確認する
+1. **Plan the content**: write your script on the narrative line under “Content and structure”
+2. **Collect material**: see “What to prepare” below
+3. **Screen and motion graphics**: see “Code build” below
+4. **Edit**: see “Edit” below
+5. **Sound**: see “Sound”; every effect can be played first
+6. **Compare**: watch yours next to the original: shot lengths, subtitle positions, where the music comes in and drops
 
-### 用意する素材
+### What to prepare
 
-- 画面内でそのまま使われている実ファイル（スクリーンショット、写真、画面録画。元ファイルを入手すること）：
-  - **ロゴ／ブランドマーク**（画面の一部）、カラーの「OiiOi」ロゴタイプ（文字ごとに色が異なる）：ショット #2、計 17.8s
-  - **ロゴ／ブランドマーク**（画面の一部）、エンディングの OiiOi カラーグラデーションのリング型ロゴと「OiiOi 视频复刻」ロゴタイプ：ショット #9、計 14.5s
+- Real files shown in the picture (screenshots, photos, recordings; get the originals):
+  - **logo / brand mark** (part of the frame), Colorful "OiiOi" wordmark (each letter a different color): shots #2, 17.8s in all
+  - **logo / brand mark** (part of the frame), Closing OiiOi gradient-ring logo with the "OiiOi 视频复刻" wordmark: shots #9, 14.5s in all
 
-### コード合成
+### Code build
 
-Remotion/HTML のプロジェクトを 1 つ作り、テキストトラックとレイアウトに沿って再構築する（テキストも UI も 100% 制御でき、文言の変更はデータを変えるだけ）。このプロジェクトは LLM にそのまま書かせてもよい。
+One Remotion / HTML project rebuilt from the text tracks and layout (text and UI are 100% controllable; changing copy is a data change). An LLM can write this project directly.
 
-- セグメント1：ショット #1–#9（0.0–70.0s）
+- Part 1: shots #1–#9 (0.0–70.0s)
 
-再現用アセット（すべてレポートのディレクトリ内にある。再現時は下のデータと一緒に、コードを書く人または LLM に渡す）：
-- `shots/shot_XXX_first.jpg` / `_last.jpg`：各ショットの最初と最後のフレーム（原解像度）。レイアウト、文字サイズ、余白の確認用
-- `shots/shot_XXX_strip.jpg`：約 0.5 秒ごとに 1 枚のキーフレームストリップ。アニメーションの過程を見る用
-- `shots/shot_XXX_elements.jpg` と `_el_NN.jpg` / `_st_NN.jpg` / `_ly_NN.jpg`：各要素が静止した後の原解像度スクリーンショット。番号はモーションタイムラインに対応。図形はこれを見て描き直し、アイコン・ロゴ・イラストなど描き起こせないものはそのまま切り抜いて使ってよい
-- `packaging/overlays.ass`、`packaging/timeline.json`：テキストのタイミング・位置・色
+Remake assets (all in the report folder; hand them over together with the data below to whoever writes the code, or to an LLM):
+- `shots/shot_XXX_first.jpg` / `_last.jpg`: first / last frame of each shot at full size, for layout, type size and margins
+- `shots/shot_XXX_strip.jpg`: key frames about every 0.5 s, to follow the animation
+- `shots/shot_XXX_elements.jpg` and `_el_NN.jpg` / `_st_NN.jpg` / `_ly_NN.jpg`: full-size crop of every element once settled, numbered as in the motion timeline; redraw shapes from them, cut out icons, logos and illustrations that cannot be redrawn
+- `packaging/overlays.ass`, `packaging/timeline.json`: timing, position and colour of the text
 
-映像の作り方（ツールが計測した映像タイプ別）：
-- データチャート：SVG/D3 のスケールで座標と図形を描き、数値は interpolate() でフレームごとにカウントアップ、棒／線は spring() で伸ばす
-- 線画／ドット：SVG パスを stroke-dashoffset でフレームごとに描線するか、Canvas でノイズ場に沿って流線を描く／目標形状に沿ってドットを並べる。線幅・色・密度は画面から測る
-- パーティクル／点群：Three.js のパーティクルシステム（ドットを目標形状からサンプリングし、形状間を補間して変形、グローのポストエフェクトを加える）を @remotion/three でフレームごとにレンダリング
-- ベクター図形：SVG 図形 + interpolate()/spring() のキーフレーム。位置とテンポは画面から測る
+How to build the pictures (by the measured picture type):
+- data chart: SVG / D3 scales for axes and marks, numbers counted up with interpolate(), bars / lines grown with spring()
+- line art / dots: SVG paths drawn on with stroke-dashoffset, or Canvas flow lines from a noise field / dots placed on a target shape; match stroke width, colour and density from the frame
+- particles / point cloud: Three.js particle system (points sampled on the target shape, morph between shapes, bloom), rendered frame by frame with @remotion/three
+- vector shapes: SVG shapes + interpolate() / spring() keyframes, positions and timing measured from the frame
 
-パーティクル系のショット：各ショットでパーティクルがどんな形を作り、どう動くかが再現の出来を左右する。章タイトル、注記、数値などの HUD テキストは HTML レイヤーとして上に重ね、下の表に沿ってショットごとに作ること。すべてのショットで背景を使い回さない。
+Particle shots: what shape the particles form in each shot and how it moves decides whether the remake works; chapter cards, labels and counters go in an HTML layer on top. Build shot by shot from the table below, not one shared background.
 
-| ショット | 時間 | 作り方 | 映像 | カメラワーク | 主要色 | 画面文字 |
+| Shot | Time | Build | Picture | Camera | Colours | On-screen text |
 |---|---|---|---|---|---|---|
-| #1 | 0.0–8.8s | データチャート | 白背景。1–4 秒、中央に淡い紫の一行テキスト「OiiOi 视频复刻 现已上线」が単語ごとにフェードインした後フェードアウト。4.4 秒、斜めに置かれたソフトの画面（左側にアイコンバー、上部に「创作 / 模板 / 复刻 / 素材库 / 我的作品」タブ、中央に女性配信者のサムネイル付き「参考视频.mp4」カード、右側に「模式」ドロップダウンと青い「开始复刻」ボタン）が右下から上へスライドインし、仮想カメラがゆっくりズームインしながら左へパン。6.5 秒、カーソルがドロップダウンを開き、メニューに 3 項目が展開され「视频复刻」を選択。8 秒、カーソルが「开始复刻」ボタンへ移動し、画面は次のショットへディゾルブ。 | ズームイン 2%/s、画面は左へ移動 | 背景 #fbfcfd · #f1f4f9 #e3cec5 #caa290 #4171fc | 00:15 |
-| #2 | 8.8–26.6s | 線画／ドット | 4 つのパートをディゾルブでつないだコードモーション：①白背景のキャッチコピー「开启 一种 复刻爆款 的新方式」が単語ごとにフェードイン。②斜めに置かれたショット分析画面：上段に女性配信者のサムネイル 5 枚、その下にショット表（镜头01 0.0–2.1s クローズアップ「开场钩子·主播举杯」、镜头02 2.1–4.8s ミディアムショット「卖点·倒入热水」、镜头03 ミディアムクローズアップ「证明·12小时仍冒热气」、镜头04 ロングショット「场景·通勤与办公」）、画面はゆっくりパン。③白背景のキャッチコピー「逐帧拉片，读懂 每一个 爆款结构」。④白背景の中央にカラーのロゴタイプ「OiiOi」、その下の角丸入力欄（紫〜青のグラデーション枠）に「问问OiiOi，想复刻什么？」と表示され、続いてプロンプト「参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材」が一文字ずつ入力される。右下に青い送信ボタン。最後に画面全体がグレーになって暗くなる。 | 固定 | 背景 #f9fcfd · #f4f3f8 #d9dee3 #bfc7c9 | — |
-| #3 | 26.6–28.4s | パーティクル／点群 | 黒に近い濃紺の背景に細いグリッド線。中央にグレーがかった白の「OiiOi」ロゴタイプ、その下の角丸入力欄にはプロンプト全文が入り、枠線がグレーから発光する青に変わる。右下に青い送信ボタン。左下では青い放射グラデーションの光がゆっくり明滅している。画面は固定で、1.8 秒後にディゾルブして暗いパートへ入る。 | 固定 | 背景 #070d15 · #060f1d #0a132a #101724 #101d37 | Oiioi |
-| #4 | 28.4–38.9s | パーティクル／点群 | 黒に近い濃紺の背景に細いグリッド線。28.4–30 秒、数十個の淡い紫の小さな文字が画面の四方から中央へ飛んできて、一行の「解锁 电商带货 · 广告片 · 投放视频」（キーワードは青紫）を形作る。31.9 秒にキャッチコピーがフェードアウトし、32.9 秒に「实时生成 分镜 与 素材」が単語ごとに現れ、その下を細い線が左から右へ走る。35 秒、左下に等幅フォントのコードブロックが現れ、「# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])」が一行ずつ打ち出される。左下では青い光が明滅。37.6 秒、コードブロックが上へ移動しながらフェードアウトし、角丸カード 3 枚のワイヤーフレームが下から上へ展開する。 | 固定 | 背景 #070d15 · #161b28 #0f1723 #061018 #070e1a | 复刻脚本·保温杯带货·9：16 |
-| #5 | 38.9–41.2s | データチャート | 濃紺のグリッド背景に 3 枚のカードが横並び：左の縦型カード「电商带货」は保温ボトルを掲げる女性配信者、中央の横型カード「品牌广告」は霧の立つ水面に置かれたガラスの香水瓶、右の縦型カード「信息流投放」は逆光の街路でスマートウォッチを見るランニング中の男性。38.9 秒の時点では 3 枚ともぼやけた状態で、下に「生成中 xx%」と青い進捗バーが表示される。左のカードが最初に鮮明になって「✓ 已完成」のピル型ボタンに切り替わり、中央、右のカードが順に続いて、41 秒で 3 枚とも完了。画面は固定。 | 固定 | 背景 #070d15 · #cdbbac #f1e4d7 #a79384 #2d2b36 | 生成数量 / 钩子 / 卖点 / 证明 / oiioi / 视频复刻·保温杯带货 |
-| #6 | 41.2–44.5s | ベクター図形 | 白背景の UI：左上に「OiiOi 视频复刻 · 保温杯带货」、右上の薄紫の吹き出しにはユーザーのプロンプト。中央に左右 2 つの動画枠があり、左が「参考视频」（モノクロ）、右が「复刻成片」（カラー）で、どちらも保温ボトルを掲げて微笑む女性配信者。中央には縦に並んだ青紫の小さなラベル 4 つ「钩子 / 卖点 / 证明 / 促单」が左右の構成を一つずつ対応付けている。左下に青い「▶ 播放对比」ボタンと「导出」ボタン、その下に「批量投放版本」フォームの冒頭がのぞく。カーソルが「播放对比」へ移動してクリックし、右の枠の下の進捗バーが右へ進む。ページ全体がゆっくりズームイン。44 秒で画面がぼやけてフェードアウト。 | カメラ固定、画面内の要素が動く | 背景 #fbfcfd · #ededed #e1ddda #d6cec8 #918a88 | 生成数量 / 促单 / oiioi / 视频复刻·保温杯带货 / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 |
-| #7 | 44.5–46.9s | ベクター図形 | 真っ白な背景の中央に淡い紫の一行テキスト「以及 按需 批量生成的 投放版本」が左から右へ単語ごとにフェードインし、キーワードはやや濃い色。2.4 秒後にディゾルブして次のショットの UI へ。 | 固定 | 背景 #fbfcfd ·  | — |
-| #8 | 46.9–55.5s | 線画／ドット | 白背景の UI。まず参考動画 / 再現動画の比較ページ、続いてページ全体が上にスクロール：上部に「批量投放版本」の見出しと説明「在同一套爆款结构上，按投放需求生成多个版本」、その下に「生成数量」入力欄があり、カーソルがクリックして数字を 3 に、さらに 12 に変更する。下に 2 列のバージョンカード「版本A / 版本B …」が現れ、各カードには青い小さな四角付きの見出しと項目がある：尺 15秒 / 30秒、主な訴求ポイント「12小时长效保温」「一键开盖·单手可喝」、画角 9:16竖屏 / 1:1方屏、素材本数 2 / 6、予測完全視聴率 31% / 38%。数値とテキストが項目ごとにフェードインして埋まっていく。55 秒、画面がフェードアウトして白になる。 | 固定 | 背景 #f1f4f9 · #f9fcfd #dee2e9 #c8cdda | 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 参考视频 / 复刻成片 / 促单 / 播放对比 |
-| #9 | 55.5–70.0s | 線画／ドット | 真っ白な背景。55.5–58 秒、淡い紫のテキスト「现在， 复刻任何爆款 都更简单」が単語ごとに現れてからフェードアウトし、58.5 秒に「成片 也更懂 你的品牌」が同様に現れる。60.3 秒、赤・ピンク・紫・青の数百個のカラフルなドット（ソフトグロー付き）が中心から四方へはじけて画面を埋め、61.5 秒に引き戻され、62.7 秒に細かなカラードットで囲まれたリングにまとまり、中央に青い三角の再生ボタン。63.9 秒にカメラが引き、リングが斜めに置かれた UI（上部に「复刻成片 · 品牌动效」、左側にアイコンバー、グレーのダミーテキスト行がいくつか）の上に収まり、UI はゆっくりパン。67.5 秒に UI がフェードアウトし、68.5 秒に白背景の中央へ OiiOi カラーグラデーションのリング型ロゴ + 黒の「OiiOi」+ グレーの「视频复刻」が現れ、最後まで静止。 | カメラ固定、画面内の要素が動く | 背景 #fbfcfd · #e4e6ea | — |
+| #1 | 0.0–8.8s | data chart | White background; 1–4 s a pale-purple line "OiiOi 视频复刻 现已上线" (OiiOi Video Remake, now live) fades in word by word and fades out; at 4.4 s a tilted app window (icon rail on the left, tabs "创作 / 模板 / 复刻 / 素材库 / 我的作品" on top, a "参考视频.mp4" card with the host thumbnail in the middle, a "模式" dropdown and a blue "开始复刻" button on the right) slides up from the lower right while the virtual camera slowly pushes in and pans left; at 6.5 s the cursor opens the dropdown, three items unfold and "视频复刻" is picked; at 8 s the cursor moves to "开始复刻" and the shot dissolves to the next. | push in 2%/s, picture drifts left | ground #fbfcfd · #f1f4f9 #e3cec5 #caa290 #4171fc | 00:15 |
+| #2 | 8.8–26.6s | line art / dots | Four code-animated segments joined by dissolves: (1) white tagline "开启 一种 复刻爆款 的新方式" (a new way to remake hit videos) fading in word by word; (2) a tilted shot-breakdown UI: five host thumbnails on top, a shot table below (shot 01 0.0–2.1s close-up "开场钩子·主播举杯", shot 02 2.1–4.8s medium "卖点·倒入热水", shot 03 close "证明·12小时仍冒热气", shot 04 wide "场景·通勤与办公"), slowly panning; (3) white tagline "逐帧拉片，读懂 每一个 爆款结构" (frame-by-frame breakdown, understand every hit's structure); (4) the colorful "OiiOi" wordmark centered on white, a rounded input box (purple-blue gradient outline) reading "问问OiiOi，想复刻什么？", then the prompt types out letter by letter: "参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材" (use this sales video, swap in my insulated cup, keep the pacing, shots and selling-point structure, and also make a brand ad and three paid-media cuts), blue send button bottom right; at the end the whole screen dims to grey. | static | ground #f9fcfd · #f4f3f8 #d9dee3 #bfc7c9 | — |
+| #3 | 26.6–28.4s | particles / point cloud | Navy-black background with fine grid lines; a grey-white "OiiOi" wordmark in the center and a rounded input box holding the full prompt below it; the outline turns from grey to a glowing blue stroke, blue send button bottom right; a blue radial-gradient glow in the lower left slowly pulses; static frame, dissolving into the dark section after 1.8 s. | static | ground #070d15 · #060f1d #0a132a #101724 #101d37 | Oiioi |
+| #4 | 28.4–38.9s | particles / point cloud | Navy-black background with fine grid lines; 28.4–30 s dozens of small pale-purple words fly in from the edges and assemble into one line "解锁 电商带货 · 广告片 · 投放视频" (unlock live-commerce · brand ads · paid-media videos), key words in blue-violet; 31.9 s the line fades out and at 32.9 s "实时生成 分镜 与 素材" (storyboards and assets generated live) appears word by word, a thin line sweeping left to right beneath it; at 35 s a monospaced code block types out line by line in the lower left: "# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])", with the blue glow breathing in the lower left; at 37.6 s the code block slides up and fades, and three rounded card outlines unfold from the bottom. | static | ground #070d15 · #161b28 #0f1723 #061018 #070e1a | 复刻脚本·保温杯带货·9：16 |
+| #5 | 38.9–41.2s | data chart | Three cards in a row on the navy grid: a portrait card "电商带货" (live commerce) with the host holding the insulated cup on the left, a landscape card "品牌广告" (brand ad) with a glass perfume bottle on misty water in the middle, a portrait card "信息流投放" (feed ads) with a runner checking a smartwatch on a backlit street on the right; at 38.9 s all three pictures are blurred with "生成中 xx%" and a blue progress bar beneath; the left card sharpens first and turns into a "✓ 已完成" pill, the middle and right follow, and by 41 s all three are done; static frame. | static | ground #070d15 · #cdbbac #f1e4d7 #a79384 #2d2b36 | 生成数量 / 钩子 / 卖点 / 证明 / oiioi / 视频复刻·保温杯带货 |
+| #6 | 41.2–44.5s | vector shapes | White UI: "OiiOi 视频复刻 · 保温杯带货" top left, the user's prompt in a pale-purple bubble top right; two video boxes side by side, "参考视频" (reference, black-and-white) on the left and "复刻成片" (remake, color) on the right, both the smiling host holding the insulated cup; between them four small blue-violet tags "钩子 / 卖点 / 证明 / 促单" (hook / selling point / proof / close) map the two structures one to one; a blue "▶ 播放对比" button and an "导出" (export) button bottom left, with the top of the "批量投放版本" form peeking in below; the cursor moves to "播放对比" and clicks, the progress bar under the right box advances; the page slowly pushes in; at 44 s it blurs out. | static frame, elements move inside it | ground #fbfcfd · #ededed #e1ddda #d6cec8 #918a88 | 生成数量 / 促单 / oiioi / 视频复刻·保温杯带货 / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 |
+| #7 | 44.5–46.9s | vector shapes | Plain white background; one pale-purple line centered, "以及 按需 批量生成的 投放版本" (plus paid-media versions batch-generated on demand), fading in word by word from left to right with key words slightly darker; dissolves into the next UI after 2.4 s. | static | ground #fbfcfd ·  | — |
+| #8 | 46.9–55.5s | line art / dots | White UI, first the reference / remake comparison page, then the whole page scrolls up: the "批量投放版本" (batch ad versions) title and the line "在同一套爆款结构上，按投放需求生成多个版本" (several versions on the same hit structure, per your media needs), a "生成数量" field below where the cursor clicks in and changes the number to 3, then 12; two columns of version cards "版本A / 版本B …" appear below, each with a small blue square title and fields: length 15秒 / 30秒, main selling point "12小时长效保温" / "一键开盖·单手可喝", aspect 9:16竖屏 / 1:1方屏, asset count 2 / 6, predicted completion rate 31% / 38%; numbers and text fade in field by field; at 55 s the frame fades to white. | static | ground #f1f4f9 · #f9fcfd #dee2e9 #c8cdda | 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 参考视频 / 复刻成片 / 促单 / 播放对比 |
+| #9 | 55.5–70.0s | line art / dots | Plain white background; 55.5–58 s the pale-purple line "现在， 复刻任何爆款 都更简单" (now remaking any hit is easier) appears word by word and fades, then at 58.5 s "成片 也更懂 你的品牌" (and the result understands your brand better) does the same; at 60.3 s hundreds of red, pink, purple and blue glowing dots burst from the center to fill the frame, pull back at 61.5 s and at 62.7 s gather into a ring of tiny colored dots with a blue triangular play icon in the middle; at 63.9 s the camera pulls back and the ring lands on a tilted UI ("复刻成片 · 品牌动效" on top, icon rail on the left, a few grey placeholder text lines) that slowly pans; at 67.5 s the UI fades out and at 68.5 s the OiiOi gradient-ring logo + black "OiiOi" + grey "视频复刻" appear centered on white and hold to the end. | static frame, elements move inside it | ground #fbfcfd · #e4e6ea | — |
 
-ショット別モーションタイムライン（ツール計測：位置は画面の幅・高さに対する割合、色は要素が静止した後に取得した色。キーフレームストリップと合わせて見ること）
+Per-shot motion timeline (measured: positions in % of frame width / height, colours sampled once the element settles; read together with the key-frame strip)
 
-<details class="ref"><summary>モーション #1 0.0–8.8s · 9 件</summary>
+<details class="ref"><summary>Motion #1 0.0–8.8s · 9 events</summary>
 
 ![#1 0.0–8.8s](shots/shot_001_strip.jpg)
 
-- 背景 #fbfcfd；その他の主要色 #f1f4f9 #e3cec5 #caa290 #4171fc
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
+- Ground #fbfcfd; other main colours #f1f4f9 #e3cec5 #caa290 #4171fc
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#1 0.0–8.8s](shots/shot_001_elements.jpg)
 
-1. 1.13–4.13s · 中央（x 36%–56%，y 48%–56%） · 出現、右方向へスライドイン、イーズアウト · #e7e5fd · テキスト「OiiOi 视频复刻 / OiiOi 视频复刻现已上线」 · [スクリーンショット](shots/shot_001_el_01.jpg)
-2. 4.13–5.13s · 中央（x 44%–62%，y 44%–56%） · 消失、イーズアウト · #dad8fb · テキスト「OiiOi 视频复刻现已上线」 · [スクリーンショット](shots/shot_001_el_02.jpg)
-3. 4.53–8.73s · 中央左（x 2%–40%，y 32%–88%） · 出現、上方向へスライドイン、等速 · #e6d7cf · テキスト「Oiioi / OiiOi 视频复刻 / 我的作品」 · [スクリーンショット](shots/shot_001_el_03.jpg)
-4. 4.53–5.13s · 中央右（x 80%–96%，y 52%–64%） · 出現、等速 · #486ffd · テキスト「开始复刻」 · [スクリーンショット](shots/shot_001_el_04.jpg)
-5. 4.53–5.53s · 下（x 40%–42%，y 68%–80%） · 出現、上方向へスライドイン、等速 · #d8d7de · [スクリーンショット](shots/shot_001_el_05.jpg)
-6. 4.60–7.73s · 中央（x 44%–67%，y 24%–64%） · 変化、上方向へ移動、イーズアウト · #ecedf6 · テキスト「OiiOi 视频复刻现已上线 / 视频生成 / 上传」 · [スクリーンショット](shots/shot_001_el_06.jpg)
-7. 6.47–7.87s · 中央右（x 60%–89%，y 20%–48%） · 変化、右方向へ移動、イーズインアウト · #efeef7 · テキスト「视频生成 / 图片生成 / 视频复刻」 · [スクリーンショット](shots/shot_001_el_07.jpg)
-8. 6.93–7.73s · 中央右（x 58%–87%，y 24%–48%） · 変化、下方向へ移動、イーズインアウト · #fdfdfd · テキスト「视频生成 / 图片生成 / 视频复刻」 · [スクリーンショット](shots/shot_001_el_08.jpg)
-9. 8.13–8.73s · 中央右（x 67%–96%，y 44%–68%） · 変化、上方向へ移動、イーズイン · #a7bafd · テキスト「开始复刻」 · [スクリーンショット](shots/shot_001_el_09.jpg)
+1. 1.13–4.13s · middle (x 36%–56%, y 48%–56%) · appears, slides rightward, ease-out · #e7e5fd · text “OiiOi 视频复刻 / OiiOi 视频复刻现已上线” · [crop](shots/shot_001_el_01.jpg)
+2. 4.13–5.13s · middle (x 44%–62%, y 44%–56%) · disappears, ease-out · #dad8fb · text “OiiOi 视频复刻现已上线” · [crop](shots/shot_001_el_02.jpg)
+3. 4.53–8.73s · middle left (x 2%–40%, y 32%–88%) · appears, slides upward, linear · #e6d7cf · text “Oiioi / OiiOi 视频复刻 / 我的作品” · [crop](shots/shot_001_el_03.jpg)
+4. 4.53–5.13s · middle right (x 80%–96%, y 52%–64%) · appears, linear · #486ffd · text “开始复刻” · [crop](shots/shot_001_el_04.jpg)
+5. 4.53–5.53s · bottom (x 40%–42%, y 68%–80%) · appears, slides upward, linear · #d8d7de · [crop](shots/shot_001_el_05.jpg)
+6. 4.60–7.73s · middle (x 44%–67%, y 24%–64%) · changes, moves upward, ease-out · #ecedf6 · text “OiiOi 视频复刻现已上线 / 视频生成 / 上传” · [crop](shots/shot_001_el_06.jpg)
+7. 6.47–7.87s · middle right (x 60%–89%, y 20%–48%) · changes, moves rightward, ease-in-out · #efeef7 · text “视频生成 / 图片生成 / 视频复刻” · [crop](shots/shot_001_el_07.jpg)
+8. 6.93–7.73s · middle right (x 58%–87%, y 24%–48%) · changes, moves downward, ease-in-out · #fdfdfd · text “视频生成 / 图片生成 / 视频复刻” · [crop](shots/shot_001_el_08.jpg)
+9. 8.13–8.73s · middle right (x 67%–96%, y 44%–68%) · changes, moves upward, ease-in · #a7bafd · text “开始复刻” · [crop](shots/shot_001_el_09.jpg)
 
 </details>
 
-<details class="ref"><summary>モーション #2 8.8–26.6s（ディゾルブで切り替え） · 0 件</summary>
+<details class="ref"><summary>Motion #2 8.8–26.6s (dissolve in) · 0 events</summary>
 
-![#2 8.8–26.6s（ディゾルブで切り替え）](shots/shot_002_strip.jpg)
+![#2 8.8–26.6s (dissolve in)](shots/shot_002_strip.jpg)
 
-- 背景 #f9fcfd；その他の主要色 #f4f3f8 #d9dee3 #bfc7c9
-- 要素の動きは検出されず（静止画面、またはごくわずかな変化のみ）
+- Ground #f9fcfd; other main colours #f4f3f8 #d9dee3 #bfc7c9
+- No element motion measured (still picture or only slight changes)
 
 </details>
 
-<details class="ref"><summary>モーション #3 26.6–28.4s · 1 件</summary>
+<details class="ref"><summary>Motion #3 26.6–28.4s · 1 events</summary>
 
 ![#3 26.6–28.4s](shots/shot_003_strip.jpg)
 
-- 背景 #070d15；その他の主要色 #060f1d #0a132a #101724 #101d37
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
+- Ground #070d15; other main colours #060f1d #0a132a #101724 #101d37
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#3 26.6–28.4s](shots/shot_003_elements.jpg)
 
-- [スクリーンショット L1](shots/shot_003_ly_01.jpg) [スクリーンショット L2](shots/shot_003_ly_02.jpg) · 常時動くレイヤー：画面の 6% がショット全体を通して動いている（x 22%–78%，y 40%–64%）。漂うグラデーション、パーティクルの流れ、グローの明滅など
-1. 28.23–28.30s · 中央（x 27%–73%，y 24%–60%） · 変化、瞬時 · #2f3648 · テキスト「Oiioi / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材」 · [スクリーンショット](shots/shot_003_el_01.jpg)
+- [crop L1](shots/shot_003_ly_01.jpg) [crop L2](shots/shot_003_ly_02.jpg) · Continuous layer: 6% of the frame moves through the whole shot (x 22%–78%, y 40%–64%), e.g. drifting gradients, particle flow, breathing glow
+1. 28.23–28.30s · middle (x 27%–73%, y 24%–60%) · changes, instant · #2f3648 · text “Oiioi / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材” · [crop](shots/shot_003_el_01.jpg)
 
 </details>
 
-<details class="ref"><summary>モーション #4 28.4–38.9s（ディゾルブで切り替え） · 10 件</summary>
+<details class="ref"><summary>Motion #4 28.4–38.9s (dissolve in) · 10 events</summary>
 
-![#4 28.4–38.9s（ディゾルブで切り替え）](shots/shot_004_strip.jpg)
+![#4 28.4–38.9s (dissolve in)](shots/shot_004_strip.jpg)
 
-- 背景 #070d15；その他の主要色 #161b28 #0f1723 #061018 #070e1a
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
+- Ground #070d15; other main colours #161b28 #0f1723 #061018 #070e1a
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-![#4 28.4–38.9s（ディゾルブで切り替え）](shots/shot_004_elements.jpg)
+![#4 28.4–38.9s (dissolve in)](shots/shot_004_elements.jpg)
 
-1. 28.43–28.50s · 下（x 29%–71%，y 60%–100%） · 変化、瞬時 · #090d14 · テキスト「解锁 / 海出 / 品牌广告」 · [スクリーンショット](shots/shot_004_el_01.jpg)
-2. 29.37–31.30s · 下（x 38%–42%，y 80%–92%） · 消失、上方向へ移動、イーズアウト · #171530 · テキスト「解锁」 · [スクリーンショット](shots/shot_004_el_02.jpg)
-3. 29.70–29.90s · 中央（x 56%–71%，y 32%–44%） · 変化、右方向へ移動、等速 · #090d14 · テキスト「投放视频」 · [スクリーンショット](shots/shot_004_el_03.jpg)
-4. 32.83–32.90s · 中央右（x 67%–87%，y 44%–48%） · 出現、瞬時 · #1b1e31 · テキスト「保留」 · [スクリーンショット](shots/shot_004_el_04.jpg)
-5. 35.23–37.43s · 中央（x 38%–53%，y 32%–40%） · 変化、右方向へ移動、等速 · #111422 · テキスト「电商带货」 · [スクリーンショット](shots/shot_004_el_05.jpg)
-6. 36.03–37.97s · 中央左（x 9%–13%，y 20%–52%） · 消失、上方向へ移動、イーズインアウト · #1e253e · [スクリーンショット](shots/shot_004_el_06.jpg)
-7. 36.23–37.43s · 中央（x 18%–56%，y 20%–64%） · 消失、左方向へ移動、等速 · #202842 · テキスト「电商带货 / 广告片 / 解锁」 · [スクリーンショット](shots/shot_004_el_07.jpg)
-8. 36.83–37.43s · 中央左（x 7%–13%，y 16%–60%） · 消失、下方向へ移動、イーズインアウト · #20283e · [スクリーンショット](shots/shot_004_el_08.jpg)
-9. 37.63–38.83s · 中央（x 0%–84%，y 20%–100%） · 出現、上方向へ展開（描線／伸長／ワイプ）、イーズインアウト · #171b28 · テキスト「电商带货 / 保留 / 解锁」 · [スクリーンショット](shots/shot_004_el_09.jpg)
-10. 38.70–38.77s · 中央右（x 89%–96%，y 24%–68%） · 変化、瞬時 · #090d14 · [スクリーンショット](shots/shot_004_el_10.jpg)
-
-</details>
-
-<details class="ref"><summary>モーション #5 38.9–41.2s（ディゾルブで切り替え） · 3 件</summary>
-
-![#5 38.9–41.2s（ディゾルブで切り替え）](shots/shot_005_strip.jpg)
-
-- 背景 #070d15；その他の主要色 #cdbbac #f1e4d7 #a79384 #2d2b36
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
-
-![#5 38.9–41.2s（ディゾルブで切り替え）](shots/shot_005_elements.jpg)
-
-- S1. ショット全体で静止：図形／テキストブロック · x 48%–54%，y 60%–64% · #3f455b · テキスト「品牌广告 / 促单」 · [スクリーンショット](shots/shot_005_st_01.jpg)
-- S2. ショット全体で静止：図形／テキストブロック · x 24%–30%，y 72%–76% · #4b4d67 · テキスト「电商带货」 · [スクリーンショット](shots/shot_005_st_02.jpg)
-- S3. ショット全体で静止：図形／テキストブロック · x 72%–79%，y 72%–76% · #454865 · テキスト「信息流投放」 · [スクリーンショット](shots/shot_005_st_03.jpg)
-- [スクリーンショット L1](shots/shot_005_ly_01.jpg) [スクリーンショット L2](shots/shot_005_ly_02.jpg) · 常時動くレイヤー：画面の 15% がショット全体を通して動いている（x 38%–84%，y 20%–84%）。漂うグラデーション、パーティクルの流れ、グローの明滅など
-1. 38.93–39.60s · 中央（x 18%–64%，y 20%–72%） · 出現、下方向へスライドイン、イーズアウト · #b99f96 · テキスト「品牌广告 / 生成中46% / 生成中86%」 · [スクリーンショット](shots/shot_005_el_01.jpg)
-2. 38.93–39.00s · 中央右（x 84%–87%，y 20%–72%） · 変化、瞬時 · #090d14 · [スクリーンショット](shots/shot_005_el_02.jpg)
-3. 39.40–39.60s · 左下（x 22%–33%，y 76%–84%） · 出現、イーズイン · #3c69f2 · テキスト「电商带货 / 生成中73% / √已完成」 · [スクリーンショット](shots/shot_005_el_03.jpg)
+1. 28.43–28.50s · bottom (x 29%–71%, y 60%–100%) · changes, instant · #090d14 · text “解锁 / 海出 / 品牌广告” · [crop](shots/shot_004_el_01.jpg)
+2. 29.37–31.30s · bottom (x 38%–42%, y 80%–92%) · disappears, moves upward, ease-out · #171530 · text “解锁” · [crop](shots/shot_004_el_02.jpg)
+3. 29.70–29.90s · middle (x 56%–71%, y 32%–44%) · changes, moves rightward, linear · #090d14 · text “投放视频” · [crop](shots/shot_004_el_03.jpg)
+4. 32.83–32.90s · middle right (x 67%–87%, y 44%–48%) · appears, instant · #1b1e31 · text “保留” · [crop](shots/shot_004_el_04.jpg)
+5. 35.23–37.43s · middle (x 38%–53%, y 32%–40%) · changes, moves rightward, linear · #111422 · text “电商带货” · [crop](shots/shot_004_el_05.jpg)
+6. 36.03–37.97s · middle left (x 9%–13%, y 20%–52%) · disappears, moves upward, ease-in-out · #1e253e · [crop](shots/shot_004_el_06.jpg)
+7. 36.23–37.43s · middle (x 18%–56%, y 20%–64%) · disappears, moves leftward, linear · #202842 · text “电商带货 / 广告片 / 解锁” · [crop](shots/shot_004_el_07.jpg)
+8. 36.83–37.43s · middle left (x 7%–13%, y 16%–60%) · disappears, moves downward, ease-in-out · #20283e · [crop](shots/shot_004_el_08.jpg)
+9. 37.63–38.83s · middle (x 0%–84%, y 20%–100%) · appears, unfolds upward (draw-on / grow / wipe), ease-in-out · #171b28 · text “电商带货 / 保留 / 解锁” · [crop](shots/shot_004_el_09.jpg)
+10. 38.70–38.77s · middle right (x 89%–96%, y 24%–68%) · changes, instant · #090d14 · [crop](shots/shot_004_el_10.jpg)
 
 </details>
 
-<details class="ref"><summary>モーション #6 41.2–44.5s · 6 件</summary>
+<details class="ref"><summary>Motion #5 38.9–41.2s (dissolve in) · 3 events</summary>
+
+![#5 38.9–41.2s (dissolve in)](shots/shot_005_strip.jpg)
+
+- Ground #070d15; other main colours #cdbbac #f1e4d7 #a79384 #2d2b36
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
+
+![#5 38.9–41.2s (dissolve in)](shots/shot_005_elements.jpg)
+
+- S1. never moves: shape / text block · x 48%–54%, y 60%–64% · #3f455b · text “品牌广告 / 促单” · [crop](shots/shot_005_st_01.jpg)
+- S2. never moves: shape / text block · x 24%–30%, y 72%–76% · #4b4d67 · text “电商带货” · [crop](shots/shot_005_st_02.jpg)
+- S3. never moves: shape / text block · x 72%–79%, y 72%–76% · #454865 · text “信息流投放” · [crop](shots/shot_005_st_03.jpg)
+- [crop L1](shots/shot_005_ly_01.jpg) [crop L2](shots/shot_005_ly_02.jpg) · Continuous layer: 15% of the frame moves through the whole shot (x 38%–84%, y 20%–84%), e.g. drifting gradients, particle flow, breathing glow
+1. 38.93–39.60s · middle (x 18%–64%, y 20%–72%) · appears, slides downward, ease-out · #b99f96 · text “品牌广告 / 生成中46% / 生成中86%” · [crop](shots/shot_005_el_01.jpg)
+2. 38.93–39.00s · middle right (x 84%–87%, y 20%–72%) · changes, instant · #090d14 · [crop](shots/shot_005_el_02.jpg)
+3. 39.40–39.60s · bottom left (x 22%–33%, y 76%–84%) · appears, ease-in · #3c69f2 · text “电商带货 / 生成中73% / √已完成” · [crop](shots/shot_005_el_03.jpg)
+
+</details>
+
+<details class="ref"><summary>Motion #6 41.2–44.5s · 6 events</summary>
 
 ![#6 41.2–44.5s](shots/shot_006_strip.jpg)
 
-- 背景 #fbfcfd；その他の主要色 #ededed #e1ddda #d6cec8 #918a88
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
+- Ground #fbfcfd; other main colours #ededed #e1ddda #d6cec8 #918a88
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#6 41.2–44.5s](shots/shot_006_elements.jpg)
 
-- [スクリーンショット L1](shots/shot_006_ly_01.jpg) [スクリーンショット L2](shots/shot_006_ly_02.jpg) · 常時動くレイヤー：画面の 31% がショット全体を通して動いている（x 11%–89%，y 0%–96%）。漂うグラデーション、パーティクルの流れ、グローの明滅など
-1. 41.27–43.13s · 下（x 42%–89%，y 68%–72%） · 消失、右方向へ移動、等速 · #edd2c8 · [スクリーンショット](shots/shot_006_el_01.jpg)
-2. 41.47–41.87s · 下（x 40%–58%，y 80%–88%） · 消失、左方向へ移動、等速 · #7b7b7b · [スクリーンショット](shots/shot_006_el_02.jpg)
-3. 42.67–43.13s · 下（x 33%–82%，y 68%–72%） · 消失、右方向へ移動、等速 · #e1cbc1 · [スクリーンショット](shots/shot_006_el_03.jpg)
-4. 44.00–44.47s · 中央（x 11%–91%，y 28%–68%） · 消失、左方向へ移動、イーズイン · #c4b3a8 · テキスト「参考视频 / 复刻成片 / 钩子」 · [スクリーンショット](shots/shot_006_el_04.jpg)
-5. 44.00–44.47s · 左下（x 11%–20%，y 76%–80%） · 出現、イーズインアウト · #e5e5e7 · テキスト「播放对比 / 批量投放版本」 · [スクリーンショット](shots/shot_006_el_05.jpg)
-6. 44.20–44.47s · 中央右（x 80%–89%，y 32%–44%） · 消失、上方向へ移動、イーズインアウト · #edcfb5 · [スクリーンショット](shots/shot_006_el_06.jpg)
+- [crop L1](shots/shot_006_ly_01.jpg) [crop L2](shots/shot_006_ly_02.jpg) · Continuous layer: 31% of the frame moves through the whole shot (x 11%–89%, y 0%–96%), e.g. drifting gradients, particle flow, breathing glow
+1. 41.27–43.13s · bottom (x 42%–89%, y 68%–72%) · disappears, moves rightward, linear · #edd2c8 · [crop](shots/shot_006_el_01.jpg)
+2. 41.47–41.87s · bottom (x 40%–58%, y 80%–88%) · disappears, moves leftward, linear · #7b7b7b · [crop](shots/shot_006_el_02.jpg)
+3. 42.67–43.13s · bottom (x 33%–82%, y 68%–72%) · disappears, moves rightward, linear · #e1cbc1 · [crop](shots/shot_006_el_03.jpg)
+4. 44.00–44.47s · middle (x 11%–91%, y 28%–68%) · disappears, moves leftward, ease-in · #c4b3a8 · text “参考视频 / 复刻成片 / 钩子” · [crop](shots/shot_006_el_04.jpg)
+5. 44.00–44.47s · bottom left (x 11%–20%, y 76%–80%) · appears, ease-in-out · #e5e5e7 · text “播放对比 / 批量投放版本” · [crop](shots/shot_006_el_05.jpg)
+6. 44.20–44.47s · middle right (x 80%–89%, y 32%–44%) · disappears, moves upward, ease-in-out · #edcfb5 · [crop](shots/shot_006_el_06.jpg)
 
 </details>
 
-<details class="ref"><summary>モーション #7 44.5–46.9s（ディゾルブで切り替え） · 5 件</summary>
+<details class="ref"><summary>Motion #7 44.5–46.9s (dissolve in) · 5 events</summary>
 
-![#7 44.5–46.9s（ディゾルブで切り替え）](shots/shot_007_strip.jpg)
+![#7 44.5–46.9s (dissolve in)](shots/shot_007_strip.jpg)
 
-- 背景 #fbfcfd；その他の主要色 —
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
+- Ground #fbfcfd; other main colours —
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-![#7 44.5–46.9s（ディゾルブで切り替え）](shots/shot_007_elements.jpg)
+![#7 44.5–46.9s (dissolve in)](shots/shot_007_elements.jpg)
 
-- [スクリーンショット L1](shots/shot_007_ly_01.jpg) [スクリーンショット L2](shots/shot_007_ly_02.jpg) · 常時動くレイヤー：画面の 3% がショット全体を通して動いている（x 31%–78%，y 48%–56%）。漂うグラデーション、パーティクルの流れ、グローの明滅など
-1. 44.60–44.67s · 上（x 47%–87%，y 8%–16%） · 変化、瞬時 · #fdfdfd · [スクリーンショット](shots/shot_007_el_01.jpg)
-2. 44.60–44.67s · 中央右（x 53%–91%，y 24%–68%） · 消失、瞬時 · #f3ede8 · [スクリーンショット](shots/shot_007_el_02.jpg)
-3. 44.60–44.67s · 中央左（x 11%–47%，y 24%–80%） · 消失、瞬時 · #e8e8e9 · テキスト「以及 / 以及按需」 · [スクリーンショット](shots/shot_007_el_03.jpg)
-4. 46.87–46.93s · 中央左（x 11%–38%，y 44%–84%） · 変化、瞬時 · #e7e5f5 · テキスト「以及 / 以及按需」 · [スクリーンショット](shots/shot_007_el_04.jpg)
-5. 46.87–46.93s · 下（x 47%–87%，y 88%–100%） · 出現、瞬時 · #ededef · [スクリーンショット](shots/shot_007_el_05.jpg)
-
-</details>
-
-<details class="ref"><summary>モーション #8 46.9–55.5s（フェードで切り替え） · 8 件</summary>
-
-![#8 46.9–55.5s（フェードで切り替え）](shots/shot_008_strip.jpg)
-
-- 背景 #f1f4f9；その他の主要色 #f9fcfd #dee2e9 #c8cdda
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
-
-![#8 46.9–55.5s（フェードで切り替え）](shots/shot_008_elements.jpg)
-
-1. 47.00–49.13s · 中央（x 24%–91%，y 0%–100%） · 出現、上方向へ展開（描線／伸長／ワイプ）、瞬時 · #fae9db · テキスト「证明 / 促单 / 版本B」 · [スクリーンショット](shots/shot_008_el_01.jpg)
-2. 47.00–52.00s · 左下（x 22%–42%，y 64%–76%） · 変化、下方向へ移動、イーズアウト · #efeff4 · テキスト「导出 / 在同一套爆款结构上，按投放需求生成多个版本」 · [スクリーンショット](shots/shot_008_el_02.jpg)
-3. 47.53–48.80s · 下（x 13%–89%，y 44%–100%） · 消失、下方向へ移動、イーズイン · #d6c5be · テキスト「证明 / 促单 / 播放对比」 · [スクリーンショット](shots/shot_008_el_03.jpg)
-4. 47.60–51.87s · 上（x 24%–91%，y 0%–24%） · 消失、右方向へ移動、イーズアウト · #eceffb · テキスト「参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 复刻成片」 · [スクリーンショット](shots/shot_008_el_04.jpg)
-5. 51.53–52.00s · 中央右（x 91%–100%，y 0%–96%） · 変化、下方向へ移動、イーズインアウト · #f0f6f9 · [スクリーンショット](shots/shot_008_el_05.jpg)
-6. 55.20–55.47s · 左上（x 0%–36%，y 16%–44%） · 消失、上方向へ移動、イーズインアウト · #d3dbe2 · テキスト「参考视频 / 播放对比 / 导出」 · [スクリーンショット](shots/shot_008_el_06.jpg)
-7. 55.27–55.47s · 左上（x 0%–18%，y 0%–12%） · 消失、等速 · #5277fc · テキスト「参考视频 / 播放对比」 · [スクリーンショット](shots/shot_008_el_07.jpg)
-8. 55.27–55.47s · 下（x 2%–80%，y 40%–96%） · 消失、上方向へ移動、等速 · #c6c9d9 · テキスト「卖点 / 证明 / 促单」 · [スクリーンショット](shots/shot_008_el_08.jpg)
+- [crop L1](shots/shot_007_ly_01.jpg) [crop L2](shots/shot_007_ly_02.jpg) · Continuous layer: 3% of the frame moves through the whole shot (x 31%–78%, y 48%–56%), e.g. drifting gradients, particle flow, breathing glow
+1. 44.60–44.67s · top (x 47%–87%, y 8%–16%) · changes, instant · #fdfdfd · [crop](shots/shot_007_el_01.jpg)
+2. 44.60–44.67s · middle right (x 53%–91%, y 24%–68%) · disappears, instant · #f3ede8 · [crop](shots/shot_007_el_02.jpg)
+3. 44.60–44.67s · middle left (x 11%–47%, y 24%–80%) · disappears, instant · #e8e8e9 · text “以及 / 以及按需” · [crop](shots/shot_007_el_03.jpg)
+4. 46.87–46.93s · middle left (x 11%–38%, y 44%–84%) · changes, instant · #e7e5f5 · text “以及 / 以及按需” · [crop](shots/shot_007_el_04.jpg)
+5. 46.87–46.93s · bottom (x 47%–87%, y 88%–100%) · appears, instant · #ededef · [crop](shots/shot_007_el_05.jpg)
 
 </details>
 
-<details class="ref"><summary>モーション #9 55.5–70.0s（ディゾルブで切り替え） · 13 件</summary>
+<details class="ref"><summary>Motion #8 46.9–55.5s (fade in) · 8 events</summary>
 
-![#9 55.5–70.0s（ディゾルブで切り替え）](shots/shot_009_strip.jpg)
+![#8 46.9–55.5s (fade in)](shots/shot_008_strip.jpg)
 
-- 背景 #fbfcfd；その他の主要色 #e4e6ea
-要素スクリーンショット（番号は下のモーションに対応。L は常時動くレイヤーのショット中盤と終盤、S はショット全体で静止している要素）。原解像度の個別画像は `shots/` にあります：
+- Ground #f1f4f9; other main colours #f9fcfd #dee2e9 #c8cdda
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-![#9 55.5–70.0s（ディゾルブで切り替え）](shots/shot_009_elements.jpg)
+![#8 46.9–55.5s (fade in)](shots/shot_008_elements.jpg)
 
-- 常時動くレイヤー：画面の 2% がショット全体を通して動いている（x 24%–64%，y 48%–56%）。漂うグラデーション、パーティクルの流れ、グローの明滅など
-1. 60.57–62.57s · 中央（x 24%–100%，y 0%–100%） · 出現、左方向へスライドイン、等速 · #e9d8f0 · テキスト「现在， / 现在，复刻任何爆款都更简单 / 成片」 · [スクリーンショット](shots/shot_009_el_01.jpg)
-2. 60.57–62.23s · 左上（x 0%–27%，y 16%–32%） · 変化、右方向へ移動、等速 · #e7d2ec · テキスト「复刻 / 我的作」 · [スクリーンショット](shots/shot_009_el_02.jpg)
-3. 60.57–64.03s · 下（x 13%–58%，y 36%–100%） · 変化、上方向へ移動、イーズアウト · #ededf2 · テキスト「现在， / 现在，复刻任何爆款都更简单 / 成片」 · [スクリーンショット](shots/shot_009_el_03.jpg)
-4. 60.57–62.23s · 左下（x 2%–16%，y 76%–100%） · 変化、上方向へ移動、等速 · #fdfdfd · [スクリーンショット](shots/shot_009_el_04.jpg)
-5. 60.57–62.23s · 下（x 49%–80%，y 76%–100%） · 出現、上方向へスライドイン、イーズインアウト · #decdf2 · [スクリーンショット](shots/shot_009_el_05.jpg)
-6. 60.90–63.83s · 中央（x 51%–60%，y 44%–56%） · 消失、上方向へ移動、等速 · #f6ebfc · テキスト「现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻」 · [スクリーンショット](shots/shot_009_el_06.jpg)
-7. 61.17–62.17s · 左上（x 0%–20%，y 0%–12%） · 消失、右方向へ移動、イーズインアウト · #e9b3f5 · [スクリーンショット](shots/shot_009_el_07.jpg)
-8. 61.57–62.37s · 下（x 47%–80%，y 76%–100%） · 消失、右方向へ移動、等速 · #f5d8f3 · [スクリーンショット](shots/shot_009_el_08.jpg)
-9. 61.63–62.23s · 左上（x 0%–16%，y 16%–36%） · 消失、右方向へ移動、等速 · #e1dafa · テキスト「模板 / 复刻 / 刻成片·品牌动效」 · [スクリーンショット](shots/shot_009_el_09.jpg)
-10. 61.77–62.23s · 左下（x 4%–20%，y 76%–96%） · 消失、下方向へ移動、等速 · #e5a7ef · [スクリーンショット](shots/shot_009_el_10.jpg)
-11. 63.17–63.77s · 中央（x 49%–67%，y 48%–56%） · 消失、左方向へ移動、イーズインアウト · #b6acf7 · テキスト「现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻」 · [スクリーンショット](shots/shot_009_el_11.jpg)
-12. 64.03–66.03s · 下（x 60%–71%，y 72%–88%） · 消失、上方向へ移動、イーズアウト · #ebdff2 · [スクリーンショット](shots/shot_009_el_12.jpg)
-13. 65.57–67.23s · 中央左（x 2%–33%，y 24%–44%） · 消失、左方向へ移動、等速 · #ededf2 · テキスト「紫材库 / 复刻 / 模板」 · [スクリーンショット](shots/shot_009_el_13.jpg)
+1. 47.00–49.13s · middle (x 24%–91%, y 0%–100%) · appears, unfolds upward (draw-on / grow / wipe), instant · #fae9db · text “证明 / 促单 / 版本B” · [crop](shots/shot_008_el_01.jpg)
+2. 47.00–52.00s · bottom left (x 22%–42%, y 64%–76%) · changes, moves downward, ease-out · #efeff4 · text “导出 / 在同一套爆款结构上，按投放需求生成多个版本” · [crop](shots/shot_008_el_02.jpg)
+3. 47.53–48.80s · bottom (x 13%–89%, y 44%–100%) · disappears, moves downward, ease-in · #d6c5be · text “证明 / 促单 / 播放对比” · [crop](shots/shot_008_el_03.jpg)
+4. 47.60–51.87s · top (x 24%–91%, y 0%–24%) · disappears, moves rightward, ease-out · #eceffb · text “参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 复刻成片” · [crop](shots/shot_008_el_04.jpg)
+5. 51.53–52.00s · middle right (x 91%–100%, y 0%–96%) · changes, moves downward, ease-in-out · #f0f6f9 · [crop](shots/shot_008_el_05.jpg)
+6. 55.20–55.47s · top left (x 0%–36%, y 16%–44%) · disappears, moves upward, ease-in-out · #d3dbe2 · text “参考视频 / 播放对比 / 导出” · [crop](shots/shot_008_el_06.jpg)
+7. 55.27–55.47s · top left (x 0%–18%, y 0%–12%) · disappears, linear · #5277fc · text “参考视频 / 播放对比” · [crop](shots/shot_008_el_07.jpg)
+8. 55.27–55.47s · bottom (x 2%–80%, y 40%–96%) · disappears, moves upward, linear · #c6c9d9 · text “卖点 / 证明 / 促单” · [crop](shots/shot_008_el_08.jpg)
 
 </details>
 
-### 編集
+<details class="ref"><summary>Motion #9 55.5–70.0s (dissolve in) · 13 events</summary>
 
-- 「ショット表」の順序と尺どおりに編集する
-- 手法：スローガンカードと UI デモを交互に見せ、ショット間は主にディゾルブでつなぐ。場面転換は音楽の展開（約 19.5、38.5、55.5 秒）に合わせている
-- リズム：1 分あたり 6.9 カット、平均ショット長 7.78s；実写ショットなし；トランジションはカット×2、ディゾルブ×5、フェード×1
+![#9 55.5–70.0s (dissolve in)](shots/shot_009_strip.jpg)
 
-## キャラクター・シーン・小道具
+- Ground #fbfcfd; other main colours #e4e6ea
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-| 番号 | 呼び名 | 種類 | 外見 | 役割 | 声 | 登場 |
+![#9 55.5–70.0s (dissolve in)](shots/shot_009_elements.jpg)
+
+- Continuous layer: 2% of the frame moves through the whole shot (x 24%–64%, y 48%–56%), e.g. drifting gradients, particle flow, breathing glow
+1. 60.57–62.57s · middle (x 24%–100%, y 0%–100%) · appears, slides leftward, linear · #e9d8f0 · text “现在， / 现在，复刻任何爆款都更简单 / 成片” · [crop](shots/shot_009_el_01.jpg)
+2. 60.57–62.23s · top left (x 0%–27%, y 16%–32%) · changes, moves rightward, linear · #e7d2ec · text “复刻 / 我的作” · [crop](shots/shot_009_el_02.jpg)
+3. 60.57–64.03s · bottom (x 13%–58%, y 36%–100%) · changes, moves upward, ease-out · #ededf2 · text “现在， / 现在，复刻任何爆款都更简单 / 成片” · [crop](shots/shot_009_el_03.jpg)
+4. 60.57–62.23s · bottom left (x 2%–16%, y 76%–100%) · changes, moves upward, linear · #fdfdfd · [crop](shots/shot_009_el_04.jpg)
+5. 60.57–62.23s · bottom (x 49%–80%, y 76%–100%) · appears, slides upward, ease-in-out · #decdf2 · [crop](shots/shot_009_el_05.jpg)
+6. 60.90–63.83s · middle (x 51%–60%, y 44%–56%) · disappears, moves upward, linear · #f6ebfc · text “现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻” · [crop](shots/shot_009_el_06.jpg)
+7. 61.17–62.17s · top left (x 0%–20%, y 0%–12%) · disappears, moves rightward, ease-in-out · #e9b3f5 · [crop](shots/shot_009_el_07.jpg)
+8. 61.57–62.37s · bottom (x 47%–80%, y 76%–100%) · disappears, moves rightward, linear · #f5d8f3 · [crop](shots/shot_009_el_08.jpg)
+9. 61.63–62.23s · top left (x 0%–16%, y 16%–36%) · disappears, moves rightward, linear · #e1dafa · text “模板 / 复刻 / 刻成片·品牌动效” · [crop](shots/shot_009_el_09.jpg)
+10. 61.77–62.23s · bottom left (x 4%–20%, y 76%–96%) · disappears, moves downward, linear · #e5a7ef · [crop](shots/shot_009_el_10.jpg)
+11. 63.17–63.77s · middle (x 49%–67%, y 48%–56%) · disappears, moves leftward, ease-in-out · #b6acf7 · text “现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻” · [crop](shots/shot_009_el_11.jpg)
+12. 64.03–66.03s · bottom (x 60%–71%, y 72%–88%) · disappears, moves upward, ease-out · #ebdff2 · [crop](shots/shot_009_el_12.jpg)
+13. 65.57–67.23s · middle left (x 2%–33%, y 24%–44%) · disappears, moves leftward, linear · #ededf2 · text “紫材库 / 复刻 / 模板” · [crop](shots/shot_009_el_13.jpg)
+
+</details>
+
+### Edit
+
+- Cut in the order and lengths of the shot list
+- Approach: Tagline cards alternate with UI demos, mostly joined by dissolves; scene changes follow the music sections (about 19.5, 38.5 and 55.5 s)
+- Rhythm: 6.9 cuts per minute, 7.78s average shot; no live-action shots; transitions cut×2, dissolve×5, fade×1
+
+## Cast, scenes and props
+
+| Id | Name | Kind | Look | Role | Voice | Shots |
 |---|---|---|---|---|---|---|
-| A | ライブコマースの女性配信者 | 実在の人物 | 20代のアジア系女性。ダークブラウンのロングカールヘア、ピンクの半袖トップス、歯を見せて笑い、取っ手付きフタの白い保温ボトルを両手でカメラの前に掲げている；背景は白いカップが並ぶ明るい色の棚、左上にリングライト | UI の中で再現される“参考视频”と“复刻成片”の主役 | なし（声は出さない） | #1、#2、#5、#6、#8 |
-| B | ランニングする男性 | 実在の人物 | 若いアジア系男性。短髪、ライトグレーの長袖スポーツトップス、黒のスポーツショーツ、白のランニングシューズ、うつむいて左手首の黒いスマートウォッチを確認している；朝日の逆光に包まれた街の通り、両側に木と高層ビル | 「信息流投放」バージョンのサンプル映像 | なし | #5 |
+| A | Live-commerce host | person | Asian woman in her twenties, long dark-brown wavy hair, pink short-sleeve top, toothy smile, holding a white insulated cup with a handle lid up to the camera with both hands; light shelves full of white cups behind her and a ring light top left | Star of the "reference video" and the "remake" shown inside the UI | None (silent) | #1, #2, #5, #6, #8 |
+| B | Runner | person | Young Asian man, short hair, light-grey long-sleeve sports top, black running shorts, white sneakers, looking down at a black smartwatch on his left wrist; city street backlit by morning sun, trees and tall buildings on both sides | Sample picture for the "feed ads" version | None | #5 |
 
-**シーン**
+**Scenes**
 
-| シーン | 場所 | 時間帯 | セット / 光 | ショット |
+| Scene | Where | When | Set / light | Shots |
 |---|---|---|---|---|
-| S1 | 白背景上の OiiOi ソフトウェア UI とスローガンカード | 該当なし | 純白／ごく薄いグレーの背景、淡い紫の文字、青いボタン。UI は斜めに置かれることが多く、柔らかいドロップシャドウ付き | #1、#2、#6–#9 |
-| S2 | ダークネイビーの暗いグリッド背景 | 該当なし | 黒に近いダークネイビーの背景に細いグリッド線、左下に青いグロー、淡い紫青に光る文字とコードブロック | #3–#5 |
+| S1 | OiiOi app UI and tagline cards on white | Not applicable | Pure white / very light grey background, pale-purple text, blue buttons, UI often tilted with a soft drop shadow | #1, #2, #6–#9 |
+| S2 | Navy dark grid background | Not applicable | Near-black navy with fine grid lines, a blue glow in the lower left, pale purple-blue glowing text and a code block | #3–#5 |
 
-**小道具 / 商品 / ロゴ**
+**Props / products / logos**
 
-- 白い保温ボトル（ショット #1、#2、#5、#6、#8）：取っ手付きフリップフタの白い保温ボトル。再現された動画で「自分の商品」として差し替えられたもの
-- ガラスの香水瓶（ショット #5）：「品牌广告」のサンプル映像に出てくる四角い透明な香水瓶。霧のかかった水面に立っている
-- OiiOi ロゴ（ショット #2、#3、#9）：カラフルな文字のワードマークと、赤・紫・青のグラデーションのリング状アイコン。冒頭の入力欄の上とエンディングに登場
+- White insulated cup (shots #1, #2, #5, #6, #8): White insulated cup with a flip handle lid: "my product" swapped into the remade video
+- Glass perfume bottle (shots #5): Square clear perfume bottle standing on misty water in the "brand ad" sample
+- OiiOi logo (shots #2, #3, #9): Multicolor letter wordmark and red-purple-blue gradient ring icon, above the input box early on and at the end
 
-## 撮影と照明
+## Camera and lighting
 
-- ビジュアルスタイル：白背景 + 淡い紫青のアクセントカラーによるミニマルな SaaS UI スタイル。中盤でダークネイビーのグリッドの暗いシーンに切り替わる。文字は細身のサンセリフ体で、キーワードは色を変えている；UI は CSS 3D の斜め配置によるパースを多用
-- 照明：該当なし（平面グラフィック）；白背景のパートはクリーンで影がなく、暗いパートは左下の青い放射状グローで雰囲気を出している（目視確認による判断；ピクセル測定は下の折りたたみを参照）
+- Visual style: Minimal SaaS UI look on white with pale purple-blue accents, switching to a navy grid dark section mid-way; thin sans-serif type with colored key words; UI often tilted in CSS 3D perspective
+- Lighting: Not applicable (flat graphics); the white sections are clean and shadowless, the dark sections get their mood from a blue radial glow in the lower left (image reading; pixel measurements in the fold below)
 
-- 補足：ライティング比、光の硬さ、色温度、ショットサイズは被写体のピクセルから測定（顔があれば顔、なければ画面の鮮明な領域を使い、後者は推定値）；プラットフォームのトランスコードで暗部が潰れるため、光の硬さと補助光の判定は控えめになる；カメラアングル、光源の種類、キャッチライト、輪郭光は目視確認の結果を優先。測定と目視確認が食い違う場合は両方を記載する。
+- Note: lighting ratio, soft / hard, colour temperature and shot size are measured on the subject's pixels (the face when there is one, otherwise the in-focus region, which is an estimate); platform transcodes crush the shadows, so hardness and fill read conservative; camera angle, light source, catchlight and rim light follow the image readers. Where measurement and readers disagree, both are listed.
 
-## 編集パッケージ層（字幕 / 装飾テキスト / ステッカー / 効果音のタイミング合わせ）
+## Packaging layer (subtitles / styled text / stickers / sound-effect hits)
 
-- ポストプロダクションで重ねた文字やステッカーは検出されなかった
-- 書き出し：`packaging/timeline.json`（SRT は字幕のタイムライン；ASS は色、縁取り、位置、登場アニメーション付きで、フォントは元動画のフォントに差し替える必要がある；timeline.json は完全なタイムライン）
+- No overlaid text or stickers detected
+- Exports: `packaging/timeline.json` (SRT is the subtitle timeline; ASS carries colour, outline, position and entrance animation, swap in the original font; timeline.json is the full timeline)
 
-再現：字幕と装飾テキストは `packaging/overlays.ass` でそのまま焼き込む（ffmpeg -vf ass=overlays.ass）か、timeline.json をもとに 剪映 / Remotion で再構築する；ステッカーや GIF は同じ素材を探す（スタンプ素材集 / GIF ライブラリ）。切り抜きは packaging/ にある。
+Remake: burn subtitles and styled text in with `packaging/overlays.ass` (ffmpeg -vf ass=overlays.ass), or rebuild them from timeline.json in CapCut / Remotion; stickers and GIFs need matching assets (meme / GIF libraries), crops are under packaging/.
 
-## 音声
+## Sound
 
-![audio](audio.png)
+![audio](audio_en.png)
 
-- ラウドネス -17.4 dBFS、ピーク -0.8 dBFS；音はカット点をまたいで連続しており、ポストプロダクションで全体に敷いたもの（カット点での背景音の変化 4.2dB、ショット内 2.9dB）
-- 出所の判断：動画タイプ：BGM のみ（人の声なし） → 音楽は既存ライブラリ音楽（可能性が高い、要確認）；効果音は効果音ライブラリ／編集ソフトでポストプロダクション時に追加（可能性が高い、要確認）
+- loudness -17.4 dBFS, peak -0.8 dBFS; sound runs across cuts, laid in post as one bed (background changes 4.2dB at cuts vs 2.9dB within shots)
+- Sources: Video type: music bed only (no voice) → music: stock library music (leaning, to confirm); SFX: added in post from an SFX library / editor (leaning, to confirm)
 
-**人の声**
+**Voice**
 
-- なし / ごくわずか
+- None / very little
 
-**BGM**
+**Music**
 
-- テンポ：112.3 BPM（56.2/224.7 の可能性もあり）；キー B minor（信頼度 0.52）；尺の 99% を占める（0.0–69.5s）；展開の変化点 4.0s, 19.5s, 38.5s, 55.5s, 65.5s；終わり方 ends_with_video
-- 編集とビート：カット点の 25% がビート上にある（ランダムなら約 26%）
-- 出所：要確認（既存ライブラリ音楽 52%、AI 生成音楽 30%、既存の有名曲 17%）
-  - 音楽は映像を下支えする BGM：一般的な動画の BGM は既存ライブラリから取られている可能性が高い（事前分布）
-  - 音楽と動画が同時に終わる：尺に合わせて編集したかカスタム制作（どちらの出所もありうる、弱い根拠）
-  - 動画形式の事前分布やエンディングの形といった弱い根拠のほかに、この音楽そのものに関する根拠はない（聴いて出所を特定できず、プラットフォームの音楽情報もない）：出所は要確認で、ここでは AI 生成の BGM とライブラリ音楽を区別できない
-  - 確認方法：抖音／小紅書の元動画ページで音楽タグを見る：曲名が表示されれば既存曲；「@作者创作的原声」と表示されれば投稿者自身のアップロード（MV 系は AI 楽曲が多い）
-  - 確認方法：汽水音乐／QQ 音乐の「听歌识曲」または ACRCloud で識別する：識別できれば既存曲
-- 再現：元の曲は既存ライブラリ音楽の可能性が高い：BPM／ムード／キーでライブラリから類似曲を探すか、AI で近いスタイルのロイヤリティフリー曲を生成する
+- Tempo: 112.3 BPM (or 56.2/224.7); key B minor (confidence 0.52); 99% of the duration (0.0–69.5s); section changes at 4.0s, 19.5s, 38.5s, 55.5s, 65.5s; ending: ends_with_video
+- Cuts vs beat: 25% of cuts land on a beat (chance: about 26%)
+- Source: to confirm (stock library music 52%, AI-generated music 30%, well-known song 17%)
+  - The music is a bed under the picture: in a regular video the bed usually comes from a stock library (prior)
+  - Music and video end together: edited to length or custom-made (either source possible, weak evidence)
+  - Nothing about this track beyond the format prior and weak cues like the ending (no source heard, no platform music tag): source to confirm; an AI-generated bed cannot be told from a library bed here
+  - How to confirm: Check the music tag on the original Douyin / Xiaohongshu / TikTok post: a song title → existing track; "original sound - @creator" → uploaded by the creator (for music videos, usually an AI song)
+  - How to confirm: Run it through Shazam / ACRCloud or another song-ID service: a hit means an existing song
+- Remake: The original track leans stock library music: search a library by BPM / mood / key for a similar track, or generate a royalty-free track in a similar style with AI
 
-**効果音**（1）
+**Sound effects** (1)
 
-| 音 | 試聴 | 種類 | 回数 | 出現位置 | 対応する映像 |
+| Sound | Listen | Type | Times used | At | On screen |
 |---|---|---|---|---|---|
-| F1 | [試聴](sfx/sfx_01.wav) | pop | 1 | 60.6s | — |
+| F1 | [listen](sfx/sfx_01.wav) | pop | 1 | 60.6s | — |
 
-- 再現：まずそれぞれの音の「試聴」をクリックして聴く（単独で分離済みなので、人の声や BGM は聞こえない）。編集ソフトの効果音ライブラリで同じ種類の音を探し、「出現位置」のタイミングに合わせて各箇所に置く
+- Remake: play each sound first (separated out, without voice or music), find one similar effect in the editor's library, and place it at every time listed under “At”
 
-- 分離した音声トラック：`stems/original.wav`（元の音声）、`stems/vocals.wav`（人の声のドライ音）、`stems/music.wav`（BGM + 環境音）、`stems/effects.wav`（効果音トラック）
+- Separated stems: `stems/original.wav` (original), `stems/vocals.wav` (dry voice), `stems/music.wav` (music + ambience), `stems/effects.wav` (effects track)
 <!--stems-->
 
-## 不確定な点
+## Open questions
 
-- ショット #5（38.9–41.2s）：埋め込まれた動画クリップが実素材か生成されたものかは要確認
-- ショット #6（41.2–44.5s）：コード／テンプレートレンダリングの信頼度は 55% にとどまり、次点は code_render
-- 音声は AI が聴いていない（レビューは映像のみ）：人の声が実在の人か TTS かは波形から推定；効果音は単独で分離した効果音トラックから探したもので、種類は音の特徴から推定。「音声」で分離トラックと各効果音を試聴して確認できる
-- BGM の出所は要確認：既存ライブラリ音楽の可能性が高い（52%）。確認方法は「音声」を参照
+- Shot #5 (38.9–41.2s): embedded video clip: real material or generated, to confirm
+- Shot #6 (41.2–44.5s): code / template render at only 55% confidence, runner-up code_render
+- No AI listened to the soundtrack (the review covered the picture only): real voice versus TTS is inferred from the waveform; the effects were found on the separated effects track and their types are estimated from the sound. Play the stems and each effect under “Sound” to check
+- music source to confirm: most likely stock library music (52%); how to check is under “Sound”
 
-## 付録
+## Appendix
 
-### ショット別の根拠
+### Shot by shot
 
-各ショットは 2 つのブロックに分かれる：画面で見えるものと、ツールが推定した制作方法（判断根拠付き）；最後に再現用プロンプト。デフォルトでは折りたたまれているので、開いて確認してください。
+Each shot has two parts: what is visible on screen, and how the tools infer it was made (with the basis); remake prompts last. Folded by default.
 
-<details class="ref"><summary>#1 00:00.000–00:08.800 · コード／テンプレートレンダリング</summary>
+<details class="ref"><summary>#1 00:00.000–00:08.800 · code / template render</summary>
 
 ![shot_001](shots/shot_001.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：白背景；1–4 秒は中央に淡い紫の一行テキスト「OiiOi 视频复刻 现已上线」が単語ごとにフェードインしてからフェードアウト；4.4 秒に斜めに置かれたソフトウェア UI（左側のアイコンバー、上部の「创作 / 模板 / 复刻 / 素材库 / 我的作品」タブ、中央の女性配信者のサムネイル付き「参考视频.mp4」カード、右側の「模式」ドロップダウンと青い「开始复刻」ボタン）が右下から上へスライドインし、バーチャルカメラがゆっくりズームインしながら左へパン；6.5 秒にカーソルがドロップダウンを開き、メニューが 3 項目展開して「视频复刻」を選択；8 秒にカーソルが「开始复刻」ボタンへ移動し、次のショットへディゾルブ。
-- テキストトラック（画面内のテキスト/middle）：Oiioi / OiiOi 视频复刻 / OiiOi 视频复刻现已上线 / 开始复刻
-- テキストトラック（画面内のテキスト/middle）：d
-- テキストトラック（画面内のテキスト/middle）：视频生成 / 我的作品 / 图片生成 / 视频复到
-- テキストトラック（画面内のテキスト/middle）：复刻 / 模板 / 创作 / 参考视频.mp4
-- ショット内のモーションの拍：4.53s
-- [AI アシスタント 目視確認] 0–4.4 秒は純白の背景に淡い紫のスローガン一行が単語ごとにフェードイン・アウトするだけで、ほかの要素は一切ない
-- [AI アシスタント 目視確認] 4.4 秒から UI 全体がパースの傾きを付けてスライドインする。エッジはシャープで、影は均一な柔らかいドロップシャドウ、質感のテクスチャはなく、CSS 3D パース変換をかけた平面 UI
-- [AI アシスタント 目視確認] カーソルは等速で直線移動するベクターの矢印で、ドロップダウンメニュー「图片生成 / 视频生成 / 视频复刻」はイージング付きで展開し、選択項目がハイライトされる
-- [AI アシスタント 目視確認] 左側のサムネイルの女性配信者は終始同じポーズで動かず、UI に貼り込んだ静止フレームであり、再生中の動画ではない
+**Visible on screen** (check against the frames)
+- Picture: White background; 1–4 s a pale-purple line "OiiOi 视频复刻 现已上线" (OiiOi Video Remake, now live) fades in word by word and fades out; at 4.4 s a tilted app window (icon rail on the left, tabs "创作 / 模板 / 复刻 / 素材库 / 我的作品" on top, a "参考视频.mp4" card with the host thumbnail in the middle, a "模式" dropdown and a blue "开始复刻" button on the right) slides up from the lower right while the virtual camera slowly pushes in and pans left; at 6.5 s the cursor opens the dropdown, three items unfold and "视频复刻" is picked; at 8 s the cursor moves to "开始复刻" and the shot dissolves to the next.
+- Text track (text in the picture/middle): Oiioi / OiiOi 视频复刻 / OiiOi 视频复刻现已上线 / 开始复刻
+- Text track (text in the picture/middle): d
+- Text track (text in the picture/middle): 视频生成 / 我的作品 / 图片生成 / 视频复到
+- Text track (text in the picture/middle): 复刻 / 模板 / 创作 / 参考视频.mp4
+- Motion beats within the shot: 4.53s
+- [AI assistant review] 0–4.4 s: plain white background with only one line of pale-purple tagline fading in word by word and out, nothing else
+- [AI assistant review] From 4.4 s the whole app UI slides in tilted in perspective: crisp edges, an even soft drop shadow, no material texture — a flat UI under a CSS 3D perspective transform
+- [AI assistant review] The cursor is a vector arrow moving in straight lines at constant speed; the dropdown (Image / Video / Video remake) opens with easing and the chosen item highlights
+- [AI assistant review] The host in the thumbnail on the left keeps the same pose throughout: a still pasted into the UI, not a playing video
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 80%、3D レンダリング 7%、画面録画／スクリーンショット 4%（fused_agent）
-- 素材の出所：制作側でレンダリング
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - 隣接フレームの 50% が完全に同一で、局所的な要素だけが動いている（典型的なテンプレート／MG アニメーション、または静止後の局所的なモーション）
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 82%、ピクセルの 95% がわずか 5 色、水平・垂直の直線エッジ 9%
-  - 背景のピクセルの 97% がフレーム間で完全に不変で、局所的な要素だけが動いている：2D 合成／コードモーションの特徴
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 80%, 3D render 7%, screen recording / screenshot 4% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 50% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - Rendered texture: 82% flat colour blocks, 95% of pixels use only 5 colours, 9% axis-aligned edges
+  - 97% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#2 00:08.800–00:26.567 · コード／テンプレートレンダリング；実素材を使用（ロゴ／ブランドマーク）</summary>
+<details class="ref"><summary>#2 00:08.800–00:26.567 · code / template render; brings in real material (logo / brand mark)</summary>
 
 ![shot_002](shots/shot_002.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：4 つのパートをディゾルブでつないだコードモーション：①白背景のスローガン「开启 一种 复刻爆款 的新方式」が単語ごとにフェードイン；②斜めに置かれた拉片分析 UI：上段に女性配信者のサムネイル 5 枚、その下にショット表（镜头01 0.0–2.1s 特写「开场钩子·主播举杯」、镜头02 2.1–4.8s 中景「卖点·倒入热水」、镜头03 近景「证明·12小时仍冒热气」、镜头04 全景「场景·通勤与办公」）、画面はゆっくりパン；③白背景のスローガン「逐帧拉片，读懂 每一个 爆款结构」；④白背景の中央にカラフルなワードマーク「OiiOi」、その下の角丸入力欄（紫青グラデーションの縁取り）に「问问OiiOi，想复刻什么？」と表示され、続いてプロンプト「参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材」が一文字ずつ打ち込まれる。右下に青い送信ボタン；最後は画面全体がグレーに暗くなる。
-- テキストトラック（画面内のテキスト/bottom）：开场钩子·主播举杯 / 特写 / 卖点·倒入热水 / 证明·12小时仍冒热气
-- テキストトラック（画面内のテキスト/bottom）：特写 / 卖点·倒入热水 / 中景 / 证明·12小时仍冒热气
-- テキストトラック（画面内のテキスト/bottom）：0.0-2.1s / 近景 / 场景·通勤与办公 / 镜头01
-- テキストトラック（画面内のテキスト/bottom）：镜头01 / 2.1-4.8s / ·限时价格 / 02
-- [AI アシスタント 目視確認] 9–12 秒は白背景に単語ごとに現れるスローガン「开启 一种 复刻爆款 的新方式」だけで、キーワードの色が変わる
-- [AI アシスタント 目視確認] 12.9–15.1 秒は斜めに置かれた「拉片分析」の表が丸ごとパンする。表の行（镜头01–04、時間帯、ショットサイズ、内容）は最初からすべて並んでおり、実際のスクロールや読み込みはない
-- [AI アシスタント 目視確認] 16.2–18.8 秒は再び白背景のスローガン「逐帧拉片，读懂 每一个 爆款结构」
-- [AI アシスタント 目視確認] 19 秒からはカラフルな OiiOi ワードマークの下にある入力欄の枠がカラフルなグラデーションの縁取りで、プロンプトが均一な速度で一文字ずつ打ち込まれる。タイプライターアニメーションのよう
+**Visible on screen** (check against the frames)
+- Picture: Four code-animated segments joined by dissolves: (1) white tagline "开启 一种 复刻爆款 的新方式" (a new way to remake hit videos) fading in word by word; (2) a tilted shot-breakdown UI: five host thumbnails on top, a shot table below (shot 01 0.0–2.1s close-up "开场钩子·主播举杯", shot 02 2.1–4.8s medium "卖点·倒入热水", shot 03 close "证明·12小时仍冒热气", shot 04 wide "场景·通勤与办公"), slowly panning; (3) white tagline "逐帧拉片，读懂 每一个 爆款结构" (frame-by-frame breakdown, understand every hit's structure); (4) the colorful "OiiOi" wordmark centered on white, a rounded input box (purple-blue gradient outline) reading "问问OiiOi，想复刻什么？", then the prompt types out letter by letter: "参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材" (use this sales video, swap in my insulated cup, keep the pacing, shots and selling-point structure, and also make a brand ad and three paid-media cuts), blue send button bottom right; at the end the whole screen dims to grey.
+- Text track (text in the picture/bottom): 开场钩子·主播举杯 / 特写 / 卖点·倒入热水 / 证明·12小时仍冒热气
+- Text track (text in the picture/bottom): 特写 / 卖点·倒入热水 / 中景 / 证明·12小时仍冒热气
+- Text track (text in the picture/bottom): 0.0-2.1s / 近景 / 场景·通勤与办公 / 镜头01
+- Text track (text in the picture/bottom): 镜头01 / 2.1-4.8s / ·限时价格 / 02
+- [AI assistant review] 9–12 s: white background with only the tagline "开启 一种 复刻爆款 的新方式" appearing word by word, key words in a different color
+- [AI assistant review] 12.9–15.1 s: the tilted "拉片分析" (shot breakdown) table moves as one block; its rows (shot 01–04, time ranges, shot sizes, content) are laid out at once, with no real scrolling or loading
+- [AI assistant review] 16.2–18.8 s: another white tagline card "逐帧拉片，读懂 每一个 爆款结构"
+- [AI assistant review] From 19 s the input box under the colorful OiiOi wordmark has a gradient outline and the prompt types out at an even speed, like a typewriter animation
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 88%、画面録画／スクリーンショット 4%、2D アニメーション 2%（fused_agent）
-- 素材の出所：混合（実素材を含む）：ロゴ／ブランドマーク
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - 隣接フレームの 76% が完全に同一で、局所的な要素だけが動いている（典型的なテンプレート／MG アニメーション、または静止後の局所的なモーション）
-  - 明るい背景上の暗い部分はほぼすべて細線／細かい点（滑らかなグラデーションは 17% のみ）：線画、生成的なライン、またはドット状のグラフィックで、陰影のある実写や 3D の表面ではない
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 89%、ピクセルの 95% がわずか 1 色、水平・垂直の直線エッジ 25%
-  - 背景のピクセルの 99% がフレーム間で完全に不変で、局所的な要素だけが動いている：2D 合成／コードモーションの特徴
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 88%, screen recording / screenshot 4%, 2D animation 2% (fused_agent)
+- Material: mixed (includes real material): logo / brand mark
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 76% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - On a light ground the dark part is almost all thin lines / dots (only 17% shade gently): line art, generative strokes or dot graphics, not a shaded photo or 3D surface
+  - Rendered texture: 89% flat colour blocks, 95% of pixels use only 1 colours, 25% axis-aligned edges
+  - 99% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要；ユーザーから実素材の提供が必要：ロゴ／ブランドマーク（画面の一部）
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed; real material the user must supply: logo / brand mark (part of the frame)
 
 </details>
 
-<details class="ref"><summary>#3 00:26.567–00:28.367 · コード／テンプレートレンダリング</summary>
+<details class="ref"><summary>#3 00:26.567–00:28.367 · code / template render</summary>
 
 ![shot_003](shots/shot_003.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：黒に近いダークネイビーの背景に細いグリッド線；中央にグレーがかった白の「OiiOi」ワードマーク、その下の角丸入力欄には完成したプロンプトが入っており、枠はグレーから光る青い縁取りに変わる。右下に青い送信ボタン；左下の青い放射状グラデーションのグローがゆっくり明滅；画面は固定で、1.8 秒後にディゾルブで暗いパートへ入る。
-- テキストトラック（画面内のテキスト/middle）：Oiioi
-- テキストトラック（画面内のテキスト/middle）：参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材
-- [AI アシスタント 目視確認] 前のショットの白背景の入力欄がまるごとダークネイビーの暗いバージョンに置き換わり、レイアウトはまったく同じで、配色とグローだけが変わっている
-- [AI アシスタント 目視確認] 左下の青い放射状グラデーションのグローがゆっくり明滅し、背景は細いグリッド線で、表面の質感は一切ない
-- [AI アシスタント 目視確認] 入力欄の枠の青い発光が暗から明へ変化し、送信ボタンを押した後の状態切り替えのように見える
+**Visible on screen** (check against the frames)
+- Picture: Navy-black background with fine grid lines; a grey-white "OiiOi" wordmark in the center and a rounded input box holding the full prompt below it; the outline turns from grey to a glowing blue stroke, blue send button bottom right; a blue radial-gradient glow in the lower left slowly pulses; static frame, dissolving into the dark section after 1.8 s.
+- Text track (text in the picture/middle): Oiioi
+- Text track (text in the picture/middle): 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材
+- [AI assistant review] The white input-box screen from the previous shot becomes a dark navy version with the exact same layout; only colors and glow change
+- [AI assistant review] A blue radial-gradient glow in the lower left slowly breathes over a fine grid background, with no surface material anywhere
+- [AI assistant review] The input box outline goes from dim to glowing blue, like the state change after pressing send
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 86%、3D レンダリング 6%、2D アニメーション 2%（fused_agent）
-- 素材の出所：制作側でレンダリング
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - 隣接フレームの 90% が完全に同一で、局所的な要素だけが動いている（典型的なテンプレート／MG アニメーション、または静止後の局所的なモーション）
-  - 暗い背景上の明部はほぼすべて細かい輝点／細線（明部の滑らかなグラデーションは 23% のみ、明るいピクセル 100 個あたり輝度ピーク 21 個）：パーティクル／点群／ワイヤーフレーム系のグラフィックで、陰影のグラデーションがある実写、3D の表面、AI 映像ではない
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 82%、ピクセルの 95% がわずか 5 色、水平・垂直の直線エッジ 34%
-  - 背景のピクセルの 99% がフレーム間で完全に不変で、局所的な要素だけが動いている：2D 合成／コードモーションの特徴
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 86%, 3D render 6%, 2D animation 2% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 90% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 23% of lit pixels shade gently, 21 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 82% flat colour blocks, 95% of pixels use only 5 colours, 34% axis-aligned edges
+  - 99% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#4 00:28.367–00:38.867 · コード／テンプレートレンダリング</summary>
+<details class="ref"><summary>#4 00:28.367–00:38.867 · code / template render</summary>
 
 ![shot_004](shots/shot_004.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：黒に近いダークネイビーの背景に細いグリッド線；28.4–30 秒に数十個の淡い紫の小さな文字が画面の四方から中央へ飛んできて、一行の「解锁 电商带货 · 广告片 · 投放视频」を形作る（キーワードは青紫）；31.9 秒にスローガンがフェードアウトし、32.9 秒に「实时生成 分镜 与 素材」が単語ごとに現れ、その下を細い線が左から右へ走る；35 秒に左下に等幅フォントのコードブロックが現れ、「# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])」が一行ずつ打ち込まれ、左下の青いグローが明滅する；37.6 秒にコードブロックが上へ移動しながらフェードアウトし、角丸カード 3 枚のワイヤーフレームが下から上へ展開する。
-- テキストトラック（画面内のテキスト/bottom）：解锁 / 海出 / 地产品
-- テキストトラック（画面内のテキスト/bottom）：电商带货 / 生成中0% / 信息流投放 / 生成中33%
-- テキストトラック（画面内のテキスト/middle）：电商带货 / 复刻脚本·保温杯带货·9:16 / 复刻脚本·保温杯带货·9：16 / ref=拉片（“参考视频.mp4"）5镜头·快-慢-快
-- テキストトラック（画面内のテキスト/middle）：保留 / 电商带货 / 广告片 / 解锁电商带货·广告片·投放视频
-- [AI アシスタント 目視確認] ダークネイビーのグリッド背景に散らばった小さな文字（电商带货、广告片、投放视频、解锁…）が四方から中央へ飛んで一行に並ぶ。字形は終始くっきりしており、テキストレイヤーの移動アニメーション
-- [AI アシスタント 目視確認] 33 秒に「实时生成 分镜 与 素材」が単語ごとに現れ、横方向に走る光のラインが付く
-- [AI アシスタント 目視確認] 35 秒から左下に等幅フォントのコードブロック（复刻脚本·保温杯带货·9:16、shot_01=Shot(...)、generate(...)、variants([...])）が一行ずつ打ち込まれる
-- [AI アシスタント 目視確認] 38 秒に空のカード 3 枚のワイヤーフレームが下から展開し、次のショットの生成カードへの準備になっている
+**Visible on screen** (check against the frames)
+- Picture: Navy-black background with fine grid lines; 28.4–30 s dozens of small pale-purple words fly in from the edges and assemble into one line "解锁 电商带货 · 广告片 · 投放视频" (unlock live-commerce · brand ads · paid-media videos), key words in blue-violet; 31.9 s the line fades out and at 32.9 s "实时生成 分镜 与 素材" (storyboards and assets generated live) appears word by word, a thin line sweeping left to right beneath it; at 35 s a monospaced code block types out line by line in the lower left: "# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])", with the blue glow breathing in the lower left; at 37.6 s the code block slides up and fades, and three rounded card outlines unfold from the bottom.
+- Text track (text in the picture/bottom): 解锁 / 海出 / 地产品
+- Text track (text in the picture/bottom): 电商带货 / 生成中0% / 信息流投放 / 生成中33%
+- Text track (text in the picture/middle): 电商带货 / 复刻脚本·保温杯带货·9:16 / 复刻脚本·保温杯带货·9：16 / ref=拉片（“参考视频.mp4"）5镜头·快-慢-快
+- Text track (text in the picture/middle): 保留 / 电商带货 / 广告片 / 解锁电商带货·广告片·投放视频
+- [AI assistant review] Small scattered words on the navy grid (电商带货, 广告片, 投放视频, 解锁 …) fly in from all sides and line up in the middle; the glyphs stay sharp throughout — animated text layers
+- [AI assistant review] At 33 s "实时生成 分镜 与 素材" appears word by word with a horizontal light sweep
+- [AI assistant review] From 35 s a monospaced code block (复刻脚本·保温杯带货·9:16, shot_01=Shot(...), generate(...), variants([...])) types out line by line in the lower left
+- [AI assistant review] At 38 s the outlines of three empty cards unfold from the bottom, setting up the generation cards of the next shot
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 87%、3D レンダリング 5%、2D アニメーション 2%（fused_agent）
-- 素材の出所：制作側でレンダリング
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - 暗い背景上の明部はほぼすべて細かい輝点／細線（明部の滑らかなグラデーションは 9% のみ、明るいピクセル 100 個あたり輝度ピーク 24 個）：パーティクル／点群／ワイヤーフレーム系のグラフィックで、陰影のグラデーションがある実写、3D の表面、AI 映像ではない
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 86%、ピクセルの 95% がわずか 2 色、水平・垂直の直線エッジ 19%
-  - 背景のピクセルの 97% がフレーム間で完全に不変で、局所的な要素だけが動いている：2D 合成／コードモーションの特徴
-  - フレームごとの鮮明度が周期的に上下する（周期 None フレーム、相関 0.00）が、重複フレームはない：フレーム補間／フレームレート変換の可能性もあれば、単に再圧縮で残ったリズムの可能性もある（プラットフォームの透かしを取り除いたトランスコードファイルも同様になる）。この一点だけでは AI とは断定できない
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 87%, 3D render 5%, 2D animation 2% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 9% of lit pixels shade gently, 24 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 86% flat colour blocks, 95% of pixels use only 2 colours, 19% axis-aligned edges
+  - 97% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#5 00:38.867–00:41.200 · コード／テンプレートレンダリング</summary>
+<details class="ref"><summary>#5 00:38.867–00:41.200 · code / template render</summary>
 
 ![shot_005](shots/shot_005.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：濃紺のグリッド背景に3枚のカードが横並び。左の縦長カード「电商带货」は保温ボトルを掲げる女性配信者、中央の横長カード「品牌广告」は霧の立つ水面に置かれたガラスの香水瓶、右の縦長カード「信息流投放」は逆光の街路でスマートウォッチを見るランニング中の男性。38.9 秒の時点では3枚ともぼやけており、下に「生成中 xx%」と青い進捗バーが表示される。左のカードが最初に鮮明になって「✓ 已完成」のピル型ボタンに切り替わり、中央、右の順に続いて、41 秒で3枚すべてが完了する。画面は固定。
-- テキストトラック（画面内のテキスト/bottom）：电商带货 / 信息流投放 / 生成中73% / 生成中19%
-- テキストトラック（画面内のテキスト/bottom）：批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本
-- テキストトラック（画面内のテキスト/bottom）：生成数量
-- テキストトラック（画面内のテキスト/middle）：品牌广告 / 生成中46% / 生成中86% / 促单
-- [AI アシスタント 目視確認] 角丸のカード3枚が同じ濃紺のグリッド背景に並び、カード下の「生成中 0% → 33% → 83%」の数字が進み、青い進捗バーが伸びたあと、青いピル型の「✓ 已完成」に切り替わる。UI のモーション
-- [AI アシスタント 目視確認] カード内の映像はぼやけた状態から鮮明になり（ぼかしフェードイン）、鮮明になった後は人物のポーズが変わらない。カードに貼り込んだ静止フレームで、再生中の動画ではない
-- [AI アシスタント 目視確認] カード内の映像は AI 生成らしい作風：女性配信者は前後のショットと同じ顔、香水瓶は水面の霧の中に立ち、ランニング中の男性は逆光の街路で時計を見ている。光が均一すぎて完璧すぎる
-- [AI アシスタント 目視確認] カード自体に厚みや質感がなく、平面的な影があるだけで、3D レンダリングではない
+**Visible on screen** (check against the frames)
+- Picture: Three cards in a row on the navy grid: a portrait card "电商带货" (live commerce) with the host holding the insulated cup on the left, a landscape card "品牌广告" (brand ad) with a glass perfume bottle on misty water in the middle, a portrait card "信息流投放" (feed ads) with a runner checking a smartwatch on a backlit street on the right; at 38.9 s all three pictures are blurred with "生成中 xx%" and a blue progress bar beneath; the left card sharpens first and turns into a "✓ 已完成" pill, the middle and right follow, and by 41 s all three are done; static frame.
+- Text track (text in the picture/bottom): 电商带货 / 信息流投放 / 生成中73% / 生成中19%
+- Text track (text in the picture/bottom): 批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本
+- Text track (text in the picture/bottom): 生成数量
+- Text track (text in the picture/middle): 品牌广告 / 生成中46% / 生成中86% / 促单
+- [AI assistant review] Three rounded cards on the same navy grid; the "生成中 0% → 33% → 83%" numbers under each card count up, a blue progress bar grows, then it switches to a blue "✓ 已完成" (done) pill — UI animation
+- [AI assistant review] The pictures inside the cards go from blurred to sharp (blur fade-in) and then stop changing pose: stills placed in the cards, not playing videos
+- [AI assistant review] The card pictures look AI-generated: the host has the same face as in the other shots, the perfume bottle stands on water in mist, the runner checks his watch on a backlit street, all with unnaturally even, perfect light
+- [AI assistant review] The cards themselves have no thickness or material, only flat shadows — not a 3D render
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 58%、3D レンダリング 23%、AI 生成動画 9%（fused_agent）
-- 素材の出所：制作側でレンダリング；実素材かどうか要確認：埋め込み動画クリップ
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 54%、ピクセルの 95% がわずか 92 色、水平・垂直の直線エッジ 35%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 58%, 3D render 23%, AI-generated video 9% (fused_agent)
+- Material: rendered by the creator; real or not, to confirm: embedded video clip
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 54% flat colour blocks, 95% of pixels use only 92 colours, 35% axis-aligned edges
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#6 00:41.200–00:44.533 · コード／テンプレートレンダリング</summary>
+<details class="ref"><summary>#6 00:41.200–00:44.533 · code / template render</summary>
 
 ![shot_006](shots/shot_006.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：白背景の UI。左上に「OiiOi 视频复刻 · 保温杯带货」、右上の薄紫の吹き出しにユーザーのプロンプト。中央に左右2つの動画枠があり、左が「参考视频」（モノクロ）、右が「复刻成片」（カラー）で、どちらも保温ボトルを掲げて微笑む女性配信者。中央には青紫の小さなラベル「钩子 / 卖点 / 证明 / 促单」が縦に4つ並び、左右の構成を一対一で対応づけている。左下に青い「▶ 播放对比」ボタンと「导出」ボタン、その下に「批量投放版本」フォームの冒頭がのぞく。カーソルが「播放对比」に移動してクリックし、右枠の下の進捗バーが右へ進む。ページ全体がゆっくりズームイン。44 秒で画面がぼやけてフェードアウトする。
-- テキストトラック（画面内のテキスト/bottom）：播放对比 / 批量投放版本
-- テキストトラック（画面内のテキスト/bottom）：批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 生成数量
-- テキストトラック（画面内のテキスト/bottom）：生成数量
-- テキストトラック（画面内のテキスト/middle）：参考视频 / 复刻成片 / 钩子
-- [AI アシスタント 目視確認] UI のページ全体がゆっくり拡大すると同時に、41.2–41.7 秒にカーソルが「播放对比」ボタンへ移動する。画面内に独立して動く要素があり、1枚の画像をズーム・パンしているだけではない
-- [AI アシスタント 目視確認] 「复刻成片」の下の青い進捗バーがショット内で伸び続ける
-- [AI アシスタント 目視確認] 左右の動画枠内の女性配信者は3秒間、表情もポーズもまったく変わらず、静止フレームのサムネイル。左側は「元動画」に見せるため彩度を落としている
-- [AI アシスタント 目視確認] UI のレイアウト、フォント、配色がショット #1、#8 と完全に一致しており、同じコードで描いた UI で、画面録画ではない
+**Visible on screen** (check against the frames)
+- Picture: White UI: "OiiOi 视频复刻 · 保温杯带货" top left, the user's prompt in a pale-purple bubble top right; two video boxes side by side, "参考视频" (reference, black-and-white) on the left and "复刻成片" (remake, color) on the right, both the smiling host holding the insulated cup; between them four small blue-violet tags "钩子 / 卖点 / 证明 / 促单" (hook / selling point / proof / close) map the two structures one to one; a blue "▶ 播放对比" button and an "导出" (export) button bottom left, with the top of the "批量投放版本" form peeking in below; the cursor moves to "播放对比" and clicks, the progress bar under the right box advances; the page slowly pushes in; at 44 s it blurs out.
+- Text track (text in the picture/bottom): 播放对比 / 批量投放版本
+- Text track (text in the picture/bottom): 批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 生成数量
+- Text track (text in the picture/bottom): 生成数量
+- Text track (text in the picture/middle): 参考视频 / 复刻成片 / 钩子
+- [AI assistant review] The whole page scales up slowly while the cursor moves to the "播放对比" (play comparison) button between 41.2 and 41.7 s: there is independently moving content, not just one image being pushed in
+- [AI assistant review] The blue progress bar under "复刻成片" keeps growing within the shot
+- [AI assistant review] The host's expression and pose in both video boxes stay identical for three seconds: still thumbnails; the left one is desaturated to stand for the "original"
+- [AI assistant review] Layout, fonts and colors match shots #1 and #8 exactly: the same code-drawn UI, not a screen recording
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：静止画 + ズーム・パン 32%、コード／テンプレートレンダリング 31%、2D アニメーション 16%（fused_agent）
-- 素材の出所：制作側でレンダリング
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - フレーム全体が単一の剛体変換で動く（フィッティングのインライア 100%、残差 0.08px、局所的な動きなし）→ 静止画のズーム・パン：拡大縮小 -0.1%/s、平行移動 3px/s
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 52%、ピクセルの 95% がわずか 53 色、水平・垂直の直線エッジ 33%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 32%, code / template render 31%, 2D animation 16% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.08px residual, no local motion) → pan/zoom on a still image: zoom -0.1%/s, pan 3px/s
+  - Rendered texture: 52% flat colour blocks, 95% of pixels use only 53 colours, 33% axis-aligned edges
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#7 00:44.533–00:46.933 · コード／テンプレートレンダリング</summary>
+<details class="ref"><summary>#7 00:44.533–00:46.933 · code / template render</summary>
 
 ![shot_007](shots/shot_007.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：真っ白な背景の中央に淡い紫の文字が1行「以及 按需 批量生成的 投放版本」。左から右へ単語ごとにフェードインし、キーワードはやや濃い色。2.4 秒後にディゾルブで次のショットの UI へ移る。
-- テキストトラック（画面内のテキスト/middle）：以及 / 以及按需 / 以及按需批量生成的投放版本
-- [AI アシスタント 目視確認] 真っ白な背景に淡い紫の文字が1行あるだけで、キーワードが1つずつフェードインする
-- [AI アシスタント 目視確認] ほかの図形は一切なく、終わりに右下へ次のショットの UI がうっすら現れる
+**Visible on screen** (check against the frames)
+- Picture: Plain white background; one pale-purple line centered, "以及 按需 批量生成的 投放版本" (plus paid-media versions batch-generated on demand), fading in word by word from left to right with key words slightly darker; dissolves into the next UI after 2.4 s.
+- Text track (text in the picture/middle): 以及 / 以及按需 / 以及按需批量生成的投放版本
+- [AI assistant review] Plain white background with only one pale-purple line, key words fading in one by one
+- [AI assistant review] No other graphics; at the end a faint ghost of the next shot's UI shows in the lower right
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 90%、静止フレームの保持 7%、画面録画／スクリーンショット 3%（fused_agent）
-- 素材の出所：制作側でレンダリング
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - 画面はほぼ完全に静止：隣接フレームの 96% がピクセル単位で同一、最初と最後のフレームの差は 0.81
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 96%、ピクセルの 95% がわずか 1 色、水平・垂直の直線エッジ 17%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 90%, static hold 7%, screen recording / screenshot 3% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Picture is almost entirely still: 96% of adjacent frames are pixel-identical, first-to-last frame difference 0.81
+  - Rendered texture: 96% flat colour blocks, 95% of pixels use only 1 colours, 17% axis-aligned edges
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#8 00:46.933–00:55.500 · コード／テンプレートレンダリング</summary>
+<details class="ref"><summary>#8 00:46.933–00:55.500 · code / template render</summary>
 
 ![shot_008](shots/shot_008.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：白背景の UI。最初は参考视频 / 复刻成片の比較ページで、続いてページ全体が上へスクロールする。上部に「批量投放版本」の見出しと説明文「在同一套爆款结构上，按投放需求生成多个版本」、その下に「生成数量」の入力欄があり、カーソルがクリックして数字を 3、さらに 12 に変更する。下に2列のバージョンカード「版本A / 版本B …」が現れ、各カードには青い小さな四角付きの見出しと項目がある：尺 15秒 / 30秒、主な訴求ポイント「12小时长效保温」「一键开盖·单手可喝」、画角 9:16竖屏 / 1:1方屏、素材本数 2 / 6、予測完全視聴率 31% / 38%。数字と文字が項目ごとにフェードインして埋まっていく。55 秒で画面がフェードアウトして白くなる。
-- テキストトラック（画面内のテキスト/bottom）：播放对比 / 导出 / 生成数量 / 主打卖点
-- テキストトラック（画面内のテキスト/bottom）：批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 3 / 9:16竖屏
-- テキストトラック（画面内のテキスト/bottom）：生成数量 / 3 / 版本A / 版本B
-- テキストトラック（画面内のテキスト/bottom）：15秒 / 30秒
-- ショット内のモーションの拍：51.33s
-- [AI アシスタント 目視確認] 冒頭はショット #6 と同じページで、その後ページ全体が「批量投放版本」フォームまで滑らかに上スクロールする。スクロールはイーズイン・イーズアウトのカーブで、実際のブラウザのようなスクロールバーや段階的なカクつきはない
-- [AI アシスタント 目視確認] カーソルは「生成数量」入力欄にあり、数字が 3 から 12 に変わると、バージョンカードの項目（尺、主な訴求ポイント、画角、素材本数、予測完全視聴率）が順に埋まっていく
-- [AI アシスタント 目視確認] 両側のサムネイルの女性配信者は静止したまま
-- [AI アシスタント 目視確認] すべての文字のエッジがきれいで、画面のモアレや圧縮ブロックがなく、UI のスタイルは前のコードレンダリングのページと一致している
+**Visible on screen** (check against the frames)
+- Picture: White UI, first the reference / remake comparison page, then the whole page scrolls up: the "批量投放版本" (batch ad versions) title and the line "在同一套爆款结构上，按投放需求生成多个版本" (several versions on the same hit structure, per your media needs), a "生成数量" field below where the cursor clicks in and changes the number to 3, then 12; two columns of version cards "版本A / 版本B …" appear below, each with a small blue square title and fields: length 15秒 / 30秒, main selling point "12小时长效保温" / "一键开盖·单手可喝", aspect 9:16竖屏 / 1:1方屏, asset count 2 / 6, predicted completion rate 31% / 38%; numbers and text fade in field by field; at 55 s the frame fades to white.
+- Text track (text in the picture/bottom): 播放对比 / 导出 / 生成数量 / 主打卖点
+- Text track (text in the picture/bottom): 批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 3 / 9:16竖屏
+- Text track (text in the picture/bottom): 生成数量 / 3 / 版本A / 版本B
+- Text track (text in the picture/bottom): 15秒 / 30秒
+- Motion beats within the shot: 51.33s
+- [AI assistant review] It opens on the same page as shot #6, then the whole page scrolls smoothly to the "批量投放版本" form with an ease-in-out curve, with no browser scrollbar or stepped scrolling
+- [AI assistant review] The cursor is in the "生成数量" (quantity) field and the number changes from 3 to 12; the fields in the version cards (length, main selling point, aspect, asset count, predicted completion rate) fill in one by one
+- [AI assistant review] The host thumbnails at the top stay still
+- [AI assistant review] All text edges are clean with no screen moiré or compression blocks, and the UI style matches the earlier code-rendered pages
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 75%、画面録画／スクリーンショット 16%、2D アニメーション 2%（fused_agent）
-- 素材の出所：制作側でレンダリング
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - 隣接フレームの 58% が完全に同一で、局所的な要素だけが動いている（典型的なテンプレート／MG アニメーション、または静止後の局所的なモーション）
-  - 明るい背景上の暗い部分はほぼすべて細線／細かい点（滑らかなグラデーションは 17% のみ）：線画、生成的なライン、またはドット状のグラフィックで、陰影のある実写や 3D の表面ではない
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 65%、ピクセルの 95% がわずか 6 色、水平・垂直の直線エッジ 32%
-  - 背景のピクセルの 98% がフレーム間で完全に不変で、局所的な要素だけが動いている：2D 合成／コードモーションの特徴
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 75%, screen recording / screenshot 16%, 2D animation 2% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 58% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - On a light ground the dark part is almost all thin lines / dots (only 17% shade gently): line art, generative strokes or dot graphics, not a shaded photo or 3D surface
+  - Rendered texture: 65% flat colour blocks, 95% of pixels use only 6 colours, 32% axis-aligned edges
+  - 98% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#9 00:55.500–01:10.000 · コード／テンプレートレンダリング；実素材を使用（ロゴ／ブランドマーク）</summary>
+<details class="ref"><summary>#9 00:55.500–01:10.000 · code / template render; brings in real material (logo / brand mark)</summary>
 
 ![shot_009](shots/shot_009.jpg)
 
-**画面で見えるもの**（画像と照らし合わせて確認できる）
-- 映像：真っ白な背景。55.5–58 秒に淡い紫の文字「现在， 复刻任何爆款 都更简单」が単語ごとに現れてからフェードアウトし、58.5 秒に「成片 也更懂 你的品牌」が同じように現れる。60.3 秒に赤・ピンク・紫・青の色とりどりの点（ソフトな光をまとう）が数百個、中心から四方へ弾けて画面を埋め尽くし、61.5 秒に引き戻されて集まり、62.7 秒に細かな色点で縁取られたリングにまとまる。中央には青い三角の再生ボタン。63.9 秒にカメラが引き、リングは斜めに置かれた UI の上に収まる（上部に「复刻成片 · 品牌动效」、左側にアイコンバー、グレーのプレースホルダーの文字行がいくつか）。UI はゆっくり横へ流れる。67.5 秒に UI がフェードアウトし、68.5 秒に白背景の中央へ OiiOi のカラフルなグラデーションリングのロゴ + 黒の「OiiOi」+ グレーの「视频复刻」が現れ、最後まで静止する。
-- テキストトラック（画面内のテキスト/middle）：现在， / 现在，复刻任何爆款都更简单 / 成片 / 成片也更懂
-- テキストトラック（画面内のテキスト/middle）：我的作品 / 紫材库 / 复刻 / 模板
-- テキストトラック（画面内のテキスト/middle）：复刻 / 模板 / 创作 / 复刻成片·品牌动效
-- テキストトラック（画面内のテキスト/middle）：我的作品 / 我的作
-- [AI アシスタント 目視確認] 白背景に淡い紫のキャッチコピーが単語ごとに現れ、フェードアウトする
-- [AI アシスタント 目視確認] 60.3–62 秒に赤・ピンク・紫・青の点が数百個、中心から弾けて画面を埋め尽くし、小さな点でできたリングへ収束する。点はソフトな光をまとった単色の円で、立体感も陰影もない。パーティクルのモーション
-- [AI アシスタント 目視確認] リングの中央に青い三角の再生ボタンがあり、その後斜めに置かれた UI「复刻成片 · 品牌动效」の中へ縮小していく。UI はショット #1 と同じパースのスタイル
-- [AI アシスタント 目視確認] 終わりに OiiOi のグラデーションリングのロゴとグレーの「视频复刻」の文字が順にフェードインする
+**Visible on screen** (check against the frames)
+- Picture: Plain white background; 55.5–58 s the pale-purple line "现在， 复刻任何爆款 都更简单" (now remaking any hit is easier) appears word by word and fades, then at 58.5 s "成片 也更懂 你的品牌" (and the result understands your brand better) does the same; at 60.3 s hundreds of red, pink, purple and blue glowing dots burst from the center to fill the frame, pull back at 61.5 s and at 62.7 s gather into a ring of tiny colored dots with a blue triangular play icon in the middle; at 63.9 s the camera pulls back and the ring lands on a tilted UI ("复刻成片 · 品牌动效" on top, icon rail on the left, a few grey placeholder text lines) that slowly pans; at 67.5 s the UI fades out and at 68.5 s the OiiOi gradient-ring logo + black "OiiOi" + grey "视频复刻" appear centered on white and hold to the end.
+- Text track (text in the picture/middle): 现在， / 现在，复刻任何爆款都更简单 / 成片 / 成片也更懂
+- Text track (text in the picture/middle): 我的作品 / 紫材库 / 复刻 / 模板
+- Text track (text in the picture/middle): 复刻 / 模板 / 创作 / 复刻成片·品牌动效
+- Text track (text in the picture/middle): 我的作品 / 我的作
+- [AI assistant review] Pale-purple taglines on white appear word by word and fade out
+- [AI assistant review] 60.3–62 s: hundreds of red, pink, purple and blue dots burst out from the center and fill the frame, then gather into a ring of small dots; the dots are flat circles with a soft glow, no volume or shading — a particle animation
+- [AI assistant review] A blue triangular play icon sits in the ring, which then shrinks into a tilted UI "复刻成片 · 品牌动效" drawn in the same perspective style as shot #1
+- [AI assistant review] At the end the OiiOi gradient-ring logo and the grey "视频复刻" wordmark fade in one after the other
 
-**ツールが推定した制作方法**（推定であり、目で見たものではない）
-- 推定：コード／テンプレートレンダリング 88%、3D レンダリング 4%、2D アニメーション 2%（fused_agent）
-- 素材の出所：混合（実素材を含む）：ロゴ／ブランドマーク
-- 判断根拠（ツールによる測定。肉眼では分からないこともある）：
-  - 明るい背景上の暗い部分はほぼすべて細線／細かい点（滑らかなグラデーションは 14% のみ）：線画、生成的なライン、またはドット状のグラフィックで、陰影のある実写や 3D の表面ではない
-  - テクスチャはレンダリングの特徴を示す：フラットな色面 90%、ピクセルの 95% がわずか 1 色、水平・垂直の直線エッジ 10%
-  - フレームごとの鮮明度が周期的に上下する（周期 2 フレーム、相関 0.24）が、重複フレームはない：フレーム補間／フレームレート変換の可能性もあれば、単に再圧縮で残ったリズムの可能性もある（プラットフォームの透かしを取り除いたトランスコードファイルも同様になる）。この一点だけでは AI とは断定できない
-  - 画面にほぼ色がなく（彩度 0.01）、1 色しか使っていない：UI／ドキュメント系の平面的な画面で、陰影のある 3D レンダリングではない
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 88%, 3D render 4%, 2D animation 2% (fused_agent)
+- Material: mixed (includes real material): logo / brand mark
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a light ground the dark part is almost all thin lines / dots (only 14% shade gently): line art, generative strokes or dot graphics, not a shaded photo or 3D surface
+  - Rendered texture: 90% flat colour blocks, 95% of pixels use only 1 colours, 10% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.24) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
+  - Nearly colourless frame (saturation 0.01) with only 1 colours: a flat UI / document picture, not a shaded 3D render
 
-- 再現：コードレンダリング：Remotion/HTML でテキストトラックとレイアウトに沿って再構築する。100% 制御可能で、生成モデルは不要；ユーザーから実素材の提供が必要：ロゴ／ブランドマーク（画面の一部）
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed; real material the user must supply: logo / brand mark (part of the frame)
 
 </details>
 
-### メタデータの手がかり
+### Metadata clues
 
-- エンコーダー：`Lavf61.7.100`
+- Encoder: `Lavf61.7.100`
 
-### 注記
+### Notes
 
-- 決定論的な検証は「動いているか、画像全体のズーム・パンか、レンダリングのテクスチャか、24→30 のフレームレート変換か」については信頼性が高い一方、実写 / AI / 3D の区別は目視（画像を読めるモデルや AI アシスタントによる確認）に頼るため、できればご自身でもスクリーンショットと照らし合わせて確認してください。
-- メタデータはプラットフォームでのトランスコード時に消されることが多く、欠けていても存在しなかったとは限りません。
-- 完全なデータは `breakdown.json` にあります。モデルに読ませるための分解パッケージは `VIDEO.md` から始まります。
+- Deterministic forensics is reliable on motion, whole-frame pan/zoom, rendered texture and 24→30 fps conversion; telling live action from AI from 3D needs image reading (a VLM or an AI assistant's review), and a look at the frames yourself.
+- Platform transcoding usually strips metadata; missing metadata proves nothing.
+- The full data is in `breakdown.json`; the package for models starts at `VIDEO.md`.

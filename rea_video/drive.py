@@ -198,8 +198,8 @@ def cut_points(a: float, z: float, ts: np.ndarray, es: np.ndarray, beats: list[f
     return out
 
 
-_WHY = {"cut": T("原片切点", "source cut"), "beat": T("动作停顿，落在拍点上", "calm moment on a beat"),
-        "calm": T("动作停顿", "calm moment"), "start": T("单元开头", "unit start")}
+_WHY = {"cut": T("source cut", "source cut"), "beat": T("calm moment on a beat", "calm moment on a beat"),
+        "calm": T("calm moment", "calm moment"), "start": T("unit start", "unit start")}
 
 
 def _units(b: dict, shots: list[int] | None) -> list[dict]:
@@ -459,7 +459,7 @@ def drive(out: Path, shots: list[int] | None = None, depth: bool = False, clean:
     b = read_json(out / "breakdown.json")
     units = _units(b, shots)
     if not units:
-        raise ValueError(T("没有动作驱动单元：先在看图复核里给舞蹈 / 动作镜头填 performance.move 并 apply-review，或用 --shots 指定镜头",
+        raise ValueError(T("no motion-drive units: mark the dance / action shots with performance.move in the review and apply it, or pass --shots",
                            "no motion-drive units: mark the dance / action shots with performance.move in the review and apply it, or pass --shots"))
     src = _resolve_src(b, out)
     info = video_info(src)
@@ -534,15 +534,16 @@ def drive(out: Path, shots: list[int] | None = None, depth: bool = False, clean:
 
 
 def readme(res: dict, plan_units: list[dict]) -> list[str]:
-    L = [T("# 动作驱动视频", "# Motion drive clips"), "",
-         T("每段是原片的一截动作，字幕和贴纸已经擦掉，没有声音。拿去喂动作迁移或参考视频模型，每段都用同一张角色图。",
+    L = [T("# Motion drive clips", "# Motion drive clips"), "",
+         T("Each segment is a stretch of the source motion with subtitles and stickers erased and no sound. Feed it to a motion-transfer or "
+           "reference-video model, with the same character image for every segment.",
            "Each segment is a stretch of the source motion with subtitles and stickers erased and no sound. Feed it to a motion-transfer or "
            "reference-video model, with the same character image for every segment."), "",
-         T("先打开 `segments.jpg` 看一遍：每段头到脚是不是都在画面里、有没有擦坏的地方。字幕正好压着手脚时，擦过的地方会糊，"
-           "这时最好找到没有字幕的原片（舞蹈多半有原版）再跑一次。",
+         T("Look at `segments.jpg` first: is the whole body in frame in every segment, and did the erasing leave anything broken. Where a "
+           "subtitle sits over hands or feet the erased patch blurs them; then find a copy without subtitles (most dances have an original upload) and run it again.",
            "Look at `segments.jpg` first: is the whole body in frame in every segment, and did the erasing leave anything broken. Where a "
            "subtitle sits over hands or feet the erased patch blurs them; then find a copy without subtitles (most dances have an original upload) and run it again."), "",
-         T("| 段 | 原片时间 | 时长 | 怎么切的 | 段内剪辑 | 拍数 | 擦掉的 | 镜头 |", "| Segment | Source time | Length | Cut at | Cuts inside | Beats | Erased | Shots |"),
+         T("| Segment | Source time | Length | Cut at | Cuts inside | Beats | Erased | Shots |", "| Segment | Source time | Length | Cut at | Cuts inside | Beats | Erased | Shots |"),
          "|---|---|---|---|---|---|---|---|"]
     for s in res["segments"]:
         L.append(f"| `{s['id']}` | {s['start']:.1f}–{s['end']:.1f}s | {s['duration']:.1f}s | {_WHY.get(s['cut_in'], s['cut_in'])} | "
@@ -551,12 +552,12 @@ def readme(res: dict, plan_units: list[dict]) -> list[str]:
     cut = [s["id"] for s in res["segments"] if s["cuts_inside"]]
     notes = []
     if cut:
-        notes.append(T("{s} 段内有原片剪辑：Kling 动作控制要一镜到底，这几段用 Seedance 2.5 全能参考", "{s} contain source cuts: Kling Motion Control needs a single take, use Seedance 2.5 omni-reference for these", s="、".join(cut)))
+        notes.append(T("{s} contain source cuts: Kling Motion Control needs a single take, use Seedance 2.5 omni-reference for these", "{s} contain source cuts: Kling Motion Control needs a single take, use Seedance 2.5 omni-reference for these", s="、".join(cut)))
     if short:
-        notes.append(T("{s} 短于 3 秒：Kling 不收，前后多带一点再生成，或并进相邻的段", "{s} are under 3 s: Kling refuses them; extend them a little or merge with a neighbour", s="、".join(short)))
+        notes.append(T("{s} are under 3 s: Kling refuses them; extend them a little or merge with a neighbour", "{s} are under 3 s: Kling refuses them; extend them a little or merge with a neighbour", s="、".join(short)))
     if res["depth"] == "missing":
-        notes.append(T("没装深度模型（transformers + torch），这次没出深度视频。更好的做法是用 Video Depth Anything 逐段跑："
-                       "`python3 run.py --input_video drive/seg_01.mp4 --output_dir drive --encoder vits --grayscale`（Small 版可商用）",
+        notes.append(T("No depth model installed (transformers + torch), so no depth videos this time. Better: run Video Depth Anything per segment: "
+                       "`python3 run.py --input_video drive/seg_01.mp4 --output_dir drive --encoder vits --grayscale` (the Small model allows commercial use)",
                        "No depth model installed (transformers + torch), so no depth videos this time. Better: run Video Depth Anything per segment: "
                        "`python3 run.py --input_video drive/seg_01.mp4 --output_dir drive --encoder vits --grayscale` (the Small model allows commercial use)"))
     if notes:
@@ -564,12 +565,12 @@ def readme(res: dict, plan_units: list[dict]) -> list[str]:
     for u in plan_units:
         if u["id"] not in res["units"]:
             continue
-        L += ["", f"## {u['id']}", "", T("Seedance 2.5（@视频1 = 驱动视频或深度视频，@图片1 = 角色图）：", "Seedance 2.5 (@视频1 = drive or depth video, @图片1 = character image):"),
-              "", "```text", u["prompts"]["seedance"], "```", "", T("Kling 动作控制（人物朝向选「跟随视频」）：", "Kling Motion Control (orientation: match the video):"),
-              "", "```text", u["prompts"]["kling"], "```", "", T("深度视频驱动：", "Depth-video drive:"), "", "```text", u["prompts"]["depth"], "```"]
-    L += ["", T("## 接回原时间线", "## Back onto the timeline"), "",
-          T("生成好的每段写进 `drive/results.json`：`{\"seg_01\": \"/绝对路径/seg_01.mp4\", ...}`，再跑 `rea-video drive <报告目录> --join`，"
-            "然后 `rea-video remake <报告目录>`。", "List each generated segment in `drive/results.json`: `{\"seg_01\": \"/absolute/path/seg_01.mp4\", ...}`, run "
+        L += ["", f"## {u['id']}", "", T("Seedance 2.5 (@视频1 = drive or depth video, @图片1 = character image):", "Seedance 2.5 (@视频1 = drive or depth video, @图片1 = character image):"),
+              "", "```text", u["prompts"]["seedance"], "```", "", T("Kling Motion Control (orientation: match the video):", "Kling Motion Control (orientation: match the video):"),
+              "", "```text", u["prompts"]["kling"], "```", "", T("Depth-video drive:", "Depth-video drive:"), "", "```text", u["prompts"]["depth"], "```"]
+    L += ["", T("## Back onto the timeline", "## Back onto the timeline"), "",
+          T("List each generated segment in `drive/results.json`: `{\"seg_01\": \"/absolute/path/seg_01.mp4\", ...}`, run "
+            "`rea-video drive <report folder> --join`, then `rea-video remake <report folder>`.", "List each generated segment in `drive/results.json`: `{\"seg_01\": \"/absolute/path/seg_01.mp4\", ...}`, run "
             "`rea-video drive <report folder> --join`, then `rea-video remake <report folder>`.")]
     return L
 
@@ -628,5 +629,5 @@ def join(out: Path, results: Path | None = None) -> dict:
     mine_p.parent.mkdir(parents=True, exist_ok=True)
     write_json(mine_p, mine)
     return {"filled_shots": filled, "missing_segments": missing, "mine": str(mine_p),
-            "next": T("跑 `rea-video remake {o}` 出成片和对比片", "run `rea-video remake {o}` for the cut and the side-by-side", o=out)
-            + (semi() + T("还缺 {m}", "still missing {m}", m="、".join(missing)) if missing else "")}
+            "next": T("run `rea-video remake {o}` for the cut and the side-by-side", "run `rea-video remake {o}` for the cut and the side-by-side", o=out)
+            + (semi() + T("still missing {m}", "still missing {m}", m="、".join(missing)) if missing else "")}

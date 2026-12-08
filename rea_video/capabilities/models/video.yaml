@@ -1,6 +1,7 @@
-# 视频生成 / 编辑模型
-# 字段说明见 ../README.md；规格大多来自厂商公告或第三方汇总，status/verified/confidence 标明可信度。
-# 价格单位 usd_per_s 为第三方列价折算，仅作路由时的相对成本参考。
+# Video generation / editing models
+# Field definitions are in ../README.md. Most specifications come from vendor announcements or third-party compilations;
+# status/verified/confidence indicate reliability.
+# Prices in usd_per_s are converted from third-party list prices and are for relative routing-cost estimates only.
 
 models:
   - id: seedance-2.5
@@ -15,21 +16,22 @@ models:
       duration_s: {max: 30}
       resolutions: [480p, 720p, 1080p, 4K]
       refs: {image: 30, video: 10, audio: 10}
-      # 首帧 / 首尾帧 和 参考图 / 参考视频 / 参考音频 不能放在同一个请求里（多家接口文档一致；即梦 App 的「全能参考」可用 @图片 作为首帧）
+      # First-frame / first-and-last-frame modes cannot be combined with reference images, videos, or audio in one request
+      # (confirmed by several API docs; Jimeng's Omni Reference app mode can use @Image as the first frame).
       exclusive_inputs: [[video.i2v_first_frame, video.i2v_first_last], [video.multi_reference, video.reference_video, video.reference_audio]]
     audio: {native: true}
     planning: {no_real_faces: true, api_params: {omni_reference_task_type: reference}}
     strengths:
-      - 单次 30 秒，内含多个逻辑连贯的镜头
-      - 一次可传 30 图 + 10 视频 + 10 音频参考；支持 clay render（无纹理 3D 白模）、动作、创意参考
-      - 时间戳级局部编辑、绿幕换背景、改机位、续写延长（可到数分钟）
-      - 国内电商复刻产品（OiiOii、Hypit）的主力模型
+      - Up to 30 seconds per generation, with multiple logically connected shots.
+      - Accepts up to 30 image, 10 video, and 10 audio references at once; supports clay renders (untextured 3D models), motion, and creative references.
+      - Timestamp-level local edits, green-screen background replacement, camera-angle changes, and video continuation (up to several minutes).
+      - A main model used by Chinese e-commerce recreation products such as OiiOii and Hypit.
     weaknesses:
-      - 官方承认复杂动作的物理合理性、多主体互动的稳定性仍有不足
-      - 官方未公布最大分辨率；Hypit 的 HypiHub 通道提供 480p/720p/1080p
+      - The vendor acknowledges limitations in physical plausibility for complex actions and consistency in multi-subject interactions.
+      - The vendor has not published the maximum resolution; Hypit's HypiHub channel offers 480p, 720p, and 1080p.
     cost:
-      note: 实测参考：OiiOii 复刻 50 秒电商视频约 40 元（480p 生成后超分到 1080p）
-    license: {commercial: true, note: 以平台条款为准}
+      note: "Observed reference: recreating a 50-second e-commerce video with OiiOii costs about CNY 40 (generated at 480p, then upscaled to 1080p)."
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://docs.volcengine.com/docs/82379/1520757
       - https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5
@@ -49,27 +51,28 @@ models:
     primitives: [video.t2v, video.i2v_first_frame, video.i2v_first_last, video.multi_reference, video.reference_video, video.reference_audio, video.native_audio]
     limits:
       resolutions: [480p, 720p]
-      # 首帧 / 首尾帧 和 参考素材 不能同传：按 Seedance 2.5 推断，Flash 没有单独说明
+      # First-frame / first-and-last-frame modes cannot be combined with reference assets; inferred from Seedance 2.5,
+      # as Flash documentation does not specify this separately.
       exclusive_inputs: [[video.i2v_first_frame, video.i2v_first_last], [video.multi_reference, video.reference_video, video.reference_audio]]
     audio: {native: true}
     planning: {no_real_faces: true, api_params: {omni_reference_task_type: reference}}
     strengths:
-      - 比 Seedance 2.5 便宜约三分之一、快约一倍，适合出草稿
-      - 和 2.5 一样有首尾帧和全能参考两种模式
+      - About one-third cheaper and roughly twice as fast as Seedance 2.5, making it suitable for drafts.
+      - Like 2.5, it has first-and-last-frame and Omni Reference modes.
     weaknesses:
-      - 最高 720p
-      - 时长和参考数量上限官方没公布，不要照搬 2.5 的数字
-    cost: {usd_per_s: 0.152, note: 720p 约 0.152 美元/秒（单一来源）}
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - Maximum 720p.
+      - The vendor has not published duration or reference-count limits; do not assume they match 2.5.
+    cost: {usd_per_s: 0.152, note: "About $0.152/s at 720p (single source)"}
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://dreamina.capcut.com/seedance/seedance-2-5-flash
       - https://cellcog.ai/blog/seedance-2-5-flash/
     verified: {date: 2026-11-12, basis: third-party}
     confidence: low
-    notes: 即梦已上线；方舟 API 据称 2026-11-15 开放（模型 ID dreamina-seedance-2-5-flash-261115），API 日期和价格只有一个来源
+    notes: Available in Jimeng; the Ark API was reportedly opened on 2026-11-15 (model ID dreamina-seedance-2-5-flash-261115). API date and pricing are based on a single source.
 
   - id: seedance-2.0
-    name: Seedance 2.0（含 Mini / Fast）
+    name: Seedance 2.0 (includes Mini / Fast)
     vendor: ByteDance Seed
     category: video
     release: 2026-02
@@ -80,18 +83,19 @@ models:
       duration_s: {min: 4, max: 15}
       resolutions: [480p, 720p, 1080p, 4K]
       refs: {image: 9, video: 3, audio: 3}
-      ref_video_s: {max: 15}   # 参考视频总长
-      # 首帧 / 首尾帧 和 参考素材 不能放在同一个请求里；即梦 App 的「全能参考」可用 @图片 作为首帧
+      ref_video_s: {max: 15}   # Total reference-video duration
+      # First-frame / first-and-last-frame modes cannot be combined with reference assets in one request;
+      # Jimeng's Omni Reference app mode can use @Image as the first frame.
       exclusive_inputs: [[video.i2v_first_frame, video.i2v_first_last], [video.multi_reference, video.reference_video, video.reference_audio]]
     audio: {native: true}
     planning: {no_real_faces: true}
     strengths:
-      - 成本低；Mini 720p 被 Hypit 用作 A-roll / B-roll 主力（单条视频总成本约 1.1 美元）
-      - 一次可出多个镜头：在提示词里按镜头编号写（不支持逐镜时间戳）
+      - Low cost; Hypit uses the 720p Mini as its primary A-roll / B-roll model (about $1.10 total per video).
+      - Can generate multiple shots at once by numbering them in the prompt (per-shot timestamps are not supported).
     weaknesses:
-      - 单次时长短于 2.5；参考视频、参考音频总长各不超过 15 秒
-    cost: {usd_per_s: 0.15, note: "第三方列价约 9.07 美元/分钟"}
-    license: {commercial: true, note: 以平台条款为准}
+      - Shorter maximum duration than 2.5; reference video and reference audio are each limited to 15 seconds total.
+    cost: {usd_per_s: 0.15, note: "Third-party list price: about $9.07/min"}
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://docs.volcengine.com/docs/82379/1520757
       - https://tech-insider.org/best-ai-video-generator-2026/
@@ -104,7 +108,7 @@ models:
     confidence: medium
 
   - id: kling-4.0
-    name: Kling 4.0（可灵 4.0）
+    name: Kling 4.0
     vendor: Kuaishou
     category: video
     release: 2026-10
@@ -119,27 +123,27 @@ models:
       keyframes: 10
     audio: {native: true, voice_ref: true}
     strengths:
-      - 首尾帧 + 最多 10 张关键帧，复杂运镜和中间状态可控
-      - Omni Reference 最多 15 个参考（10 图、5 段视频合计 30 秒、7 个 element）
-      - 视频编辑：表情、肢体、机位、风格、背景、角色均可改（最多 5 段输入、合计 30 秒）
-      - 立体声，多语种对白与口音；屏幕文字支持多语种和 emoji
-      - 画幅 21:9 / 16:9 / 1:1 / 9:16
-      - 默认自动分镜，镜头按时间直接写在提示词里
+      - First-and-last-frame mode plus up to 10 keyframes provides control over complex camera moves and intermediate states.
+      - Omni Reference supports up to 15 references (10 images, 5 videos totaling 30 seconds, and 7 elements).
+      - Video editing can change expressions, body movement, camera position, style, background, or characters (up to 5 input clips totaling 30 seconds).
+      - Stereo audio, multilingual dialogue and accents; on-screen text supports multiple languages and emoji.
+      - "Aspect ratios: 21:9 / 16:9 / 1:1 / 9:16."
+      - Automatically creates shots by default; write shot timing directly in the prompt.
     weaknesses:
-      - 10-bit HDR 与续写（最长 2 分钟）还没上线
-      - 音频参考只能当声音参考
-    cost: {usd_per_s: 0.235, note: "fal 列价 720p 0.157、1080p 0.235 美元/秒；官方 API 价未公布"}
-    license: {commercial: true, note: 以平台条款为准}
+      - 10-bit HDR and continuation (up to 2 minutes) are not yet available.
+      - Audio references can only be used as voice references.
+    cost: {usd_per_s: 0.235, note: "fal list price: $0.157/s at 720p, $0.235/s at 1080p; official API pricing unpublished"}
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://fal.ai/learn/tools/what-is-kling-4-0
       - https://kling.ai/quickstart/kling-4-model-user-guide
       - https://kling.ai/document-api/updates/api.md
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: App 2026-10-15 正式上线，官方 API 2026-10-28 全面开放；续写（最长 2 分钟）和 10-bit HDR 仍是 coming soon；Flash 版单独成条（kling-4.0-flash）
+    notes: Officially launched in the app on 2026-10-15; official API fully opened on 2026-10-28. Continuation (up to 2 minutes) and 10-bit HDR are still coming soon. Flash has a separate entry (kling-4.0-flash).
 
   - id: kling-4.0-flash
-    name: Kling 4.0 Flash（可灵 4.0 Flash）
+    name: Kling 4.0 Flash
     vendor: Kuaishou
     category: video
     release: 2026-09
@@ -152,23 +156,23 @@ models:
       prompt_tokens: 8000
     audio: {native: true, voice_ref: true}
     strengths:
-      - 便宜、出得快，适合先出草稿；参考图、参考视频、声音参考的用法和 4.0 相同
-      - 默认自动分镜，立体声
+      - Inexpensive and fast, suitable for drafts; reference images, videos, and audio work the same way as in 4.0.
+      - Automatically creates shots by default; stereo audio.
     weaknesses:
-      - 只有 720p、8-bit SDR
-      - 不支持首尾帧和多关键帧，构图只能靠首帧或参考图锁住
-    cost: {usd_per_s: 0.094, note: 第三方列价}
-    license: {commercial: true, note: 以平台条款为准}
+      - 720p and 8-bit SDR only.
+      - No first-and-last-frame or multi-keyframe support; composition can only be anchored with a first frame or reference image.
+    cost: {usd_per_s: 0.094, note: Third-party list price}
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://kling.ai/quickstart/kling-4-model-user-guide
       - https://kling.ai/document-api/updates/api.md
       - https://www.llmreference.com/model/kling-4.0-flash
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-09-28 限量开放，官方 API 2026-11-04 开放；参考素材数量上限是否和 4.0 相同没有确认
+    notes: Limited availability began on 2026-09-28; official API opened on 2026-11-04. It is unconfirmed whether reference-count limits match 4.0.
 
   - id: kling-3.0
-    name: Kling 3.0（含 Turbo）
+    name: Kling 3.0 (includes Turbo)
     vendor: Kuaishou
     category: video
     release: 2026-02
@@ -181,13 +185,13 @@ models:
       shots_per_generation: 6
     audio: {native: true, voice_ref: true}
     strengths:
-      - 单次最多 6 个镜头；起始帧加参考图，保持角色造型和五官
-      - Voice ID 跨镜头保持角色声音；复杂物理、快速运动、运镜表现好
-      - Turbo Pro 改进了口型与多镜头
+      - Up to 6 shots per generation; a start frame plus reference images preserve character design and facial features.
+      - Voice IDs preserve character voices across shots; performs well with complex physics, fast motion, and camera work.
+      - Turbo Pro improves lip-sync and multi-shot generation.
     weaknesses:
-      - API 价格偏高
-    cost: {usd_per_s: 0.34, note: "720p 约 15.12 美元/分钟，1080p 约 20.16 美元/分钟（第三方列价）"}
-    license: {commercial: true, note: 以平台条款为准}
+      - API pricing is relatively high.
+    cost: {usd_per_s: 0.34, note: "Third-party list price: about $15.12/min at 720p and $20.16/min at 1080p"}
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://help.artlist.io/hc/en-us/articles/37026869403933-Kling-3-Model-Family
       - https://tech-insider.org/best-ai-video-generator-2026/
@@ -210,20 +214,20 @@ models:
     audio: {native: true}
     planning: {no_audio_with_ref_video: true}
     strengths:
-      - 视频改视频：换角色或道具、重新风格化、重打光，保留原动作
-      - Element 参考一致性更强；Director Mode 可组合文本、首尾帧、参考图和角色视频
+      - Video-to-video editing can replace characters or props, restyle, or relight while preserving the original motion.
+      - Element references improve consistency; Director Mode combines text, first/last frames, reference images, and character video.
     weaknesses:
-      - 编辑在短片段上效果更好
-    license: {commercial: true, note: 以平台条款为准}
+      - Editing works better on short clips.
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://help.artlist.io/hc/en-us/articles/37026869403933-Kling-3-Model-Family
       - https://kling.ai/quickstart/klingai-video-3-omni-model-user-guide
     verified: {date: 2026-11-22, basis: vendor}
     confidence: medium
-    notes: 发布月份为估计值；传了参考视频时不能同时开原生音频
+    notes: Release month is estimated; native audio cannot be enabled when a reference video is supplied.
 
   - id: veo-3.1
-    name: Veo 3.1（含 Lite）
+    name: Veo 3.1 (includes Lite)
     vendor: Google
     category: video
     release: 2025-10
@@ -237,13 +241,13 @@ models:
       refs: {image: 4}
     audio: {native: true}
     strengths:
-      - 提示词遵循与真人写实强；企业级（GCP、SLA、SynthID）
-      - 支持首尾帧；Ingredients to Video 支持角色、物体、背景或风格参考（仅限 8 秒；参考图数量第三方说法为 3–4 张）
-      - 独立的 Extend 变体可以给 2–30 秒的视频追加 7 秒
+      - Strong prompt adherence and photorealistic humans; enterprise features (GCP, SLA, SynthID).
+      - Supports first and last frames; Ingredients to Video accepts character, object, background, or style references (8 seconds only; third-party sources report 3–4 reference images).
+      - The separate Extend variant can add 7 seconds to a 2–30-second video.
     weaknesses:
-      - 单段只有 4/6/8 秒
-      - 价格最高
-    cost: {usd_per_s: 0.40, note: "Lite 约 0.08 美元/秒"}
+      - Clips can only be 4, 6, or 8 seconds.
+      - Highest pricing.
+    cost: {usd_per_s: 0.40, note: "Lite: about $0.08/s"}
     license: {commercial: true}
     sources:
       - https://tech-insider.org/best-ai-video-generator-2026/
@@ -254,7 +258,7 @@ models:
       - https://aistudio.google.com/docs/deprecations
     verified: {date: 2026-10-29, basis: third-party}
     confidence: medium
-    notes: Gemini API 的预览版（含 Lite）2026-10-22 下线，官方建议换 gemini-omni-1.2-flash；Vertex AI 上的正式版 veo-3.1-generate-001 还没有下线日期；Lite 2026-03-31 发布，只有文生、图生，720p / 1080p；一段里可以按时间戳写多个镜头
+    notes: The Gemini API preview (including Lite) was retired on 2026-10-22; Google recommends gemini-omni-1.2-flash instead. The production version on Vertex AI, veo-3.1-generate-001, has no announced retirement date. Lite launched on 2026-03-31 and supports text-to-video and image-to-video only, at 720p / 1080p. Multiple shots can be specified by timestamp in one clip.
 
   - id: grok-imagine-video-1.5
     name: Grok Imagine Video 1.5
@@ -271,13 +275,13 @@ models:
       keyframes: 4
     audio: {native: true, voice_ref: true}
     strengths:
-      - 首帧、尾帧、中间关键帧可以和参考图放在同一个请求里
-      - 最多 14 张参考图；9 种画幅（含 21:9、5:2）
+      - First frame, last frame, intermediate keyframes, and reference images can be combined in one request.
+      - Up to 14 reference images; 9 aspect ratios, including 21:9 and 5:2.
     weaknesses:
-      - 参考生视频最高 720p
-      - 声音参考只能选 3 个预设音色，自定义音频只对合作方开放
+      - Reference-to-video is limited to 720p.
+      - Audio references are limited to 3 preset voices; custom audio is available only to partners.
     cost: {usd_per_s: 0.08}
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://docs.x.ai/developers/model-capabilities/video/generation
       - https://docs.x.ai/developers/model-capabilities/video/reference-to-video
@@ -285,7 +289,7 @@ models:
       - https://www.techtimes.com/articles/318635/20260618/grok-imagine-video-15-goes-live-xai-tops-ai-video-leaderboard-86-percent-below-sora.htm
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-06-16 正式发布，07-31 加入文生视频；关键帧按 1/3 秒对齐、必须在片段内部；图生视频的画幅跟输入图
+    notes: Officially released on 2026-06-16; text-to-video was added on 07-31. Keyframes must align to one-third-second intervals and fall within the clip. Image-to-video output uses the input image's aspect ratio.
 
   - id: grok-imagine-video-1.5-lite
     name: Grok Imagine Video 1.5 Lite
@@ -300,11 +304,11 @@ models:
       resolutions: [480p, 720p, 1080p]
     audio: {native: true}
     strengths:
-      - xAI 最便宜的一档，官方说适合简单的视频
+      - xAI's least expensive tier; the vendor recommends it for simple videos.
     weaknesses:
-      - 只收首帧，没有尾帧和参考图；1080p 是从 720p 放大的
-    cost: {usd_per_s: 0.02, note: 第三方列价 480p 0.02、720p 0.03、1080p 0.14 美元/秒}
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - Accepts only a first frame, with no last frame or reference images; 1080p is upscaled from 720p.
+    cost: {usd_per_s: 0.02, note: "Third-party list price: $0.02/s at 480p, $0.03/s at 720p, and $0.14/s at 1080p"}
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://docs.x.ai/docs/models
       - https://runware.ai/docs/models/xai-grok-imagine-video-1-5-lite.md
@@ -326,15 +330,15 @@ models:
       ref_video_s: {max: 3}
     audio: {native: true}
     strengths:
-      - 文本、图像、音频、视频任意组合输入；草图可作为动作引导
-      - 对话式多轮编辑，场景状态延续不重置
-      - 第三方榜单中文生视频（含音频）排名第一（Elo 约 1233）
+      - Accepts any combination of text, images, audio, and video; sketches can guide motion.
+      - Supports multi-turn conversational editing while preserving scene state.
+      - Ranked first for Chinese text-to-video with audio in a third-party benchmark (Elo about 1233).
     weaknesses:
-      - 单段 3–15 秒，首尾帧和续写每次 3–10 秒
-      - 默认会自己切镜，要单镜头得在提示词里写明
-      - 不收音频参考
-      - 物理一致性仍有瑕疵
-      - 输出带 SynthID 和 C2PA 标记
+      - Clips are 3–15 seconds; first/last-frame generations and continuations are 3–10 seconds per request.
+      - Automatically creates cuts by default; explicitly request a single continuous shot.
+      - Does not accept audio references.
+      - Physical consistency still has limitations.
+      - Outputs include SynthID and C2PA markers.
     cost: {usd_per_s: 0.10}
     license: {commercial: true}
     sources:
@@ -344,11 +348,11 @@ models:
       - https://aistudio.google.com/docs/changelog
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-05-19 发布（Gemini App、Flow）；API 版本 1.1 于 2026-08-27 正式发布（加入续写、首尾帧、4K），1.2 于 2026-11-05 发布（最长 15 秒、最多 6 张参考图、降价 30%），2026-12-03 起 1.1 的请求转到 1.2；当前 API ID gemini-omni-1.2-flash；Omni Pro 尚未发布
+    notes: "Launched in Gemini App and Flow on 2026-05-19. API version 1.1 was generally released on 2026-08-27 (adding continuation, first/last frames, and 4K); version 1.2 followed on 2026-11-05 (up to 15 seconds, 6 reference images, and a 30% price reduction). Requests to 1.1 have been routed to 1.2 since 2026-12-03. Current API ID: gemini-omni-1.2-flash. Omni Pro has not launched."
 
   - id: vidu-q3
     name: Vidu Q3
-    vendor: Shengshu（生数科技）
+    vendor: Shengshu Technology
     category: video
     release: 2026-04
     status: ga
@@ -359,11 +363,11 @@ models:
     audio: {native: true}
     planning: {api_params: {is_rec: false}}
     strengths:
-      - Reference-to-Video 主打多主体一致：主体、环境、服装、道具、风格都可以作为参考
-      - 原生音效覆盖环境声、动作音、Foley、情绪音效；内置粒子、流体、转场等 6 类特效
+      - Reference-to-Video focuses on multi-subject consistency; subjects, environments, clothing, props, and styles can all be referenced.
+      - Native audio covers ambience, action sounds, Foley, and emotional effects; includes six effect types such as particles, fluids, and transitions.
     weaknesses:
-      - 参考数量与分辨率未公开
-    license: {commercial: true, note: 以平台条款为准}
+      - Reference-count and resolution limits are unpublished.
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://www.kosmo.com.my/2026/04/13/shengshu-launches-vidu-q3-reference-to-video-with-expanded-visual-and-audio-capabilities/
     verified: {date: 2026-10-29, basis: vendor}
@@ -371,7 +375,7 @@ models:
 
   - id: vidu-q4-preview
     name: Vidu Q4 Preview
-    vendor: Shengshu（生数科技）
+    vendor: Shengshu Technology
     category: video
     release: 2026-10
     status: preview
@@ -384,25 +388,25 @@ models:
     audio: {native: true, voice_ref: true}
     planning: {api_params: {is_rec: false}}
     strengths:
-      - 表演和口型自然，台词和音效一起生成；最高 4K，2K / 4K 为 10-bit
-      - 参考生视频最多 15 张参考图加 3 段声音参考，保持角色长相和音色
-      - 会自动切镜
+      - Natural performances and lip-sync; dialogue and sound effects generated together. Up to 4K, with 10-bit at 2K / 4K.
+      - Reference-to-video accepts up to 15 images and 3 audio references to preserve appearance and voice.
+      - Automatically creates cuts.
     weaknesses:
-      - 没有文生视频和首尾帧：只有图生视频（一张图）和参考生视频
-      - 预览版，规格可能变；暂不支持主体库调用
-    cost: {usd_per_s: 0.045, note: 发布稿称 540p 起 0.045 美元/秒、4K 0.39 美元/秒；国内 0.09 元/秒起}
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - No text-to-video or first-and-last-frame mode; supports only image-to-video (one image) and reference-to-video.
+      - Preview release; specifications may change. Subject-library references are not yet supported.
+    cost: {usd_per_s: 0.045, note: "Launch announcement lists $0.045/s from 540p and $0.39/s at 4K; domestic pricing starts at CNY 0.09/s"}
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/image-to-video
       - https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/reference-to-video
       - https://www.chinatechnews.com/2026/10/08/130490-shengshu-technology-launches-vidu-q4-preview-a-next-generation-ai-video-model-built-for-lifelike-performances
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: API 模型名 viduq4-preview
+    notes: "API model name: viduq4-preview"
 
   - id: pixverse-v6
     name: PixVerse V6
-    vendor: PixVerse（爱诗科技）
+    vendor: PixVerse
     category: video
     release: 2026-03
     status: ga
@@ -414,11 +418,11 @@ models:
     audio: {native: true}
     planning: {strategy: keyframes, api_params: {thinking_type: disabled}}
     strengths:
-      - 20 多种镜头参数（焦段、光圈、景深、畸变、色差、暗角），适合复刻有特定"镜头感"的片子
-      - 多镜头；Hypit 已接入（通过 HypiHub 支持参考视频与首尾帧）
+      - Over 20 camera parameters (focal length, aperture, depth of field, distortion, chromatic aberration, vignetting), useful for recreating a specific "lens look."
+      - Multi-shot support; integrated into Hypit (HypiHub supports reference video and first/last frames).
     weaknesses:
-      - 通过 HypiHub 时 seed 与 multi-clip 参数不可用
-    license: {commercial: true, note: 以平台条款为准}
+      - seed and multi-clip parameters are unavailable through HypiHub.
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://wavespeed.ai/blog/posts/pixverse-v6-ai-video-camera-control-vfx-2026/
       - https://github.com/hypit-ai/hypit/blob/main/packages/provider-hypihub/README.md
@@ -438,20 +442,20 @@ models:
       resolutions: [768p, 2K]
       refs: {image: 9, video: 3, audio: 3}
       ref_video_s: {min: 2, max: 15}
-      # 首帧 / 首尾帧 和 参考素材 不能放在同一个请求里
+      # First-frame / first-and-last-frame modes cannot be combined with reference assets in one request.
       exclusive_inputs: [[video.i2v_first_frame, video.i2v_first_last], [video.multi_reference, video.reference_video, video.reference_audio]]
     audio: {native: true}
-    # 复刻方案默认的排法，不改变上面的模型上限
+    # Default arrangement for a recreation plan; does not change the model limits above.
     planning: {strategy: keyframes, images: 4}
     strengths:
-      - 第三方榜单前三（H3 Max Elo 约 1227），且列价最低
-      - 权重开放（H3-Base 可在本地跑 768p）
-      - Hypit 与 video-replicate-studio 均已接入
-      - 一次可出多个镜头：提示词里按 [Shot N] 加切镜时间点写
+      - Top three in a third-party benchmark (H3 Max Elo about 1227) and the lowest list price.
+      - Open weights (H3-Base can run locally at 768p).
+      - Integrated into both Hypit and video-replicate-studio.
+      - Can generate multiple shots at once by writing [Shot N] with cut timestamps in the prompt.
     weaknesses:
-      - 企业配套弱
-      - 2K 需要托管模块
-    cost: {usd_per_s: 0.04, note: "H3 Max 约 2.40 美元/分钟；H3 约 7.80 美元/分钟"}
+      - Limited enterprise support.
+      - 2K requires a hosted module.
+    cost: {usd_per_s: 0.04, note: "H3 Max: about $2.40/min; H3: about $7.80/min"}
     license: {commercial: conditional, note: MiniMax H3 Community License}
     sources:
       - https://tech-insider.org/best-ai-video-generator-2026/
@@ -461,7 +465,7 @@ models:
       - https://minimax.io/blog/minimax-h3
     verified: {date: 2026-11-22, basis: vendor}
     confidence: high
-    notes: 官方博客 2026-07-31 发布；开源权重 2026-08-03，只有 768p 基础版，2K 模块只走 API；同一接口还有 H3 Highspeed、H3 Lite 两档，H3 Max 单独成条
+    notes: Announced on the official blog on 2026-07-31; open weights released on 2026-08-03. Only the 768p base version is open source; the 2K module is API-only. The same endpoint also has H3 Highspeed and H3 Lite tiers; H3 Max has its own entry.
 
   - id: minimax-h3-max
     name: MiniMax H3 Max
@@ -475,24 +479,24 @@ models:
       duration_s: {min: 5, max: 15}
       resolutions: [480p, 768p]
       refs: {image: 9, video: 3, audio: 3}
-      # 首帧 / 尾帧 和 参考素材 不能同传；视频和音频只能在参考模式下用
+      # First and last frames cannot be combined with reference assets; video and audio are available only in reference mode.
       exclusive_inputs: [[video.i2v_first_frame, video.i2v_first_last], [video.multi_reference, video.reference_video, video.reference_audio]]
     audio: {native: true, voice_ref: true}
     planning: {strategy: frames, api_params: {prompt_expansion_mode: disabled}}
     strengths:
-      - H3 的快速版（名字叫 Max，官方文档写的是快速生成档），厂商称 5 秒片段约 3 秒出
-      - 参考图、参考视频、参考音频都能用；可以关掉提示词扩写
+      - Fast version of H3 (named Max, though official docs describe it as the fast-generation tier); the vendor says a 5-second clip takes about 3 seconds to generate.
+      - Supports image, video, and audio references; prompt expansion can be disabled.
     weaknesses:
-      - 最高 768p，没有 2K；不能出 4 秒
-      - 生成结果的链接 24 小时后失效
-    cost: {usd_per_s: 0.08, note: fal 列价 768p 0.08、480p 0.05 美元/秒}
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - Maximum 768p, no 2K; cannot generate 4-second clips.
+      - Links to generated results expire after 24 hours.
+    cost: {usd_per_s: 0.08, note: "fal list price: $0.08/s at 768p and $0.05/s at 480p"}
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://platform.minimax.io/docs/api-reference/video-generation-v2-create
       - https://www.orcarouter.ai/blog/h3-max-fal-speed-debut
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 和 fal 合作训练，2026-08-27 先上 fal（minimax/h3-max，也叫 H3 Max by fal，可到 1080p），9 月初进 MiniMax 自己的 API；一次多镜头是否支持没有确认
+    notes: Trained in partnership with fal; first appeared on fal on 2026-08-27 (minimax/h3-max, also called H3 Max by fal, available up to 1080p), then entered MiniMax's own API in early September. Multi-shot support is unconfirmed.
 
   - id: pika-h3-flex
     name: Pika H3 Flex
@@ -509,20 +513,20 @@ models:
     audio: {native: true, voice_ref: true}
     planning: {strategy: keyframes, images: 4}
     strengths:
-      - 便宜、快（6 步采样）；可以单独导出声音分轨
-      - 提示词指南写得很细，参考图、参考视频、参考音频都能用
+      - Inexpensive and fast (6-step sampling); audio stems can be exported separately.
+      - Detailed prompt guide; supports reference images, video, and audio.
     weaknesses:
-      - 原生只有 480p / 768p，更高分辨率靠 Pika 托管的放大
-      - 开源的只是约 2 GB 的适配器，底座约 210 GB
-    cost: {usd_per_s: 0.04, note: 768p 0.04 美元/秒；480p 0.02，1080p 0.07，4K 0.16（首发半价）}
-    license: {commercial: conditional, note: 基于 MiniMax H3 重新训练，许可以平台条款和 MiniMax H3 Community License 为准}
+      - Native resolutions are only 480p / 768p; higher resolutions use Pika-hosted upscaling.
+      - Only the roughly 2 GB adapter is open source; the base model is about 210 GB.
+    cost: {usd_per_s: 0.04, note: "$0.04/s at 768p; $0.02 at 480p, $0.07 at 1080p, and $0.16 at 4K (half price at launch)"}
+    license: {commercial: conditional, note: Retrained from MiniMax H3; subject to platform terms and the MiniMax H3 Community License}
     sources:
       - https://pika.art/blog/pika-h3-flex
       - https://pika.art/pika-h3-flex
       - https://pika.art/learn/pika-h3-flex-prompt-guide
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 基于 MiniMax H3 重新训练；2026-10-29 发布，11-02 进 Pika App；只给音频参考不行，至少要一张图或一段视频
+    notes: Retrained from MiniMax H3; released on 2026-10-29 and added to the Pika App on 11-02. Audio references alone are insufficient; include at least one image or video.
 
   - id: heygen-video-1
     name: HeyGen Video 1
@@ -536,23 +540,23 @@ models:
       duration_s: {min: 5, max: 30}
       resolutions: [480p, 768p, 1080p, 2K]
       refs: {image: 9, video: 3, audio: 3, total: 15}
-      # 尾帧只在图生视频模式里有，参考素材只在参考模式里有
+      # Last-frame mode is available only for image-to-video; reference assets are available only in reference mode.
       exclusive_inputs: [[video.i2v_first_frame, video.i2v_first_last], [video.multi_reference, video.reference_video, video.reference_audio]]
     audio: {native: true, voice_ref: true}
     strengths:
-      - 榜单靠前（Artificial Analysis 图生视频第 6、文生视频第 7）
-      - 提示词最长 16000 字符，单次最长 30 秒
+      - High benchmark rankings (6th for image-to-video and 7th for text-to-video on Artificial Analysis).
+      - Prompts up to 16,000 characters; generations up to 30 seconds.
     weaknesses:
-      - 默认 768p；超过 15 秒必须开提示词增强
-    cost: {usd_per_s: 0.03, note: 768p 第三方列价}
-    license: {commercial: conditional, note: 基于 MiniMax H3 重新训练，许可以平台条款和 MiniMax H3 Community License 为准}
+      - Defaults to 768p; prompt enhancement is required for clips longer than 15 seconds.
+    cost: {usd_per_s: 0.03, note: Third-party list price at 768p}
+    license: {commercial: conditional, note: Retrained from MiniMax H3; subject to platform terms and the MiniMax H3 Community License}
     sources:
       - https://developers.heygen.com/reference/create-heygen-video.md
       - https://help.heygen.com/en/articles/17272995-introducing-heygen-video-generate-cinematic-clips-from-a-prompt
       - https://openrouter.ai/heygen/heygen-video-1
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 基于 MiniMax H3 重新训练；2026-09-30 发布；1080p / 2K 下文生和参考模式只能 16:9 或 9:16
+    notes: Retrained from MiniMax H3; released on 2026-09-30. At 1080p / 2K, text-to-video and reference modes support only 16:9 or 9:16.
 
   - id: utopai-x
     name: Utopai X
@@ -563,15 +567,15 @@ models:
     access: [app]
     primitives: [video.t2v, video.native_audio]
     strengths:
-      - Artificial Analysis 文生视频、图生视频都排第 2
+      - Ranked second for both text-to-video and image-to-video on Artificial Analysis.
     weaknesses:
-      - 只能在 PAI App 里用，没有公开 API；规格没公布
-    license: {commercial: conditional, note: 基于 MiniMax H3 重新训练，许可以平台条款和 MiniMax H3 Community License 为准}
+      - Available only in the PAI App, with no public API; specifications are unpublished.
+    license: {commercial: conditional, note: Retrained from MiniMax H3; subject to platform terms and the MiniMax H3 Community License}
     sources:
       - https://www.utopaistudios.com/en/pai/utopai-x
     verified: {date: 2026-11-12, basis: vendor}
     confidence: low
-    notes: 基于 MiniMax H3 重新训练
+    notes: Retrained from MiniMax H3.
 
   - id: p-video-2-pro
     name: P-Video-2-Pro
@@ -586,20 +590,20 @@ models:
       resolutions: [480p, 768p]
     audio: {native: true}
     strengths:
-      - 很便宜，有速度和质量两种模式
+      - Very inexpensive, with speed and quality modes.
     weaknesses:
-      - 最高 768p
-    cost: {usd_per_s: 0.01, note: 0.01–0.075 美元/秒，按分辨率和模式}
-    license: {commercial: conditional, note: 基于 MiniMax H3 重新训练，许可以平台条款和 MiniMax H3 Community License 为准}
+      - Up to 768p.
+    cost: {usd_per_s: 0.01, note: "$0.01–$0.075/s depending on resolution and mode"}
+    license: {commercial: conditional, note: Retrained from MiniMax H3; subject to platform terms and the MiniMax H3 Community License}
     sources:
       - https://replicate.com/prunaai/p-video-2-pro
       - https://runware.ai/docs/models/prunaai-p-video-2-pro.md
     verified: {date: 2026-11-12, basis: third-party}
     confidence: low
-    notes: 基于 MiniMax H3
+    notes: Based on MiniMax H3.
 
   - id: hailuo-2.3
-    name: Hailuo 2.3 / 2.3 Fast（海螺）
+    name: Hailuo 2.3 / 2.3 Fast
     vendor: MiniMax
     category: video
     release: 2025-10
@@ -612,19 +616,19 @@ models:
     audio: {native: false}
     planning: {api_params: {prompt_optimizer: false}}
     strengths:
-      - 微表情、风格化、动作有提升
-      - 便宜（Fast 版 768p 6 秒约 0.19 美元起）
+      - Improved micro-expressions, stylization, and motion.
+      - Inexpensive (the Fast version starts at about $0.19 for a 6-second 768p clip).
     weaknesses:
-      - 1080p 时长更短
-      - 失败的生成也会计费
-    license: {commercial: true, note: 以平台条款为准}
+      - Shorter maximum duration at 1080p.
+      - Failed generations are also charged.
+    license: {commercial: true, note: Subject to platform terms}
     sources:
       - https://tech-insider.org/best-ai-video-generator-2026/
     verified: {date: 2026-10-29, basis: third-party}
     confidence: medium
 
   - id: wan-3.0
-    name: Wan 3.0（万相）
+    name: Wan 3.0
     vendor: Alibaba
     category: video
     release: 2026-08
@@ -635,17 +639,17 @@ models:
       duration_s: {min: 2, max: 30}
       resolutions: [480p, 720p, 1080p]
       refs: {image: 10, video: 5, audio: 5}
-      # 首帧 / 首尾帧 和 参考素材 不能放在同一个请求里
+      # First-frame / first-and-last-frame modes cannot be combined with reference assets in one request.
       exclusive_inputs: [[video.i2v_first_frame, video.i2v_first_last], [video.multi_reference, video.reference_video, video.reference_audio]]
     audio: {native: true}
     planning: {api_params: {prompt_extend: false}}
     strengths:
-      - 第三方榜单第二（Elo 约 1229）
-      - 一次可出多个镜头：按「第 N 个镜头[起-止秒]」写，每段 2–5 秒
-      - 参考图、参考视频、参考音频（音色）都可以用
+      - Ranked second in a third-party benchmark (Elo about 1229).
+      - Can generate multiple shots at once; use "Shot N [start–end seconds]" with each segment 2–5 seconds long.
+      - Supports reference images, video, and audio (voice).
     weaknesses:
-      - 只有 API，不开源
-    cost: {usd_per_s: 0.20, note: "1080p 约 0.20 美元/秒，720p 0.10，480p 0.05"}
+      - API only; not open source.
+    cost: {usd_per_s: 0.20, note: "$0.20/s at 1080p, $0.10 at 720p, and $0.05 at 480p"}
     license: {commercial: true}
     sources:
       - https://tech-insider.org/best-ai-video-generator-2026/
@@ -654,7 +658,7 @@ models:
       - https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-08-06 公测、08-24 全面开放；提示词最长 20000 字符；另有更快更贵的 Prime 档（wan3.0-video-prime），能力和参数相同；首尾帧模式不收音频
+    notes: Public beta began on 2026-08-06, with full availability on 08-24; prompts can be up to 20,000 characters. A faster, more expensive Prime tier is also available (wan3.0-video-prime) with the same capabilities and parameters. First/last-frame mode does not accept audio.
 
   - id: happyhorse-1.0
     name: HappyHorse 1.0
@@ -665,18 +669,18 @@ models:
     access: [api, api-aggregator]
     primitives: [video.t2v, video.i2v_first_frame, video.multi_reference, video.edit_v2v]
     strengths:
-      - 发布时位列 Artificial Analysis 无音频文生视频榜第一
-      - 百炼和 fal 上有文生、图生、参考生视频和视频编辑四个接口
+      - Ranked first on the Artificial Analysis silent text-to-video leaderboard at launch.
+      - "Four endpoints are available on Bailian and fal: text-to-video, image-to-video, reference-to-video, and video editing."
     weaknesses:
-      - 是否开源各来源说法不一；时长、分辨率等规格未核实
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - Sources disagree on whether it is open source; duration, resolution, and other specifications are unverified.
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://datanorth.ai/news/alibaba-launches-happyhorse-video-model
     verified: {date: 2026-11-12, basis: third-party}
     confidence: low
 
   - id: wan-2.7-edit
-    name: Wan 2.7 视频编辑
+    name: Wan 2.7 Video Editing
     vendor: Alibaba
     category: video
     release: 2026-05
@@ -684,16 +688,16 @@ models:
     access: [api]
     primitives: [video.edit_v2v]
     strengths:
-      - video-replicate-studio 用于镜头编辑
+      - Used for shot editing in video-replicate-studio.
     license: {commercial: true}
     sources:
       - https://github.com/derek-zhuolin/video-replicate-studio
     verified: {date: 2026-10-29, basis: third-party}
     confidence: low
-    notes: 具体能力未细查，需要补充探针
+    notes: Capabilities have not been investigated in detail; further probing is needed.
 
   - id: wan-2.2
-    name: Wan 2.2（开源，含 TI2V-5B）
+    name: Wan 2.2 (open source, includes TI2V-5B)
     vendor: Alibaba
     category: video
     release: 2025-07
@@ -705,10 +709,10 @@ models:
     audio: {native: false}
     planning: {api_params: {prompt_extend: false}}
     strengths:
-      - Apache 2.0；TI2V-5B 单张消费级显卡可跑
-      - 可自部署、可微调，适合批量低成本生成
+      - Apache 2.0; TI2V-5B runs on a single consumer GPU.
+      - Can be self-hosted and fine-tuned, suitable for low-cost batch generation.
     weaknesses:
-      - 已不是最新一代
+      - No longer the latest generation.
     license: {commercial: true, note: Apache 2.0}
     sources:
       - https://www.turingpost.com/p/6-opensource-video-generation-models
@@ -727,10 +731,10 @@ models:
       resolutions: [480p, 720p]
     audio: {native: false}
     strengths:
-      - 深度、骨骼、线稿视频都能当控制输入，加一张参考图给角色外观；ComfyUI 有现成的舞蹈动作迁移工作流
-      - 开源可本地跑，参数（控制强度、分段）全可调
+      - Depth, skeleton, and line-art videos can all be used as control inputs, with a reference image for character appearance; ComfyUI has a ready-made dance motion-transfer workflow.
+      - Open source and runnable locally; all parameters, including control strength and segmentation, are adjustable.
     weaknesses:
-      - 要自己搭 ComfyUI 和显卡；长段要分段生成再拼
+      - Requires setting up ComfyUI and a GPU; long clips must be generated in segments and assembled.
     license: {commercial: true, note: Apache 2.0}
     sources:
       - https://github.com/ali-vilab/VACE
@@ -739,7 +743,7 @@ models:
     confidence: medium
 
   - id: ltx-2.5
-    name: LTX-2.5（开源）
+    name: LTX-2.5 (open source)
     vendor: Lightricks
     category: video
     release: 2026-08
@@ -749,20 +753,20 @@ models:
     audio: {native: true}
     planning: {api_params: {enhance_prompt: false}}
     strengths:
-      - 开源模型中少有的音画同出，支持音频条件生成、编辑、多镜头和超分
+      - One of few open-source models that generates audio and video together; supports audio-conditioned generation, editing, multiple shots, and upscaling.
     weaknesses:
-      - 时长与分辨率资料未明示
-    license: {commercial: conditional, note: "LTX-2.x Community License：年收入低于 1000 万美元免费商用"}
+      - Duration and resolution are not specified in the available information.
+    license: {commercial: conditional, note: "LTX-2.x Community License: free commercial use for annual revenue below $10 million"}
     sources:
       - https://comfyui-wiki.com/en/news/2026-08-11-ltx-2-5-open-weights-release
       - https://fal.ai/models/lightricks/ltx-2.5/audio-to-video/pro/llms.txt
       - https://www.turingpost.com/p/6-opensource-video-generation-models
     verified: {date: 2026-11-12, basis: third-party}
     confidence: medium
-    notes: 2026-08-11 开源权重（22B，接替 LTX-2.3），API 分 Fast / Pro；fal 上有音频驱动视频接口（音频 2–20 秒，Pro 最长 10 秒）
+    notes: Open weights released on 2026-08-11 (22B, succeeding LTX-2.3); API tiers are Fast / Pro. fal offers an audio-driven video endpoint (2–20 seconds of audio; Pro is limited to 10 seconds).
 
   - id: hunyuanvideo-1.5
-    name: HunyuanVideo 1.5（开源）
+    name: HunyuanVideo 1.5 (open source)
     vendor: Tencent
     category: video
     release: 2025-11
@@ -773,10 +777,10 @@ models:
       resolutions: [720p, 1080p]
     planning: {api_params: {rewrite: false}}
     strengths:
-      - 8.3B，约 14GB 显存可跑（需 offload）；自带超分模块，可把自身输出放大到 1080p
+      - 8.3B; runs with about 14 GB of VRAM (offloading required); includes an upscaler that can enlarge its output to 1080p.
     weaknesses:
-      - 许可排除欧盟、英国、韩国
-    license: {commercial: conditional, note: 腾讯社区许可}
+      - The license excludes the EU, UK, and South Korea.
+    license: {commercial: conditional, note: Tencent Community License}
     regions_excluded: [EU, UK, KR]
     sources:
       - https://www.turingpost.com/p/6-opensource-video-generation-models
@@ -785,24 +789,24 @@ models:
 
   - id: skyreels-v4
     name: SkyReels V4
-    vendor: Kunlun Skywork（昆仑万维）
+    vendor: Kunlun Skywork
     category: video
     release: 2026-02
     status: ga
     access: [app, api]
     primitives: [video.t2v, video.i2v_first_frame, video.reference_video, video.edit_v2v, video.native_audio]
     strengths:
-      - 文本、图片、视频都能当输入；声音和画面一起生成；生成和编辑在同一个模型里
+      - Accepts text, images, and video; generates audio and visuals together; generation and editing use the same model.
     weaknesses:
-      - 只有新闻来源，时长、分辨率等规格未核实
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - Based only on news sources; duration, resolution, and other specifications are unverified.
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://news.lavx.hu/article/kunlun-tech-s-skyreels-v4-claims-second-place-in-global-video-model-rankings
     verified: {date: 2026-11-12, basis: third-party}
     confidence: low
 
   - id: runway-gen-4.5
-    name: Runway Gen-4.5（含 Act-Two）
+    name: Runway Gen-4.5 (includes Act-Two)
     vendor: Runway
     category: video
     release: 2025-12
@@ -814,11 +818,11 @@ models:
       resolutions: [720p]
     audio: {native: false}
     strengths:
-      - 控制工具最全：关键帧、运动笔刷、相机路径
-      - Act-Two 能把驱动表演迁移到角色图上
+      - "Most extensive control tools: keyframes, motion brush, and camera paths."
+      - Act-Two can transfer a driving performance to a character image.
     weaknesses:
-      - 原生 720p（4K 需要超分）
-      - 按积分计费，成本累积快
+      - Native 720p (4K requires upscaling).
+      - Credit-based pricing can add up quickly.
     license: {commercial: true}
     sources:
       - https://tech-insider.org/best-ai-video-generator-2026/
@@ -835,9 +839,9 @@ models:
     access: [app, api, api-aggregator]
     primitives: [video.edit_v2v, video.camera_control]
     strengths:
-      - 在已有镜头上改机位、增删物体，并把风格贯穿整个镜头
+      - Change camera position and add or remove objects in existing shots while maintaining style throughout the clip.
     weaknesses:
-      - 长项目反复编辑的成本高
+      - Repeated edits on long projects are expensive.
     license: {commercial: true}
     sources:
       - https://runway.com/news/introducing-aleph-2-and-edit-studio
@@ -845,10 +849,10 @@ models:
       - https://www.seedance.tv/blog/best-ai-video-to-video-models-2026
     verified: {date: 2026-11-12, basis: vendor}
     confidence: low
-    notes: 2026-05-21 和 Edit Studio 一起发布
+    notes: Released on 2026-05-21 alongside Edit Studio.
 
   - id: higgsfield-genjutsu
-    name: Higgsfield Genjutsu（含 Lite）
+    name: Higgsfield Genjutsu (includes Lite)
     vendor: Higgsfield
     category: video
     release: 2026-09
@@ -859,15 +863,15 @@ models:
       resolutions: [720p, 1080p]
       refs: {image: 30}
     strengths:
-      - 给一段视频换风格、换人或换物，最多 30 张参考图
+      - Restyle a video or replace people or objects; up to 30 reference images.
     weaknesses:
-      - 是自研模型还是套壳没有说明；输入视频 4–30 秒（Lite 4–15 秒、最多 10 张参考图）
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - "It is unspecified whether this is an in-house model or a wrapper; input videos are 4–30 seconds (Lite: 4–15 seconds, up to 10 reference images)."
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://higgsfield.ai/creator-hub/changelog
     verified: {date: 2026-11-12, basis: vendor}
     confidence: low
-    notes: 2026-09-01 发布，Lite 2026-10-19；同期还有 Intone（口型说话角色，最长 30 秒）和 Cinema Studio 4.0（30 秒生成、最多 50 张参考图）
+    notes: Released on 2026-09-01; Lite followed on 2026-10-19. Related products include Intone (talking characters with lip-sync, up to 30 seconds) and Cinema Studio 4.0 (30-second generation, up to 50 reference images).
 
   - id: luma-ray3.2
     name: Luma Ray3.2 / Modify
@@ -882,11 +886,11 @@ models:
       resolutions: [1080p]
     audio: {native: false}
     strengths:
-      - Modify 能替换演员并保留原动作和时序
-      - Ray 有"推理式"自我修正，提示词遵循好
+      - Modify can replace performers while preserving their original motion and timing.
+      - Ray performs "reasoning-style" self-correction and follows prompts well.
     weaknesses:
-      - 背景复杂、人多的场景转换效果差
-      - 积分价格高
+      - Performs poorly when transforming scenes with complex backgrounds or many people.
+      - High credit costs.
     license: {commercial: true}
     sources:
       - https://lumalabs.ai/news/introducing-ray-3-2
@@ -894,7 +898,7 @@ models:
       - https://www.seedance.tv/blog/best-ai-video-to-video-models-2026
     verified: {date: 2026-11-12, basis: vendor}
     confidence: low
-    notes: 2026-06-09 发布，是 Luma 第一个完整 API；Luma 目前没有更新的模型；最多 16 张关键帧，Modify 最长 20 秒 1080p
+    notes: Released on 2026-06-09 as Luma's first full API. Luma has no newer model currently. Supports up to 16 keyframes; Modify supports up to 20 seconds at 1080p.
 
   - id: flux-3-video
     name: FLUX 3 Video
@@ -910,22 +914,22 @@ models:
       keyframes: 10
     audio: {native: true}
     strengths:
-      - 单次最长 20 秒；多语种对白带口型，画面里的字能写对
-      - 可以先出草稿再增强；声音不另收费
+      - Up to 20 seconds per generation; multilingual dialogue with lip-sync and accurate on-screen text.
+      - Generate a draft and then enhance it; audio has no extra charge.
     weaknesses:
-      - 1080p 以上可能是放大的；评测是厂商自己跑的
-      - 参考图、参考视频、参考音频还没上线
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - Resolutions above 1080p may be upscaled; benchmarks are vendor-run.
+      - Reference images, video, and audio are not yet available.
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://bfl.ai/blog/flux-3-video
       - https://bfl.ai/models/flux-3-video
       - https://docs.bfl.ml/api-reference/utility/generate-a-video-with-flux-3.md
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-08-04 正式开放；关键帧、续写、草稿三种模式互斥；3 张以上关键帧要指定时长；视频编辑走单独的 FLUX Video Edit
+    notes: Generally available since 2026-08-04. Keyframes, continuation, and draft modes are mutually exclusive; durations must be specified when using more than 3 keyframes. Video editing uses the separate FLUX Video Edit model.
 
   - id: flux-3-video-max
-    name: FLUX 3 Max（视频）
+    name: FLUX 3 Max (video)
     vendor: Black Forest Labs
     category: video
     release: 2026-10
@@ -938,16 +942,16 @@ models:
       keyframes: 10
     audio: {native: true}
     strengths:
-      - 快：厂商称 10 秒片段约 12 秒出
+      - "Fast: the vendor says a 10-second clip takes about 12 seconds to generate."
     weaknesses:
-      - 原生只有 720p，更高分辨率是放大的
-    license: {commercial: conditional, note: 未找到官方商用条款，以平台条款为准}
+      - Native output is limited to 720p; higher resolutions are upscaled.
+    license: {commercial: conditional, note: No official commercial terms found; subject to platform terms}
     sources:
       - https://docs.bfl.ml/api-reference/utility/generate-a-video-with-flux-3-max.md
       - https://bfl.ai/models/flux-3-video
     verified: {date: 2026-11-12, basis: vendor}
     confidence: low
-    notes: 先在 fal 上线；关键帧按 24fps 的帧序号指定
+    notes: First launched on fal; specify keyframes by frame number at 24 fps.
 
   - id: sora-2
     name: Sora 2 / Sora 2 Pro
@@ -960,12 +964,12 @@ models:
     limits:
       duration_s: {max: 20}
     strengths:
-      - 发布时物理表现最好
+      - Had the strongest physical realism at launch.
     weaknesses:
-      - App 于 2026-04-26 停止服务，API 于 2026-09-24 关停
-    license: {commercial: false, note: 已关停}
+      - App discontinued on 2026-04-26; API shut down on 2026-09-24.
+    license: {commercial: false, note: Shut down}
     sources:
       - https://tech-insider.org/best-ai-video-generator-2026/
     verified: {date: 2026-10-29, basis: third-party}
     confidence: medium
-    notes: 2026-03-24 宣布弃用，App 和网页 2026-04-26 关闭，API 2026-09-24 关停，OpenAI 没有给出替代模型；保留此条目，用来说明能力地图必须动态维护；路由器会跳过 status 为 shutdown 的模型
+    notes: Deprecated on 2026-03-24; app and website closed on 2026-04-26, and API shut down on 2026-09-24. OpenAI has not provided a replacement model. This entry is retained to show that the capability map must be maintained as models change; the router skips models whose status is shutdown.

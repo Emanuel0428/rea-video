@@ -55,22 +55,22 @@ SUDDEN_TOP = 6
 SURE = ("seen", "likely", "unknown")
 TILE_AREA = {"find": 160 * 90, "pin": 256 * 144, "explain": 320 * 180}
 
-KIND = LangDict({"reveal": "揭秘 / 变化时刻", "twist": "反转时刻", "climax": "高潮时刻", "goof": "穿帮时刻"},
+KIND = LangDict({"reveal": "reveal / change", "twist": "twist", "climax": "climax", "goof": "goof"},
                 en={"reveal": "reveal / change", "twist": "twist", "climax": "climax", "goof": "goof"})
 KIND_CRITERIA = {
-    "reveal": "揭秘 / 变化：东西出现、消失、变成别的（魔术的变化瞬间、开箱、前后对比）",
-    "twist": "反转：剧情或说法突然翻转，结果和观众以为的不一样",
-    "climax": "高潮：情绪或节奏最高的地方（爆笑、尖叫、音乐炸开、比赛决胜、动作最猛）",
-    "goof": "穿帮：不该被看到的被看到了（魔术露馅、道具 / 工作人员 / 收音设备入镜、前后镜头不连贯、台词口误）",
+    "reveal": "reveal/change: something appears, disappears, or becomes something else (magic reveal, unboxing, before/after comparison)",
+    "twist": "twist: the story or claim suddenly reverses, contrary to audience expectations",
+    "climax": "climax: the emotional or rhythmic peak (laughter, screaming, music bursting in, decisive sports moment, biggest action)",
+    "goof": "goof: something unintended is exposed (a magic method, prop/crew/audio gear in frame, continuity error, or line flub)",
 }
-ROLE = LangDict({"setup": "初始状态", "method": "手法 / 关键动作", "reveal": "变化瞬间", "reaction": "反应"},
+ROLE = LangDict({"setup": "setup", "method": "method / key move", "reveal": "the change", "reaction": "reaction"},
                 en={"setup": "setup", "method": "method / key move", "reveal": "the change", "reaction": "reaction"})
 ROLES = ("setup", "method", "reveal", "reaction")
 ROLE_CRITERIA = {
-    "setup": "初始状态：观众被告知 / 看到的“正常”样子（空碗、空手、选好的牌），关键动作开始前最后一个看得清的帧",
-    "method": "手法 / 关键动作：变化真正发生的那个动作（遮挡、换手、甩手、扑向镜头、镜头被挡、剪辑点），写一格或一段 \"07-09\"",
-    "reveal": "变化瞬间：东西第一次出现 / 消失 / 换掉、看得清的那一格（最重要；只是一团运动模糊的不算）；常常比镜头亮出来、人惊呼早，要往前找；结果出现在两格之间就写 \"10-11\"，会逐帧再看一次",
-    "reaction": "反应：人的反应最强的那一格（惊呼、大笑、凑上去看）；没有就不写",
+    "setup": "setup: the last clearly visible frame of the 'normal' state shown or described to viewers (empty bowl, empty hands, selected card), before the key action starts",
+    "method": "method/key move: the action where the change happens (covering, hand switch, flick, reaching toward camera, lens occlusion, edit point); specify a frame or range such as \"07-09\"",
+    "reveal": "reveal: the first clear frame where something appears, disappears, or changes (motion blur alone does not count). Often this is before the shot brightens or anyone reacts, so look earlier. If the result happens between frames, use \"10-11\" for frame-by-frame review.",
+    "reaction": "reaction: the frame with the strongest human response (gasping, laughing, leaning in to look); omit if there is none",
 }
 
 REACT = re.compile(r"^[\s，。,.!！?？]*(诶|欸|哎|哇|啊|噢|哦|呀|我[靠操去天]|卧槽|握草|天[哪呐啊]|妈呀|什么)|"
@@ -79,54 +79,51 @@ REACT = re.compile(r"^[\s，。,.!！?？]*(诶|欸|哎|哇|啊|噢|哦|呀|我[
 MAGIC = re.compile(r"魔术|变魔术|魔术师|扑克|纸牌|硬币|三仙归洞|近景魔术|障眼法|\bmagic(ian)?\b|card trick", re.I)
 LOUD_DB, HIGH_ST = 4.0, 2.0
 
-FIND_INSTRUCTIONS = """你是短视频剪辑师，在找这条视频里值得单独剪出来的「特殊时刻」：<FOCUS>
-材料：state.lines 是语音识别的台词（时间 说话人 文本 [语气]，未校对，同音错字常见），state.screen_text 是画面上读到的字幕 / 花字（时间 文字，有字幕时比台词可靠）；图是整片按时间排开的小格总览，格子左上角是秒数；
-格子太小看不清时用 state.zoom_cmd 抽一段大图看（把 {start} {end} {every} 换成秒数、{name} 换成一个文件名；段长时 every 写大一点；东西小就加 --focus 只放大那一块；输出可能分成 _1、_2…，以命令打印的 tiles 列表为准；写在 look/zoom/ 里没关系）；
-能直接看视频的（比如 Gemini）：可以直接看 state.video（带声音），比小格准，时间用整片的秒数写；
-state.hints 是工具从声音和画面里测到的候选（有人惊呼、人声突然变大、快速动作后突然定住），大约只有一成是真的，只用来提醒你去看哪里。
-state.measured 是逐帧量出来的：cuts 是剪辑点；sudden 是「某块画面上一帧还没有、这一帧突然变了、前后没有剪断」的位置（东西凭空出现常在这里，但手快速划过也会被量到，要看图确认）。
-先通读台词弄清这条视频在演什么（谁要变什么、剧情走到哪），再对着总览找画面上发生变化的地方。
+FIND_INSTRUCTIONS = """You are a short-form video editor looking for a 'special moment' worth clipping from this video: <FOCUS>
+state.lines contains speech recognition (timestamp, speaker, text [emotion], uncorrected and often with homophone errors); state.screen_text contains on-screen captions/styled text with timestamps and is more reliable than dialogue when captions are present. The overview is a timeline of thumbnails for the whole clip, with each tile's timestamp in its upper-left corner.
+If tiles are too small to see, use state.zoom_cmd to inspect a larger segment (replace {start}, {end}, {every} with timestamps and {name} with a filename; use larger every for long segments; add --focus to enlarge a small object; output may be split into _1, _2, etc., so use the tiles list printed by the command; writing to look/zoom/ is fine).
+If you can view video directly (e.g. Gemini), inspect state.video with audio; it is more accurate than thumbnails. Use timestamps from the full clip.
+state.hints are candidate events measured from audio/video (a gasp, sudden voice increase, or fast action followed by a stop); only about 10% are genuine, so use them only to decide where to look.
+state.measured contains frame-by-frame measurements: cuts are edit points; sudden marks where a region was absent in one frame and changed in the next without an edit (objects may appear there, but a fast hand movement can trigger it too, so verify visually).
+First read the dialogue to understand what the video is doing (what changes and where the story is), then look for visual changes in the overview.
 
-按 JEV 格式回答，只回 JSON：{"moments": ["开始秒-结束秒 类型 概率 一句话：发生了什么", ...]}
-- 类型从 kinds 里选；例如 "62.0-70.0 reveal .9 空手变出核桃，出现在左边碗里"。
-- 一段从变化前的准备（初始状态）到人的反应结束，通常 3-15 秒；一段只放一次变化：同一个魔术先后变了两次（先出牌、再变花）就写成两段，按时间排。
-- 画面里播放的别的视频（回放、录屏里的节目）不算，除非这条视频就是在讲它。
-- 总览格子太稀看不清就把段落放宽一点，下一步会逐帧细看。没有特殊时刻就回 {"moments": []}。最多 <MAX> 段，挑最精彩的。"""
-PIN_INSTRUCTIONS = """你是短视频剪辑师，在定每个特殊时刻的关键帧。图里每一块是一段（标题写着段编号、类型和时间），格子左上角是格子编号（时间在 state 里）。
-state.what 是上一步对这一段的描述，state.lines 是这一段的台词，state.screen_text 是这一段画面上的字。
+Answer in JEV format, JSON only: {"moments": ["start-end kind probability one-sentence description", ...]}
+- Choose a kind from kinds; e.g. "62.0-70.0 reveal .9 a walnut appears in the left bowl from empty hands".
+- A segment usually runs 3–15 seconds from the setup before a change through the reaction. Include only one change per segment; write separate chronological segments if a trick has multiple changes.
+- Ignore other videos playing in the frame (replays, screen recordings) unless this video is about them.
+- If overview tiles are too sparse, make the segment wider; the next step inspects individual frames. If there are no special moments, return {"moments": []}. Select at most <MAX> of the best moments."""
+PIN_INSTRUCTIONS = """You are selecting key frames for each special moment. Each panel is one segment (heading gives segment number, type, and time); the tile's upper-left corner has its index (timestamps are in state). state.what is the previous description, state.lines is dialogue, and state.screen_text is on-screen text.
 
-按 JEV 格式回答，只回 JSON：{"<段编号>": {"keep": "yes .9", "kind": "reveal", "setup": "02", "method": "05-07", "reveal": "09", "reaction": "14",
-"what": "一句话：发生了什么", "how": "手法推测 / 穿帮细节，写成推测并给把握"}, ...}
-- keep：这段到底是不是特殊时刻（yes / no + 概率）；no 的只写 keep。
-- 关键帧从 roles 里选，写格子编号；变化发生在两格之间（前一格还没有、后一格已经有）就把 reveal 写成 "10-11"。
-- 变化不在这段里（还没开始就结束了，或者在最后一格之后）：reveal 写 "before" 或 "after"，会挪一下再看。
-- what / how 里提到画面写秒数，不写格子编号（报告里看不到格子）；how 只写看得见的依据（"9.4s 左手一直扣着碗"），魔术手法、穿帮都要标"推测"。
-- 格子标签是 "编号 秒数"；看不清可以用 state.zoom_cmd 抽更密的大图（把 {start} {end} {every} 换成秒数、{name} 换成文件名，输出文件以命令打印的 tiles 列表为准）。"""
-FRAME_INSTRUCTIONS = """你是短视频剪辑师，这一轮逐帧细看：每一块（标题写着段编号和时间）只有变化前后那一小段，格子标签是 "编号 秒数"。
-只回 JSON：{"<段编号>": {"reveal": "05"}, ...}，reveal 是第一次看清结果的那一格（只是一团运动模糊的不算）；
-结果在第一格就已经有了写 "00"（记在第一格），最后一格还没有写 "after"（记在最后一格；下一步讲解时可以用 * 改到真正的那一帧）。看完发现上一轮的 what / how 不对，可以在同一段里再写 what / how 改掉（写秒数）。"""
-EXPLAIN_INSTRUCTIONS = """你是做魔术揭秘 / 高光解说的剪辑师，要把每个特殊时刻讲给没看懂的观众：工具会按你的回答画一张编号的连续帧图解，剪一段「原速 → 慢放放大 → 定格」的揭秘短片。
-图里每一块是一段（标题写着段编号和时间），从初始状态到变化之后，格子标签是 "编号 秒数"；state 里每段有上一轮的 what / how 和关键帧 frames（秒）。
+Answer in JEV format, JSON only: {"<segment number>": {"keep": "yes .9", "kind": "reveal", "setup": "02", "method": "05-07", "reveal": "09", "reaction": "14", "what": "what happened in one sentence", "how": "inferred method / continuity error, stated as a guess with confidence"}, ...}
+- keep: whether this is truly a special moment (yes / no + probability); for no, provide only keep.
+- Choose key frames from roles and write tile indices. If the change occurs between tiles (absent in the first, present in the next), write reveal as "10-11".
+- If the change is outside the segment, set reveal to "before" or "after"; it will be inspected again after adjustment.
+- In what/how, use timestamps for visual references, not tile indices. In how, state only visible evidence ("at 9.4s the left hand stays over the bowl"); label magic methods and continuity errors as guesses.
+- Tile labels are "index timestamp". For a closer look, use state.zoom_cmd to extract denser/larger tiles (replace {start}, {end}, {every}, and {name}; use the tiles listed by the command)."""
+FRAME_INSTRUCTIONS = """You are inspecting each special moment frame by frame. Each panel (heading shows segment number and time) contains only the short interval around the change; tile labels are "index timestamp".
+Return JSON only: {"<segment number>": {"reveal": "05"}, ...}. reveal is the first frame where the result is clearly visible (motion blur alone does not count).
+If the result is already present in the first tile, use "00"; if still absent in the final tile, use "after". If closer inspection disproves the previous what/how, update what/how for that segment using timestamps."""
+EXPLAIN_INSTRUCTIONS = """You are an editor explaining a magic reveal or highlight to viewers who missed what happened. The tool uses your answer to create a numbered sequential-frame diagram and a reveal clip: real time → enlarged slow motion → freeze frame.
+Each panel is one segment (heading shows its number and time), from setup through the change; tile labels are "index timestamp". state contains the previous what/how and key frames (timestamps).
 
-按 JEV 格式回答，只回 JSON：{"<段编号>": {"steps": ["4.0 两只空碗倒扣在地上", "5.0 右手扣住左边的碗 @.36,.72", "*5.1 指缝下面出现核桃 @.36,.73", "7.6 松手，镜头这头才看见"],
-"frames": "4.83-5.37", "focus": ".15,.50,.55,.90", "what": "一句话（可不写）", "seen": "一句话", "before": "前一帧这个位置有什么", "guess": "推测：一句话", "sure": "seen|likely|unknown", "why": "一句话"}, ...}
-- steps：3-6 步，按时间排，每步 "秒数 一句话"（关键动作那几步尽量落在 frames 里，比如"指尖捏着核桃靠近碗""手盖住碗""碗里看清核桃"）；一句话只写画面里看得见的事，不超过 20 字。可以超出图里的时间范围（变化更早 / 更晚时）。
-- 关键一步前面加 *：东西第一次看得清地出现 / 消失 / 换掉的那一帧（短片会定格在这一帧，一团运动模糊的不行，往后挪到第一帧清楚的）。变化常常比镜头亮出来、人惊呼早，要往前找（手盖住、挡住、换手、镜头晃开的时候）；更早那帧只是模糊的一团，可以作为前一步写进去。格子看不清就用 state.zoom_cmd 抽密的大图逐帧看，秒数写到 0.1 以内。
-- 先核对上一轮的 what / 关键帧：逐帧放大看过后发现不对（比如东西其实还在手上），以你这一轮看到的为准，what 和 steps 都按新的写。
-- 东西小（几十个像素）时，zoom_cmd 加 --focus x0,y0,x1,y1 只放大那一块再逐帧看（--grid 和 --focus 一起用时，网格是这一块里的坐标，@x,y 要换算回整幅画面）。
-- 能直接看视频的（比如 Gemini）：先看 state.video 的这一段（带声音）找变化，再用逐帧图定到帧。
-- frames：变化的连续过程 "开始秒-结束秒"：从关键动作开始（手捏着东西靠近、盖住、挡住）到东西完全看清，通常 0.2-1.5 秒。必须逐帧找：用 state.zoom_cmd 把 every 写成 0.033（每一帧）看这一段，写到 0.01 秒。图解会把这段每一帧放大排成一行，短片慢放的也是这一段——观众要看到东西是怎么一点点过去的，不是突然冒出来。
-- @x,y：这一步该看的东西在整幅画面里的位置（0-1，左上角 0,0；整幅画面包括上下的模板、横幅）。先用 state.grid_cmd 抽这一步那一帧的带网格大图（把 {t} 换成这一步的秒数、{t_end} 换成秒数 +0.01），在图上量，圈在那个东西本身上（不是几个东西中间的空隙）；只在看得清、确定的时候写，宁缺毋错（画错圈比不画更糟）。圈只在这一步的那一帧附近出现；圈必须在 focus 框里面，框外的圈不画。
-- 每一步默认按 focus 放大；要看整个画面的一步（比如另一个人的反应）在句末写 "@全"。
-- focus：放大区域 "x0,y0,x1,y1"（0-1，整幅画面坐标），图解和短片都按它放大，框越小放越大；框住手和道具、去掉模板和横幅；整个画面都要看就不写。框的宽高比会被限制在 0.6-1.8（太扁太窄会往外扩），短片里放大的画面按原比例加黑边。
-- what：一句话重写这一段发生了什么（必写，图解标题用它；里面提到的秒数要和关键一步一致，或者干脆不写秒数）。
-- seen：画面里看得到的证据（写秒数）。guess：画面里看不到、靠推测的部分（手法、道具从哪来），以"推测："开头；没有就不写。why：观众为什么没发现（注意力被引到哪了）；不是魔术可以不写。
-- before：必写。放大看关键一步的**前一帧**，同一个位置上有什么（"0.17s 碗里只有面，看不到薯塔"）。写 guess 之前先拿它核对：手法要求东西事先在那里，而前一帧看不到，这个手法就不成立，换一个或写不知道。
-- sure：手法有多确定，三选一：seen（手法本身在画面里看得到）、likely（有证据但没直接看到）、unknown（说不清怎么做到的）。说不清就写 unknown，不要编一个听起来合理的解释。
-- state 里每段的 measured 是这一段逐帧量出来的剪辑点和局部突变。说「这里剪了一刀」要对得上 cuts；关键一步落在 cuts 上而解释没提剪辑，也要说明。对不上的会在报告里标「待确认」。"""
-FOCUS = {"magic": "这是魔术视频：每段魔术的变化瞬间（东西出现、消失、换了），以及露馅 / 穿帮的地方。",
-         "drama": "这是剧情视频：反转、情绪高潮，以及穿帮（道具、工作人员、前后不连贯）。",
-         "": "精彩的高光时刻：变化 / 揭秘、反转、高潮，以及穿帮。"}
+Answer in JEV format, JSON only: {"<segment number>": {"steps": ["4.0 two empty bowls upside down", "5.0 right hand covers left bowl @.36,.72", "*5.1 a walnut appears under the fingers @.36,.73", "7.6 hand lifts; the camera finally reveals it"], "frames": "4.83-5.37", "focus": ".15,.50,.55,.90", "what": "one-sentence description (optional)", "seen": "one sentence", "before": "what was here in the previous frame", "guess": "inferred: one sentence", "sure": "seen|likely|unknown", "why": "one sentence"}, ...}
+- steps: 3–6 chronological entries, each "timestamp one sentence". Keep key actions within frames where possible (e.g. "fingers hold a walnut near the bowl", "hand covers bowl", "walnut clearly visible inside"); describe only visible content, max 20 words per step. Steps may extend beyond the interval if the change occurs earlier/later.
+- Prefix the key step with *: the first frame where something clearly appears, disappears, or changes (the clip freezes here; blur does not count, move forward to the first clear frame). The change often happens before the shot brightens or anyone reacts, so look earlier, including when a hand covers, occludes, switches, or shakes the camera away. An earlier blurry frame can be a preceding step. If tiles are unclear, use state.zoom_cmd for denser frames and timestamps to 0.1 seconds.
+- Verify previous what/key frames first. If close inspection disproves them (e.g. the object remains in hand), trust what you see now and update both.
+- For a small object (tens of pixels), add --focus x0,y0,x1,y1 to zoom_cmd and inspect frame by frame. With --grid and --focus together, grid coordinates are relative to the focused region; convert @x,y back to full-frame coordinates.
+- If you can view video directly (e.g. Gemini), inspect this segment in state.video with audio first, then use frame-by-frame tiles to locate the exact frame.
+- frames: the continuous change interval "start-end", from the key action (hand holds object near, covers, or blocks it) until the object is fully clear, usually 0.2–1.5 seconds. Inspect frame by frame with state.zoom_cmd, setting every to 0.033 (one frame), and report timestamps to 0.01 seconds. The diagram enlarges every frame in this interval; the clip slows down the same interval so viewers see how the object moves rather than appearing suddenly.
+- @x,y: the object's location in the full image, normalized 0–1 with upper-left at 0,0 (including template/header and banner). Use state.grid_cmd to extract a large gridded image for the timestamp (replace {t} with the timestamp and {t_end} with timestamp +0.01). Mark the object itself, not the gap between objects. Add coordinates only when clearly visible and certain; an incorrect circle is worse than none. The circle appears only near this step's frame and must fall inside the focus box.
+- Steps are enlarged according to focus by default; add "@full" at the end for a step needing the whole image (e.g. another person's reaction).
+- focus: enlargement bounds "x0,y0,x1,y1" (0–1 full-image coordinates). Diagram and clip use this region; smaller boxes magnify more. Include hands and props, exclude templates/banners. Omit for the full image. Aspect ratio is constrained to 0.6–1.8; overly wide/narrow boxes expand, and the enlarged clip preserves aspect ratio with black padding.
+- what: required one-sentence description used as diagram title; timestamps should match the key step or be omitted.
+- seen: visible evidence (include timestamps). guess: an inferred, unseen part (method or prop source), prefixed with "inferred:"; omit when none. why: why viewers missed it (where attention was drawn); optional for non-magic.
+- before: required. Inspect the enlarged frame immediately before the key step and state what is at the same location ("at 0.17s only noodles are in the bowl; no fries visible"). Check the guess against this frame: if a method requires the object to be present but it is not, reject that method and choose another or mark unknown.
+- sure: confidence in the method: seen (method itself is visible), likely (supported but not directly visible), or unknown (unclear how it was done). If unclear, use unknown; do not invent an explanation.
+- state.measured contains measured cut points and local changes in this segment. Any claimed edit must match cuts. If the key step is on a cut but the explanation omits editing, explain it. Mismatches will be flagged in the report."""
+FOCUS = {"magic": "This is a magic video: find each trick's moment of change (an object appears, disappears, or changes), and any exposed methods or continuity errors.",
+         "drama": "This is a story video: find twists, emotional climaxes, and continuity errors (props, crew, or discontinuities).",
+         "": "Find the most compelling highlights: changes/reveals, twists, climaxes, and continuity errors."}
 
 
 # ------------------------------------------------------------------ hints (sound + picture) --------------------------
@@ -139,22 +136,22 @@ def reactions(lines: list[dict]) -> list[dict]:
         why, s = [], 0.0
         if REACT.search(text):
             s += 0.5
-            why.append(T("台词「{x}」", "line “{x}”", x=text[:16]))
+            why.append(T("line “{x}”", "line “{x}”", x=text[:16]))
         emo = ln.get("emotion")
         if emo == "surprised":
             s += 0.4
-            why.append(T("语气惊讶", "surprised voice"))
+            why.append(T("surprised voice", "surprised voice"))
         elif emo == "happy":
             s += 0.15
-            why.append(T("语气开心", "happy voice"))
+            why.append(T("happy voice", "happy voice"))
         ev = ln.get("event")
         if ev in ("laughter", "applause", "cry"):
             s += 0.4
-            why.append({"laughter": T("笑声", "laughter"), "applause": T("掌声", "applause"), "cry": T("哭声", "crying")}[ev])
+            why.append({"laughter": T("laughter", "laughter"), "applause": T("applause", "applause"), "cry": T("crying", "crying")}[ev])
         pr = ln.get("prosody") or {}
         if (pr.get("level_rel") or 0) >= LOUD_DB or (pr.get("pitch_rel_st") or 0) >= HIGH_ST:
             s += 0.25
-            why.append(T("比平时大声 / 调高", "louder / higher than usual"))
+            why.append(T("louder / higher than usual", "louder / higher than usual"))
         if s > 0:
             out.append({"t": float(ln["start"]), "score": min(1.0, s), "why": why})
     return out
@@ -179,7 +176,7 @@ def vocal_bursts(vocals: Path | None, dur: float) -> list[dict]:
         ref = float(np.median(db[max(0, i - w):i + 1]))
         jump = db[i] - ref - 6
         if jump > 0 and db[i] > -45 and (i == 0 or db[i] >= db[i - 1]) and (i + 1 >= k or db[i] >= db[i + 1]):
-            out.append({"t": i * STEP, "score": min(1.0, jump / 20), "why": [T("人声突然变大", "voice jumps up")]})
+            out.append({"t": i * STEP, "score": min(1.0, jump / 20), "why": [T("voice jumps up", "voice jumps up")]})
     return out
 
 
@@ -202,7 +199,7 @@ def holds(track) -> list[dict]:
     for i in range(1, n - 4):
         s = float(r[max(0, i - 4):i + 1].max() * (1 - r[i + 1:i + 5].mean()))
         if s >= 0.7:
-            out.append({"t": (i + 1) * STEP, "score": s - 0.5, "why": [T("快速动作后定住", "a fast move stops dead")]})
+            out.append({"t": (i + 1) * STEP, "score": s - 0.5, "why": [T("a fast move stops dead", "a fast move stops dead")]})
     return out
 
 
@@ -281,15 +278,15 @@ def measured(track, bounds: list[int], skip: list[tuple[int, int]] | None = None
 
 def _measured_lines(m: dict | None, t0: float = 0.0, t1: float = 1e9) -> dict:
     m = m or {}
-    return {"cuts": [f"{c:.2f} 剪辑点" for c in m.get("cuts") or [] if t0 <= c <= t1],
-            "sudden": [f"{x['t']:.2f} 局部突变，区域 {','.join(f'{v:.2f}' for v in x['box'])}，占画面 {x['area']:.1%}，前后没有剪断"
+    return {"cuts": [f"{c:.2f} cut" for c in m.get("cuts") or [] if t0 <= c <= t1],
+            "sudden": [f"{x['t']:.2f} local change, region {','.join(f'{v:.2f}' for v in x['box'])}, {x['area']:.1%} of frame, no cut"
                        for x in m.get("sudden") or [] if t0 <= x["t"] <= t1]}
 
 
 def shown_guess(ex: dict) -> str:
     """The guess as a viewer reads it: an unsettled one says so on the diagram and in the clip."""
     g = ex.get("guess") or ""
-    return T("待确认｜", "To confirm | ") + g if g and ex.get("doubts") else g
+    return T("To confirm | ", "To confirm | ") + g if g and ex.get("doubts") else g
 
 
 _NEG_CUT = re.compile(
@@ -312,19 +309,19 @@ def check_explain(ex: dict, m: dict | None) -> list[str]:
     doubts = []
     claim = " ".join(str(ex.get(k) or "") for k in ("guess", "why"))
     if not ex.get("before"):
-        doubts.append(T("没有核对变化前一帧", "the frame before the change was not checked"))
+        doubts.append(T("the frame before the change was not checked", "the frame before the change was not checked"))
     if ex.get("sure") != "seen":
-        doubts.append({"likely": T("手法没有直接看到", "the method is not directly visible"),
-                       "unknown": T("说不清怎么做到的", "how it is done is unclear")}.get(ex.get("sure"), T("没有说明把握", "no confidence given")))
+        doubts.append({"likely": T("the method is not directly visible", "the method is not directly visible"),
+                       "unknown": T("how it is done is unclear", "how it is done is unclear")}.get(ex.get("sure"), T("no confidence given", "no confidence given")))
     key = next((s["t"] for s in ex.get("steps") or [] if s.get("key")), None)
     if m and key is not None and m.get("cuts") is not None:
         near = 1.5 * float(m.get("frame_s") or 0.04)
         at_cut = any(abs(c - key) <= near for c in m["cuts"])
         says_cut = _claims_cut(claim)
         if says_cut and not any(abs(c - key) <= max(near, 0.25) for c in m["cuts"]):
-            doubts.append(T("解释说这里有剪辑，但逐帧没量到剪辑点", "the explanation says there is a cut here, but none was measured"))
+            doubts.append(T("the explanation says there is a cut here, but none was measured", "the explanation says there is a cut here, but none was measured"))
         elif at_cut and not says_cut:
-            doubts.append(T("这一帧量到了剪辑点，解释没有提", "a cut was measured at this frame and the explanation does not mention it"))
+            doubts.append(T("a cut was measured at this frame and the explanation does not mention it", "a cut was measured at this frame and the explanation does not mention it"))
     return doubts
 
 
@@ -488,7 +485,7 @@ def _lines_text(lines: list[dict], t0: float = 0.0, t1: float = 1e9) -> list[str
 
 
 def _screen_text(b: dict, t0: float = 0.0, t1: float = 1e9, cap: int = 300) -> list[str]:
-    """Text read off the frames (subtitles, 花字, labels), once each: often says what happens ("凭空出现！")."""
+    """Text read off the frames (subtitles, styled text, labels), once each; it often describes what happens."""
     out, seen = [], set()
     for c in (b.get("packaging") or {}).get("text_cues") or []:
         t, x = c.get("t0"), str(c.get("text") or "").strip()
@@ -534,7 +531,7 @@ def find_task(b: dict, out: Path, info) -> dict:
              "hints": [f"{h['t']:.1f} {'、'.join(h['why'])}" for h in (b.get("moments") or {}).get("hints") or []],
              "measured": _measured_lines((b.get("moments") or {}).get("measured")),
              **({"summary": w["summary"]} if w.get("summary") else {}),
-             "overview": "格子按画面变化抽：动得多的地方密、静止的地方稀（几乎一样的帧合并了），左上角是秒数"}
+             "overview": "Tiles are sampled according to visual change: densely where motion is high and sparsely where the image is still (near-identical frames are merged); timestamps are in the upper-left corner."}
     instr = FIND_INSTRUCTIONS.replace("<FOCUS>", FOCUS.get(g, FOCUS[""])).replace("<MAX>", str(MAX_MOMENTS))
     return {"id": "find", "images": images, "instructions": instr, "state": state,
             "questions": {"moments": {"type": "list", "kinds": KIND_CRITERIA}}, "answer_template": {"filled": True, "moments": []}}
@@ -608,7 +605,7 @@ def _frac(v) -> float | None:
 
 
 def parse_steps(v, dur: float) -> list[dict]:
-    """["*5.1 指缝下面出现核桃 @.36,.73", ...] or dicts -> [{t, text, key?, at?}] in time order; one key step at most."""
+    """Parse steps such as ["*5.1 a walnut appears beneath the fingers @.36,.73", ...] or dicts into [{t, text, key?, at?}] in time order; at most one key step."""
     out = []
     for s in v if isinstance(v, list) else []:
         if isinstance(s, dict):
@@ -731,8 +728,8 @@ def _put(out: Path, task: dict) -> None:
         write_json(ap, {**task["answer_template"], "filled": False})
 
 
-VIDEO_NOTE = ("另外附了视频（带声音），按顺序是：{list}。变化以视频为准（看连续的动作、听声音），"
-              "图里的格子用来对时间、写格子编号；视频里的时间从片段开头算，要换算成整片的秒数（加上片段开始秒数）。")
+VIDEO_NOTE = ("The video with audio is also attached, in this order: {list}. Use the video as the source of truth for changes (watch continuous action and listen to audio). "
+              "Use image tiles to locate timestamps and report tile indices; video timestamps start at the segment beginning, so convert them to full-clip timestamps by adding the segment start time.")
 CLIP_PAD = 0.5
 
 
@@ -760,7 +757,7 @@ def _task_clips(task: dict, clip_dir: Path) -> list[tuple[Path, str]]:
         p = clip_dir / "whole_480p.mp4"
         if not p.is_file():
             cut_clip(video, 0.0, video_info(video).duration, p, width=480, audio=True, crf=30)
-        return [(p, "整片 0 秒起")]
+        return [(p, "full clip, starts at 0s")]
     out = []
     for mid, s in st.items():
         if isinstance(s, dict) and s.get("times"):
@@ -768,15 +765,15 @@ def _task_clips(task: dict, clip_dir: Path) -> list[tuple[Path, str]]:
             p = clip_dir / f"{task['id']}_{mid}_{a:.2f}-{z:.2f}.mp4"
             if not p.is_file():
                 cut_clip(video, a, z - a, p, width=640, audio=True, crf=24)
-            out.append((p, f"{mid} 从 {a:.2f} 秒起"))
+            out.append((p, f"{mid}, starts at {a:.2f}s"))
     return out
 
 
 def vlm_asker(client, lang_note: str = ""):
     def ask(task: dict, images: list[Path]) -> dict:
         q = {k: task[k] for k in ("state", "questions")}
-        prompt = (f"{task['instructions']}\n\n{lang_note}\n请求：\n{json.dumps(q, ensure_ascii=False)}\n\n"
-                  f"只输出 JSON，形如 {json.dumps(task['answer_template'], ensure_ascii=False)}。")
+        prompt = (f"{task['instructions']}\n\n{lang_note}\nRequest:\n{json.dumps(q, ensure_ascii=False)}\n\n"
+                  f"Output JSON only, in this form: {json.dumps(task['answer_template'], ensure_ascii=False)}.")
         media = [(p, "image/jpeg") for p in images]
         clips = []
         if _wants_video(client) and images:
@@ -785,7 +782,7 @@ def vlm_asker(client, lang_note: str = ""):
             except Exception as exc:  # noqa: BLE001  the images alone still answer
                 LOG.warning("special moments: no clip for %s (%s)", task["id"], str(exc)[:80])
         if clips:
-            note = VIDEO_NOTE.format(list="；".join(f"视频 {k} = {lbl}" for k, (_, lbl) in enumerate(clips, start=1)))
+            note = VIDEO_NOTE.format(list="; ".join(f"Video {k} = {lbl}" for k, (_, lbl) in enumerate(clips, start=1)))
             try:
                 got = client.ask_json(prompt + "\n\n" + note, [(p, "video/mp4") for p, _ in clips] + media, max_tokens=3000)
                 if isinstance(got, dict) and got:
@@ -1011,17 +1008,17 @@ def export(b: dict, out: Path) -> None:
             notes = [(k, T(lbl, en) + (shown_guess(ex) if k == "guess" else ex[k])) for k, lbl, en in (("seen", "看得到的：", "Seen: "), ("guess", "看不到的：", "Not on screen: "),
                                                                  ("why", "为什么没发现：", "Why it's missed: ")) if ex.get(k)]
             title = f"{it['id']} · {KIND.get(it['kind'], it['kind'])}" + (f" · {it['what'][:60]}" if it.get("what") else "")
-            sub = T("{a}–{b}，{z}红圈 = 该看的地方", "{a}–{b}, {z}red ring = where to look", a=fmt_time(steps[0]["t"])[:-2],
-                    b=fmt_time(steps[-1]["t"])[:-2], z=T("局部放大；", "zoomed; ") if box else "")
+            sub = T("{a}–{b}, {z}red ring = where to look", "{a}–{b}, {z}red ring = where to look", a=fmt_time(steps[0]["t"])[:-2],
+                    b=fmt_time(steps[-1]["t"])[:-2], z=T("zoomed; ", "zoomed; ") if box else "")
             kt = next((s["t"] for s in steps if s.get("key")), None)
             fps = float(b["source"].get("fps") or 30)
             win = ex.get("frames") or ([max(0.0, kt - reveal.SEQ_DEFAULT[0]), kt + reveal.SEQ_DEFAULT[1]] if kt is not None else None)
             seq = reveal.seq_times(win[0], win[1], fps, kt) if win else []
             step_ms = round((seq[1] - seq[0]) * 1000) if len(seq) > 1 else 0
-            seq_title = T("逐帧过程 {a:.2f}–{z:.2f}s（每格间隔约 {ms} 毫秒{k}；前后灰色格是变化前后的样子）", "Frame by frame {a:.2f}–{z:.2f}s (about {ms} ms apart{k}; grey tiles: before and after)",
-                          a=win[0], z=win[1], ms=step_ms, k=T("，红框是关键一帧", ", key frame in red") if kt is not None else "") if seq else ""
+            seq_title = T("Frame by frame {a:.2f}–{z:.2f}s (about {ms} ms apart{k}; grey tiles: before and after)", "Frame by frame {a:.2f}–{z:.2f}s (about {ms} ms apart{k}; grey tiles: before and after)",
+                          a=win[0], z=win[1], ms=step_ms, k=T(", key frame in red", ", key frame in red") if kt is not None else "") if seq else ""
             reveal.diagram(video, steps, box, title, sub, notes, strip, seq=seq, seq_title=seq_title, key=kt,
-                           seq_labels=(T("前 ", "before "), T("后 ", "after ")))
+                           seq_labels=(T("before ", "before "), T("after ", "after ")))
             kt = kt if kt is not None else it["t"]
             sig = hashlib.sha1(json.dumps([lang(), sw, sh, box, steps, shown_guess(ex), win], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
             fresh = sigs.get(it["id"]) == sig
@@ -1031,8 +1028,8 @@ def export(b: dict, out: Path) -> None:
             try:
                 rv = rp if rp.is_file() else reveal.reveal_clip(
                     video, bool(b["source"].get("has_audio")), (sw, sh), float(b["source"]["duration"]), tuple(it["span"]), steps,
-                    box, shown_guess(ex), rp, {"speed": T("原速", "Speed"), "slow": T("慢放 1/{n}", "Slow 1/{n}"),
-                                                   "hold": T("定格 {t:.2f}s", "Hold {t:.2f}s"), "react": T("反应", "Reaction")},
+                    box, shown_guess(ex), rp, {"speed": T("Speed", "Speed"), "slow": T("Slow 1/{n}", "Slow 1/{n}"),
+                                                   "hold": T("Hold {t:.2f}s", "Hold {t:.2f}s"), "react": T("Reaction", "Reaction")},
                     window=tuple(ex["frames"]) if ex.get("frames") else None)
             except Exception:  # noqa: BLE001  the diagram and the plain clip still stand
                 rv = None
@@ -1047,8 +1044,8 @@ def export(b: dict, out: Path) -> None:
                         sl = sp if sp.is_file() else reveal.slow_clip(
                             video, (sw, sh), float(b["source"]["duration"]), fps, tuple(win_s), kt, box,
                             tuple(key_step["at"]) if key_step and key_step.get("at") else None, sp,
-                            {"slow": T("逐帧慢放 {i}/{n}", "Frame by frame {i}/{n}"), "pre": T("慢放 · 之前", "Slow · before"),
-                             "post": T("慢放 · 之后", "Slow · after"),
+                            {"slow": T("Frame by frame {i}/{n}", "Frame by frame {i}/{n}"), "pre": T("Slow · before", "Slow · before"),
+                             "post": T("Slow · after", "Slow · after"),
                              "key": key_step["text"] if key_step else ""})
                     except Exception:  # noqa: BLE001
                         sl = None
@@ -1100,7 +1097,7 @@ def report_md(b: dict) -> list[str]:
     items = mo.get("items") or []
     if not items:
         return []
-    L = ["", T("## 特殊时刻", "## Special moments"), ""]
+    L = ["", T("## Special moments", "## Special moments"), ""]
     for it in items:
         L += [T("### {id} · {k} · {t}", "### {id} · {k} · {t}", id=it["id"], k=KIND.get(it["kind"], it["kind"]), t=fmt_time(it["t"])[:-2]), ""]
         f = it.get("files") or {}
@@ -1108,13 +1105,13 @@ def report_md(b: dict) -> list[str]:
             L += [f"![{it['id']}]({f['strip']})", ""]
         ex = it.get("explain") or {}
         if f.get("slow"):
-            L.append(T("- **揭秘时刻慢放**：[{c}]({c})（前 1 秒和后 1 秒 1/3 速，变化那一段每帧停 0.2 秒，都带时间；关键一帧画圈并停住）",
+            L.append(T("- **The change, slowed**: [{c}]({c}) (a second before and after at 1/3 speed, the change itself held 0.2 s a frame, all timed; the key frame ringed and held)",
                        "- **The change, slowed**: [{c}]({c}) (a second before and after at 1/3 speed, the change itself held 0.2 s a frame, all timed; the key frame ringed and held)", c=f["slow"]))
         if f.get("reveal"):
-            L += [T("- **揭秘短片**：[{c}]({c})（原速 → 变化过程慢放放大 → 定格 → 反应）", "- **Reveal clip**: [{c}]({c}) (at speed → the change slowed and zoomed → held → reaction)",
+            L += [T("- **Reveal clip**: [{c}]({c}) (at speed → the change slowed and zoomed → held → reaction)", "- **Reveal clip**: [{c}]({c}) (at speed → the change slowed and zoomed → held → reaction)",
                     c=f["reveal"]), ""]
         if it.get("what"):
-            L.append(T("- **发生了什么**：{x}", "- **What happens**: {x}", x=it["what"]))
+            L.append(T("- **What happens**: {x}", "- **What happens**: {x}", x=it["what"]))
         for j, st in enumerate(ex.get("steps") or [], start=1):
             L.append(f"  {j}. {st['t']:g}s {'**' + st['text'] + '**' if st.get('key') else st['text']}")
         for k, zh, en in (("seen", "看得到的", "Seen"), ("before", "变化前一帧", "The frame before"), ("guess", "看不到的", "Not on screen"),
@@ -1122,16 +1119,16 @@ def report_md(b: dict) -> list[str]:
             if ex.get(k):
                 L.append(f"- **{T(zh, en)}**{T('：', ': ')}{shown_guess(ex) if k == 'guess' else ex[k]}")
         if ex.get("doubts"):
-            L.append(T("- **⚠ 手法待确认**：", "- **⚠ Method to confirm**: ") + T("；", "; ").join(ex["doubts"]))
+            L.append(T("- **⚠ Method to confirm**: ", "- **⚠ Method to confirm**: ") + T("；", "; ").join(ex["doubts"]))
         if it.get("how") and not ex.get("guess"):
-            L.append(T("- **怎么做到的 / 细节**：{x}", "- **How / detail**: {x}", x=it["how"]))
-        L.append(T("- **关键帧**：", "- **Key frames**: ") + T("，", ", ").join(f"{ROLE[r]} {it['frames'][r]:.1f}s" for r in ROLES if r in it["frames"])
-                 + (T("（手法窗口 {a:.1f}–{z:.1f}s）", " (method window {a:.1f}–{z:.1f}s)", a=it["method_span"][0], z=it["method_span"][1]) if it.get("method_span") else ""))
+            L.append(T("- **How / detail**: {x}", "- **How / detail**: {x}", x=it["how"]))
+        L.append(T("- **Key frames**: ", "- **Key frames**: ") + T("，", ", ").join(f"{ROLE[r]} {it['frames'][r]:.1f}s" for r in ROLES if r in it["frames"])
+                 + (T(" (method window {a:.1f}–{z:.1f}s)", " (method window {a:.1f}–{z:.1f}s)", a=it["method_span"][0], z=it["method_span"][1]) if it.get("method_span") else ""))
         if f.get("clip"):
-            L.append(T("- **片段**：[{c}]({c})（{a:.1f}–{z:.1f}s，带声音）", "- **Clip**: [{c}]({c}) ({a:.1f}–{z:.1f}s, with sound)",
+            L.append(T("- **Clip**: [{c}]({c}) ({a:.1f}–{z:.1f}s, with sound)", "- **Clip**: [{c}]({c}) ({a:.1f}–{z:.1f}s, with sound)",
                        c=f["clip"], a=it["span"][0], z=it["span"][1]))
         L.append("")
-    L.append(T("_特殊时刻由 {by} 看图找出；手法和穿帮是推测。_", "_Special moments found by {by} looking at the frames; methods and goofs are guesses._",
+    L.append(T("_Special moments found by {by} looking at the frames; methods and goofs are guesses._", "_Special moments found by {by} looking at the frames; methods and goofs are guesses._",
                by=_by(mo.get("looked_by"))))
     return L
 
@@ -1145,7 +1142,7 @@ def videomd(b: dict) -> list[str]:
     mo = b.get("moments") or {}
     items = mo.get("items") or []
     if items:
-        L = ["## " + T("特殊时刻", "Special moments"), ""]
+        L = ["## " + T("Special moments", "Special moments"), ""]
         for it in items:
             fr = " ".join(f"{r} {it['frames'][r]:.2f}" for r in ROLES if r in it["frames"])
             fs = it.get("files") or {}
@@ -1159,16 +1156,16 @@ def videomd(b: dict) -> list[str]:
                          + (" | to_confirm: " + "; ".join(ex["doubts"]) if ex.get("doubts") else ""))
         return L
     if mo.get("status") == "done":
-        return ["## " + T("特殊时刻", "Special moments"), "", T("- 看过了，没有找到特殊时刻", "- Looked: no special moments found")] if mo.get("genre") == "magic" else []
+        return ["## " + T("Special moments", "Special moments"), "", T("- Looked: no special moments found", "- Looked: no special moments found")] if mo.get("genre") == "magic" else []
     if mo.get("genre") != "magic":
         return []
-    L = ["## " + T("特殊时刻", "Special moments"), "",
-         T("- 还没有看图找：运行 `rea-video moments <本目录>`，按输出看图作答（开了 VLM 时 decompose 会自动做）",
+    L = ["## " + T("Special moments", "Special moments"), "",
+         T("- Not looked for yet: run `rea-video moments <this dir>` and answer from the images (decompose does it itself with a VLM)",
            "- Not looked for yet: run `rea-video moments <this dir>` and answer from the images (decompose does it itself with a VLM)"),
-         T("- 这是魔术视频：建议找出每段魔术的变化瞬间", "- This is a magic video: find each trick's reveal")]
+         T("- This is a magic video: find each trick's reveal", "- This is a magic video: find each trick's reveal")]
     hs = mo.get("hints") or []
     if hs:
-        L.append(T("- 工具候选（只供参考，约一成是真的）：", "- Tool hints (for reference, about one in ten is real): ")
+        L.append(T("- Tool hints (for reference, about one in ten is real): ", "- Tool hints (for reference, about one in ten is real): ")
                  + "; ".join(f"{h['t']:.1f}s {'/'.join(h['why'])}" for h in hs[:10]))
     return L
 
@@ -1177,5 +1174,5 @@ def summary_line(b: dict) -> str | None:
     items = (b.get("moments") or {}).get("items") or []
     if not items:
         return None
-    return T("特殊时刻", "Special moments") + ": " + "; ".join(
+    return T("Special moments", "Special moments") + ": " + "; ".join(
         f"{it['id']} {fmt_time(it['t'])[:-2]} {KIND.get(it['kind'], it['kind'])}" + (f" {it['what'][:60]}" if it.get("what") else "") for it in items)

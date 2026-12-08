@@ -1,27 +1,27 @@
-# capsule-cinema 对接
+# capsule-cinema Integration
 
-`remake`、`remake-run`、`assemble` 会调用 `<capsule-root>/scripts/remake_reference.py`，`capsule-draft` 会用 **capsule-cinema 自己的 Python 环境**运行 `rea_video/integrations/to_capsule.py`（读取它的 `.env`）。解释器按 `--python` > `$CAPSULE_CINEMA_PYTHON` > `<capsule-root>/.venv/bin/python` 的顺序找。rea-video 本身只依赖 numpy/opencv/pillow/pyyaml。
+`remake`, `remake-run`, and `assemble` call `<capsule-root>/scripts/remake_reference.py`. `capsule-draft` runs `rea_video/integrations/to_capsule.py` in **capsule-cinema's own Python environment** (reading its `.env`). The interpreter is selected in this order: `--python` > `$CAPSULE_CINEMA_PYTHON` > `<capsule-root>/.venv/bin/python`. rea-video itself depends only on numpy/opencv/pillow/pyyaml.
 
 ```bash
-CC=~/code/github/capsule-cinema          # capsule-cinema 仓库
+CC=~/code/github/capsule-cinema          # capsule-cinema repository
 
-# 1) 拆解（建议开 VLM，复用 capsule-cinema 的 Gemini 配置）
+# 1) Analyze (VLM is recommended; reuse capsule-cinema's Gemini configuration)
 rea-video --env-file $CC/.env decompose ref.mp4 -o out/ref --vlm
 
-# 2a) 生成胶囊草稿（不改 capsule-cinema 代码；通过 tool_factory 注入 rea-video 的拆解结果）
+# 2a) Generate a capsule draft (without changing capsule-cinema code; inject rea-video's analysis through tool_factory)
 rea-video capsule-draft out/ref/breakdown.json \
-    --capsule-root $CC --capsule-name my_ref_remake            # 加 --write-capsule 才落盘到 capsules/
+    --capsule-root $CC --capsule-name my_ref_remake            # Add --write-capsule to write the result to capsules/
 
-# 2b) 复刻：按意图和模型出方案 → 生成任务 → 调 capsule-cinema 生成 → 按原时间线拼回并出对比片
-rea-video plan out/ref --model seedance-2.5               # 读 out/ref/remake/intent.yaml；最终提示词放 remake/prompts.json
+# 2b) Remake: plan from the intent and model → create jobs → generate with capsule-cinema → restore the original timeline and export a comparison
+rea-video plan out/ref --model seedance-2.5               # Reads out/ref/remake/intent.yaml; final prompts go in remake/prompts.json
 rea-video remake-plan out/ref/breakdown.json --capsule-root $CC
-rea-video remake-run out/ref/remake/jobs.json --dry-run   # 先看任务
-rea-video remake-run out/ref/remake/jobs.json             # 真正调用（会产生费用）
+rea-video remake-run out/ref/remake/jobs.json --dry-run   # Preview the jobs
+rea-video remake-run out/ref/remake/jobs.json             # Run for real (incurs costs)
 rea-video assemble out/ref/breakdown.json out/ref/remake/results.json
 ```
 
-- 生成的镜头：一个生成单元的每次调用一个任务，输入方式照方案（参考原片视频 / 每镜一张原片关键帧 / 首尾帧 / 纯文字），提示词用 `remake/prompts.json` 里的最终版；方案检查有错误时不出任务。
-- 静态图推拉、静帧：不调模型，`assemble` 用测得的缩放/平移参数在本地重建。
-- 代码渲染、录屏镜头：默认保留原片（`keep_original`），重建请按报告中的文字轨/版式用 Remotion 实现。
-- 只跑一部分：`remake-run ... --only G2`（生成单元），或 `--only 2,5` / `--only shot_002`（包含这些镜头的单元）。有镜头没生成出视频时，命令以非 0 退出，失败详情在 results.json。
-- capsule-cinema 不在默认路径（`~/code/github/capsule-cinema`）时，用 `rea-video prefs capsule_root <路径>` 设一次；或者每次都带 `--capsule-root`，`remake-run` 要和 `remake-plan` 一致；jobs.json 里记录的路径对不上会拒绝执行。
+- Generated shots: each generation call in a unit becomes a job. Inputs follow the plan (source video reference / one source keyframe per shot / first and last frames / text only), and prompts use the final versions in `remake/prompts.json`. Jobs are not created if plan validation fails.
+- Still-image motion and static frames: no model call is needed; `assemble` recreates them locally using the measured zoom and pan parameters.
+- Code-rendered and screen-recorded shots: the source is kept by default (`keep_original`). To rebuild them, use Remotion to implement the text tracks and layout from the report.
+- Run only part of the plan: use `remake-run ... --only G2` for a generation unit, or `--only 2,5` / `--only shot_002` for units containing those shots. If any shot fails to produce a video, the command exits nonzero and records details in `results.json`.
+- If capsule-cinema is not at the default path (`~/code/github/capsule-cinema`), set it once with `rea-video prefs capsule_root <path>` or pass `--capsule-root` each time. `remake-run` must match `remake-plan`; execution is refused if the path in `jobs.json` does not match.

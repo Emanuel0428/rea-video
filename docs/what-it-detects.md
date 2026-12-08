@@ -1,66 +1,66 @@
-# 能拆出什么
+# What the Tool Can Break Down
 
-## 画面是怎么做出来的
+## How the Visuals Were Made
 
-每个镜头判成下面 11 类之一。「工具能测」表示离线、不看图也能判断；其余的要靠看图模型或 agent 看画面。
+Each shot is assigned to one of the following 11 categories. “Measurable by the tool” means it can be determined offline without visual inspection; the rest require a vision model or an agent to inspect the frames.
 
-| 类别 | 常见例子 | 工具能测 | 评测视频数 |
+| Category | Common examples | Measurable by tool | Evaluation videos |
 |---|---|---|---|
-| 实拍 | 口播、vlog、带货、探店 | ✓ | 5 |
-| AI 生成视频 | 文生 / 图生视频、AI 短剧 | ✓ | 24 |
-| 数字人 | 一张人像被声音驱动说话 | 部分 | 0 |
-| 3D 渲染 | Blender / C4D 科普、产品动画 | ✓ | 14 |
-| 2D 动画 | 手绘、Live2D、AE 角色动画 | ✗ 看图 | 0 |
-| 定格动画 | 黏土、毛毡、纸偶逐帧拍摄 | ✗ 看图 | 0 |
-| 影视片段 | 影视解说、混剪、名场面合集里剪进来的电影 / 电视剧 / 短剧画面 | ✗ 看图（工具只给线索） | 8 |
-| 代码 / 模板 | 文字动效、UI、图表、PPT 式卡片 | ✓ | 16 |
-| 录屏 / 截图 | 软件操作、网页 | ✓ | 11 |
-| 静图推拉 | 一张图做缩放平移 | ✓ | 3 |
-| 静帧 | 图片或卡片停住 | ✓ | 5 |
+| Live action | Talking head, vlog, product demo, store visit | ✓ | 5 |
+| AI-generated video | Text-to-video / image-to-video, AI short drama | ✓ | 24 |
+| Digital human | A portrait animated to speak from audio | Partial | 0 |
+| 3D render | Blender / C4D explainers, product animation | ✓ | 14 |
+| 2D animation | Hand-drawn, Live2D, AE character animation | ✗ Visual review | 0 |
+| Stop motion | Clay, felt, or paper puppets filmed frame by frame | ✗ Visual review | 0 |
+| Film footage | Clips from movies / TV / dramas used in commentary, montages, or highlight reels | ✗ Visual review (tool provides clues only) | 8 |
+| Code / template | Kinetic typography, UI, charts, slide-style cards | ✓ | 16 |
+| Screen recording / screenshot | Software walkthroughs, websites | ✓ | 11 |
+| Still-image motion | Zooming and panning across a still image | ✓ | 3 |
+| Static frame | A still image or card held on screen | ✓ | 5 |
 
-同一个镜头上还会分开标出：
+The report also identifies these separately for each shot:
 
-- 后期叠加：字幕、花字、标题、贴片、版式模板。物体上的字（包装、招牌）会尽量和字幕分开。具体见下面「剪辑包装层」。
-- 真实素材：画面里嵌入的录屏、截图、照片、视频片段，复刻时要用原文件；AI 画面里的产品、Logo、人物，列为复刻时的参考图。
-- 实拍上的 AI 加工（看图判断）：换脸、对口型、风格化重绘、AI 换装、抠像换背景、加删物体、美颜。复刻方案会写成「先拍，拍完再做哪步 AI 加工、用哪个模型」。
+- Post-production overlays: subtitles, styled text, titles, graphic overlays, and layout templates. Text on physical objects (packaging, signs) is kept separate from subtitles where possible. See “Editing and Packaging” below.
+- Real materials: screen recordings, screenshots, photos, and video clips embedded in the picture; the original files are needed for a remake. Products, logos, and people in AI visuals are listed as reference images for the remake.
+- AI processing applied to live action (identified visually): face swaps, lip-sync, stylization, AI outfit changes, background removal or replacement, adding or removing objects, and beautification. The remake plan specifies what to film first, then which AI processing step and model to use.
 
-## 实拍是怎么拍的
+## How Live-Action Footage Was Shot
 
-| 方面 | 拆出什么 |
+| Aspect | What the analysis provides |
 |---|---|
-| 取景 | 景别（远景到大特写）、机位高低、构图 |
-| 机位 | 手持 / 稳定器 / 三脚架、推拉摇移、手机还是相机、慢动作 / 延时 / 变速 |
-| 打光 | 主光从哪边、多高；光比；软光还是硬光；色温；背景虚化；轮廓光、眼神光、画面里能看到的灯 |
-| 布光方案 | 12 种，附器材清单：正面柔光、主光 + 补光、单侧硬光、逆光、夜景环境光、低调、高调、彩色氛围光（RGB / 霓虹）、产品静物、户外直射阳光、户外阴天、户外逆光 |
-| 调色 | 风格（自然、青橙、日系、胶片、黑白、暗调、高饱和）以及饱和度、对比、黑位、冷暖 |
-| 剪辑 | 节奏、跳切、推近切、插入画面的比例、是否卡节拍 |
-| 形式 | 口播、桌拍、手持带货、vlog |
+| Framing | Shot size (wide to extreme close-up), camera height, composition |
+| Camera setup | Handheld / gimbal / tripod, pan / tilt / tracking, phone or camera, slow motion / time-lapse / speed changes |
+| Lighting | Key-light direction and height; contrast ratio; soft or hard light; color temperature; background blur; rim light, eye light, and visible fixtures |
+| Lighting setup | 12 setups with equipment lists: frontal soft light, key + fill, single-side hard light, backlight, night ambient light, low-key, high-key, colored ambience (RGB / neon), product still life, direct outdoor sun, overcast outdoors, and outdoor backlight |
+| Color grading | Style (natural, teal and orange, Japanese, film, black and white, dark, high saturation), saturation, contrast, black levels, and warm / cool balance |
+| Editing | Pacing, jump cuts, punch-in cuts, proportion of inserted footage, and beat sync |
+| Format | Talking head, tabletop, handheld product demo, vlog |
 
-光比、软硬、色温、调色从像素测量；光源是什么、有没有轮廓光、是不是户外、拍摄速度，靠看图补充。两边的结果在报告里并排列出。
+Contrast ratio, softness, color temperature, and grading are measured from pixels; the light source, rim light, whether the scene is outdoors, and capture speed are added through visual review. Both sources are shown side by side in the report.
 
-## 剪辑包装层
+## Editing and Packaging
 
-整条视频按一条时间轴拆，不按镜头切开（一句字幕、一个贴纸常常跨切镜）。
+The entire video is analyzed on one timeline rather than split by shot (a subtitle line or sticker often spans multiple cuts).
 
-| 项 | 怎么测 | 产出 |
+| Item | How it is measured | Output |
 |---|---|---|
-| 字幕时间轴 | 每秒 2 帧 OCR，同一位置的文字逐句跟踪，再用每秒 10 帧的灰度帧把起止对齐到约 0.1 秒；双行字幕合成一句 | `packaging/subtitles.srt` |
-| 文字样式 | 从像素量：字色、描边色和粗细、底框颜色、渐变、关键词另一种颜色（说到时变色也能看出）、字号、倾斜、粗细 | 报告里的样式列 |
-| 文字分类 | 字幕（同一位置连续换句）、花字（字大 / 彩色 / 倾斜 / 粗描边 / 多色 / 弹出，至少两条）、标题（顶部常驻）、文字标注（章节牌、跟着物体走的标签）、画面里的字 | 每条文字的类型 |
-| 入场 / 出场 | 直接出现、缩放弹出、淡入、滑入、逐字出现；句中有没有弹跳或变色 | 报告、ASS 里的动画 |
-| 贴纸 / 动图 / 画中画 | 在动的画面上不动、边界清楚的一块；切镜时周围全变它不变；镜头中途整块出现又消失（实拍上这条只标「疑似」）；里面在动且有固定周期就是循环 GIF | 时间、位置、截图（`packaging/sticker_XX.jpg`）。实测召回约一半，漏的靠看图补 |
-| 音效卡点 | 每个音效对齐到最近的画面事件（字幕 / 花字 / 贴纸出现、切镜，±0.2 秒）；没开 VLM 时，在花字和贴纸出现的时刻补找瞬态声作为低置信候选 | 音效表的「对应画面」列 |
+| Subtitle timeline | OCR at 2 fps tracks each line at a stable position, then grayscale frames at 10 fps align its start and end to about 0.1 seconds; two-line captions are combined into one | `packaging/subtitles.srt` |
+| Text styling | Measured from pixels: text and outline colors and width, background-box color, gradients, alternate keyword colors (including changes timed to speech), size, slant, and weight | Style column in the report |
+| Text classification | Subtitles (consecutive lines at the same position), styled text (at least two traits such as large / colored / slanted / thickly outlined / multicolored / animated), titles (persistent at the top), callouts (chapter cards, labels tracking objects), and text within the picture | Type for each text item |
+| Entrance / exit | Appears instantly, scales in, fades, slides, or types on; whether it bounces or changes color mid-line | Report and ASS animation |
+| Stickers / GIFs / picture-in-picture | A clearly bounded element that stays still over moving footage; remains unchanged while the surrounding shot changes; appears or disappears as a whole midway through a shot (marked “possible” for live action); or moves in a fixed loop, indicating a GIF | Time, position, screenshot (`packaging/sticker_XX.jpg`). Recall is about 50% in tests; visual review fills in missed items |
+| Sound-effect timing | Align each effect to the nearest on-screen event (subtitle / styled text / sticker appearance or cut, within ±0.2 s); with VLM off, transient sounds around styled-text and sticker appearances are added as low-confidence candidates | “Corresponding visual” column in the sound-effect table |
 
-另外导出 `packaging/overlays.ass`（带颜色、描边、位置、弹出动画，可以直接 `ffmpeg -vf ass=` 压制，字体要换成原片字体）和 `packaging/timeline.json`。
+The tool also exports `packaging/overlays.ass` (with colors, outlines, positions, and pop-in animations; burn it in with `ffmpeg -vf ass=`, replacing the font with the one used in the original) and `packaging/timeline.json`.
 
-字体是什么、贴纸贴的是什么内容，像素量不出来，靠 VLM 或 agent 看图补。3D、动画、版式画面里物体本来就会突然出现，这类镜头上只认跨切镜或循环播放的贴纸，其余的列为「画面内容」，需要的话看图确认。评测结果见 [eval/RESULTS.md](../eval/RESULTS.md)。
+The font and sticker content cannot be measured from pixels; a VLM or agent identifies them visually. Objects naturally appear in 3D, animation, and layout-based scenes, so only stickers that persist across cuts or loop are counted in those shots. Other elements are listed as “picture content” and can be verified visually if needed. See [eval/RESULTS.md](../eval/RESULTS.md) for evaluation results.
 
-## 声音
+## Sound
 
-- 人声：真人还是 AI 配音，口播文案。
-- 配乐：BPM、调性、段落，是 AI 生成还是曲库。
-- 音效：每个音效的时间点、类型，以及它卡在哪个画面事件上（字幕 / 花字 / 贴纸出现、切镜）。
+- Voice: human or AI-generated speech, plus the spoken script.
+- Music: BPM, key, sections, and whether it is AI-generated or library music.
+- Sound effects: timestamp and type for each effect, and the on-screen event it aligns with (subtitle / styled text / sticker appearance or cut).
 
-## 特殊时刻
+## Special Moments
 
-魔术揭秘、剧情反转、高潮、穿帮这类值得单独剪出来的时刻。它们是什么得看懂内容，所以由看图的一方（VLM 或 agent）来找：先通读台词、画面上的字和整片总览定段落，再逐段放大定四个关键帧（初始状态、手法 / 关键动作、变化瞬间、反应）。声音和画面给的候选（有人惊呼、语气惊讶、笑声、人声突然变大、快速动作后定住）只用来提醒去看哪里。最后把每个时刻讲成 3-6 步：标出东西真正变化的那一帧（常常比镜头亮出来、有人惊呼早），确定的地方画红圈，分开写画面里看得到的、只是推测的（手法、道具从哪来）和观众为什么没发现。变化那一段要逐帧标出来（东西是怎么一点点过去的，不是突然冒出来）。每个时刻导出：一张编号图解加逐帧过程、一段只放变化的慢放（每帧停 0.2 秒、带时间）、一段揭秘短片（原速 → 变化慢放放大 → 定格 → 反应）、带声音的原片段和关键帧，见 [cli.md](cli.md) 的 `moments`。
+Magic reveals, plot twists, climaxes, and continuity errors are moments worth isolating. Identifying them requires understanding the content, so a visual reviewer (VLM or agent) finds them: first read the dialogue, on-screen text, and overall video summary to establish the sequence; then enlarge each segment and identify four keyframes (initial state, method / key action, moment of change, reaction). Audio and visual candidates (an exclamation, surprised tone, laughter, a sudden increase in voice volume, or a pause after fast movement) only indicate where to look. Explain each moment in 3–6 steps, identify the frame where the object actually changes (often before it is revealed or someone reacts), circle only what is certain, and distinguish what is visible from what is inferred (the method, where a prop came from) and why viewers missed it. Mark the change frame by frame to show how the object moves rather than simply appearing. For each moment, export a numbered diagram with frame-by-frame steps, a slow-motion clip of the change (0.2 seconds per frame, with timestamps), a reveal clip (real time → enlarged slow-motion change → freeze → reaction), and the source clip with audio and keyframes. See `moments` in [cli.md](cli.md).

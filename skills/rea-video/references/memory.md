@@ -1,7 +1,7 @@
-# 记住用户的纠正和偏好
+# Remember User Corrections and Preferences
 
-- 用户指出某个镜头判错（"这是定格动画不是 AI"、"这段是我自己拍的素材"）：运行
-  `rea-video correct out/ref --shots 3,5 --label stop_motion --note "<用户原话>"`（`--label` 填用户说的那一类，类别名见 `taxonomy.md`：定格动画是 `stop_motion`，静态图 + 推拉是 `still_motion`；也可用 `--start/--end` 指定时间段，`--shots all` 表示整条；真实素材用 `--real yes|no`）。
-  这会立刻改结论和报告，并记入 `~/.rea-video/corrections.jsonl`；以后拆同一个文件会自动套用，同类镜头会在复核任务里提示。
-- 用户说出长期偏好：能对应参数的用 `rea-video prefs engine kling2.1`、`prefs vlm on`、`prefs env_file <路径>`、`prefs reviewer <名字>`、`prefs capsule_root <capsule-cinema 路径>`；其余的用 `rea-video prefs --note "报告尽量短，重点写复刻方案"` 记下，下次 `rea-video memory` 会显示，按它调整回复。
-- 只记用户明确说的，不要把你自己的猜测写成纠正。纠正不会自动改分类权重；积累到几条以后，用 `rea-video memory --export-labels eval/user_labels.yaml` 导出成评测样本，再按开发约定评测、改规则（仓库 `docs/dev/evaluation.md`）。
+- When the user says a shot was misclassified (“This is stop motion, not AI”; “This footage is my own”), run
+  `rea-video correct out/ref --shots 3,5 --label stop_motion --note "<user's exact words>"` (`--label` uses the category the user named; see `taxonomy.md`: stop motion is `stop_motion`, a still image with push/pull is `still_motion`; you can also specify a time range with `--start/--end`, `--shots all` means the whole video; for real material use `--real yes|no`).
+  This immediately updates the conclusion and report, and records the correction in `~/.rea-video/corrections.jsonl`; future breakdowns of the same file will apply it automatically, and similar shots will be highlighted in review tasks.
+- When the user states a long-term preference: use `rea-video prefs engine kling2.1`, `prefs vlm on`, `prefs env_file <path>`, `prefs reviewer <name>`, `prefs capsule_root <capsule-cinema path>` for preferences that map to parameters; use `rea-video prefs --note "Keep reports concise and focus on the remake plan"` for others. The next `rea-video memory` will show them; follow them in your response.
+- Record only what the user explicitly says; do not save your own assumptions as corrections. Corrections do not automatically change classification weights; after accumulating a few, export them as evaluation examples with `rea-video memory --export-labels eval/user_labels.yaml`, then evaluate and update the rules according to the development guidelines (`docs/dev/evaluation.md`).

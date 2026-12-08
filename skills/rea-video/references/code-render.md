@@ -1,34 +1,34 @@
-# 写代码重做
+# Recreate by Writing Code
 
-代码渲染、MG 动效、插画动画这类镜头本来就是写代码做出来的，复刻也照这样做：让编程能力强的模型（如 Claude Opus 5.5 及以上、Gemini 4 系列）按拆解结果直接写动画代码，渲染成 MP4，得到一个可改的工程，比 rea-video 自带的 `code-remake` 草稿更接近原片。
+Code-rendered, motion-graphics, and illustrated-animation shots were originally made with code, so recreate them the same way: ask a strong coding model (such as Claude Opus 5.5 or later, or the Gemini 4 series) to write animation code directly from the breakdown and render it to MP4, producing an editable project. This is closer to the original than the quick draft from rea-video's `code-remake`.
 
-可以直接写 HTML / CSS / Canvas 动画，也可以参考现成的开源框架，用哪个由用户定：
+You can write HTML / CSS / Canvas animations directly, or use an existing open-source framework; let the user choose:
 
-| 框架 | 是什么 | 费用和条件 |
+| Framework | What it is | Cost and requirements |
 |---|---|---|
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML 视频框架，写 HTML / CSS 动画渲染成 MP4 | 免费（Apache-2.0），本地渲染，需要 Node.js 22 以上；它的 Studio 应用另有付费套餐，只重做代码类镜头用不到 |
-| [Remotion](https://www.remotion.dev) | 用 React 组件写视频，逐帧渲染成 MP4 | 个人和小团队免费，公司使用要买许可；需要 Node.js |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML video framework; author HTML / CSS animations and render them to MP4 | Free (Apache-2.0), local rendering, requires Node.js 22 or later; the Studio app has separate paid plans, which are not needed to recreate code-rendered shots |
+| [Remotion](https://www.remotion.dev) | Build videos with React components and render them frame by frame to MP4 | Free for individuals and small teams; companies need a license. Requires Node.js |
 
-## 怎么装
+## Installation
 
-HyperFrames，Claude Code 里：
+HyperFrames, in Claude Code:
 
 ```bash
 claude plugin marketplace add heygen-com/hyperframes
 claude plugin install hyperframes@hyperframes
 ```
 
-其他编程助手（Codex、Cursor 等）运行一次 `npx hyperframes skills update`。装完以后按它的 skill 让助手写视频。
+In other coding assistants (Codex, Cursor, etc.), run `npx hyperframes skills update` once. After installation, ask the assistant to create the video using its skill.
 
-Remotion：`npx create-video@latest` 建一个工程，让助手在里面写。
+For Remotion, run `npx create-video@latest` to create a project, then ask the assistant to build it.
 
-## 给它什么
+## What to Provide
 
-把这些交给写代码的模型，说明「照这个节奏和画面重做，不要用原片像素」：
+Give these materials to the coding model and say: “Recreate the timing and visuals; do not use pixels from the original video.”
 
-1. `video/rhythm.md`：每个切点和转场的时间、转场类型和时长、每镜关键帧（时间 + 是哪一种：动作开始 / 到位、转折、元素出入、构图变化……）。每个时间后面的 @数字 是原片帧号，按帧号排（工程用同样的帧率），不要按四舍五入的秒数；动画的关键帧就按这里排，中间交给缓动。
-2. 每镜关键帧图 `shots/shot_XXX.jpg`，和报告「代码合成」一节：版式、配色（色值）、元素是什么、怎么入场。
-3. 声音：`stems/music.wav` 当配乐，或按 `video/sound.md` 的 BPM 和情绪换一首；音效时间点在 `video/sound.md`。
-4. 字幕和花字：`packaging/timeline.json`（时间、位置、样式）。
+1. `video/rhythm.md`: each cut and transition time, transition type and duration, and keyframes for each shot (time + type, such as action start / settle, turning point, element entering or leaving, composition change, etc.). The @number after each time is the original frame number; follow frame numbers, not rounded seconds (the project must use the same frame rate). Place animation keyframes accordingly and use easing in between.
+2. Keyframe images for each shot, `shots/shot_XXX.jpg`, and the report's “Code Compositing” section: layout, palette (color values), elements, and their entrance animations.
+3. Audio: use `stems/music.wav` as the BGM, or choose another track based on the BPM and mood in `video/sound.md`; sound-effect timestamps are also in `video/sound.md`.
+4. Subtitles and callouts: `packaging/timeline.json` (timing, position, style).
 
-只想重做其中几镜时，说清楚镜头号和时间范围；其余镜头可以原片占位，做好的片段写进 `remake/mine.json`，用 `rea-video remake out/ref` 拼回原时间线（见 `diy.md`）。
+To recreate only selected shots, specify the shot numbers and time ranges; other shots can use the original as placeholders. Save completed clips in `remake/mine.json` and use `rea-video remake out/ref` to assemble them back into the original timeline (see `diy.md`).

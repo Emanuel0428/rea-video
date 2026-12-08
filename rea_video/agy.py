@@ -80,12 +80,12 @@ class AgyClient:
                 kind = "video" if mime.startswith("video/") else "image"
                 name = f"{i:02d}_{kind}{Path(p).suffix or ('.mp4' if kind == 'video' else '.jpg')}"
                 shutil.copyfile(p, Path(tmp) / name)
-                names.append(f"{name}（{'视频' if kind == 'video' else '图片'}）")
+                names.append(f"{name} ({'video' if kind == 'video' else 'image'})")
             ask = (
-                ("先用 read_file 依次打开当前目录里的这些文件，看清楚再回答（不要运行任何命令，也不要抽帧）："
-                 + "、".join(names) + "。视频是按时间连续看的，注意画面和镜头在时间上怎么变化。\n\n" if names else "")
+                ("First, use read_file to open these files in the current directory one by one, inspect them, and then answer (do not run commands or extract frames): "
+                 + ", ".join(names) + ". Videos are viewed continuously over time; note how the image and shots change over time.\n\n" if names else "")
                 + prompt
-                + "\n\n只输出一个 JSON 对象，不要任何别的文字。"
+                + "\n\nOutput only one JSON object, with no other text."
             )
             last = ""
             for attempt in range(2):

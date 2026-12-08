@@ -293,7 +293,7 @@ def scene_frames(out: Path, every: float = 0.25, n_points: int = 4000, all_shots
     b = breakdown if breakdown is not None else read_json(out / "breakdown.json")
     video = (b.get("source") or {}).get("path")
     if not video or not Path(video).exists():
-        raise FileNotFoundError(T("找不到原视频 {p}（breakdown.json 的 source.path）", "source video not found: {p} (source.path in breakdown.json)", p=video))
+        raise FileNotFoundError(T("source video not found: {p} (source.path in breakdown.json)", "source video not found: {p} (source.path in breakdown.json)", p=video))
     fdir = out / "frames"
     _clear(fdir)
     shots = [s for s in b.get("shots", []) if all_shots or shot_label(s) == "code_render"]
@@ -417,22 +417,22 @@ def _advice(diffs: list[dict]) -> list[str]:
         for v, neg, pos in ((dx, ("偏左", "too far left"), ("偏右", "too far right")),
                             (dy, ("偏上", "too high"), ("偏下", "too low"))):
             if abs(v) >= OFF_SHIFT:
-                tips.append((abs(v) / OFF_SHIFT, T(f"{(pos if v > 0 else neg)[0]} {abs(v) * 100:.0f}% 画面",
+                tips.append((abs(v) / OFF_SHIFT, T(f"{(pos if v > 0 else neg)[1]} by {abs(v) * 100:.0f}% of the frame",
                                                      f"{(pos if v > 0 else neg)[1]} by {abs(v) * 100:.0f}% of the frame")))
         size = float(np.exp(np.median(np.log(np.array([d["size"].mean() for d in diffs if "size" in d])))))
         if max(size, 1 / size) >= OFF_RATIO:
-            tips.append((max(size, 1 / size) / OFF_RATIO, T(f"铺开范围是原片的 {size:.1f} 倍", f"spread {size:.1f}x the original")))
+            tips.append((max(size, 1 / size) / OFF_RATIO, T(f"spread {size:.1f}x the original", f"spread {size:.1f}x the original")))
     ca = float(np.mean([d["cover"][0] for d in diffs])); cb = float(np.mean([d["cover"][1] for d in diffs]))
     if ca > 0 and cb == 0:
-        tips.append((9.0, T("画上去的东西没出来", "nothing drawn where the original has graphics")))
+        tips.append((9.0, T("nothing drawn where the original has graphics", "nothing drawn where the original has graphics")))
     elif cb > 0 and ca == 0:
-        tips.append((9.0, T("原片这里没有画东西", "graphics where the original has none")))
+        tips.append((9.0, T("graphics where the original has none", "graphics where the original has none")))
     elif ca > 0:
         r = cb / ca
         if max(r, 1 / r) >= OFF_RATIO:
             tips.append((max(r, 1 / r) / OFF_RATIO,
-                         T(f"画出来的只有原片的 {r:.0%}，有元素漏画或太小", f"only {r:.0%} as much drawn as the original: elements missing or too small") if r < 1 else
-                         T(f"画出来的是原片的 {r:.1f} 倍，多画了或画得太大", f"{r:.1f}x as much drawn as the original: extra or oversized elements")))
+                         T(f"only {r:.0%} as much drawn as the original: elements missing or too small", f"only {r:.0%} as much drawn as the original: elements missing or too small") if r < 1 else
+                         T(f"{r:.1f}x as much drawn as the original: extra or oversized elements", f"{r:.1f}x as much drawn as the original: extra or oversized elements")))
     for key, zh, en in (("colour", "前景颜色", "drawn colour"), ("ground", "底色", "ground")):
         cs = [d[key] for d in diffs if key in d]
         if not cs:
@@ -445,8 +445,8 @@ def _advice(diffs: list[dict]) -> list[str]:
                 how.append(T("偏亮" if dl > 0 else "偏暗", "too light" if dl > 0 else "too dark"))
             hue = np.hypot(da, db)
             if hue >= OFF_COLOUR / 2:
-                how.append(T("色相不对", "wrong hue"))
-            tips.append((de / OFF_COLOUR, T(f"{zh}差 {de:.0f}（{'、'.join(how) or '偏色'}）",
+                how.append(T("wrong hue", "wrong hue"))
+            tips.append((de / OFF_COLOUR, T(f"{en} off by {de:.0f} ({', '.join(how) or 'tinted'})",
                                             f"{en} off by {de:.0f} ({', '.join(how) or 'tinted'})")))
     return [t for _, t in sorted(tips, key=lambda x: -x[0])]
 
@@ -500,7 +500,7 @@ def compare(ref: str, remake: str, every: float = 0.5, out: Path | None = None, 
             elif item[0] > keep[0][0]:
                 heapq.heapreplace(keep, item)
     if not rows:
-        raise ValueError(T("没有可比较的帧", "no frames to compare"))
+        raise ValueError(T("no frames to compare", "no frames to compare"))
     res: dict = {"ref": ref, "remake": remake, "every": every,
                  **{k2: round(float(np.mean([r[k2] for r in rows])), 3) for k2 in ("score", "place", "shape")}}
     lag, gain = _lag([a["layout"] for a in la], [b["layout"] for b in lb], every)
@@ -508,7 +508,8 @@ def compare(ref: str, remake: str, every: float = 0.5, out: Path | None = None, 
     if lag and gain >= 0.05:
         shift = int(round(lag / every))
         res["offset"] = {"seconds": lag, "place_gain": gain,
-                         "advice": T(f"重做整体{'晚' if lag > 0 else '早'}了约 {abs(lag):g} 秒，先对齐时间；下面的建议已按对齐后算",
+                         "advice": T(f"the remake runs {abs(lag):g}s {'late' if lag > 0 else 'early'}; line up the timing first "
+                                     "(the advice below is taken after lining it up)",
                                      f"the remake runs {abs(lag):g}s {'late' if lag > 0 else 'early'}; line up the timing first "
                                      "(the advice below is taken after lining it up)")}
     # the advice compares each original frame with the remake frame it lines up with

@@ -60,7 +60,7 @@ def _validate_output_path(output_path: str | Path, base_dir: Path, label: str = 
     resolved = Path(output_path).expanduser().resolve()
     base = base_dir.expanduser().resolve()
     if not resolved.is_relative_to(base):
-        raise ValueError(f"{label} ({resolved}) 不在 {base} 下，拒绝执行")
+        raise ValueError(f"{label} ({resolved}) is not under {base}; refusing to run")
     return resolved
 
 
@@ -157,7 +157,7 @@ def main() -> None:
             continue
         m = re.fullmatch(r"(?:shot_?)?0*(\d+)", x, re.I)
         if not m:
-            sys.exit(f"--only 看不懂 {x!r}：写镜头序号（3）、镜头 id（shot_003）或生成单元（G2），逗号分隔")
+            sys.exit(f"Cannot parse --only value {x!r}; use a shot number (3), shot id (shot_003), or generation unit (G2), separated by commas")
         only.add(int(m.group(1)))
     results_path = jobs_path.with_name("results.json")
     results = json.loads(results_path.read_text(encoding="utf-8")) if results_path.is_file() else {"results": {}}
@@ -165,7 +165,7 @@ def main() -> None:
     root = Path(args.capsule_root).expanduser().resolve()
     planned = Path(spec.get("capsule_root") or "").expanduser().resolve()
     if planned != root:
-        sys.exit(f"jobs.json 的 capsule_root（{planned}）与 --capsule-root（{root}）不一致；确认来源可信后用 --capsule-root 指定")
+        sys.exit(f"capsule_root in jobs.json ({planned}) does not match --capsule-root ({root}); use --capsule-root after verifying the source is trusted")
     out_root = (root / "output").resolve()
     for j in spec["jobs"]:
         if j.get("executor") != "capsule_cinema":
@@ -174,11 +174,11 @@ def main() -> None:
         raw_od = params.get("output_dir")
         od = Path(raw_od).expanduser().resolve() if raw_od else None
         if od is None or not od.is_relative_to(out_root):
-            sys.exit(f"shot {j.get('shot')}: output_dir 不在 {out_root} 下，拒绝执行")
+            sys.exit(f"shot {j.get('shot')}: output_dir is not under {out_root}; refusing to run")
         if params.get("output_path"):
             op = Path(params["output_path"]).expanduser().resolve()
             if not op.is_relative_to(out_root) or not op.is_relative_to(od):
-                sys.exit(f"shot {j.get('shot')}: output_path 不在 {od} 下，拒绝执行")
+                sys.exit(f"shot {j.get('shot')}: output_path is not under {od}; refusing to run")
         if j.get("id") is not None:
             try:
                 safe_id = _validate_job_id(j["id"])
@@ -194,7 +194,7 @@ def main() -> None:
     todo = [j for j in spec["jobs"] if j["executor"] == "capsule_cinema" and picked(j)]
     if (only or only_units) and not todo:
         have = sorted(j["shot"] for j in spec["jobs"] if j["executor"] == "capsule_cinema")
-        sys.exit(f"--only {args.only} 里没有需要生成的镜头；可生成的镜头序号：{have}")
+        sys.exit(f"--only {args.only} contains no shots that need generation; available shot numbers: {have}")
     print(f"{len(todo)} generation job(s); run dir {spec['run_dir']}")
     if args.dry_run:
         for j in todo:
@@ -246,7 +246,7 @@ def main() -> None:
     except Exception:
         pass
     if failed:
-        sys.exit(f"{len(failed)}/{len(todo)} 个镜头没生成出视频：{', '.join(failed)}（详情见 results.json）")
+        sys.exit(f"Failed to generate video for {len(failed)}/{len(todo)} shots: {', '.join(failed)} (see results.json for details)")
 
 
 if __name__ == "__main__":

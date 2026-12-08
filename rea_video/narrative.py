@@ -11,15 +11,15 @@ from __future__ import annotations
 
 from .i18n import LangDict
 
-ROLE_ZH = LangDict({"hook": "抓注意", "context": "交代背景", "info": "补信息", "proof": "给证据", "turn": "转折",
-                    "payoff": "给结论", "cta": "引导行动", "mood": "渲染情绪"},
+ROLE_ZH = LangDict({"hook": "grab attention", "context": "set the scene", "info": "add information", "proof": "show evidence", "turn": "turn",
+                    "payoff": "deliver the conclusion", "cta": "call to action", "mood": "set the mood"},
                    en={"hook": "grab attention", "context": "set the scene", "info": "add information", "proof": "show evidence",
                        "turn": "turn", "payoff": "deliver the conclusion", "cta": "call to action", "mood": "set the mood"})
 ROLES = tuple(ROLE_ZH)
 # one line per role, shared by the VLM prompt and the review instructions so both readers use the same words
-ROLE_GUIDE = ("hook 抓注意（开头的悬念、反差、提问、痛点）｜context 交代背景（是谁、在哪、什么情况）｜info 补信息（讲解、步骤、卖点、数据）｜"
-              "proof 给证据（案例、对比、演示、前后效果）｜turn 转折（反转、意外、“但是”）｜payoff 给结论（答案、观点、结果揭晓）｜"
-              "cta 引导行动（关注、下单、评论）｜mood 渲染情绪（空镜、氛围、过渡，不推进信息）")
+ROLE_GUIDE = ("hook grabs attention (opening suspense, contrast, question, pain point) | context gives background (who, where, what is happening) | info adds information (explanation, steps, selling points, data) | "
+              "proof provides evidence (case, comparison, demonstration, before/after effect) | turn signals a shift (reversal, surprise, “but”) | payoff gives the conclusion (answer, point of view, reveal) | "
+              "cta prompts action (follow, order, comment) | mood sets the tone (establishing shot, atmosphere, transition; does not advance information)")
 
 _ALIASES = {**{v: k for k, v in ROLE_ZH._zh.items()}, **{v: k for k, v in ROLE_ZH._en.items()},
             "钩子": "hook", "背景": "context", "铺垫": "context", "信息": "info", "证据": "proof", "反转": "turn",

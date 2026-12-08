@@ -1,24 +1,24 @@
-# 各模型的提示词写法和关键帧要求
-# 按模型 id 索引（id 见 models/*.yaml）。给某个模型写复刻提示词时照这里改写：`rea-video models <id>`。
-# 内容来自厂商提示词指南和第三方指南，没有逐条实测；basis 标明主要来源，unverified 列出没核实或来源互相矛盾的地方。
-# 字段：structure 结构 / language 语言 / length 长度 / multi_shot 多镜头和时间 / references 参考素材怎么指代 /
-#       dialogue 台词和声音 / negatives 不想要的内容怎么写 / camera 运镜 / frame_mode 首帧、首尾帧模式下文字写什么 /
-#       frames 对帧图和参考图的要求 / rewriter 自动改写开关 / pitfalls 已知问题 / unverified 待核实 / sources 来源
+# Prompt formats and keyframe requirements by model
+# Indexed by model ID (see models/*.yaml). Use `rea-video models <id>` when adapting a reconstruction prompt.
+# Guidance is based on vendor and third-party guides, not individually tested. `basis` identifies the main source;
+# `unverified` lists unresolved points or conflicting source claims.
+# Fields: structure / language / length / multi_shot and timing / references / dialogue and audio / negatives /
+# camera movement / frame_mode / frame requirements / rewriter / pitfalls / unverified / sources
 
-# ---------------------------------------------------------------- 关键帧通用做法
+# ---------------------------------------------------------------- General keyframe guidance
 keyframes:
-  - 首帧模式下文字只写运动和运镜，不重复描述画面里已有的东西；重复描述会削弱运动（Runway、Google、Wan、混元、Kling、海螺的指南一致；Wan 3.0 例外，可以带剧情和台词）
-  - 首帧决定输出画幅的模型（Seedance 2.5、Wan）：帧图先裁到目标比例；首尾帧尺寸保持一致，否则尾帧会被拉伸或裁切
-  - 帧图分辨率不低于输出分辨率；避开淡入淡出、转场和运动模糊的帧；模糊的手和脸会在生成里被放大
-  - 帧里的字幕、花字、Logo、水印先擦掉再用，字和 Logo 后期再叠；小字一动就会变形
-  - 首帧选一个能接着动的姿势，动作到顶点的那一帧没有余地；镜头要推近就把首帧取宽一点，主体要往哪边走就在哪边留空
-  - 首尾帧保持同一构图和主体、只变一处；差得太远会被当成切镜或变形（Kling 官方：两帧尽量相似）。差别大的拆成两段
-  - 上一段尾帧接下一段首帧会逐次变糊，人脸最明显：接力次数尽量少，能回到原始清晰帧就回；接缝处前一段去掉末尾约 6 帧、后一段去掉第 1 帧（Seedance 官方）
-  - 人物参考：一张正脸特写加一张全身；Seedance 官方不建议用三视图 / 多视图
-  - 真人脸：Seedance 2.x 不收带真人脸的参考图和视频，原片抽出的真人帧不能直接用；Google Omni 不收部分可识别人物。按各平台的授权人像、虚拟人像或风格化角色的路走
-  - 分镜九宫格：先出一张网格图再逐格裁开放大，各自做图生视频；整张网格当首帧效果不稳，当参考图可以（Seedance 全能参考有官方示例）
+  - In first-frame mode, describe only motion and camera movement; do not repeat what is already visible in the image, as this can weaken the motion. Runway, Google, Wan, Hunyuan, Kling, and Hailuo guides agree; Wan 3.0 is an exception and can include story and dialogue.
+  - For models where the first frame determines the output aspect ratio (Seedance 2.5, Wan), crop the frame to the target ratio first. Keep first and last frame dimensions identical to avoid stretching or cropping the last frame.
+  - Use frames at least as large as the output resolution. Avoid fades, transitions, and motion-blurred frames; blurred hands and faces can become more pronounced in generation.
+  - Remove subtitles, decorative text, logos, and watermarks from frames before use; add text and logos in post. Small text tends to distort as soon as it moves.
+  - Choose a first-frame pose with room for movement; a pose at the action's peak leaves no room to continue. Use a wider first frame for a push-in, and leave space in the direction the subject will move.
+  - Keep the same composition and subject between first and last frames, changing only one thing. Large differences may be treated as a cut or morph (Kling recommends keeping the frames similar). Split large changes into separate clips.
+  - Passing the previous clip's last frame into the next clip as its first frame can progressively blur the image, especially faces. Minimize chained generations and return to a sharp original frame when possible. At a join, remove about six trailing frames from the first clip and the first frame from the next (Seedance guidance).
+  - For character references, use one front-facing close-up and one full-body image; Seedance does not recommend three-view or multi-view sheets.
+  - "Real faces: Seedance 2.x does not accept reference images or videos containing real faces, so frames extracted from source footage cannot be used directly. Google Omni restricts some identifiable people. Use platform-approved likenesses, virtual likenesses, or stylized characters."
+  - For a storyboard grid, generate one grid image, crop and enlarge each panel, then create a separate image-to-video clip for each. Using the full grid as a first frame is unreliable, though it can be used as a reference (Seedance Omni Reference has an official example).
 
-# ---------------------------------------------------------------- 视频模型
+# ---------------------------------------------------------------- Video models
 models:
   seedance-2.5:
     basis: vendor
@@ -31,34 +31,34 @@ models:
       negatives_line: false
       tail: {zh: ["无BGM、无配乐、无氛围铺底音，不要字幕"], en: ["No BGM, no background music, no ambient score, no subtitles"]}
     structure: >-
-      四块：素材指代 → 一句话概述（主体 + 地点 + 事件 + 题材 / 风格 + 特殊运镜）→ 具体情节（按时间戳或「镜头 N」分段，逐段写画面、运镜、动作、台词、音效）→ 结尾写全程不变的东西（机位、环境、声音、氛围）
-    language: 中文、英文都支持，官方没说哪个更好；台词语言要统一
-    length: 中文 500 字以内，英文 1000 词以内，超出会丢细节
+      Four parts: identify references → give a one-sentence overview (subject + location + event + genre / style + distinctive camera movement) → describe events in detail (use timestamps or "Shot N" sections for visuals, camera movement, action, dialogue, and sound effects) → end with elements that remain unchanged throughout (camera position, setting, sound, atmosphere).
+    language: Chinese and English are supported; the vendor does not specify a preference. Keep dialogue in one language.
+    length: Up to 500 Chinese characters or 1,000 English words; details may be lost beyond these limits.
     multi_shot: >-
-      「镜头 N」或整数秒时间戳都可以：「0-3 秒…3-7 秒…」，首尾相接不留空；也认「第 2 秒…」「3 秒后…」。不要用时间戳写频率（「一秒摇头 3 次」）。转场写触发点和方式。时间戳是节奏参考，不是逐帧精确
+      Use "Shot N" or whole-second timestamps (for example, "0–3 seconds…3–7 seconds…") with no gaps. It also recognizes forms such as "at 2 seconds…" and "after 3 seconds…". Do not use timestamps to express frequency ("shake head 3 times per second"). Specify transition triggers and methods. Timestamps guide pacing; they are not frame-accurate.
     references: >-
-      素材按类型和上传顺序编号：方舟 API 写「图片1 / 视频1 / 音频1」，即梦 App 用 @图片1，fal 用 @Image1。每个素材都要用文字说明它管什么，人多时列清单；可以写明不取什么（「不采用图片背景」）。资产库素材在提示词里仍写「图片1」，不写资产 ID。1–5 个主体最稳
+      Number assets by type and upload order: the Ark API uses "Image 1 / Video 1 / Audio 1", the Jimeng app uses @图片1, and fal uses @Image1. State each asset's role in text and list subjects when there are many; you can also say what not to use (for example, "do not use the image background"). Refer to library assets as "Image 1" in prompts, not by asset ID. One to five subjects is most reliable.
     dialogue: >-
-      「角色台词（情绪）："内容"」，例如 男主播："…"；背景音乐写「背景音乐：…」。台词后面不要再跟语气、表情、动作说明，也不要复述台词，否则容易出字幕。中英文以外的台词先写语言（「女孩用日语轻声说：…」）。多人时写明谁说、谁闭嘴
+      Format dialogue as "Character (emotion): 'line'", for example, "Male host: '…'". Write background music as "Background music: …". Do not add tone, expression, or action notes after a line or repeat the dialogue, or subtitles may appear. Identify the language for dialogue outside Chinese and English (for example, "The girl says softly in Japanese: …"). For multiple people, specify who speaks and who stays silent.
     negatives: >-
-      没有负面提示词字段。尽量正面描述；字幕和声音可以直接写「不要字幕」「无 bgm，只生成环境音和动作音」「不要任何声音」。BGM 禁令会漏，开头和结尾各写一遍，并列出同义词（BGM、配乐、氛围铺底音）
+      There is no negative-prompt field. Prefer positive descriptions; subtitles and sound can be constrained directly with phrases such as "no subtitles", "no BGM; generate only ambient and action sounds", or "no sound". BGM restrictions may be missed: repeat them at the beginning and end, using synonyms such as BGM, score, and ambient music.
     camera: >-
-      直接用标准术语：大全景到特写；推、拉、摇、移、跟、环绕、俯冲、手持晃动；低角度、俯视、第一人称；一镜到底、希区柯克变焦、FPV、子弹时间。写明镜头是固定还是运动；固定写「固定镜头」。运镜和主体动作分成两句
+      Use standard terms directly: extreme wide shot to close-up; push-in, pull-out, pan, truck, tracking, orbit, dive, handheld shake; low angle, overhead, first person; continuous shot, dolly zoom, FPV, bullet time. State whether the camera is fixed or moving (write "fixed camera" when fixed). Describe camera movement and subject action in separate sentences.
     frame_mode: >-
-      要帧严格一致就用首帧 / 首尾帧模式（role=first_frame / last_frame），这时 ratio 只能是 adaptive，输出比例跟首帧，且不能再传参考图、视频、音频。要同时用参考素材就走全能参考，写「图片 3 为首帧，图片 5 为尾帧」，结果只是近似。多关键帧开头写「以图片 1 至图片 7 的顺序作为关键帧」。文字写接下来的运动、运镜和声音
-    frames: 宽高比 0.4–2.5，边长 300–6000 px，30 MB 以内；参考图分辨率不要高于输出分辨率；分镜图用简单线稿，图上少放文字
-    rewriter: API 没有改写开关
+      For strict frame matching, use first-frame or first/last-frame mode (role=first_frame / last_frame). In these modes, ratio must be adaptive, the output aspect ratio follows the first frame, and reference images, video, and audio cannot also be supplied. To use references at the same time, use Omni Reference and say "Image 3 is the first frame; Image 5 is the last frame"; results are approximate. For multiple keyframes, start with "Use Images 1 through 7 in order as keyframes." Describe the subsequent motion, camera movement, and sound.
+    frames: Aspect ratio 0.4–2.5; sides 300–6,000 px; maximum 30 MB. Reference-image resolution should not exceed the output resolution. Use simple line art and minimal text for storyboards.
+    rewriter: The API has no prompt-rewriting toggle.
     pitfalls:
-      - 全能参考下，提示词里出现「编辑视频、增加、加上、删除、去掉、修改、替换、改成、延长、延续、续写」会被判成编辑或续写任务；普通复刻避开这些词，或设 omni_reference_task_type=reference
-      - 参考视频带字幕时生成结果容易出字幕
-      - 画面里的英文单词会拼错，把字母拆开写；中文错字就把文字做成参考图传入
-      - 强烈情绪词会让眼睛发光，换成温和的词
-      - 参考素材按角色出场顺序上传，否则角色会对错
-      - 30 秒的长镜头里，开头说一次的特征保持不住，在主要段落重复一遍；时间线留空的段落不受控
-      - 水、回声一类的词会让声音里出现水波噪声
+      - Under Omni Reference, terms meaning "edit video", "add", "delete", "remove", "modify", "replace", "change to", "extend", or "continue" can trigger an editing or continuation task. Avoid them for ordinary recreation or set omni_reference_task_type=reference.
+      - Reference videos containing subtitles can cause subtitles to appear in the generated result.
+      - English words in the image may be misspelled; spell them out letter by letter. For inaccurate CJK text, provide it as a reference image.
+      - Strong emotion words may make eyes glow; use milder wording.
+      - Upload references in the order characters appear, or characters may be mismatched.
+      - In a 30-second shot, features mentioned only once at the beginning may not persist; repeat them in key sections. Unspecified timeline sections are less controlled.
+      - Words such as water and echo may add watery, rippling noise to the audio.
     unverified:
-      - 2.5 是否还认 2.0 的四种声音符号，各来源说法不一
-      - 最多能写几个镜头没有说明
+      - Sources disagree on whether 2.5 still recognizes the four audio notation types from 2.0.
+      - The maximum number of shots is unspecified.
     sources:
       - https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-prompt-guide
       - https://docs.volcengine.com/docs/82379/2607689
@@ -70,7 +70,7 @@ models:
     lint:
       max_cjk: 500
       forbid:
-        - {re: '编辑视频|增加|加上|删除|去掉|修改|替换|改成|换成|延长|延续|续写', when: refs, level: warn, why: 带参考素材时这些词会让请求被当成编辑或续写任务：换个说法，或把 omni_reference_task_type 设成 reference}
+        - {re: '编辑视频|增加|加上|删除|去掉|修改|替换|改成|换成|延长|延续|续写', when: refs, level: warn, why: "With references, these terms may trigger an editing or continuation task. Rephrase or set omni_reference_task_type to reference."}
 
   seedance-2.5-flash:
     basis: vendor
@@ -85,16 +85,16 @@ models:
     lint:
       max_cjk: 500
       forbid:
-        - {re: '编辑视频|增加|加上|删除|去掉|修改|替换|改成|换成|延长|延续|续写', when: refs, level: warn, why: 带参考素材时这些词会让请求被当成编辑或续写任务：换个说法，或把 omni_reference_task_type 设成 reference}
+        - {re: '编辑视频|增加|加上|删除|去掉|修改|替换|改成|换成|延长|延续|续写', when: refs, level: warn, why: "With references, these terms may trigger an editing or continuation task. Rephrase or set omni_reference_task_type to reference."}
     structure: >-
-      官方只说写得简洁具体：主体、动作、运镜、画面风格，一次只写一个动作。没有单独的指南，按 Seedance 2.5 的写法（rea-video models seedance-2.5）
+      The vendor only recommends concise, specific prompts describing subject, action, camera movement, and visual style, with one action at a time. There is no separate guide; follow the Seedance 2.5 format (rea-video models seedance-2.5).
     frame_mode: >-
-      和 2.5 一样分首尾帧模式和全能参考模式，两种不能混用
+      Like 2.5, it has first/last-frame and Omni Reference modes; they cannot be combined.
     frames: >-
-      最高 720p；时长和参考数量上限没公布
+      Up to 720p; duration and reference-count limits have not been published.
     unverified:
       - >-
-        Flash 是否和 2.5 一样认整数秒时间戳、四种声音符号的情况也未知
+        It is unknown whether Flash recognizes whole-second timestamps and the four audio notation types supported by 2.5.
     sources:
       - https://dreamina.capcut.com/seedance/seedance-2-5-flash
       - https://cellcog.ai/blog/seedance-2-5-flash/
@@ -107,28 +107,28 @@ models:
       video_tag: {zh: "@视频{n}", en: "@Video{n}"}
       dialogue_fmt: {zh: "{speaker}说{{{text}}}", en: "{speaker} says {{{text}}}"}
       sfx_fmt: "<{text}>"
-    structure: 精准主体 + 动作细节 + 场景环境 + 光影色调 + 镜头运镜 + 视觉风格 + 画质 + 约束条件
-    language: 中文、英文；台词语言统一，不要中英混用；不要整段贴剧本
-    length: 中文 500 字以内，英文 1000 词以内
+    structure: Specific subject + action details + setting + lighting and color + camera movement + visual style + image quality + constraints
+    language: Chinese and English; keep dialogue in a single language and do not mix Chinese and English; do not paste in an entire script
+    length: Up to 500 Chinese characters or 1,000 English words
     multi_shot: >-
-      用「镜头 1 / 镜头 2 / 镜头 3」，每个镜头写运镜、动作、地点、声音。不要给镜头写秒数：官方说对精确时间的支持不稳定，硬限时长可能出异常。对话戏适合一镜到底，快动作拆成几段再拼
+      Use "镜头 1 / 镜头 2 / 镜头 3", describing camera movement, action, location, and sound for each shot. Do not assign timestamps to shots: the vendor says exact timing is unreliable, and forcing durations may cause errors. Dialogue scenes work well as single continuous shots; split fast action into several clips and edit them together.
     references: >-
-      先定义再复用：「将图片1中的…定义为主体1」，或简写「张三@图片1」，每个主体带 2–3 个稳定特征；最重要的参考放最前面。模板：「参考图片N中的主体N，生成…」「参考视频N中的动作 / 运镜 / 风格 / 音效，生成…」「参考音频N中的音色，生成…」。即梦全能参考可以写「@图片1 作为首帧，@视频1 参考镜头语言，@音频1 用于配乐」。建议 1–2 张人物图、1 张场景图、1 段运镜视频、1 段音频，不要塞满
+      Define subjects before reusing them: "将图片1中的…定义为主体1", or shorthand "张三@图片1"; give each subject 2–3 stable features and put the most important reference first. Templates: "参考图片N中的主体N，生成…", "参考视频N中的动作 / 运镜 / 风格 / 音效，生成…", and "参考音频N中的音色，生成…". For Jimeng Omni Reference, you can write "@图片1 作为首帧，@视频1 参考镜头语言，@音频1 用于配乐". Recommended: 1–2 character images, 1 scene image, 1 camera-movement video, and 1 audio clip; do not overload the prompt.
     dialogue: >-
-      四种符号：音乐（背景中播放着…），音效 <远处传来狗叫声>，台词 {你好，世界}，字幕【第一章：启程】。其他语言写「用日语说道{…}」。指定音色写「使用@音频1…的音色说」，音色会有偏差
+      Four notation types: music (e.g. "背景中播放着…"), sound effects (<远处传来狗叫声>), dialogue ({你好，世界}), and subtitles (【第一章：启程】). For other languages, write "用日语说道{…}". To specify a voice, write "使用@音频1…的音色说"; the generated voice may vary from the reference.
     negatives: >-
-      没有负面提示词字段，约束写在末尾：「保持无字幕」「避免生成任何文字或字幕」「不要生成Logo」「不要生成水印」。官方承认做不到完全不出字幕，横屏比竖屏出得少
-    camera: 直接用标准运镜术语（中景、特写、全景、缓慢推镜、平稳横移、固定镜头）；一个镜头只指定一种运镜
+      There is no negative-prompt field; place constraints at the end, for example "保持无字幕", "避免生成任何文字或字幕", "不要生成Logo", or "不要生成水印". The vendor acknowledges that subtitles cannot be eliminated entirely; they appear less often in landscape than portrait videos.
+    camera: Use standard camera terms directly (medium shot, close-up, wide shot, slow push-in, smooth lateral tracking, fixed camera); specify only one camera movement per shot.
     frame_mode: >-
-      要严格保住首尾帧就用首尾帧模式（role=first_frame / last_frame），不能和参考素材同传；写「首帧为图片1」是宽松的替代。编辑或延长视频时直接写「视频N」，不要写「参考视频N」，否则会被当成参考任务
-    frames: 人物参考用大头照加全身照，不建议多视图；脸在图里太小会掉脸
-    rewriter: API 没有改写开关
+      For strict first/last-frame matching, use first/last-frame mode (role=first_frame / last_frame), which cannot be combined with reference assets; writing "首帧为图片1" is a looser alternative. When editing or extending a video, write "视频N" directly rather than "参考视频N", or it may be treated as a reference task.
+    frames: For character references, use a headshot and a full-body image; multi-view sheets are not recommended. Faces may be lost if they are too small in the image.
+    rewriter: The API has no prompt-rewriting toggle
     pitfalls:
-      - 容易出分身 / 双胞胎，末尾加一句全局禁止
-      - 多音字、生僻字、形近字会读错
-      - 写实参考图会把风格化画面拉回实拍
-      - 参考超过 4 个人时稳定性下降
-      - 反复续写后人脸会劣化
+      - Duplicate people or twins may appear; add a global prohibition at the end
+      - Polyphonic, rare, and look-alike Chinese characters may be misread
+      - Photorealistic references may pull stylized visuals toward live action
+      - Stability decreases when more than 4 people are referenced
+      - Faces may degrade after repeated continuations
     sources:
       - https://docs.volcengine.com/docs/82379/2222480
       - https://docs.volcengine.com/docs/ark/seedance-2-0?lang=zh
@@ -136,7 +136,7 @@ models:
     lint:
       max_cjk: 500
       forbid:
-        - {re: '镜头\s*\d+\s*[（(]\s*\d|从\s*\d+(\.\d+)?\s*秒起', why: Seedance 2.0 不要给镜头写秒数（官方说精确时间支持不稳定）}
+        - {re: '镜头\s*\d+\s*[（(]\s*\d|从\s*\d+(\.\d+)?\s*秒起', why: "Do not assign timestamps to Seedance 2.0 shots; the vendor says exact timing is unreliable."}
 
   kling-4.0:
     basis: vendor
@@ -147,28 +147,28 @@ models:
       dialogue_fmt: {zh: '{speaker}："{text}"', en: '{speaker}: "{text}"'}
     lint:
       forbid:
-        - {re: '\b(?:premium look|masterpiece|8k|best quality)\b', level: warn, why: Kling 4.0 对抽象质量词没有响应，请换成具体的光线与质感描述}
+        - {re: '\b(?:premium look|masterpiece|8k|best quality)\b', level: warn, why: Kling 4.0 does not respond to abstract quality terms; replace them with specific descriptions of lighting and texture.}
     structure: >-
-      四块：[Asset Roles] 每个素材管什么 → [Overall Settings] 整体设定 → [Sequence of Events] 按时间写事件，再写运镜 → [Audio] 声音。先用一句话写清主体、场景、动作、情绪，再只补运镜、时间、声音和要保持不变的东西
-    language: 没有指定提示词语言；台词和画面文字支持中、英、日、韩、西、葡、德、法、印地语，中文方言和英语口音
-    length: 最多 8000 token
+      Four blocks: [Asset Roles] what each asset controls → [Overall Settings] overall setup → [Sequence of Events] events in time order, followed by camera movement → [Audio] sound. First state the subject, scene, action, and emotion in one sentence, then add only camera movement, timing, sound, and elements to keep unchanged.
+    language: No prompt language is specified; dialogue and on-screen text support Chinese, English, Japanese, Korean, Spanish, Portuguese, German, French, and Hindi, as well as Chinese dialects and English accents.
+    length: Up to 8,000 tokens
     multi_shot: >-
-      默认自动分镜，没有开关。镜头直接写在提示词里：「Shot 1 (5s): …」或「0–3 seconds: …」。要一镜到底必须写明 No cuts。不收 3.0 那种结构化分镜字段
+      Automatic storyboarding is on by default and has no toggle. Write shots directly in the prompt, e.g. "Shot 1 (5s): …" or "0–3 seconds: …". Explicitly write "No cuts" for a single continuous shot. Structured storyboard fields like those in 3.0 are not accepted.
     references: >-
-      素材按上传顺序编号：@Image1、@Video1、@Element1。每个素材配一句职责（"@Image1 defines the scene. Preserve its spatial layout, furnishings, and lighting."），只写编号不写职责结果不稳。学运镜和节奏写 "Use @Video1 as the reference for camera movements and shot pacing."。要改原视频写 "Edit @Video1"，并加 "Keep everything else unchanged"
-    dialogue: 台词用引号，按目标语言原文写，并描述说话人的年龄、语气、语速、情绪；声音放在 [Audio] 块里，分台词 / 旁白、环境声、音乐、音效。字幕只有明确要求才出
-    negatives: 官方说负面指令会增加出错；只保留两条必要的：不要字幕、不要背景音乐（要单镜头时再加不要切镜）
-    camera: 自然语言描述（push-in、pull-out、pan、tracking、orbit、handheld）；没有单独的运镜参数；可以从参考视频取运镜
+      Number assets in upload order: @Image1, @Video1, @Element1. Give each asset a role (e.g. "@Image1 defines the scene. Preserve its spatial layout, furnishings, and lighting."); using only an ID without its role is less reliable. To reference camera movement and pacing, write "Use @Video1 as the reference for camera movements and shot pacing." To edit the source video, write "Edit @Video1" and add "Keep everything else unchanged".
+    dialogue: Put dialogue in quotation marks in the target language and describe the speaker's age, tone, pace, and emotion. Put sound in an [Audio] block, separating dialogue / voice-over, ambient sound, music, and sound effects. Subtitles appear only when explicitly requested.
+    negatives: "The vendor says negative instructions can increase errors; keep only the two necessary ones: no subtitles and no background music (add no cuts for a single shot)."
+    camera: Describe camera movement in natural language (push-in, pull-out, pan, tracking, orbit, handheld); there are no separate camera controls. Movement can be taken from a reference video.
     frame_mode: >-
-      关键帧模式最多 10 张（首、尾、中间任意时间）："Use @Image1 as the first frame and @Image2 as the last frame."，中间帧写「X–Y sec | Keyframe 1: 发生什么」。文字只写帧与帧之间的运动。关键帧模式不能加参考素材，和 Omni Reference 不能同用。昼夜这类大跳变拆成两段
-    frames: 画幅跟第一张关键帧；图片 30 MB 以内，宽高比 2:5–5:2
-    rewriter: 没有开关；很短的提示词会被模型自动扩写
+      Keyframe mode supports up to 10 images (first, last, and any intermediate times): "Use @Image1 as the first frame and @Image2 as the last frame." Label intermediate frames "X–Y sec | Keyframe 1: 发生什么". Describe only motion between frames. Keyframe mode cannot be combined with reference assets or Omni Reference. Split major day/night changes into separate clips.
+    frames: Aspect ratio follows the first keyframe; images up to 30 MB, aspect ratio 2:5–5:2
+    rewriter: No toggle; the model may automatically expand very short prompts
     pitfalls:
-      - 抽象词（premium look）没有效果
-      - 不写保持项，其他元素会跟着变
-      - 帧图里有字时加一句 "Do not redraw the letters."
+      - Abstract terms such as "premium look" have no effect
+      - Other elements may change if preservation constraints are not specified
+      - When a frame image contains text, add "Do not redraw the letters."
     unverified:
-      - 官方 API 的字段名和关键帧最小分辨率待核实
+      - Official API field names and minimum keyframe resolution need verification
     sources:
       - https://kling.ai/quickstart/kling-4-model-user-guide
       - https://www.krea.ai/models/kling-4/prompt-guide
@@ -182,17 +182,17 @@ models:
       video_tag: "@Video{n}"
       dialogue_fmt: {zh: '{speaker}："{text}"', en: '{speaker}: "{text}"'}
     structure: >-
-      和 Kling 4.0 同一套写法（rea-video models kling-4.0）：素材职责 → 整体设定 → 按时间写事件 → 声音
+      Uses the same format as Kling 4.0 (rea-video models kling-4.0): asset roles → overall setup → events in time order → sound
     length: >-
-      最多 8000 token
+      Up to 8,000 tokens
     multi_shot: >-
-      默认自动分镜；镜头直接写在提示词里（「Shot 1 (5s): …」）；fal 上用 multi_prompt 列表，总时长等于各镜之和
+      Automatic storyboarding is on by default; write shots directly in the prompt (e.g. "Shot 1 (5s): …"); on fal, use the multi_prompt list, with total duration equal to the sum of the shot durations
     references: >-
-      @Image1、@Video1、@Element1，按上传顺序编号，每个素材配一句职责；fal 还有 @Voice1
+      Number @Image1, @Video1, and @Element1 in upload order and give each asset a role; fal also supports @Voice1
     negatives: >-
-      只保留两条：不要字幕、不要背景音乐
+      Keep only two constraints: no subtitles and no background music
     frame_mode: >-
-      只收首帧，不支持首尾帧和多关键帧；构图靠首帧或参考图锁
+      Accepts only a first frame; first/last-frame and multiple-keyframe modes are unsupported. Lock composition with the first frame or a reference image.
     sources:
       - https://kling.ai/quickstart/kling-4-model-user-guide
 
@@ -203,25 +203,25 @@ models:
       image_tag: "@Image{n}"
       dialogue_fmt: {zh: '{speaker}："{text}"', en: '{speaker}: "{text}"'}
     lint: {max_chars: 2500}
-    structure: 没有固定公式；按 主体、动作、场景、运镜、光线、情绪 来写，示例顺序是 场景 → 主体 → 运镜 → 动作 → 台词
-    language: 中文、英文都可以；台词支持中、英、日、韩、西和方言口音
-    length: 整体 2500 字符以内；自定义分镜每个镜头 512 字符以内，超出被截断
+    structure: No fixed formula; describe the subject, action, scene, camera movement, lighting, and emotion. The example order is scene → subject → camera movement → action → dialogue.
+    language: Chinese and English are supported; dialogue supports Chinese, English, Japanese, Korean, and Spanish, as well as dialects and accents.
+    length: Up to 2,500 characters overall; each custom storyboard shot is limited to 512 characters, with excess text truncated.
     multi_shot: >-
-      API 用结构化分镜：shot_type=customize，multi_prompt 里每镜一条 {index, prompt, duration}，1–6 镜，时长加起来等于总时长（3–15 秒），这时顶层提示词不起作用。shot_type=intelligence 是模型自己分镜，可能只出一个镜头。写在提示词里用「[Shot 1: Wide shot] …」，先交代场景再按顺序列镜头
-    references: 主体（Element）在界面上绑定到首帧，首帧和首尾帧模式下最多 3 个；主体带了声音就不要在提示词里再设音色
+      The API uses structured storyboards: set shot_type=customize and provide one {index, prompt, duration} entry per shot in multi_prompt; use 1–6 shots whose durations sum to the total (3–15 seconds). The top-level prompt is ignored in this mode. With shot_type=intelligence, the model creates its own storyboard and may output only one shot. For prompts, use "[Shot 1: Wide shot] …"; introduce the scene, then list shots in order.
+    references: Subjects (Elements) are bound to the first frame in the interface, with up to 3 in first-frame or first/last-frame mode. Do not specify a voice in the prompt if it is already bound to the subject.
     dialogue: >-
-      「名字（语气，语言）："台词"」，例如 Mom (softly, in a surprised tone): "…"；旁白写 Voiceover (…):；方言写 said in Cantonese:。每个角色用固定的名字，不用代词；动作写在台词前；用 Immediately 这类连接词避免两句台词粘在一起。环境声写进场景句
-    negatives: 有独立的 negative_prompt 字段（2500 字符以内）；Turbo 版不认，写进提示词
-    camera: 自然语言（slow push-in、pan、tilt、tracking、dolly-in、handheld），一个镜头一种运镜
-    frame_mode: 把图当锚点，只写画面怎么变化；身份、布局、图里的文字会被保留
-    frames: JPEG / PNG 不带透明通道，边长 300–8000 px，宽高比 1:2.5–2.5:1，10 MB 以内；输出画幅跟输入图。Turbo 版不收尾帧和主体
-    rewriter: 没有改写开关；cfg_scale（默认 0.5）是唯一的遵循度控制
+      Use "Name (tone, language): 'dialogue'", e.g. Mom (softly, in a surprised tone): "…"; write voice-over as Voiceover (…): and dialect dialogue as said in Cantonese:. Give each character a consistent name rather than using pronouns; put actions before dialogue and use connectors such as "Immediately" to keep lines from running together. Put ambient sound in the scene description.
+    negatives: Has a separate negative_prompt field (up to 2,500 characters); the Turbo version does not support it, so put negatives in the prompt.
+    camera: Use natural-language terms (slow push-in, pan, tilt, tracking, dolly-in, handheld); specify one camera move per shot.
+    frame_mode: Treat the image as an anchor and describe only what changes; identity, layout, and text in the image are preserved.
+    frames: JPEG / PNG without transparency; sides 300–8,000 px, aspect ratio 1:2.5–2.5:1, up to 10 MB; output aspect ratio follows the input image. Turbo does not accept last frames or subjects.
+    rewriter: No rewrite toggle; cfg_scale (default 0.5) is the only adherence control.
     pitfalls:
-      - 动作没有绑定到具名角色时会说错人
-      - 自动分镜可能塌成一个镜头
+      - If actions are not bound to named characters, they may be assigned to the wrong person.
+      - Automatic storyboarding may collapse into a single shot.
     unverified:
-      - 声音参考的写法（<<<voice_1>>>）只在非官方镜像里见到
-      - 自定义分镜能否和尾帧同用
+      - The audio-reference syntax (<<<voice_1>>>) has only been found in unofficial mirrors.
+      - It is unverified whether custom storyboards can be combined with a last frame.
     sources:
       - https://kling.ai/blog/kling-ai-prompt-guide
       - https://kling.ai/quickstart/klingai-video-3-model-user-guide
@@ -238,23 +238,23 @@ models:
       sfx_fmt: "Audio: {text}"
     lint: {max_chars: 2500}
     structure: >-
-      参考生成：[主体的细节描述] + [主体之间的互动 / 动作] + [环境或背景] + [光线、风格等视觉方向]
-    language: 中文、英文都可以
-    length: 2500 字符以内
+      Reference generation: [detailed subject description] + [interactions / actions between subjects] + [environment or background] + [visual direction such as lighting and style].
+    language: Chinese and English are supported.
+    length: Up to 2,500 characters.
     multi_shot: >-
-      「Shot 1 (2s): Wide shot, @Boxer A and @Boxer B face off…」或「[00:00 - 00:02] Medium shot: … Audio: …」，总长 15 秒以内。带参考视频时只能用自动分镜；视频编辑不支持多镜头
+      Use "Shot 1 (2s): Wide shot, @Boxer A and @Boxer B face off…" or "[00:00 - 00:02] Medium shot: … Audio: …"; total duration up to 15 seconds. With a reference video, only automatic storyboarding is available; video editing does not support multiple shots.
     references: >-
-      App 里用 @Image1 或 @主体名（"@Alan walks in holding @Samoyed"）；官方 API 用 <<<image_1>>>、<<<element_1>>>、<<<video_1>>>，按数组顺序编号；fal 用 @Image1 / @Element1。模板："Take @Image1 as the start frame, take @Image2 as the end frame, 描述两帧之间的变化"；"Take @Image as the start frame. Generate a new video following the camera movement of the @Video"；"Based on @Video, generate the next shot: …"。同一份提示词里标记写法保持一种
+      In the app, use @Image1 or @SubjectName ("@Alan walks in holding @Samoyed"). The official API uses <<<image_1>>>, <<<element_1>>>, and <<<video_1>>> numbered by array order; fal uses @Image1 / @Element1. Templates: "Take @Image1 as the start frame, take @Image2 as the end frame, [describe the change between the two frames]"; "Take @Image as the start frame. Generate a new video following the camera movement of the @Video"; "Based on @Video, generate the next shot: …". Use only one marker syntax throughout a prompt.
     dialogue: >-
-      台词写「@角色 says with a barely contained smile, "…"」或「Goro: "…"」；音效单独一行 Audio:。主体绑定了声音就不用再指定
-    negatives: API 有 negative_prompt 字段
-    camera: 自然语言；可以从参考视频取运镜
-    frame_mode: 用上面的首尾帧模板，文字写两帧之间的变化；只给尾帧不支持；超过 2 张图时不支持尾帧
-    frames: 图片 300 px 以上，10 MB 以内；不带视频时图片加主体最多 7 个，带视频时 4 个；视频 1 段，3–10 秒
-    rewriter: 没有找到开关
+      Write dialogue as "@Character says with a barely contained smile, '…'" or "Goro: '…'"; put sound effects on a separate Audio: line. Do not specify a voice again if it is already bound to the subject.
+    negatives: The API has a negative_prompt field.
+    camera: Use natural language; camera movement can follow the reference video.
+    frame_mode: Use the first/last-frame template above and describe the change between frames; last-frame-only input is unsupported, and last frames are unsupported with more than 2 images.
+    frames: Images must be at least 300 px and no more than 10 MB. Up to 7 images plus subjects without video, or 4 with video; one video, 3–10 seconds.
+    rewriter: No toggle was found.
     pitfalls:
-      - 传了参考视频就不能开原生音频
-      - 编辑模板："Add @Element to @Video" "Remove … from @Video" "Change @Video to … style"，和生成提示词是两种写法
+      - Native audio cannot be enabled when a reference video is supplied.
+      - Editing templates such as "Add @Element to @Video", "Remove … from @Video", and "Change @Video to … style" differ from generation prompts.
     sources:
       - https://kling.ai/quickstart/klingai-video-3-omni-model-user-guide
       - https://kling.ai/quickstart/klingai-video-o1-user-guide
@@ -272,29 +272,29 @@ models:
     lint:
       language: en
       forbid:
-        - {re: '\bsays?\s*[,:]?\s*"', level: warn, why: "Veo 3.1 台词建议用冒号不加引号（says: …），加引号容易烧出乱码字幕"}
+        - {re: '\bsays?\s*[,:]?\s*"', level: warn, why: "For Veo 3.1, use a colon without quotation marks for dialogue (says: …); quotation marks can burn garbled subtitles into the image."}
     structure: >-
-      [Cinematography 镜头] + [Subject 主体] + [Action 动作] + [Context 环境] + [Style & Ambiance 风格氛围]；短片一条提示词只写一个集中的瞬间
-    language: 提示词用英文
-    length: 官方没给上限；经 Runway API 调用时 1000 字符
+      [Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance]. For short clips, describe one focused moment per prompt.
+    language: Write prompts in English.
+    length: No official limit; 1,000 characters when called through the Runway API.
     multi_shot: >-
-      每个镜头一行时间戳：「[00:00-00:02] …」，官方示例是 8 秒里 4 个 2 秒镜头，行内可带 SFX: 和 Emotion:。单段只能 4 / 6 / 8 秒
+      Put each shot on a timestamped line, e.g. "[00:00-00:02] …". The official example uses four 2-second shots in an 8-second clip; lines can include SFX: and Emotion:. Clips can only be 4, 6, or 8 seconds.
     references: >-
-      没有标记语法，用句子说明："Using the provided images for the detective, the woman, and the office setting, create a medium shot of…"。最多 3 张，同一个人物 / 角色 / 商品；用参考图时只出 8 秒。Flow 里用 @ 指代
+      No marker syntax; explain in a sentence, e.g. "Using the provided images for the detective, the woman, and the office setting, create a medium shot of…". Up to 3 images of the same person, character, or product; reference images restrict output to 8 seconds. Use @ references in Flow.
     dialogue: >-
-      「A woman says: My name is Clara.」——说话动作后加冒号、不加引号，官方把这个写法和避免画面出字绑在一起。声音单独成句：「SFX: thunder cracks in the distance」「Ambient noise: …」。一个镜头一个人说话，台词短，说话人面向镜头；多人对话拆成几段
-    negatives: 有独立的 negativePrompt 字段：只列名词（subtitles, captions, on-screen text），不写 no / don't
+      Use "A woman says: My name is Clara."—put a colon after the speaking action and no quotation marks; the vendor links this syntax to avoiding on-screen text. Describe sound in separate sentences: "SFX: thunder cracks in the distance", "Ambient noise: …". One speaker per shot; keep dialogue short and face the speaker toward camera. Split multi-person dialogue into separate shots.
+    negatives: Has a separate negativePrompt field; list nouns only (subtitles, captions, on-screen text), without "no" or "don't".
     camera: >-
-      static、pan、tilt、dolly、truck、pedestal、zoom、crane、aerial / drone、handheld、whip pan、arc；镜头语言 wide-angle、telephoto、shallow depth of field、rack focus
-    frame_mode: 图已经给了主体、场景、风格，文字只写运动；首尾帧模式写两帧之间的过渡和声音
-    frames: JPEG / PNG，20 MB 以内；画幅 16:9 或 9:16
-    rewriter: 有 enhancePrompt，默认开；3.1 能否关掉没核实
+      Use terms such as static, pan, tilt, dolly, truck, pedestal, zoom, crane, aerial / drone, handheld, whip pan, and arc; lens language includes wide-angle, telephoto, shallow depth of field, and rack focus.
+    frame_mode: The image already defines subject, scene, and style; describe only motion. In first/last-frame mode, describe the transition and sound between frames.
+    frames: JPEG / PNG, up to 20 MB; aspect ratio 16:9 or 9:16.
+    rewriter: enhancePrompt is available and on by default; whether it can be disabled in 3.1 is unverified.
     pitfalls:
-      - 有台词时容易烧出乱码字幕：用冒号写法，并把 subtitles, captions 放进 negativePrompt
-      - 中文台词的口型成功率低（社区实测），这类镜头建议后期配音或口型重配
+      - Dialogue can burn garbled subtitles into the image; use colon syntax and put subtitles, captions in negativePrompt.
+      - Community testing finds low lip-sync success for Chinese dialogue; add dubbing or lip-sync in post.
     unverified:
-      - 官方两份文档对台词用冒号还是引号说法相反，这里取冒号
-      - 预览版已从 Gemini API 下线，只剩 Vertex 上的正式版
+      - Two official documents conflict on whether to use colons or quotation marks for dialogue; this guide follows the colon syntax.
+      - The preview has been removed from the Gemini API; only the production version on Vertex remains.
     sources:
       - https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1
       - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide
@@ -307,13 +307,13 @@ models:
       image_tag: "<IMAGE_{n0}>"
       negatives_line: false
     references: >-
-      按位置编号：<IMAGE_0>、<IMAGE_1>…，不是 @image；如果用 image 字段锁了首帧，它就是 <IMAGE_0>。声音是 <AUDIO_0> 到 <AUDIO_2>（预设音色）。每张参考图只给一个职责、在画面里一个固定位置；参考图多时人物少放、道具别动
+      References use positional markers <IMAGE_0>, <IMAGE_1>, …, not @image. If the image field locks the first frame, it is <IMAGE_0>. Audio uses <AUDIO_0> through <AUDIO_2> (preset voices). Give each image one role and a fixed position in the scene; with many references, use fewer people and keep props stationary.
     frame_mode: >-
-      锁了首帧时提示词可以不写，写的话只写运动和运镜；要循环就把同一张图同时当首帧和尾帧
+      When the first frame is locked, the prompt is optional; if used, describe only motion and camera movement. For a loop, use the same image as both first and last frame.
     dialogue: >-
-      声音默认开，generate_audio=false 关掉；台词写法官方没说明
+      Audio is enabled by default; set generate_audio=false to disable it. The official dialogue syntax is unspecified.
     frames: >-
-      关键帧最多 4 张，按 1/3 秒对齐，必须在片段内部；图生视频画幅跟输入图
+      Up to 4 keyframes, aligned to one-third-second intervals and within the clip; image-to-video output follows the input image's aspect ratio.
     sources:
       - https://docs.x.ai/developers/model-capabilities/video/reference-to-video
       - https://docs.x.ai/developers/model-capabilities/video/generation
@@ -330,24 +330,24 @@ models:
     lint:
       language: en
       forbid:
-        - {re: '<FIRST_FRAME>|<LAST_FRAME>', level: warn, why: Google 原生接口已弃用 <FIRST_FRAME> 控制串，请改用自然语言说明}
-    structure: 没有公式，自然语言写清场景、运镜、光线、氛围
-    language: 英文（其他语言官方未评估）
-    length: 官方没给上限
+        - {re: '<FIRST_FRAME>|<LAST_FRAME>', level: warn, why: "Google's native API deprecated the <FIRST_FRAME> control token; describe it in natural language instead."}
+    structure: No fixed formula; use natural language to specify scene, camera movement, lighting, and atmosphere.
+    language: English; other languages have not been evaluated by the vendor.
+    length: No official limit.
     multi_shot: >-
-      默认会自己切镜；要单镜头必须写 "In a single continuous shot" 或 "No scene cuts"。时间码写「[0-5s] … [5-10s] …」，或自然语言 "After 3 seconds, …"。单段 3–15 秒。续写时 0 秒从续写部分开始算
+      It creates cuts automatically by default; for a single shot, write "In a single continuous shot" or "No scene cuts". Use timestamps such as "[0-5s] … [5-10s] …" or natural language such as "After 3 seconds, …". Clips are 3–15 seconds. For continuation, 0 seconds refers to the start of the continued section.
     references: >-
-      用自然语言说明每张图的用途："The person shown in the reference image enters the scene" "Use the image as the first frame"。不要写 <FIRST_FRAME> 这类控制串（Google 已弃用；fal 上仍用 <IMAGE_REF_0>，按平台来）。最多 6 张参考图（每个角色 3 张、2 个角色），参考视频每段 3 秒以内，不收音频参考
+      Explain each image's role in natural language, e.g. "The person shown in the reference image enters the scene" or "Use the image as the first frame". Do not use control tokens such as <FIRST_FRAME> (deprecated by Google; fal still uses <IMAGE_REF_0>, so follow the platform). Up to 6 reference images (3 per character, 2 characters); reference videos up to 3 seconds each; no audio references.
     dialogue: >-
-      台词同 Veo，用冒号不加引号；声音用句子描述："Sound design: gentle breeze… No dialogue." "Include calm background music"。画面里的文字用引号
-    negatives: 没有负面字段，直接在提示词里写短句："No dialogue" "No extra sound effects" "No scene cuts"
-    camera: 自然语言
-    frame_mode: 两张图是插值（3–10 秒），文字写过渡；首帧模式只写运动。编辑时提示词越短越好，加 "Keep everything else the same."
-    frames: 用高分辨率图；输出 16:9 或 9:16
-    rewriter: 没有找到开关
+      Use Veo-style dialogue, with a colon and no quotation marks. Describe sound in sentences, e.g. "Sound design: gentle breeze… No dialogue." or "Include calm background music". Put on-screen text in quotation marks.
+    negatives: No negative field; put concise instructions directly in the prompt, such as "No dialogue", "No extra sound effects", or "No scene cuts".
+    camera: Use natural language.
+    frame_mode: Two images are interpolated over 3–10 seconds; describe the transition. In first-frame mode, describe only motion. Keep editing prompts short and add "Keep everything else the same."
+    frames: Use high-resolution images; output aspect ratio is 16:9 or 9:16.
+    rewriter: No toggle was found.
     pitfalls:
-      - 不收部分可识别人物的上传
-      - 描述过细的编辑提示词会带来额外改动
+      - Uploads of some partially identifiable people are not accepted.
+      - Overly detailed editing prompts may cause additional changes.
     sources:
       - https://aistudio.google.com/docs/omni
       - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/best-practice
@@ -359,23 +359,23 @@ models:
       image_tag: {zh: "图{n}", en: "Image {n}"}
       sfx_fmt: "SFX: {text}"
     lint: {max_chars: 5000}
-    structure: 主体 / 场景 + 场景描述 + 环境描述 + 画风 / 媒介；用自然的句子，主体少一点，关键风格词可以重复
-    language: 没有指定；语音输出支持中、英、日
-    length: 文生、图生、首尾帧 20000 字符以内（Turbo 文生 5000）；参考生视频 5000
-    multi_shot: 支持智能切镜，没有分镜字段也没有官方写法，用句子说明在哪里切
+    structure: Subject / scene + scene description + environment description + visual style / medium. Use natural sentences, keep the number of subjects low, and repeat important style terms if needed.
+    language: Not specified; generated speech supports Chinese, English, and Japanese.
+    length: Up to 20,000 characters for text-to-video, image-to-video, and first/last-frame modes (5,000 for Turbo text-to-video); 5,000 for reference-to-video.
+    multi_shot: Smart shot transitions are supported, but there is no storyboard field or official syntax; describe where cuts should occur in sentences.
     references: >-
-      主体模式：每个主体有名字和最多 3 张图，提示词里用 @主体名 指代，最多 7 个主体。直接传图时按顺序说明："Image 1 is [scene]; Image 2 is [character]; Image 3 is [prop]"
+      Subject mode: give each subject a name and up to 3 images; refer to them by @SubjectName in the prompt, up to 7 subjects. For direct image inputs, describe them in order: "Image 1 is [scene]; Image 2 is [character]; Image 3 is [prop]".
     dialogue: >-
-      没有官方格式。第三方建议：台词每句 5–9 个词，标点干净；音效写 "SFX: …"；配乐写节奏或风格
-    negatives: 没有负面字段
-    camera: pan、tilt、zoom、static、orbit、FPV、aerial；一个镜头一种运镜
-    frame_mode: 只写运动和运镜
-    frames: 首尾帧分辨率之比要在 0.8–1.25 之间；图片 50 MB 以内，宽高比不超过 1:4 / 4:1；参考图 128×128 以上
-    rewriter: 图生视频的 is_rec 保持 false，开了模型会忽略你的提示词自己写
+      No official format. Third parties recommend 5–9 words per line, clean punctuation, "SFX: …" for sound effects, and specifying rhythm or style for music.
+    negatives: No negative-prompt field.
+    camera: Use pan, tilt, zoom, static, orbit, FPV, or aerial; one camera move per shot.
+    frame_mode: Describe motion and camera movement only.
+    frames: First/last-frame resolution ratio must be 0.8–1.25; images up to 50 MB, aspect ratio no wider than 1:4 / 4:1; reference images at least 128×128.
+    rewriter: Keep is_rec false for image-to-video; if enabled, the model ignores your prompt and writes its own.
     pitfalls:
-      - 一口气的长台词或嘴被遮挡时口型会漂
+      - Lip-sync may drift with long uninterrupted dialogue or when the mouth is obscured.
     unverified:
-      - 没有官方的 Q3 提示词指南，结构和台词建议来自第三方
+      - No official Q3 prompt guide; structure and dialogue recommendations are from third parties.
     sources:
       - https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video
       - https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video
@@ -389,19 +389,19 @@ models:
       image_tag: "@{n}"
     lint: {max_chars: 20000}
     structure: >-
-      官方没有提示词指南。第三方建议按时间分段：0–4 秒交代场景，4–10 秒动作，10–16 秒反应；每段写景别、运镜、台词和声音
+      No official prompt guide. Third parties recommend timing sections as follows: 0–4 seconds establish the scene, 4–10 seconds show the action, and 10–16 seconds show the reaction. Specify shot size, camera movement, dialogue, and sound in each section.
     length: >-
-      20000 字符以内
+      Up to 20,000 characters.
     multi_shot: >-
-      会自动切镜，没有分镜字段和官方写法
+      Automatically creates cuts; no storyboard field or official syntax.
     references: >-
-      参考生视频 1–15 张图加 0–3 段声音（mp3，3–12 秒）。文档写 [@主体名]、示例用 @1 / @2，但同时说暂不支持主体调用，确切写法没核实
+      Reference-to-video accepts 1–15 images and 0–3 audio clips (MP3, 3–12 seconds). Documentation says [@SubjectName], examples use @1 / @2, but also says subject references are not yet supported; exact syntax is unverified.
     frame_mode: >-
-      图生视频只收一张图，提示词可以不写
+      Image-to-video accepts one image; the prompt is optional.
     frames: >-
-      png / jpeg / webp，50 MB 以内（请求体 20 MB 以内）；参考模式画幅 1:1、9:16、16:9、3:4、4:3
+      PNG / JPEG / WebP, up to 50 MB (request body up to 20 MB); reference-mode aspect ratios: 1:1, 9:16, 16:9, 3:4, and 4:3.
     rewriter: >-
-      图生视频的 is_rec 默认是 true，会用系统推荐的提示词替换你写的；要用自己的提示词必须设为 false
+      For image-to-video, is_rec defaults to true and replaces your prompt with the system recommendation; set it to false to use your own prompt.
     sources:
       - https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/image-to-video
       - https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/reference-to-video
@@ -421,23 +421,23 @@ models:
     lint:
       max_chars: 2000
       forbid:
-        - {re: '\b(?:no|not|without|don''t|avoid)\s+\w+|不要|禁止', level: warn, why: PixVerse 把否定词当正面指令，请改成正面约束（如 camera stays steady）}
-    structure: 三句：第一句 主体 + 动作 + 地点；第二句 运镜 + 风格；第三句 约束。核心动作放最前
-    language: 什么语言都收，建议英文
-    length: 50–80 个词起步；fal 上限 2048 字节（中文一个字占 3 字节）
-    multi_shot: 多镜头是一个开关（generate_multi_clip_switch），没有分镜字段；提示词用 "Start with… Cut to… Shift to… End with…" 分段，最后加一句一致性约束（"Preserve the same warm color grade across all shots"）。首尾帧过渡、续写、融合模式下不能开
-    references: 融合模式用 @Subject1–8、@Background1–2、@Video1–2，每个标记都要对应一份传入的参考，否则请求被拒；带参考视频时输出长度跟视频
+        - {re: '\b(?:no|not|without|don''t|avoid)\s+\w+|不要|禁止', level: warn, why: "PixVerse interprets negative terms as positive instructions; use positive constraints instead (e.g. camera stays steady)."}
+    structure: "Three sentences: first, subject + action + location; second, camera movement + style; third, constraints. Put the main action first."
+    language: Accepts any language; English is recommended.
+    length: Start with 50–80 words; fal limit is 2,048 bytes (each Chinese character uses 3 bytes).
+    multi_shot: Multi-shot is controlled by generate_multi_clip_switch; there is no storyboard field. Divide the prompt with "Start with… Cut to… Shift to… End with…" and end with a continuity constraint such as "Preserve the same warm color grade across all shots". Cannot be enabled with first/last-frame transitions, continuation, or fusion mode.
+    references: Fusion mode uses @Subject1–8, @Background1–2, and @Video1–2. Each marker must have a matching input reference or the request is rejected; with a reference video, output duration follows the video.
     dialogue: >-
-      没有官方台词格式；音效和环境声用简短的 "Audio: …" 行。第三方认为它的声音以环境音为主，台词放后期
-    negatives: App 里所有文字都当正面指令，写 no X 反而强化 X，改成正面约束（"camera stays steady"）；部分 API 平台有 negative_prompt 字段
-    camera: 自然语言，一个主运镜加一个质感词；叠多个运镜会抖
-    frame_mode: 不重复描述图，写运动、运镜和一条一致性规则；首尾帧过渡加一句什么保持不动，两帧要是同一个连续主体
-    rewriter: thinking_type（enabled / disabled / auto）是提示词优化开关，按需要显式选
+      No official dialogue format; use short "Audio: …" lines for sound effects and ambience. Third parties say its audio focuses on ambient sound, so add dialogue in post.
+    negatives: The app treats all text as positive instructions, so "no X" may reinforce X; express positive constraints instead (e.g. "camera stays steady"). Some API providers have a negative_prompt field.
+    camera: Use natural language, with one main camera move and one texture term; stacking multiple moves can cause jitter.
+    frame_mode: Do not repeat the image description; specify motion, camera movement, and one continuity rule. For first/last-frame transitions, state what remains unchanged and ensure both frames show the same continuous subject.
+    rewriter: Select thinking_type (enabled / disabled / auto) explicitly to control prompt optimization.
     pitfalls:
-      - cinematic、fast、epic 这类词没有控制作用
-      - 长提示词靠后的细节会丢
+      - Terms such as cinematic, fast, and epic do not provide control.
+      - Details near the end of long prompts may be lost.
     unverified:
-      - 官方平台文档打不开，参数来自第三方
+      - Official platform documentation was unavailable; parameters are from third parties.
     sources:
       - https://pixverse.ai/en/blog/ai-video-prompt-guide-7-tested-fixes
       - https://runware.ai/docs/models/pixverse-v6/guides/multi-shot-storytelling
@@ -456,29 +456,29 @@ models:
       negatives_line: false
       tail: ["overall_soundscape: Only the natural sounds of the actions on screen.", "non_diegetic_music: N/A"]
     structure: >-
-      分字段写：integrated_multimodal_description:（画面和动作）→ overall_soundscape:（环境声和音效，1–4 句）→ non_diegetic_music:（配乐的乐器和速度，1–3 句，没有写 N/A）。两个声音字段不要留空，留空容易出多余的人声
-    language: 提示词用英文；台词和画面文字保留原语言
-    length: 7000 字符以内
+      Use separate fields: integrated_multimodal_description: (visuals and action) → overall_soundscape: (ambient sound and effects, 1–4 sentences) → non_diegetic_music: (score instruments and tempo, 1–3 sentences; write N/A if none). Do not leave either sound field empty, as this can produce unwanted speech.
+    language: Write prompts in English; keep dialogue and on-screen text in their original language.
+    length: Up to 7,000 characters
     multi_shot: >-
-      「[Shot 1] …」不带时间；后面的镜头写「[Shot 2] At 00:03.500, the camera cuts to...」，用单个递增的时间点，不用时间段。叠化和淡入淡出只在需要时写
+      Write "[Shot 1] …" without a timestamp; for later shots, write "[Shot 2] At 00:03.500, the camera cuts to...". Use a single increasing timestamp, not a time range. Mention dissolves or fades only when needed.
     references: >-
-      标记 <Subject N>（可复用的人和物）、<Picture N>（关键帧 / 分镜锚点）、<Video N>（整段编辑、续写或照它的结构）、<Audio N>，视频和音频各自编号；summary 开头用方括号写任务类型（reference generation、video editing、video continuation、audio reference 等，多个用 " + " 连接），每个参考只给一个用途并写明，比如只管运镜和切点；参考生成的提示词分六段：subject_definitions、summary、retention_analysis、detailed_description、overall_soundscape、non_diegetic_music，并标明保留程度（fully_preserved / partially_preserved / attribute_transfer / weak_reference）。托管 API 也收白话写法（"following the motion in reference video 1"）
+      Use <Subject N> for reusable people and objects, <Picture N> for keyframes / storyboard anchors, <Video N> for full-clip editing, continuation, or structural references, and <Audio N>; number video and audio independently. Start summary with the task type in square brackets (e.g. reference generation, video editing, video continuation, audio reference; join multiple types with " + "). Assign and state a single role for each reference, such as camera movement and cut points only. For reference-generation prompts, use six sections: subject_definitions, summary, retention_analysis, detailed_description, overall_soundscape, and non_diegetic_music, and specify the retention level (fully_preserved / partially_preserved / attribute_transfer / weak_reference). Hosted APIs also accept plain-language phrasing such as "following the motion in reference video 1".
     dialogue: >-
-      说话人编号 (S1)、(S2)，全片不变，台词放在 <d>[English] I get off at the next station.</d> 里，语气和动作写在标签外；旁白写 "says in an off-screen voiceover" 并说明嘴闭着。台词跨切镜用 <scenetrans>，被片尾截断用 <cutoff>。台词里不要用省略号。英文双引号表示画面上的文字，原文照抄、不翻译
-    negatives: 没有负面字段；列禁止项会把这些概念带进画面，用正面描述
+      Keep speaker IDs (S1), (S2) consistent throughout. Put dialogue inside <d>[English] I get off at the next station.</d>; put tone and action outside the tag. For voice-over, write "says in an off-screen voiceover" and specify that the mouth remains closed. Use <scenetrans> for dialogue across cuts and <cutoff> when speech is cut off at the end. Do not use ellipses in dialogue. English quotation marks indicate on-screen text; copy it verbatim without translating.
+    negatives: No negative field; listing prohibitions may introduce those concepts into the image, so use positive descriptions.
     camera: >-
-      自然语言写运动类型、幅度和速度（"slow push-in with small amplitude"），中等幅度、正常速度不用写；只改景别或角度时优先写运镜，不另切一刀。第三方指南测到只写 "slow dolly-in" 推得很小，写清起幅和落幅（从全景推到特写）更明显；它还建议一个镜头一个主运动，不用 then 串动作
+      Describe movement type, amplitude, and speed in natural language ("slow push-in with small amplitude"); omit normal speed and medium amplitude. If only shot size or angle changes, describe the camera movement rather than adding a cut. Third-party guides found that "slow dolly-in" alone produces only a slight push; specify the start and end framing (e.g. wide shot to close-up) for a more pronounced result. They also recommend one primary move per shot and avoiding chained actions with "then".
     frame_mode: >-
-      第一行写对齐句，再空一行：图生视频 "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced."；首尾帧把 <Picture N> 对到具体秒数。帧模式和参考模式不能混用
-    frames: 图片边长 256–5760 px，宽高比 0.4–2.5，30 MB 以内；参考最多 9 图、3 段视频（共 15 秒）、3 段音频
-    rewriter: 只有 H3 Max 有 prompt_expansion_mode（disabled / balanced / quality），要精确控制就设 disabled
+      Put an alignment sentence on the first line, followed by a blank line. For image-to-video: "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced." For first/last frames, map each <Picture N> to a specific timestamp. Frame and reference modes cannot be combined.
+    frames: Image sides 256–5,760 px, aspect ratio 0.4–2.5, up to 30 MB; up to 9 reference images, 3 videos (15 seconds total), and 3 audio clips.
+    rewriter: Only H3 Max has prompt_expansion_mode (disabled / balanced / quality); set it to disabled for precise control.
     pitfalls:
-      - 带音频参考时容易说错人，把台词绑到看得见的动作上
-      - 参考模式细节容易漂：同一个标签不重新定义，但每个镜头用同样的话重写一遍要保持的外观（发型、衣服、道具）；每个镜头留够时长，5 秒切三刀每镜不到两秒（第三方指南）
-      - 时间点只是计划：第三方实测切镜只晚零点一秒左右，台词却可能晚两秒多；台词卡点要求严时把时间点写早、前面的动作写短
-      - 参考生成的 detailed_description 通常 350–500 个英文词；台词多时以装下完整台词时间线为准，不硬凑字数
+      - With audio references, speech may be assigned to the wrong person; bind dialogue to visible actions.
+      - "Details may drift in reference mode: do not redefine the same tag, but restate the same appearance details (hair, clothing, props) in each shot. Allow enough time per shot; a 5-second clip with three cuts leaves under two seconds per shot (third-party guidance)."
+      - "Timestamps are only approximate: third-party tests found cuts were about 0.1 seconds late, while dialogue could be over 2 seconds late. If dialogue timing is critical, move timestamps earlier and shorten preceding actions."
+      - For reference generation, detailed_description is usually 350–500 English words; when there is a lot of dialogue, prioritize fitting the complete dialogue timeline rather than forcing the word count.
     unverified:
-      - 托管 API 是否必须用分字段格式（fal 的示例是普通段落）
+      - It is unverified whether hosted APIs require the structured-field format (fal examples use ordinary paragraphs).
     sources:
       - https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md
       - https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md
@@ -492,7 +492,7 @@ models:
       max_chars: 7000
       require: ["overall_soundscape:", "non_diegetic_music:"]
       forbid:
-        - {re: '\d+(\.\d+)?\s*[-–~]\s*\d+(\.\d+)?\s*s\b', why: 镜头时间要写单个时间点（At 00:03.500），不写时间段}
+        - {re: '\d+(\.\d+)?\s*[-–~]\s*\d+(\.\d+)?\s*s\b', why: "Use a single timestamp for each shot (At 00:03.500), not a time range."}
 
   minimax-h3-max:
     basis: vendor
@@ -507,22 +507,22 @@ models:
       negatives_line: false
       tail: ["overall_soundscape: Only the natural sounds of the actions on screen.", "non_diegetic_music: N/A"]
     structure: >-
-      和 MiniMax H3 同一套写法（rea-video models minimax-h3）
+      Uses the same format as MiniMax H3 (rea-video models minimax-h3)
     length: >-
-      7000 字符以内
+      Up to 7,000 characters
     references: >-
-      没有标记语法，用白话写：Video 1、Image 2、Audio 3，「Voice timbre follows reference audio 1」
+      There is no marker syntax; use plain language, e.g. Video 1, Image 2, Audio 3, and "Voice timbre follows reference audio 1".
     frame_mode: >-
-      首帧 / 尾帧和参考素材不能同传；视频和音频只能在参考模式下用
+      First/last frames cannot be supplied together with reference assets; video and audio are only accepted in reference mode.
     frames: >-
-      参考图 256–5760 px、宽高比 0.4–2.5、30 MB 以内；参考视频 2–15 秒（共 15 秒以内）；参考音频 2–15 秒；t2v 要指定画幅，i2v 跟首帧
+      Reference images: 256–5,760 px, aspect ratio 0.4–2.5, up to 30 MB; reference videos: 2–15 seconds (15 seconds total); reference audio: 2–15 seconds. Specify the aspect ratio for t2v; i2v follows the first frame.
     rewriter: >-
-      extra.prompt_expansion_mode：disabled / balanced（默认）/ quality；要精确控制设 disabled
+      extra.prompt_expansion_mode: disabled / balanced (default) / quality; set disabled for precise control.
     pitfalls:
       - >-
-        时长只能 5–15 秒，4 秒会报错
+        Duration must be 5–15 seconds; 4 seconds returns an error.
       - >-
-        只给尾帧行不行，文档前后说法矛盾，尾帧和首帧一起给
+        Documentation is inconsistent about whether a last frame can be provided alone; supply it together with a first frame.
     sources:
       - https://platform.minimax.io/docs/api-reference/video-generation-v2-create
     lint:
@@ -530,7 +530,7 @@ models:
       max_chars: 7000
       require: ["overall_soundscape:", "non_diegetic_music:"]
       forbid:
-        - {re: '\d+(\.\d+)?\s*[-–~]\s*\d+(\.\d+)?\s*s\b', why: 镜头时间要写单个时间点（At 00:03.500），不写时间段}
+        - {re: '\d+(\.\d+)?\s*[-–~]\s*\d+(\.\d+)?\s*s\b', why: "Use a single timestamp for each shot (At 00:03.500), not a time range."}
 
   pika-h3-flex:
     basis: vendor
@@ -543,38 +543,38 @@ models:
       dialogue_fmt: '{speaker}: "{text}"'
     lint: {language: en, max_chars: 8000}
     structure: >-
-      按播放顺序写：画面和场景 → 谁在哪 → 每个动作以及它怎么结束
+      Describe in playback order: visuals and scene → who is where → each action and how it ends.
     language: >-
-      场景用英文写；台词和画面文字保留目标语言
+      Write the scene in English; keep dialogue and on-screen text in the target language.
     length: >-
-      8000 字符以内
+      Up to 8,000 characters
     multi_shot: >-
-      镜头编号加开始时间：「[Shot 2] at 00:04」；只在有新内容时切；每个节拍一个运镜、一个动作
+      Include a shot number and start time, e.g. "[Shot 2] at 00:04"; cut only when new content begins; use one camera move and one action per beat.
     references: >-
-      @Image1、@Video1、@Audio1，每个写明职责和跟随程度；不能只给音频参考
+      For @Image1, @Video1, and @Audio1, specify each asset's role and how closely to follow it; audio references cannot be used alone.
     dialogue: >-
-      台词用引号，写明谁说、怎么说；画外音写明在画外，画面里的人嘴闭着；画面文字用引号原文写，并加 "No other text"；声音和音乐各占一行，或写 "No music" / "No speech"
+      Put dialogue in quotation marks and specify who speaks and how. For voice-over, say it is off-screen and keep visible characters' mouths closed. Put on-screen text in quotation marks verbatim and add "No other text". Give sound and music separate lines, or write "No music" / "No speech".
     negatives: >-
-      用明确的禁止句，例如 "NO slow motion"
+      Use explicit prohibitions, e.g. "NO slow motion".
     camera: >-
-      每个运镜写距离和速度；推镜（push-in）不是变焦（zoom）
+      Specify distance and speed for each camera move; a push-in is not a zoom.
     frame_mode: >-
-      让模型保持首帧画面里的东西，再写接下来发生什么；有尾帧时写一个连续的动作，正好落到尾帧
+      Ask the model to preserve the contents of the first frame, then describe what happens next. If there is a last frame, describe one continuous action that ends exactly on it.
     rewriter: >-
-      可选，由 Pika 托管
+      Optional; handled by Pika's hosted service.
     sources:
       - https://pika.art/learn/pika-h3-flex-prompt-guide
 
   heygen-video-1:
     basis: vendor
     structure: >-
-      官方没有提示词指南；基于 MiniMax H3，可以参考 H3 的写法（rea-video models minimax-h3）
+      No official prompt guide; based on MiniMax H3, so see its format (rea-video models minimax-h3).
     length: >-
-      16000 字符以内
+      Up to 16,000 characters
     dialogue: >-
-      提示词里用引号写台词时，duration 设 auto 会按台词长度定时长
+      When dialogue is written in quotation marks in the prompt, setting duration to auto adjusts the duration to the dialogue length.
     rewriter: >-
-      prompt_enhancement：turbo / quality / ultraquality / disabled；要精确控制设 disabled，但超过 15 秒必须开
+      prompt_enhancement: turbo / quality / ultraquality / disabled; set disabled for precise control, but it must be enabled for clips longer than 15 seconds.
     sources:
       - https://developers.heygen.com/reference/create-heygen-video.md
 
@@ -586,21 +586,21 @@ models:
     lint:
       max_chars: 2000
       forbid:
-        - {re: '\[Shot\s*\d|镜头\s*\d', why: Hailuo 2.3 一次只出一个镜头，不支持多镜头分段}
-    structure: 官方没有公式；常用顺序是 景别 / 运镜 → 主体 → 动作 → 场景 / 光线，一段 6 秒只写一个动作节拍
-    language: 没有说明
-    length: 2000 字符以内
-    multi_shot: 不支持，一次一个镜头，多镜头拆成多次生成
-    references: 不支持参考素材
-    dialogue: 没有音频，台词和音效不要写进提示词
-    negatives: 没有负面字段
+        - {re: '\[Shot\s*\d|镜头\s*\d', why: Hailuo 2.3 generates one shot at a time and does not support multi-shot segmentation.}
+    structure: No official formula; a common order is shot size / camera movement → subject → action → scene / lighting. Include only one action beat in a 6-second clip.
+    language: Not specified
+    length: Up to 2,000 characters
+    multi_shot: Unsupported; generate one shot at a time and create multi-shot sequences through separate generations.
+    references: Reference assets are unsupported.
+    dialogue: No audio; do not include dialogue or sound effects in the prompt.
+    negatives: No negative-prompt field.
     camera: >-
-      用方括号指令，拼写固定：[Truck left] [Truck right] [Pan left] [Pan right] [Push in] [Pull out] [Pedestal up] [Pedestal down] [Tilt up] [Tilt down] [Zoom in] [Zoom out] [Shake] [Tracking shot] [Static shot]。同一个括号里的指令同时生效（[Pan left,Pedestal up]，最多 3 个），分开的括号按顺序执行
-    frame_mode: 不重复描述图，只写运动和运镜，并写明什么保持不动
-    frames: 只收首帧，没有尾帧；JPG / PNG / WebP，20 MB 以内，短边 300 px 以上，宽高比 2:5–5:2
-    rewriter: prompt_optimizer 默认开，用方括号指令或要精确控制时设为 false
+      Use square-bracket commands with exact spelling: [Truck left] [Truck right] [Pan left] [Pan right] [Push in] [Pull out] [Pedestal up] [Pedestal down] [Tilt up] [Tilt down] [Zoom in] [Zoom out] [Shake] [Tracking shot] [Static shot]. Commands in the same brackets run simultaneously (up to 3, e.g. [Pan left,Pedestal up]); separate brackets run in sequence.
+    frame_mode: Do not repeat the image description; describe only motion and camera movement, and specify what remains still.
+    frames: First frame only; no last frame. JPG / PNG / WebP, up to 20 MB, short side at least 300 px, aspect ratio 2:5–5:2.
+    rewriter: prompt_optimizer is enabled by default; set it to false when using bracket commands or when precise control is needed.
     pitfalls:
-      - 时长只有 6 或 10 秒（1080P 只有 6 秒）
+      - Duration is limited to 6 or 10 seconds (only 6 seconds at 1080p).
     sources:
       - https://platform.minimax.io/docs/api-reference/video-generation-t2v
       - https://platform.minimax.io/docs/api-reference/video-generation-i2v
@@ -617,25 +617,25 @@ models:
       tail: {zh: ["负向清单：字幕、文字、水印"], en: ["Negative list: subtitles, captions, watermarks"]}
     lint: {max_chars: 20000}
     structure: >-
-      [总体描述] + [参考素材引用：图 N / 视频 N / 音频 N] + [分镜 N（起-止秒）：主体 + 场景 + 运动 + 美学控制] + [台词：xx 说："xxxx"] + [音效 / BGM] + [风格 / 情绪] + [负向清单]，写不到的板块直接跳过
-    language: 中文、英文
-    length: 20000 字符以内
+      [Overall description] + [Reference asset labels: Image N / Video N / Audio N] + [Shot N (start–end seconds): subject + scene + motion + aesthetic controls] + [Dialogue: xx says: "xxxx"] + [Sound effects / BGM] + [Style / emotion] + [Negative list]. Omit sections that do not apply.
+    language: Chinese and English
+    length: Up to 20,000 characters
     multi_shot: >-
-      「第1个镜头[0-3秒]… 第2个镜头[4-6秒]硬切转场，固定机位，…」；[起-止] 和（起-止）都可以，全篇用一种；各镜头首尾相接，每段 2–5 秒。段尾写「硬切转场」「叠化转场」，或下一段开头写「从上一分段的最后一帧无缝衔接」。要单镜头写「生成单镜头」。不要写模型控制不了的高频动作
+      Example: "第1个镜头[0-3秒]… 第2个镜头[4-6秒]硬切转场，固定机位，…". Either [start–end] or (start–end) is accepted; use one format consistently. Shots should connect, each lasting 2–5 seconds. End a segment with "硬切转场" or "叠化转场", or begin the next with "从上一分段的最后一帧无缝衔接". For a single shot, write "生成单镜头". Avoid high-frequency actions the model cannot control.
     references: >-
-      「图1 / 视频1 / 音频1」（英文 Image 1 / Video 1，字母和数字之间有空格），图和视频分开编号。说明各自管什么：「将军形象参考图1，面部神态参考图2…音色参考音频1」「参考视频的运镜方式」「仅参考图2的色调与光影，不参考人物」。最多 10 图、5 段视频、5 段音频
+      Use "图1 / 视频1 / 音频1" (English: Image 1 / Video 1, with a space between the word and number); number images and videos separately. State each asset's role, e.g. "将军形象参考图1，面部神态参考图2…音色参考音频1", "参考视频的运镜方式", or "仅参考图2的色调与光影，不参考人物". Up to 10 images, 5 videos, and 5 audio clips.
     dialogue: >-
-      「角色 + 说话动词 + 冒号 + 引号内容」：图1说："…"；图2回答："…"；画外音："…"。可以加情绪、语调、语速、音色、口音。不写台词模型会自己加，不要就写「无台词」「无背景音乐」。音色参考写一次对该角色全部台词生效；要对口型写「口型同步」
-    negatives: 写在提示词末尾的「负向清单：无字幕水印…」，只写不想出现的，没有就留空，不要重复正向已经写明的
+      Use "character + speech verb + colon + quoted text", e.g. "图1说：'…'", "图2回答：'…'", or "画外音：'…'". You can specify emotion, tone, pace, voice, and accent. The model may add dialogue if none is provided; write "无台词" or "无背景音乐" to prevent it. A voice reference applies to all dialogue by that character; write "口型同步" for lip-sync.
+    negatives: Add a "负向清单：无字幕水印…" at the end of the prompt. List only unwanted elements; leave empty if there are none and do not repeat positive instructions.
     camera: >-
-      说大白话：推近、拉远、环绕、手持跟拍；固定写「固定镜头，摄影机静止，机位不变」；镜头写「85mm 长焦，浅景深」「24mm 广角，深焦」；慢动作写「高速摄影（1000fps 慢动作）」
-    frame_mode: 首帧 / 首尾帧模式下可以写动态过程、剧情、台词和运镜，也可以分时间段；两帧差别大时写清变化过程。首尾帧和参考素材不能同传，首尾帧模式不收音频
-    frames: 输出画幅跟首帧，要 3:4 就传 3:4 的首帧
-    rewriter: prompt_extend 默认开；已经按上面结构写好的提示词建议关掉；带文件或链接输入时强制开启
+      Use plain language: push in, pull out, orbit, handheld tracking. For a fixed shot, write "固定镜头，摄影机静止，机位不变". Lens examples: "85mm 长焦，浅景深" and "24mm 广角，深焦". For slow motion, write "高速摄影（1000fps 慢动作）".
+    frame_mode: First-frame and first/last-frame modes can include motion, story, dialogue, camera movement, and timed sections. Explain large differences between the frames. First/last frames cannot be combined with reference assets, and first/last-frame mode does not accept audio.
+    frames: Output aspect ratio follows the first frame; provide a 3:4 first frame for 3:4 output.
+    rewriter: prompt_extend is enabled by default; disable it when the prompt already follows the structure above. It is forced on when files or links are supplied.
     pitfalls:
-      - 编辑视频是另一种写法：「编辑视频，视频1中的 xxx 改为 yyy，画面其余部分保持不变」，一次改一项最稳
+      - "Video editing uses a different format: '编辑视频，视频1中的 xxx 改为 yyy，画面其余部分保持不变'. Editing one item at a time is most reliable."
     unverified:
-      - 切镜是否精确落在写的时间上没有说明
+      - It is not specified whether cuts occur exactly at the given timestamps.
     sources:
       - https://help.aliyun.com/zh/model-studio/wan3-video-generation-prompt-guide
       - https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide
@@ -644,13 +644,13 @@ models:
   wan-2.7-edit:
     basis: vendor
     lint: {max_chars: 5000}
-    structure: 编辑指令：说清改什么、改成什么，其余保持不变；一次改一项
-    language: 中文、英文
-    length: 5000 字符以内；negative_prompt 500 字符以内
-    references: 「视频1」「图1」（英文 Video 1 / Image 1）；1 段视频（2–10 秒）加最多 4 张参考图
-    dialogue: audio_setting 选 origin 保留原声，auto 由模型处理
-    negatives: 有独立的 negative_prompt 字段
-    rewriter: prompt_extend 默认开；指令已经写清楚时关掉
+    structure: "Editing instruction: state what to change and what to change it to; keep everything else unchanged. Change one item at a time."
+    language: Chinese and English
+    length: "Up to 5,000 characters; negative_prompt up to 500 characters"
+    references: "Use '视频1' / '图1' (English: Video 1 / Image 1); one video (2–10 seconds) and up to 4 reference images."
+    dialogue: Set audio_setting to origin to preserve original audio, or auto for model processing.
+    negatives: Has a separate negative_prompt field.
+    rewriter: prompt_extend is enabled by default; disable it when the instruction is already clear.
     sources:
       - https://help.aliyun.com/zh/model-studio/wan-video-editing-api-reference
       - https://help.aliyun.com/zh/model-studio/text-to-video-prompt
@@ -662,23 +662,23 @@ models:
     lint:
       max_chars: 800
       forbid:
-        - {re: '\[Shot\s*\d|镜头\s*\d', why: Wan 2.2 一次只出一个镜头，不支持多镜头分段}
+        - {re: '\[Shot\s*\d|镜头\s*\d', why: Wan 2.2 generates one shot at a time and does not support multi-shot segmentation.}
     structure: >-
-      主体 + 场景 + 运动 + 美学控制（光源、光线、景别、视角、镜头、运镜）+ 风格化。有风格就放最前，美学词用标签，后面接主体、动作过程、背景。不写氛围、感受一类的文学描写
-    language: 中文、英文都可以（官方负面词和改写默认是中文）
-    length: 文生视频 60–200 字，图生视频 100 字以内；百炼上限 800 字符
-    multi_shot: 不支持，一次一个镜头
-    references: 文生 / 图生不支持参考标记
-    dialogue: 没有音频，不写台词和音效
+      Subject + scene + motion + aesthetic controls (light source, lighting, shot size, viewpoint, lens, camera movement) + stylization. Put style first when specified; use tags for aesthetic terms, followed by subject, action, and background. Avoid literary descriptions of atmosphere or feelings.
+    language: Chinese and English are supported (official negative terms and rewriting default to Chinese).
+    length: "Text-to-video: 60–200 characters; image-to-video: up to 100 characters; Bailian limit: 800 characters."
+    multi_shot: Unsupported; one shot per generation.
+    references: Reference markers are unsupported for text-to-video and image-to-video.
+    dialogue: No audio; do not include dialogue or sound effects.
     negatives: >-
-      独立字段，官方标准负面词：色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走。用加速 LoRA（CFG=1）时负面词不生效
+      Independent field; official Chinese negative-prompt example: 色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走。 Negative terms have no effect when using the acceleration LoRA (CFG=1).
     camera: >-
-      官方词表——景别：特写、近景、中近景、中景、中全景、全景、极端全景；机位：过肩、低角度、高角度、俯视、航拍、平拍、仰拍；构图：中心构图、左 / 右侧重构图、对称构图；光线：柔光、硬光、侧光、顶光、边缘光、背光；运镜：镜头推进、镜头拉远、镜头左移、镜头上摇、环绕运镜、固定镜头。提示词里已经写了运镜就不要再加拍摄角度标签
-    frame_mode: 提示词 = 运动 + 运镜；画面里已经有的东西从提示词里删掉；要镜头不动写「固定镜头」
-    frames: 输出画幅跟首帧；首尾帧分辨率可以不同
-    rewriter: 开源版默认关（官方建议开）；百炼的 prompt_extend 默认开，已经按结构写好时关掉
+      Official vocabulary — shot size: close-up, medium close-up, medium shot, medium wide shot, wide shot, extreme wide shot; camera angle: over-the-shoulder, low angle, high angle, top-down, aerial, eye-level, low-angle looking up; composition: centered, weighted left / right, symmetrical; lighting: soft, hard, side, top, rim, backlight; camera movement: push-in, pull-out, truck left, tilt up, orbit, static. Do not add a camera-angle tag if camera movement is already specified in the prompt.
+    frame_mode: Prompt = motion + camera movement; omit elements already visible in the image. Write "固定镜头" for a static camera.
+    frames: Output aspect ratio follows the first frame; first and last frame resolutions may differ.
+    rewriter: Disabled by default in the open-source version (the vendor recommends enabling it); Bailian prompt_extend is enabled by default and should be disabled when the prompt already follows the structure.
     pitfalls:
-      - 加速 LoRA 会压掉运动，画面像动态壁纸；社区做法是高噪阶段降低 LoRA 强度并把 CFG 提到 2–3.5
+      - Acceleration LoRA can suppress motion and make the result look like an animated wallpaper; community practice is to reduce LoRA strength during high-noise stages and raise CFG to 2–3.5.
     sources:
       - https://help.aliyun.com/zh/model-studio/text-to-video-prompt
       - https://github.com/Wan-Video/Wan2.2/blob/main/wan/utils/system_prompt.py
@@ -696,26 +696,26 @@ models:
     lint:
       language: en
       forbid:
-        - {re: '\[Shot\s*\d+\]|(?:^|\n)\s*Shot\s+\d+\s*[:(]', why: LTX-2.5 用一段连贯英文描写，不用镜头编号列表（切镜写 A hard cut transitions to…）}
-        - {re: '\b(?:Visual|Audio|SFX)\s*:', level: warn, why: "LTX-2.5 不用 Visual: / Audio: 标签，直接写进句子里"}
+        - {re: '\[Shot\s*\d+\]|(?:^|\n)\s*Shot\s+\d+\s*[:(]', why: "LTX-2.5 uses one continuous English description, not a numbered shot list (write cuts as 'A hard cut transitions to…')."}
+        - {re: '\b(?:Visual|Audio|SFX)\s*:', level: warn, why: "LTX-2.5: do not use Visual: / Audio: labels; incorporate the information into sentences."}
     structure: >-
-      一整段英文，按时间顺序、现在时：主要动作 → 细节动作 → 外观 → 环境 → 运镜 → 光线 → 变化。不用 "Audio:" "Visual:" 这类标签；景别、运镜、视角写进句子里，不要写成 "medium shot, static camera —" 这样的前缀；不写推测出来的情绪，写看得见的动作
-    language: 英文；台词保留原语言，原样放在引号里
-    length: 150–220 个词，视频越长提示词越长
+      Write one continuous English paragraph in present tense and chronological order: main action → action details → appearance → environment → camera movement → lighting → changes. Do not use labels such as "Audio:" or "Visual:"; put shot size, camera movement, and viewpoint into sentences rather than using prefixes such as "medium shot, static camera —". Avoid inferred emotions; describe visible actions.
+    language: English; preserve dialogue in its original language and quote it verbatim.
+    length: 150–220 words; longer videos need longer prompts.
     multi_shot: >-
-      仍然是一段话，不用镜头列表、编号或剧本格式；在句子里点明剪辑（"A hard cut transitions to…"），切后重新交代景别，沿用同一套称呼，说明声音是否延续。建议 2–4 个镜头
-    references: 没有参考标记
-    dialogue: 台词放引号里，写明语言或口音；长台词拆成短句，句间插一个表演提示（眼神、停顿、嗓音、动作）。有音频输入时，音频决定时间结构，提示词只写画面
-    negatives: 有默认的英文负面词；蒸馏版（CFG=1）没有负面输入
+      Still use one paragraph, not a shot list, numbering, or screenplay format. Specify edits in a sentence ("A hard cut transitions to…"), restate the shot size after each cut, use consistent names, and say whether sound continues. Recommended: 2–4 shots.
+    references: No reference markers.
+    dialogue: Put dialogue in quotation marks and specify the language or accent. Break long lines into short sentences, with a performance cue (gaze, pause, voice, or action) between them. When audio is provided, it determines timing; describe only visuals in the prompt.
+    negatives: Uses default English negative terms; the distilled version (CFG=1) has no negative input.
     camera: >-
-      follows、tracks、pans across、circles around、tilts upward、pushes in、pulls back、overhead view、handheld movement、over-the-shoulder、static frame；"slow dolly in" 和 "handheld tracking" 最稳。镜头不动要明说 "the camera remains static"；写出运镜之后主体看起来什么样。数字规格（每秒 2 度）无效
-    frame_mode: 开头如实对上首帧画面，写成一个连续镜头（"Single continuous take"）；描述和图不符会引起切镜
-    frames: 宽高都要能被 32 整除，帧数是 8k+1
-    rewriter: enhance_prompt 默认关
+      Camera terms: follows, tracks, pans across, circles around, tilts upward, pushes in, pulls back, overhead view, handheld movement, over-the-shoulder, static frame. "Slow dolly in" and "handheld tracking" are most reliable. Explicitly write "the camera remains static" if it does not move; describe how the subject looks after the camera movement. Numeric specifications (e.g. 2 degrees per second) are ineffective.
+    frame_mode: Accurately match the first-frame content at the start and write one continuous take ("Single continuous take"); descriptions that do not match the image may cause a cut.
+    frames: Width and height must be divisible by 32; frame count must be 8k+1.
+    rewriter: enhance_prompt is disabled by default.
     pitfalls:
-      - 画面里可读的文字和 Logo、混乱的物理、很多角色、互相矛盾的光线都容易出问题
+      - Readable text and logos, chaotic physics, many characters, and contradictory lighting can cause problems.
     unverified:
-      - 声音描述放句中还是放末尾，官方不同版本的说法不一
+      - Official versions disagree on whether sound descriptions should appear in the sentence or at the end.
     sources:
       - https://ltx.io/blog/ltx-2-5-prompt-guide
       - https://ltx.io/blog/prompting-guide-for-ltx-2
@@ -728,19 +728,19 @@ models:
       negatives_line: false
     lint:
       forbid:
-        - {re: '\[Shot\s*\d|镜头\s*\d', why: HunyuanVideo 1.5 一次只出一个镜头，不支持多镜头分段}
+        - {re: '\[Shot\s*\d|镜头\s*\d', why: HunyuanVideo 1.5 generates one shot at a time and does not support multi-shot segmentation.}
     structure: >-
-      文生视频：主体 + 运动 + 场景 + [景别] + [运镜] + [光线] + [风格] + [氛围]。复杂动作：场景设定 + 按顺序拆动作（First… then… next… meanwhile… finally…）+ 关键细节。情绪词换成动作细节；方向用画面坐标（画面左侧 / 右侧、前景 / 背景）；多个角色用属性或位置区分
-    language: 中文、英文都可以
-    length: 可以写长（改写后约 350 个词）
-    multi_shot: 没有多镜头写法，一次一个镜头
-    references: 没有参考标记
-    dialogue: 没有音频。引号在这里表示画面上的文字：中文提示词用“”，英文用 ""
-    negatives: negative_prompt 默认是空的，没有官方负面词；蒸馏版 CFG=1
+      Text-to-video: subject + motion + scene + [shot size] + [camera movement] + [lighting] + [style] + [atmosphere]. For complex action, establish the scene and break the action into ordered steps (First… then… next… meanwhile… finally…) with key details. Replace emotion words with action details; describe direction using image coordinates (left / right, foreground / background); distinguish multiple characters by attributes or position.
+    language: Chinese and English are supported.
+    length: Long prompts are accepted (about 350 words after rewriting).
+    multi_shot: No multi-shot format; one shot per generation.
+    references: No reference markers.
+    dialogue: 'No audio. Quotation marks indicate on-screen text: use “ ” in Chinese prompts and "" in English prompts.'
+    negatives: negative_prompt is empty by default; there are no official negative terms. Distilled version uses CFG=1.
     camera: >-
-      The camera moves upward / downward、moves to the left / right、moves forward、moves back、tilts up / down、pans to the left / right、circles around、follows、remains static；中文：镜头向前推进、镜头缓缓拉远、镜头跟随、镜头环绕、镜头静止不动、手持镜头
-    frame_mode: 图生视频：主体的运动 + 场景的运动 + [运镜]；不加用户没要求的运镜
-    rewriter: rewrite 默认开；已经按上面结构写好时可以关
+      Use terms such as the camera moves upward / downward, moves left / right, moves forward / back, tilts up / down, pans left / right, circles around, follows, and remains static. Chinese examples: 镜头向前推进、镜头缓缓拉远、镜头跟随、镜头环绕、镜头静止不动、手持镜头.
+    frame_mode: "Image-to-video: subject motion + scene motion + [camera movement]; do not add camera movement that the user did not request."
+    rewriter: rewrite is enabled by default; it can be disabled when the prompt already follows the structure above.
     sources:
       - https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/assets/HunyuanVideo_1_5_Prompt_Handbook_EN.md
       - https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/README.md
@@ -752,18 +752,17 @@ models:
       first_shot: "SHOT ONE: {text}"
       shot: "HARD CUT. SHOT {I_WORD}: {text}"
       dialogue_fmt: '{speaker}: "{text}"'
-    structure: >-
-      主体和动作 → 运镜 → 场景和氛围 → 运动的质感 → 连续性约束
+    structure: Subject and action → camera movement → scene and atmosphere → motion quality → continuity constraints.
     multi_shot: >-
-      「SHOT ONE: … HARD CUT. SHOT TWO: …」，建议 2–3 个镜头，总长 20 秒以内；续写时写成同一个镜头接着拍，不切
+      Use "SHOT ONE: … HARD CUT. SHOT TWO: …". Recommended: 2–3 shots, under 20 seconds total. For continuation, make it the same ongoing shot with no cut.
     dialogue: >-
-      台词用引号原文写，并点名画面里看得见的说话人；画外音标 voiceover；没标说话人的引号可能被画成画面上的字，要加 "no on-screen text or subtitles"；多语种时每句旁边写明语言；不要配乐写 "no music"；每个音效绑到一个看得见的动作上
+      Quote dialogue verbatim and identify the visible speaker; mark voice-over as voiceover. Unattributed quoted text may appear on screen, so add "no on-screen text or subtitles". For multilingual dialogue, label the language beside each line. Write "no music" to exclude music. Tie each sound effect to a visible action.
     camera: >-
-      有官方运镜词表（见来源）
+      An official camera-movement vocabulary is available (see sources).
     frame_mode: >-
-      图生视频写运动，不描述图；首尾帧写过渡，两帧要相关；多关键帧写变化过程，顺序有意义，画面风格要一致，否则会被当成切镜
+      For image-to-video, describe motion without describing the image. For first/last frames, describe the transition and ensure the frames are related. For multiple keyframes, explain the changes in order and keep the visual style consistent, or the model may treat them as cuts.
     frames: >-
-      最多 10 张关键帧，可以带秒数；3 张以上要指定时长；关键帧、续写、草稿三种模式互斥
+      Up to 10 keyframes, optionally with timestamps; specify duration for 3 or more. Keyframe, continuation, and draft modes are mutually exclusive.
     sources:
       - https://docs.bfl.ml/guides/prompting_video_overview.md
       - https://docs.bfl.ml/guides/prompting_video_image_to_video.md
@@ -779,12 +778,12 @@ models:
       shot: "HARD CUT. SHOT {I_WORD}: {text}"
       dialogue_fmt: '{speaker}: "{text}"'
     structure: >-
-      没有单独的指南，按 FLUX 3 Video 的写法（rea-video models flux-3-video）
+      No separate guide; follow the FLUX 3 Video format (rea-video models flux-3-video).
     frames: >-
-      最多 10 张关键帧，按 24fps 的帧序号指定；尾帧用 end_image_url
+      Up to 10 keyframes, specified by frame number at 24 fps; use end_image_url for the last frame.
     unverified:
       - >-
-        FLUX 3 Video 的写法是否完全适用于 Max
+        It is unverified whether the FLUX 3 Video format fully applies to Max.
     sources:
       - https://docs.bfl.ml/api-reference/utility/generate-a-video-with-flux-3-max.md
 
@@ -796,20 +795,20 @@ models:
     lint:
       max_chars: 1000
       forbid:
-        - {re: '\b(?:no|not|without|don''t|avoid)\s+\w+|不要|禁止', level: warn, why: Runway Gen-4.5 不支持否定词（可能得到相反结果），请改成正面描述}
+        - {re: '\b(?:no|not|without|don''t|avoid)\s+\w+|不要|禁止', level: warn, why: Runway Gen-4.5 does not support negative terms (they may produce the opposite result); rewrite as positive descriptions.}
     structure: >-
-      文生视频："[Camera] shot of [subject] [action] in [environment]. [补充描述]"；图生视频："The camera [运镜] as the subject [动作]. [补充描述]"。不认 JSON 格式
-    language: 什么语言都收，英文最稳
-    length: 1000 字符以内，不要写成多段长文
+      Text-to-video: "[Camera] shot of [subject] [action] in [environment]. [additional description]"; image-to-video: "The camera [movement] as the subject [action]. [additional description]". JSON format is not supported.
+    language: Accepts any language; English is most reliable.
+    length: Up to 1,000 characters; avoid long multi-paragraph prompts.
     multi_shot: >-
-      一次当作一个场景。时间戳只用来排动作顺序：文生「[00:00 through 00:02] …」，图生「[00:01] X occurs. [00:03] Y occurs.」或 "X occurs, then Y occurs. Finally, Z occurs."，不保证精确。出现多余切镜时加长时长或写 "Continuous, seamless shot"
-    references: Gen-4.5 生视频不收参考图；要保持角色一致，先用 Gen-4 References 出首帧（提示词里用 @名字 指代保存的参考），再拿首帧生视频
-    dialogue: 没有原生音频，提示词里的台词和音效去掉；要口型用 Act-Two（输入一段表演视频，不用文字）
-    negatives: 不支持否定，可能得到相反结果；改写成正面（"sharp focus" 而不是 "not blurry"，"The locked-off camera remains perfectly still."）
-    camera: 标准运镜词都认；镜头不动写 "Locked camera. The camera remains still."
-    frame_mode: 几乎只写运动，不描述图里已有的东西；主体用 "the subject" 或位置（"The subject on the left"）指代。只在引入新元素、明显变化或互动时才描述画面
-    frames: 只收首帧，没有尾帧；带运动模糊或动作中段的帧会和提示词打架，先处理干净；图生画幅 1280:720、720:1280、1104:832、960:960、832:1104、1584:672
-    rewriter: Enhance Prompt 是界面上的可选按钮，API 没有改写
+      Treat each generation as one scene. Use timestamps only to order actions: text-to-video "[00:00 through 00:02] …"; image-to-video "[00:01] X occurs. [00:03] Y occurs." or "X occurs, then Y occurs. Finally, Z occurs." Timing is not guaranteed to be exact. If unwanted cuts occur, increase duration or write "Continuous, seamless shot".
+    references: Gen-4.5 video generation does not accept reference images. To keep a character consistent, use Gen-4 References to create a first frame (refer to the saved reference by @name in the prompt), then generate video from that frame.
+    dialogue: No native audio; omit dialogue and sound effects from the prompt. For lip-sync, use Act-Two (input a performance video, not text).
+    negatives: Negative instructions are unsupported and may produce the opposite result; use positive descriptions ("sharp focus" rather than "not blurry"; "The locked-off camera remains perfectly still.").
+    camera: Standard camera terms are supported; for a static shot, write "Locked camera. The camera remains still."
+    frame_mode: Describe almost only motion, not what is already in the image. Refer to the subject as "the subject" or by position ("The subject on the left"). Describe the image only when adding a new element, a significant change, or an interaction.
+    frames: "First frame only; no last frame. Clean up motion blur or mid-action frames that conflict with the prompt. Image-to-video aspect ratios: 1280:720, 720:1280, 1104:832, 960:960, 832:1104, 1584:672."
+    rewriter: Enhance Prompt is an optional UI button; the API has no prompt rewriting.
     sources:
       - https://help.runwayml.com/hc/en-us/articles/47313737321107
       - https://help.runwayml.com/hc/en-us/articles/48324313115155
@@ -818,10 +817,10 @@ models:
 
   runway-aleph-2:
     basis: vendor
-    structure: 动词 + 想要的改变，短而具体：add、remove、change、replace、re-light、re-style（"Change the outfit and bag to soft yellow"）。不是镜头描述
-    language: 英文最稳
-    references: 改一帧，模型把改动带到整段；Extra motion 只写原片里没有的运动
-    frames: 原视频 2–30 秒，480p–1080p，24–30 fps
+    structure: 'Verb + desired change, concise and specific: add, remove, change, replace, re-light, re-style (e.g. "Change the outfit and bag to soft yellow"). This is not a shot description.'
+    language: English is most reliable.
+    references: Editing one frame applies the change to the full clip; describe only motion absent from the source under Extra motion.
+    frames: "Source video: 2–30 seconds, 480p–1080p, 24–30 fps."
     sources:
       - https://help.runwayml.com/hc/en-us/articles/52150503729171
       - https://help.runwayml.com/hc/en-us/articles/51683104370451
@@ -835,21 +834,21 @@ models:
       language: en
       max_chars: 6000
       forbid:
-        - {re: '\b(?:vibrant|whimsical|hyper-realistic)\b', level: warn, why: Luma 官方建议避免 vibrant / whimsical / hyper-realistic 这类空泛词}
-        - {re: '\[Shot\s*\d|(?:^|\n)\s*Shot\s+\d+\s*[:(]', why: Luma Ray 3.2 一次只出一个镜头，不支持多镜头分段}
-    structure: 运镜放最前，再写场景、发生什么、光线和风格；加一个速度词（slowly、smoothly）。动词用进行中的动作（running，不用 begins to run），现在时
-    language: 英文
-    length: 100 个词左右（上限 6000 字符）
-    multi_shot: 没有时间戳和多镜头写法，一次一个镜头；一条提示词一种运镜
-    references: 没有标记语法；有角色参考时提示词只写场景和动作，身份交给参考图
-    dialogue: 没有音频，台词和音效不要写
-    negatives: 只写正面，没有负面字段；避免 vibrant、whimsical、hyper-realistic 这类词
-    camera: pan、tilt、dolly、zoom、tracking、crane、orbit、drone、whip pan；叠多个运镜结果会乱
-    frame_mode: 用关键帧时只写变化的部分，不写静止的元素
-    frames: 首尾帧只能出 5 秒；10 秒要用带帧序号的关键帧，且不能和首尾帧同用；图片 50 MB 以内，边长 8000 px 以内
+        - {re: '\b(?:vibrant|whimsical|hyper-realistic)\b', level: warn, why: "Luma recommends avoiding vague terms such as vibrant, whimsical, and hyper-realistic."}
+        - {re: '\[Shot\s*\d|(?:^|\n)\s*Shot\s+\d+\s*[:(]', why: Luma Ray 3.2 generates one shot at a time and does not support multi-shot segmentation.}
+    structure: Put camera movement first, then describe the scene, events, lighting, and style; add a speed term (slowly, smoothly). Use present-progressive action verbs (running, not begins to run) and present tense.
+    language: English
+    length: About 100 words (up to 6,000 characters).
+    multi_shot: No timestamp or multi-shot format; generate one shot at a time, with one camera movement per prompt.
+    references: No marker syntax; when using character references, describe only the scene and action in the prompt and let the reference image define identity.
+    dialogue: No audio; do not include dialogue or sound effects.
+    negatives: Use positive descriptions only; there is no negative field. Avoid terms such as vibrant, whimsical, and hyper-realistic.
+    camera: pan, tilt, dolly, zoom, tracking, crane, orbit, drone, whip pan; stacking multiple moves may produce erratic results.
+    frame_mode: With keyframes, describe only what changes, not stationary elements.
+    frames: First/last-frame mode is limited to 5 seconds. For 10 seconds, use numbered keyframes; do not combine this with first/last-frame mode. Images up to 50 MB, sides up to 8,000 px.
     pitfalls:
-      - 多主体的密集动作弱
-      - 尾帧对上了，中间的运动也不一定连贯
+      - Dense action involving multiple subjects is weak.
+      - Matching the last frame does not guarantee coherent motion in between.
     sources:
       - https://lumalabs.ai/news/ai-camera-movement-prompts
       - https://lumalabs.ai/learning-hub/luma-video-models-guide-ray3.14-veo-sora-kling-compared
@@ -858,18 +857,18 @@ models:
   minimax-h3-image:
     basis: vendor
     length: >-
-      最长 32000 字符；关掉扩写时大约只有前 4096 token 起作用
+      Up to 32,000 characters; with expansion disabled, only about the first 4,096 tokens may be used.
     references: >-
-      <Picture 1> 到 <Picture 16>（第三方说法）
+      <Picture 1> through <Picture 16> (third-party report).
     negatives: >-
-      没有负面提示词，API 会拒绝
+      No negative prompt; the API rejects it.
     frames: >-
-      尺寸 655360–20000000 像素、长宽比 1:3–3:1，或者用 area 选 1K / 2K / 4K；一次 1–10 张
+      655,360–20,000,000 pixels; aspect ratio 1:3–3:1, or select 1K / 2K / 4K with area; 1–10 images per request.
     rewriter: >-
-      disable_prompt_enhanced 默认 false（扩写开着），要精确控制设为 true
+      disable_prompt_enhanced defaults to false (expansion enabled); set it to true for precise control.
     pitfalls:
       - >-
-        请求不是幂等的，重试会再计费
+        Requests are not idempotent; retries incur additional charges.
     sources:
       - https://platform.minimax.io/docs/api-reference/image-generation-h3-generations.md
       - https://www.orcarouter.ai/blog/minimax-h3-image-launch
@@ -877,33 +876,33 @@ models:
   midjourney-v8.2:
     basis: third-party
     structure: >-
-      自然的句子，主体放前面，参数放最后；不要堆 8k、masterpiece 这类标签
+      Use natural sentences, put the subject first and parameters last; avoid stacking tags such as 8k and masterpiece.
     references: >-
-      --sref 风格参考（最多 20 张）锁画风；--oref 角色参考 1 张、--ow 建议 400 以下，但 V8 是否支持各来源说法不一；--cref 不支持
+      Use --sref style references (up to 20 images) to maintain a consistent look. --oref takes one character reference; --ow is recommended below 400, but sources disagree on V8 support. --cref is unsupported.
     negatives: >-
-      --no（部分第三方 V8 接口不支持）
+      Use --no (unsupported by some third-party V8 APIs).
     frames: >-
-      画幅用 --ar；--raw 减少风格化；画面文字放引号里，2–4 个词最稳
+      Set aspect ratio with --ar; --raw reduces stylization. Put on-image text in quotation marks; 2–4 words is most reliable.
     unverified:
       - >-
-        官方页面没打开，参数支持情况来自第三方
+        The official page could not be accessed; parameter support information is from third parties.
     sources:
       - https://evolink.ai/docs/en/api-manual/image-series/midjourney/midjourney-v8-1-prompt-guide.md
       - https://blakecrosley.com/en/guides/midjourney
 
-  # -------------------------------------------------------------- 图像模型（出首帧 / 关键帧）
+  # -------------------------------------------------------------- Image models (first frames / keyframes)
   gpt-image-2.5:
     basis: vendor
     structure: >-
-      背景 / 场景 → 主体 → 关键细节 → 约束，并写明用途；复杂提示词分成带标签的短段或分行。相机参数只当观感参考，不会精确模拟
-    language: 英文为主；中文文字的渲染官方没有说明
+      Background / scene → subject → key details → constraints, and state the intended use. Divide complex prompts into short labeled sections or separate lines. Camera parameters are only aesthetic guidance and will not be simulated precisely.
+    language: English is preferred; official documentation does not specify Chinese text rendering.
     references: >-
-      按序号和职责标注输入图："Image 1: product photo… Image 2: style reference…"，再写它们怎么组合（"apply Image 2's style to Image 1"）。改图写「只改 X，其余保持不变」，保留清单每一轮都重复一遍（"Do not change her face, facial features, skin tone, body shape, pose, or identity in any way."）
-    negatives: 没有负面字段，直接写 "no watermark" "no extra text"
-    frames: 画面里的文字放引号里或全大写，写明字体，难拼的品牌名逐字母拼；尺寸的边长是 16 的倍数，长宽比不超过 3:1
+      Label input images by number and role: "Image 1: product photo… Image 2: style reference…", then specify how to combine them ("apply Image 2's style to Image 1"). For edits, write "change only X; keep everything else unchanged" and repeat the preservation list every round ("Do not change her face, facial features, skin tone, body shape, pose, or identity in any way.").
+    negatives: No negative field; write "no watermark" or "no extra text" directly in the prompt.
+    frames: Put on-image text in quotation marks or all caps, specify the font, and spell difficult brand names letter by letter; image side lengths must be multiples of 16 and aspect ratio no greater than 3:1.
     pitfalls:
-      - 出一组关键帧：先出一张定妆图，再基于它改，只变场景和动作，每次带上 "Same facial features, proportions, and color palette" "Do not redesign the character"
-      - 同一个会话里连出几张后会累积噪点，换新会话
+      - To generate a keyframe set, first create a character reference image, then edit it by changing only the scene and action. Include "Same facial features, proportions, and color palette" and "Do not redesign the character" each time.
+      - Noise may accumulate across multiple generations in one session; start a new session.
     sources:
       - https://developers.openai.com/api/docs/guides/image-prompting
       - https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide
@@ -911,20 +910,20 @@ models:
   gpt-image-2.6:
     basis: vendor
     structure: >-
-      场景 → 主体 → 细节 → 约束，可以分成带标签的段落；没有特殊语法。尺寸和质量用 API 参数设，不写进提示词
+      Scene → subject → details → constraints; labeled sections are acceptable, but there is no special syntax. Set size and quality with API parameters rather than in the prompt.
     references: >-
-      按序号和职责标注：image 1 是主体、image 2 是风格 / 服装 / 背景。改图写「只改 X」，列出要保持的（身份、几何、布局、光线、标签），最后加 "Do not change anything else"；可以在图 1 上圈出要改的地方
+      Label references by number and role: image 1 is the subject, image 2 is the style / clothing / background. For edits, say "change only X", list what to preserve (identity, geometry, layout, lighting, labels), and end with "Do not change anything else". You can circle the area to edit on image 1.
     negatives: >-
-      没有负面字段，写在提示词里（"no extra text"）
+      No negative field; put negative instructions directly in the prompt (e.g. "no extra text").
     frames: >-
-      文字放引号里，写明位置和字体，生僻词逐字母拼；尺寸边长 3840 以内、16 的倍数，长宽比 1:3–3:1
+      Put text in quotation marks, specify position and font, and spell uncommon words letter by letter; image sides up to 3,840 px and divisible by 16, aspect ratio 1:3–3:1.
     pitfalls:
       - >-
-        出一组关键帧：先做一张角色参考图，之后每张都带上它，重复外貌细节，并写 "Do not redesign the character"
+        For a keyframe set, first create a character reference image, then include it with every image, repeat appearance details, and write "Do not redesign the character".
       - >-
-        某块区域必须一个像素都不变时，生成后把原图那块合成回去，不要指望提示词
+        If an area must remain pixel-identical, composite that region from the original image after generation; do not rely on the prompt.
       - >-
-        编辑时不要传 input_fidelity
+        Do not pass input_fidelity when editing.
     sources:
       - https://developers.openai.com/api/docs/guides/image-prompting
       - https://developers.openai.com/api/docs/guides/image-generation
@@ -932,16 +931,16 @@ models:
   nano-banana-2.1:
     basis: vendor
     structure: >-
-      [主体] + [动作] + [地点 / 环境] + [构图] + [风格]，写成完整的叙述句，用一个明确的动词开头，不要堆关键词。带参考图：[参考图] + [关系说明] + [新场景]
-    language: 英文为主；画面文字放引号里并写明字体风格
+      [Subject] + [action] + [place / environment] + [composition] + [style], written as complete narrative sentences that begin with a clear verb; do not stack keywords. With reference images: [reference image] + [relationship description] + [new scene].
+    language: English is preferred; put on-image text in quotation marks and specify its typographic style.
     references: >-
-      用白话说明每张图的职责；锁身份写 "Keep the person's facial features exactly the same as Image 1."；多人写 "Make sure to only have one of each character in each image."。最多 14 张（10 个物体、4 个角色）。改图要写明什么保持完全不变，不需要蒙版
-    negatives: 不写否定，换成正面描述（"empty street" 而不是 "no cars"）
-    frames: 分辨率 1K / 2K / 4K；不指定时输出跟输入图同尺寸；一组关键帧一张一张出，把前面出的图带进后面的提示词，并写明人物和服装不变
+      Explain each image's role in plain language. To lock identity, write "Keep the person's facial features exactly the same as Image 1."; for multiple characters, write "Make sure to only have one of each character in each image." Up to 14 images (10 objects, 4 characters). For edits, specify exactly what must remain unchanged; masks are unnecessary.
+    negatives: Avoid negative instructions; use positive descriptions ("empty street" instead of "no cars").
+    frames: "Resolutions: 1K / 2K / 4K; output matches the input image size by default. Generate keyframes one by one, include previously generated images in later prompts, and specify that characters and clothing remain unchanged."
     pitfalls:
-      - 图已经对了八成就提具体修改，不要整张重出
-      - 多轮修改后画质下降
-      - 偶尔不按指定比例出图
+      - If the image is already about 80% correct, request specific edits instead of regenerating the whole image.
+      - Image quality may degrade after multiple editing rounds.
+      - The requested aspect ratio may occasionally not be followed.
     sources:
       - https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
       - https://aistudio.google.com/docs/image-generation
@@ -949,18 +948,18 @@ models:
 
   seedream-5.0:
     basis: vendor
-    structure: 简洁连贯的自然语言：主体 + 行为 + 环境，风格、色彩、光线、构图用短语补充；简洁准确比堆砌形容词好，可以写明用途
-    language: 中文、英文
-    length: 中文 300 字以内，英文 600 词以内
+    structure: "Concise, coherent natural language: subject + action + environment, with style, color, lighting, and composition added as phrases. Clear and concise prompts work better than adjective lists; you can specify the intended use."
+    language: Chinese and English
+    length: Up to 300 Chinese characters or 600 English words
     references: >-
-      用「图一 / 图二」指代并写明职责：「将图一的主体替换为图二的主体」「让图一人物穿上图二的服装」「参考图二的风格，对图一进行风格转换」。要保持不变的部分必须明说（「并保持动作不变」），不用「它」这类代词。5.0 pro / flash 可以用 <bbox> 坐标指定区域
-    negatives: 官方指南没有提到负面提示词
+      Refer to images as "图一 / 图二" and state their roles: "将图一的主体替换为图二的主体", "让图一人物穿上图二的服装", or "参考图二的风格，对图一进行风格转换". Explicitly state what must remain unchanged (e.g. "并保持动作不变"); avoid pronouns such as "it". 5.0 Pro / Flash support specifying areas with <bbox> coordinates.
+    negatives: The official guide does not mention negative prompts.
     frames: >-
-      画面里的文字放双引号里。出一组关键帧：5.0 lite / 4.x 用「一系列」「一套」「组图」或直接写数量触发组图（最多 15 张）；5.0 pro / flash 不支持组图，带同一组参考图逐张出。保持人物一致：上传参考图并写「参考图中的人物形象」加新场景
-    rewriter: optimize_prompt_options.mode 只有 standard（默认）和 fast，没有关闭选项
+      Put on-image text in double quotation marks. To generate a keyframe set, 5.0 Lite / 4.x can be prompted with "一系列", "一套", "组图", or an explicit quantity (up to 15 images); 5.0 Pro / Flash do not support sets, so generate each image individually with the same references. For character consistency, upload a reference image and describe "参考图中的人物形象" in the new scene.
+    rewriter: optimize_prompt_options.mode supports only standard (default) and fast; it cannot be disabled.
     pitfalls:
-      - 细小文字渲染弱：文字要短，写明位置
-      - 皮肤过度光滑，可以写「没有美颜滤镜」这类瑕疵描述
+      - Small text rendering is weak; keep text short and specify its position.
+      - Skin may look overly smooth; include imperfections such as "没有美颜滤镜".
     sources:
       - https://docs.volcengine.com/docs/ark/seedream-4-0-5-0-prompt-guide?lang=zh
       - https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh
@@ -969,28 +968,28 @@ models:
   seedream-5.5:
     basis: vendor
     structure: >-
-      和 Seedream 5.0 同一套写法（rea-video models seedream-5.0）：简洁的自然语言写主体 + 行为 + 环境
+      Uses the same format as Seedream 5.0 (rea-video models seedream-5.0): concise natural language describing subject + action + environment.
     length: >-
-      中文 300 字以内，英文 600 词以内
+      Up to 300 Chinese characters or 600 English words
     references: >-
-      用「图1 / 图2」指代：「将图1的服装换为图2的服装」；要保持的写明（「保持构图不变」）；最多 10 张
+      Refer to images as "图1 / 图2", e.g. "将图1的服装换为图2的服装". Explicitly state what to preserve (e.g. "保持构图不变"); up to 10 images.
     frames: >-
-      文字放引号里（标题为“…”）；用 size 参数控制尺寸；不支持组图，一组关键帧要带同一组参考图逐张出
+      Put text in quotation marks (e.g. title “…”); use the size parameter to control dimensions. Image sets are unsupported, so generate keyframes individually with the same references.
     pitfalls:
       - >-
-        官方称可以连续改 100 轮，没改的区域不动，适合先出一张再一点点改
+        The vendor says up to 100 consecutive edits are possible while unchanged areas remain intact; generate one image first, then refine it incrementally.
     sources:
       - https://docs.volcengine.com/docs/82379/1824121
 
   qwen-image-3.0-pro:
     basis: vendor
-    language: 只支持中文和英文
-    length: 提示词 800–1300 token；negative_prompt 500 字符以内
-    references: 按数组顺序用「图1 / 图2」指代：「图1中的女生穿着图2中的黑色裙子按图3的姿势坐下」；3.0 收 1–3 张输入图。要保留的部分明说（保持服装、发型、表情不变）
+    language: Supports only Chinese and English.
+    length: "Prompts: 800–1,300 tokens; negative_prompt: up to 500 characters."
+    references: Refer to images in array order as "图1 / 图2", e.g. "图1中的女生穿着图2中的黑色裙子按图3的姿势坐下". Version 3.0 accepts 1–3 input images. Explicitly state what to preserve (e.g. keep clothing, hairstyle, and expression unchanged).
     negatives: >-
-      3.0 有 negative_prompt 字段。官方示例：低分辨率，低画质，肢体畸形，手指畸形，画面过饱和，蜡像感，人脸无细节，过度光滑，画面具有AI感。构图混乱。文字模糊，扭曲。
-    frames: 中文多行和段落文字渲染强，文字放在中文引号“”里；尺寸写 宽*高，16:9 推荐 2688*1536，9:16 推荐 1536*2688；输入图边长 384–3072 px，10 MB 以内
-    rewriter: prompt_extend 默认开，会改写提示词；要精确控制时关掉
+      Version 3.0 has a negative_prompt field. Official Chinese example (preserved verbatim): 低分辨率，低画质，肢体畸形，手指畸形，画面过饱和，蜡像感，人脸无细节，过度光滑，画面具有AI感。构图混乱。文字模糊，扭曲。
+    frames: Strong at rendering multiline Chinese text and paragraphs; put text in Chinese quotation marks “”. Specify dimensions as width*height; recommended 2688*1536 for 16:9 and 1536*2688 for 9:16. Input image sides 384–3,072 px, up to 10 MB.
+    rewriter: prompt_extend is enabled by default and rewrites prompts; disable it for precise control.
     sources:
       - https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide
       - https://help.aliyun.com/zh/model-studio/qwen-image-api
@@ -998,31 +997,31 @@ models:
   qwen-image-2.1:
     basis: vendor
     language: >-
-      中文、英文
+      Chinese and English
     references: >-
-      最多 10 张输入图；局部编辑可以圈选、涂抹或给蒙版
+      Up to 10 input images; for local edits, circle, paint, or apply a mask to the area.
     frames: >-
-      要透明背景时，把主体描述夹在 "This is an RGBA image with transparency." 和 "The image has alpha channel and the background is transparent." 中间；原生 2K，推荐尺寸 2048x2048、2752x1536 及对应竖版
+      For transparent backgrounds, place the subject description between "This is an RGBA image with transparency." and "The image has alpha channel and the background is transparent." Native 2K; recommended dimensions are 2048x2048, 2752x1536, and their portrait counterparts.
     rewriter: >-
-      有专门的改写模型 Qwen-Image-2.1-PE-T2I / -PE-I2I，用来扩写短提示词
+      Dedicated rewriting models Qwen-Image-2.1-PE-T2I / -PE-I2I are available to expand short prompts.
     sources:
       - https://huggingface.co/Qwen/Qwen-Image-2.1
       - https://www.alibabacloud.com/blog/qwen-image-2-1-pro-and-turbo-apis-are-live-one-7b-model-to-generate-edit-and-cut-out_603679
 
   flux-3:
     basis: vendor
-    structure: 主体 + 动作 + 风格 + 环境，重要的放前面（越靠前权重越高）；30–80 个词
-    language: 英文最准；中文没有说明
-    references: 按位置指代并给职责："subject from image 1, style from image 2, background from image 3"；1–10 张。改图只说要变的部分，要保留的明说（"while maintaining the same facial features and hairstyle"），用具体的动词
-    negatives: 不支持负面提示词，也没有 seed、guidance、prompt_upsampling 字段（多传会报错）；改写成正面（"sharp focus throughout"）
+    structure: Subject + action + style + environment; put important elements first (earlier elements receive more weight); 30–80 words.
+    language: Most accurate in English; Chinese support is unspecified.
+    references: 'Refer to references by position and role: "subject from image 1, style from image 2, background from image 3"; 1–10 images. For edits, mention only what should change and explicitly state what to preserve ("while maintaining the same facial features and hairstyle"); use specific verbs.'
+    negatives: Negative prompts are unsupported; seed, guidance, and prompt_upsampling fields are also unsupported (including them causes an error). Use positive phrasing ("sharp focus throughout").
     frames: >-
-      文字放引号里、靠前写、要短；色值前加 color 或 hex 并绑定到具体物体（"in color #0047AB"）；auto 模式下输出画幅跟第一张输入图
-    rewriter: 提示词扩写始终开启，不能关（第三方说法）
+      Put short text in quotation marks near the beginning. Prefix color values with color or hex and tie them to a specific object ("in color #0047AB"). In auto mode, output aspect ratio follows the first input image.
+    rewriter: Prompt expansion is always enabled and cannot be disabled (third-party report).
     pitfalls:
-      - 一组分镜里每一格都要重复完整的角色描述
-      - 出一组图：主体、风格、光线、色板固定，只改运镜那一句；要细修就拿选中的一张当参考图改，重新写提示词等于全部重来
+      - Repeat the full character description in every panel of a storyboard set.
+      - For a set of images, keep the subject, style, lighting, and palette fixed and change only the camera-movement sentence. For detailed edits, use a selected image as a reference; rewriting the prompt starts over from scratch.
     unverified:
-      - JSON 结构化提示词是 FLUX.2 的文档写的，FLUX 3 没有提
+      -       Structured JSON prompts are documented for FLUX.2, but not mentioned for FLUX 3.
     sources:
       - https://docs.bfl.ai/guides/prompting_guide_flux2
       - https://docs.bfl.ml/guides/prompting_unified_reference.md
@@ -1031,28 +1030,28 @@ models:
 
   kling-o3-image:
     basis: vendor
-    structure: 自然语言；写清楚保留什么、改什么、哪张参考图管哪个元素
-    length: 2500 字符以内，没有单独的负面字段
+    structure: Use natural language; clearly state what to preserve, what to change, and which reference image controls each element.
+    length: Up to 2,500 characters; no separate negative field.
     references: >-
-      App 里用 Image 1 / Image 2 指代，API 里写 <<<image_1>>>，图片加主体最多 10 个。："Use Image 1 as the base. Dress the person in Image 1 with the dress from Image 2 and the handbag from Image 3."；保留项写 "keeping all facial features, poses, and lighting the same" "leaving everything else untouched"；一次只改一个元素
+      In the app, refer to Image 1 / Image 2; in the API, use <<<image_1>>>. Up to 10 images plus subjects. Example: "Use Image 1 as the base. Dress the person in Image 1 with the dress from Image 2 and the handbag from Image 3." State preservation constraints ("keeping all facial features, poses, and lighting the same", "leaving everything else untouched"); change one element at a time.
     frames: >-
-      有组图模式（只有 Omni 版；API 写 result_type: series，series_amount 2–9），可以按一张图续出分镜（"Predict the next part of the story based on this image and generate six storyboard frames."）；1K / 2K / 4K
+      Supports image-set mode (Omni only; API: result_type: series, series_amount 2–9) and can continue a storyboard from one image ("Predict the next part of the story based on this image and generate six storyboard frames."); 1K / 2K / 4K.
     sources:
       - https://kling.ai/quickstart/klingai-image-3-omni-user-guide
       - https://kling.ai/document-api/api/image/3-0-omni/image-omni.md
       - https://kling.ai/blog/kling-image-3-vs-omni
 
-  # -------------------------------------------------------------- 人物驱动（文字能管的很少）
+  # -------------------------------------------------------------- Character driving (limited prompt control)
   kling-motion-control:
     basis: third-party
-    structure: 提示词可选：写身份、环境、光线、风格；不要描述动作，动作由参考视频决定
-    length: 2500 字符以内
+    structure: Prompt is optional; describe identity, environment, lighting, and style. Do not describe actions, which are determined by the reference video.
+    length: Up to 2,500 characters
     frames: >-
-      图片 300 px 以上、10 MB 以内，主体占画面 5% 以上、不被遮挡、露出头部；参考视频是一个连续镜头、只有一个人、没有切镜和运镜，图和视频的全身 / 半身要一致。character_orientation=image 保持图里的朝向（视频 3–10 秒），=video 跟视频的朝向和运镜（3–30 秒）
-    camera: 跟随图片朝向时可以在提示词里写运镜；跟随视频朝向时运镜跟参考视频走
+      Images must be at least 300 px and no more than 10 MB; the subject should occupy at least 5% of the frame, be unobstructed, and show the head. Reference video should be one continuous shot with one person, no cuts or camera movement, and match the image framing (full-body / half-body). character_orientation=image preserves the image orientation (video 3–10 seconds); =video follows the video orientation and camera movement (3–30 seconds).
+    camera: Camera movement can be described in the prompt when following the image orientation; when following the video orientation, movement follows the reference video.
     pitfalls:
-      - 3.0 的主体绑定只用脸（不管衣服、发型、妆），只在跟随视频朝向模式下可用；画面里几个人大小差不多时绑定会失败
-      - 动作太快太复杂时输出可能比参考视频短，积分不退
+      - Version 3.0 binds subjects by face only (not clothing, hairstyle, or makeup) and only supports this in video-orientation mode; binding may fail when people in the frame are similarly sized.
+      - Very fast or complex actions may result in shorter output than the reference video; credits are not refunded.
     sources:
       - https://kling.ai/quickstart/motion-control-user-guide
       - https://apidoc.cometapi.com/api/video/kling/motion-control.md
@@ -1060,17 +1059,17 @@ models:
 
   kling-avatar-v2:
     basis: vendor
-    structure: 提示词可选，只写表情、动作和运镜，不写外貌（"Smiling warmly at the camera, she gently touches her necklace… stationary shot."）
-    length: 2500 字符以内
-    dialogue: 台词文本里用逗号控制停顿
-    frames: 图片 300×300 以上，宽高比 1:2.5–2.5:1；音频 2–300 秒
+    structure: Prompt is optional; describe only expression, action, and camera movement, not appearance (e.g. "Smiling warmly at the camera, she gently touches her necklace… stationary shot.").
+    length: Up to 2,500 characters
+    dialogue: Use commas in the dialogue text to control pauses.
+    frames: Images at least 300×300 px, aspect ratio 1:2.5–2.5:1; audio 2–300 seconds.
     sources:
       - https://kling.ai/quickstart/kling-ai-avatar-2-user-guide
       - https://kling.ai/document-api/api/video/avatar.md
 
   wan-2.2-animate:
     basis: vendor
-    structure: 百炼接口没有提示词参数，只收图、视频和模式；开源版用一句默认提示词（「视频中的人在做动作」）即可
+    structure: The Bailian API has no prompt parameter and accepts only images, videos, and mode. For the open-source version, the default prompt "视频中的人在做动作" is sufficient.
     sources:
       - https://help.aliyun.com/zh/model-studio/wan-animate-move-api
       - https://github.com/Wan-Video/Wan2.2/blob/main/generate.py
@@ -1078,63 +1077,63 @@ models:
   wan-animate-2:
     basis: vendor
     structure: >-
-      提示词写角色外貌（不写动作）加客观的背景描述；官方模板是中文，由大模型看图生成；视角也用文字指定
+      Describe the character's appearance (not actions) and the background objectively. The official template is Chinese and generated by an LLM from the image; specify the viewpoint in text as well.
     sources:
       - https://github.com/Wan-Video/Wan-Animate-2
 
   viggle-animate:
     basis: vendor
     structure: >-
-      视频生成这一步没有文字提示词；提示词用在前一步：用图像模型把驱动视频的一帧改成新角色
+      There is no text prompt during video generation. Use a prompt in the preceding step to have an image model replace a frame from the driving video with the new character.
     sources:
       - https://viggle.ai/blog/viggle-animate-character-replacement-from-a-repainted-frame
 
   omnihuman-2.0:
     basis: vendor
-    structure: 提示词可选：写场景、动作和运镜，也可以加图里没有的物体或特效；不描述外貌
-    language: 中、英、日、韩、西班牙语、印尼语
-    frames: 图片边长 300–6000 px、宽高比 0.4–2.5、30 MB 以内；音频 4–300 秒，wav / mp3
+    structure: Prompt is optional; describe the scene, action, and camera movement, and optionally add objects or effects not present in the image. Do not describe appearance.
+    language: Chinese, English, Japanese, Korean, Spanish, and Indonesian
+    frames: Image sides 300–6,000 px, aspect ratio 0.4–2.5, up to 30 MB; audio 4–300 seconds, WAV / MP3.
     unverified:
-      - BytePlus 文档正文没读到，参数来自 fal
+      - The BytePlus documentation body could not be accessed; parameters are from fal.
     sources:
       - https://fal.ai/models/fal-ai/bytedance/omnihuman/v2/llms.txt
       - https://docs.byteplus.com/en/docs/byteplus-vision/omnihuman-2-0-video-generation
 
   sync-3:
     basis: vendor
-    structure: 没有画面提示词；输入视频或静态图，加音频或 TTS 文本
-    language: 95 种以上语言；内置 92 种语言配音
-    frames: 免费档每次最长 15 秒
+    structure: No visual prompt; provide a video or still image plus audio or TTS text.
+    language: Over 95 languages; built-in dubbing in 92 languages.
+    frames: Free tier is limited to 15 seconds per request.
     sources:
       - https://sync.so/docs/models/sync-3
 
   sync-react-1:
     basis: vendor
     structure: >-
-      options.prompt 只收一个情绪词：happy、angry、sad、neutral、disgusted、surprised；不写就保留原视频的情绪。model_mode 选 lips（只改嘴）、face（默认）或 head（连头部动作一起改）
+      options.prompt accepts only one emotion word: happy, angry, sad, neutral, disgusted, or surprised; omit it to preserve the emotion in the source video. Set model_mode to lips (mouth only), face (default), or head (includes head movement).
     frames: >-
-      最长 15 秒；画面里只能有一个清楚可见的说话人
+      Up to 15 seconds; only one clearly visible speaker is allowed in the frame.
     sources:
       - https://sync.so/docs/models/react
 
   ltx-2.3-lipsync:
     basis: vendor
     structure: >-
-      配音口型模板：[Speaker] is speaking [Language/Accent], saying: "[Dialogue]"。台词用原文字全文写出，只有一个说话人，音节数接近原句
-    language: 验证过的语言是英、法、西、德、俄
+      Dubbing lip-sync template: [Speaker] is speaking [Language/Accent], saying: "[Dialogue]". Write the full dialogue in its original text; use only one speaker and keep the syllable count close to the source.
+    language: "Verified languages: English, French, Spanish, German, and Russian."
     sources:
       - https://ltx.io/blog/ltx-2-5-prompt-guide
 
   heygen-avatar-v:
     basis: vendor
     structure: >-
-      Custom Motion 用白话指导脸、手、姿势、眼神和精神状态（"Look at the camera, lean in, stay serious"、"Thumbs up at the end"）；API 字段 motion_prompt，只对 Avatar V 视频数字人生效；expressiveness 只在 Avatar IV 可用，Avatar V 会拒
+      Use plain language in Custom Motion to guide the face, hands, posture, gaze, and demeanor (e.g. "Look at the camera, lean in, stay serious" or "Thumbs up at the end"). API field: motion_prompt, for Avatar V video avatars only. expressiveness is available only in Avatar IV and is rejected by Avatar V.
     language: >-
-      平台支持 177 种以上语言和方言
+      The platform supports over 177 languages and dialects.
     length: >-
-      脚本最长 5000 字符；音频最长 10 分钟
+      Script up to 5,000 characters; audio up to 10 minutes.
     dialogue: >-
-      脚本里的停顿和情绪标记没找到官方写法；more_blinking 可以多眨眼
+      No official syntax was found for pauses and emotion tags in scripts; more_blinking can increase blinking.
     sources:
       - https://developers.heygen.com/changelog
       - https://developers.heygen.com/docs/usage-limits.md
@@ -1142,40 +1141,39 @@ models:
   synthesia-express-3:
     basis: vendor
     structure: >-
-      没有动作提示词；情绪（开心、严肃、中性、友好）按脚本自动判断，手势跟着脚本走
+      No motion prompt; emotion (happy, serious, neutral, friendly) is inferred from the script, and gestures follow the script.
     language: >-
-      平台支持 140 多种语言
+      The platform supports over 140 languages.
     sources:
       - https://www.synthesia.io/updates/express-3
 
   mirage-avatar-x:
     basis: vendor
     structure: >-
-      没有动作提示词；表情、节奏、动作跟着声音或脚本走
+      No motion prompt; expression, pacing, and movement follow the audio or script.
     length: >-
-      脚本 50–1500 字符（最长 180 秒）
+      Script: 50–1,500 characters (up to 180 seconds).
     frames: >-
-      参考视频 1–120 秒或图片（短边 512 px 以上）；声音参考 10–180 秒，只用前 60 秒；只有 9:16 和 16:9
+      Reference video: 1–120 seconds, or an image with a short side of at least 512 px. Audio references: 10–180 seconds, but only the first 60 seconds are used. Aspect ratios limited to 9:16 and 16:9.
     sources:
       - https://fal.ai/mirage-avatar-x
 
   longcat-video-avatar-1.5:
     basis: vendor
     structure: >-
-      提示词写长一点；和多数数字人模型不同，要写外貌、动作和场景
-    language: >-
-      中文、英文
+      Use a longer prompt; unlike most avatar models, describe appearance, action, and scene.
+    language: Chinese and English
     pitfalls:
       - >-
-        音频 CFG 设 3–5，口型不准就调高
+        Set audio CFG to 3–5; increase it if lip-sync is inaccurate.
       - >-
-        长视频动作会重复，调 --ref_img_index 和 --mask_frame_range
+        Actions may repeat in long videos; adjust --ref_img_index and --mask_frame_range.
     sources:
       - https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5
 
   creatify-aurora:
     basis: third-party
     structure: >-
-      提示词写取景、背景、光线、眼神，以及身体是否保持不动；guidance_scale 和 audio_guidance_scale 都是 0–5
+      Describe framing, background, lighting, gaze, and whether the body should remain still; guidance_scale and audio_guidance_scale are both 0–5.
     sources:
       - https://fal.ai/models/fal-ai/creatify/aurora/llms.txt

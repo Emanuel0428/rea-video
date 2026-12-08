@@ -1,20 +1,20 @@
-# 自己动手
+# Do It Yourself
 
-用户自己拍、自己剪，或在别的平台（即梦、可灵等网页）手动生成，按报告的拍摄方案和分镜表做，由你把素材拼回原时间线。
+The user shoots and edits their own footage, or manually generates it on another platform (such as Jimeng or Kling's web app), following the report's filming plan and shot list. You then assemble the materials back into the original timeline.
 
-## 费用
+## Cost
 
-- rea-video 本身不收费。
-- 在别的平台手动生成，按那个平台收费；实拍的器材、场地自备。
+- rea-video itself is free.
+- Manual generation on other platforms is charged by those platforms; the user supplies any filming equipment and locations.
 
-## 用户要自己做时：帮他接上
+## When the User Wants to Do It Themselves: Help Them Get Started
 
-1. 先给报告第二部分「照着做」的步骤（见 `remake.md`「照着做」）和要准备的素材清单（拍什么、每段多长、生成单元的提示词在哪）。
-2. 用户拍好或生成好以后，只要把文件路径发给你，剩下的你来：对应镜头、写 `mine.json`、跑 `rea-video remake`，把 `remake/compare.mp4` 给用户看，并按 `remake/status.md` 说还剩哪些镜头和声音要做。
+1. First provide the steps in “How to recreate it” in the report's second part (see “How to recreate it” in `remake.md`) and the list of materials to prepare (what to shoot, duration of each segment, and where to find generation-unit prompts).
+2. Once the user has shot or generated the footage, they only need to send you the file paths; you handle the rest: match footage to shots, write `mine.json`, run `rea-video remake`, show the user `remake/compare.mp4`, and use `remake/status.md` to explain which shots and audio remain.
 
-## 拼回原时间线
+## Assemble Back into the Original Timeline
 
-1. 按分镜表（`report.md` 的镜头号和时长）把素材对应到镜头。一条长素材覆盖多个镜头时，先用 ffmpeg 按动作切开；拿不准对应关系时给用户看截图确认。
-2. 写进 `out/ref/remake/mine.json`：`{"results": {"<镜头号>": {"video": "<素材绝对路径>"}, ...}}`。手动生成的「生成单元」视频覆盖多个镜头时，写成 `{"G2": {"unit": "G2", "shots": [4, 5, 6], "video": "<路径>", "trim_to": <单元秒数>}}`，`remake` 会按原片切点拆回各个镜头。
-3. `rea-video remake out/ref`：每段素材按动作对上原片这一镜的节奏塞进原镜头时长（动作起止、高点落在原片的时间上；最多快 3 倍、慢 1.25 倍，超出部分再裁；没什么动作的素材整段匀速变速），切点按原片帧号对齐、不会越拼越偏，没填的镜头暂时用原片占位，声音沿用原片；输出 `remake/remake.mp4`、左右对比的 `remake/compare.mp4` 和 `remake/status.md`。告诉用户哪些镜头还是原片占位、声音还要换。只想拼不想重画代码镜头时用 `rea-video assemble out/ref/breakdown.json <results.json 路径>`。
-   - 字幕叠回（`remake` 默认叠，`assemble` 要加 `--overlays`）：把测得的字幕 / 花字 / 标题按原样式叠到换掉的镜头上（原片占位的镜头本来就有字，不重复叠）。字体是通用无衬线体，颜色和底框是测量值，可能和原片有出入；贴纸只在 `assemble_log.json` 的 `stickers_to_add` 里列出来，要自己找素材贴。
+1. Match the footage to shots according to the shot list (`report.md` shot numbers and durations). If one long clip spans multiple shots, first split it with ffmpeg at the action changes; if the mapping is unclear, show the user screenshots for confirmation.
+2. Write the mapping to `out/ref/remake/mine.json`: `{"results": {"<shot number>": {"video": "<absolute material path>"}, ...}}`. If a manually generated “generation unit” video spans multiple shots, write it as `{"G2": {"unit": "G2", "shots": [4, 5, 6], "video": "<path>", "trim_to": <unit duration in seconds>}}`; `remake` will split it back into shots at the original cut points.
+3. Run `rea-video remake out/ref`: fit each clip to the rhythm of its corresponding original shot (action start and end, and peaks should land at the original times; speed up to 3x or slow down to 1.25x at most, trimming any excess; for footage with little action, apply uniform speed changes to the whole clip). Align cut points to original frame numbers so timing does not drift as clips are joined. Shots without supplied footage temporarily use the original; audio remains from the original. Outputs are `remake/remake.mp4`, side-by-side comparison `remake/compare.mp4`, and structural verification `remake/status.md`. Tell the user which shots are still placeholders and that the audio remains to be replaced. If they only want to assemble without redrawing code-rendered shots, use `rea-video assemble out/ref/breakdown.json <results.json path>`.
+   - Subtitle overlays (`remake` adds them by default; `assemble` requires `--overlays`): measured subtitles / callouts / titles are overlaid on the replacement shots in their original styles (shots still using the original already contain text and will not be overlaid twice). The font is a generic sans serif, and colors and background boxes are measured values that may differ from the original. Stickers are listed only in `stickers_to_add` in `assemble_log.json`; find the assets and add them manually.

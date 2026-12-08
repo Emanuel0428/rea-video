@@ -23,70 +23,60 @@ EDIT_KINDS = ("face_swap", "lip_sync", "restyle", "outfit_swap", "bg_replace", "
 ASSET_KINDS = ("real_footage", "photo", "screenshot", "screen_recording", "product_photo", "logo", "ai_image")
 
 # category definitions, taken from the VLM prompt so both paths ask the same question
-LABEL_GUIDE = re.search(r"底层画面类别.*?\n\n", SHOT_PROMPT, re.S).group(0).strip()
-CONFUSIONS = re.search(r"注意区分：.*?\n\n", SHOT_PROMPT, re.S).group(0).strip()
+LABEL_GUIDE = re.search(r"Underlying image categories.*?\n\n", SHOT_PROMPT, re.S).group(0).strip()
+CONFUSIONS = re.search(r"Distinguish:.*?\n\n", SHOT_PROMPT, re.S).group(0).strip()
 ASPECT_GUIDE = aspects.review_guide()
 
 PERF_GUIDE = performance.GUIDE
-INSTRUCTIONS = f"""你是这次的 VLM：逐个镜头看图，判断「底层画面」的制作方式，把答案写进 review_answers.json，然后运行
-  rea-video apply-review <输出目录> --by <你的名字>
-把你的判断并入结论（会重写 breakdown.json、report.md、report.html）。
+INSTRUCTIONS = f"""You are the VLM reviewer for this run. Inspect each shot and determine how the underlying image was produced. Write your answers to review_answers.json, then run
+  rea-video apply-review <output-dir> --by <reviewer-name>
+to merge your judgments into the results (this rewrites breakdown.json, report.md, and report.html).
 
-怎么看：
-1. 先看 storyboard.jpg 建立整体印象；每个镜头看 images 里的 sheet（这个镜头的关键帧：动作起止、转折、元素出入，一张就够，不用另开首尾帧）。
-   要细看时运行顶层的 zoom_cmd，把 {{start}} {{end}} {{id}} 换成该镜头的值。
-2. priority=high 的镜头（低置信、次选接近、转码后实拍/AI 待确认）一定要看；其余镜头也尽量都答。
-3. common_evidence 是整片共有的工具证据（帧率、转码），每镜 tool.evidence 里不再重复。只依据画面证据，独立判断（这里不给 VLM 的答案，它会在融合时单独计入）。tool 一栏是确定性取证的结果，可能有误，但帧率类证据（24→30 重复帧）和 AIGC 标识可靠，
-   和画面印象冲突时不要轻易推翻（见 SKILL.md「平台转码视频」）。
-4. 看不出就把概率分散开，例如 ai_video 0.55 / live_action 0.45，并在 evidence 写清缺什么证据。
-5. 没看过的镜头不要填（label_probs 保持 {{}}），apply-review 会跳过它。
+How to review:
+1. Start with storyboard.jpg for an overall impression. For each shot, inspect the sheet in images (key frames for that shot, including action starts/ends, turns, and elements entering/leaving; one sheet is enough, so do not open separate first/last frames).
+   For a closer look, run the top-level zoom_cmd, replacing {{start}}, {{end}}, and {{id}} with that shot's values.
+2. Always inspect shots with priority=high (low confidence, close runner-up, or live-action/AI authenticity needing confirmation after transcoding); try to answer for the other shots too.
+3. common_evidence contains tool evidence that applies to the whole video (frame rate, transcoding); it is not repeated in each shot's tool.evidence. Make an independent judgment based only on visual evidence (the VLM's prior answer is omitted here and will be included separately during fusion). The tool field contains deterministic evidence and may be wrong, but frame-rate evidence (duplicate frames during 24→30 conversion) and AIGC markers are reliable; do not casually override them when they conflict with the visual impression (see "Platform-transcoded video" in SKILL.md).
+4. If uncertain, spread the probabilities, e.g. ai_video 0.55 / live_action 0.45, and state what evidence is missing.
+5. Leave uninspected shots blank (keep label_probs as {{}}); apply-review will skip them.
 
 {LABEL_GUIDE}
 
 {CONFUSIONS}
 
-每个镜头要填：label_probs（{len(LABELS)} 类，和为 1）、image_source（{"|".join(IMAGE_SOURCES)}）、evidence（看到的具体证据）、
-description（主体、动作、场景、运镜；代码渲染画面写清图形元素是什么（粒子/渐变/图表/卡片/文字/矢量图形）、拼成什么形状、颜色、怎么动、文字和数字组件在哪，报告的「代码合成」逐镜表直接用它；代码镜头另有 images.strip 关键帧条（约每 0.5 秒一张），报告「逐镜动效时间轴」已测好每个元素的位置、出现时间、方向、快慢和色值，你按编号补「它是什么」即可，例如"1–12：圆角图标卡片，依次弹入"）、embedded_assets（画面里的真实素材：截图、照片、实拍片段、Logo，
-kind 取 {"|".join(ASSET_KINDS)}，is_real_material 为 true/false）。
-某个镜头其实是多刀合并的（暗底图形卡和暗底口播交替时，切点分数低容易被合成一个长镜头）就加 split_suggestion：
-{{"cuts": [切点秒数], "labels": [各段类别，比 cuts 多一个], "note": "看到的交替结构"}}，报告会在该镜头标注拆分建议；不是合并段就不要填。
-画面里拍到了带字的东西（手机屏幕、包装、招牌）时填 overlay_text：这一镜后期加上去的字幕、花字、标注原文列表（画面本身的字不要写），报告会把其余 OCR 文字当成画面内容；没有这种情况就不填。
-同一段成片在片中出现不止一次（开头先放一段成片当预告、结尾完整放；或中途回放），在较短的那一处填 same_clip_as：另一处的镜头号（整数），复刻时只生成一次；不是就不要填。
-实拍或定格镜头被 AI 二次加工过时填 ai_edits：[{{"kind": "{"|".join(EDIT_KINDS)}", "evidence": "看到的破绽"}}]（换脸、对口型、风格化、换装、换背景、加删物体、美颜）；没有就留空。
-AI 生成 / 3D / 实拍镜头再填 replication：image_prompt（复刻首帧的<PROMPT_LANG>图像提示词：景别、机位高度和俯仰角、主体在画面里的位置和朝向、主体，以及四维质感——①渲染介质［严格区分无描边 3D CG 光追硬表面/次表面渲染、真机实拍光学、2.5D 厚涂插画、2D 线稿平涂，严禁把无描边 3D CG 泛化写成二次元/插画］②材质微观肌理［皮肤纹理、织物经纬、金属磨损、流体植被细节］③光影反差［高反差暗调逆光、柔光漫射、轮廓高光］④镜头光学特征［前景遮挡失焦、大光圈散景光斑 Bokeh、边缘辉光 Bloom］；有人物时写首帧自然表情）、
-video_prompt（复刻该镜头的<PROMPT_LANG>视频提示词：先看 sheet 关键帧首尾变化，再参考每镜实测 `motion` 字段里的 `camera_traj`、`net_zoom_pct` 与 `motion_regime`（camera_traj 只是线索：人物前后移动、手持晃动和漏检的切镜都会让它误报，和画面对不上时以画面为准），写清景别、机位角度、主体位置、动作过程、环境次级物理动态、结束状态与运镜方向幅度；推和拉不要写反；当 `motion_regime=anchored_pose` 时说明主体核心姿态与朝向保持锚定，动态来自 3D 视差运镜及风吹发丝衣摆/粒子流体/光影微动，足量写出真实次级物理张力但严禁凭空脑补转身、迈步或抬手等未发生的大幅肢体动作；当 `motion_regime=articulated_action` 时如实写清起止帧间的姿态变化轨迹与结束落幅；面部表情保持克制自然，只写想要的内容，不写否定句）、video_prompt_en（英文版）、
-motion_prompt（首帧/首尾帧模式下的纯动态提示词：只写实测与可见的运动过程、次级物理动态、结束状态和运镜方向幅度，不重复描述首帧图里已有的外貌、场景和光线）、motion_prompt_en（英文纯动态版）。
-这些提示词会被合并进「生成单元」的多镜头提示词，所以每镜只写这一镜的内容，统一的风格和场景描述写在 description 里即可。
+For each shot, fill in: label_probs ({len(LABELS)} classes, summing to 1), image_source ({"|".join(IMAGE_SOURCES)}), evidence (specific visible evidence),
+description (subject, action, setting, and camera movement; for code-rendered images, describe the graphic elements (particles/gradients/charts/cards/text/vector shapes), their arrangement and colors, how they move, and where text and number components appear. This is used directly in the report's per-shot "Code compositing" table. Code-rendered shots also have a key-frame strip in images.strip (about one frame every 0.5 seconds); the report's "Per-shot motion timeline" already measures each element's position, appearance time, direction, speed, and color. Just identify each element by number, e.g. "1–12: rounded icon cards popping in one after another"), embedded_assets (real materials visible in the image: screenshots, photos, live-action footage, logos; choose one of {"|".join(ASSET_KINDS)}, and set is_real_material to true/false).
+If a shot actually combines multiple cuts (for example, alternating dark-background graphics and talking-head footage may be merged into one long shot when cut scores are low), add split_suggestion:
+{{"cuts": [cut timestamps], "labels": [one label per segment, one more label than cuts], "note": "observed alternating structure"}}. The report will flag the suggested split for that shot; omit this for shots that are not merged.
+If the video captures text-bearing objects (phone screens, packaging, signs), fill overlay_text with a list of exact text added in post-production during this shot (subtitles, styled text, annotations; do not include text physically present in the image). The report treats other OCR text as image content. Otherwise omit this field.
+If the same finished clip appears more than once (a preview near the beginning and the full version at the end, or a replay in the middle), set same_clip_as on the shorter instance to the other shot number (integer); it will be generated only once in a remake. Otherwise omit it.
+If live-action or stop-motion footage has been modified by AI, fill ai_edits: [{{"kind": "edit type", "evidence": "visible artifact"}}] (face swap, lip sync, stylization, outfit/background change, object addition/removal, beautification); otherwise leave blank.
+For AI-generated, 3D, or live-action shots, also fill replication: image_prompt (a <PROMPT_LANG> image prompt to reproduce the first frame: shot size, camera height and angle, subject position and orientation, and four dimensions of visual texture—(1) rendering medium [clearly distinguish unoutlined 3D CG ray-traced hard-surface/subsurface rendering, real-camera optics, 2.5D painterly illustration, and 2D line art/flat color; never generalize unoutlined 3D CG as anime/illustration], (2) fine material texture [skin, fabric weave, worn metal, fluid/foliage detail], (3) lighting contrast [high-contrast dark backlight, soft diffuse light, rim light], (4) lens characteristics [out-of-focus foreground occlusion, wide-aperture bokeh, edge bloom]; include a natural first-frame expression when people appear),
+video_prompt (a <PROMPT_LANG> video prompt to reproduce this shot: inspect the sheet's first/last key-frame changes, then refer to measured per-shot `camera_traj`, `net_zoom_pct`, and `motion_regime` in `motion` (`camera_traj` is only a clue: subject movement toward/away from camera, handheld shake, or a missed cut may cause false positives; defer to the image if they disagree). Specify shot size, camera angle, subject position, action, secondary environmental motion, end state, and camera movement direction/extent; do not confuse push-ins with pull-outs. For `motion_regime=anchored_pose`, state that the subject's core pose and orientation remain anchored while motion comes from 3D parallax camera movement and subtle wind in hair/clothes, particles/fluids, or lighting; describe enough realistic secondary physical tension but do not invent large movements such as turning, stepping, or raising an arm. For `motion_regime=articulated_action`, accurately describe the pose trajectory between the first and last frames and the final composition. Keep facial expressions restrained and natural; describe only desired content, not negatives), video_prompt_en (English version),
+motion_prompt (a motion-only prompt for first-frame/first-and-last-frame modes: describe only measured and visible movement, secondary physical motion, end state, and camera movement direction/extent; do not repeat appearance, setting, or lighting already in the first-frame image), and motion_prompt_en (English motion-only version).
+These prompts are combined into the multi-shot prompt for each generation unit, so describe only this shot here; put any unified style and setting description in description.
 
-实拍/写实镜头再填 aspects（怎么拍、怎么打光；纯图形/界面画面不填），像素测不出的部分靠你看：
+For live-action/photorealistic shots, also fill aspects (how it was shot and lit; omit for purely graphical/interface images). Use visual inspection for details that cannot be measured from pixels:
 {ASPECT_GUIDE}
-答案模板只给可能是实拍的镜头预留了 aspects；别的镜头你判成实拍时，照顶层 shot_aspects_template 的结构加上。
-工具已经测了景别、主体光比、主光左右/上下、软硬、色温、背景虚化（见每镜 aspects），你主要补：机位角度、
-拍摄方式（自拍/支架）、主光是什么光源、眼神光、轮廓光/背景灯、画面里可见的光源；和测量冲突时写明依据。
-最后在答案顶层的 aspects 里写整片：机位/场景、推测设备、整体布光、剪辑手法、视频形式。
+The answer template reserves aspects for shots that may be live-action; if you classify another shot as live-action, add aspects using the top-level shot_aspects_template structure.
+Tools already measure shot size, subject lighting ratio, key-light direction (left/right, up/down), softness, color temperature, and background blur (see per-shot aspects). Focus on camera angle, shooting setup (selfie/support), key-light source, catchlights, rim/background lights, and visible light sources; explain any disagreement with measurements.
+At the top-level aspects, describe the whole video: camera/setup, inferred equipment, overall lighting, editing techniques, and video format.
 
-有人在表演的镜头填 performance（表演和情绪；报告「表演与情绪」一节和生成单元的提示词都用它，复刻时表情、动作、语气靠它还原）。
-看 sheet 里的关键帧（表情峰值、动作转折都在里面），表情变化快的镜头用 zoom_cmd 抽帧细看；有 said 的镜头结合台词写 voice：
+For shots with a performance, fill performance (acting and emotion; used in the report's "Performance and emotion" section and generation-unit prompts to reproduce expressions, actions, and vocal delivery).
+Inspect key frames in the sheet (including expression peaks and action turns); use zoom_cmd to examine shots with rapidly changing expressions. For shots with said, use the dialogue to inform voice:
 {PERF_GUIDE}
 
-每个镜头再填 narrative（这个镜头在讲什么）：role 选它在叙事上的作用，point 用一句话写它讲的那一点（去掉具体的人和产品也成立的写法，
-例如"用反常识的数字开场"而不是"说水豚每天睡 12 小时"）。先通读 storyboard.jpg 和每镜的 said（这一镜里的字幕；没有字幕时是语音识别听到的话，可能有同音错字）再填，作用是相对整片说的：
+For each shot, also fill narrative (what the shot communicates): choose its role in the overall story, and summarize its point in one sentence that remains true if specific people and products are removed, e.g. "opens with a counterintuitive statistic" rather than "says capybaras sleep 12 hours a day." First review storyboard.jpg and each shot's said (subtitles in that shot, or speech recognition when subtitles are absent; speech recognition may contain homophone errors); assign the role relative to the whole video:
 {ROLE_GUIDE}
-报告会把它连成「叙事线」：复刻时保留这条线，把案例和素材换成自己的。
+The report connects these into a narrative arc. Preserve that arc in a remake, but replace its examples and materials with your own.
 
-答案顶层的 story 写整片的看点（报告开头的「核心看点」就用它，写给想学这条视频的人）：summary 一句话说这条视频是什么、靠什么吸引人；
-hook 开头几秒怎么抓住人（写清第几秒、画面和字幕做了什么）；highlights 2–4 条这条视频能火 / 能卖货的关键做法，每条写手法 + 在哪一秒 + 为什么有效，
-例如"0–6 秒先放 AI 成片预告：观众先看到结果，才有动力看完教程"，不要写空话（"节奏紧凑""画面精美"）。
-答案顶层的 cast 写整片的角色、场景和道具（看 storyboard.jpg 和各镜截图）：characters 每个主要角色一条（id 编号、name 称呼、kind person|animal|cartoon|avatar|product|other、
-look 外观写到能据此再画出同一个角色、role 作用、voice 音色、shots 出场镜头号）；同一个角色在不同镜头要认成同一个。scenes 每个地点一条（id、where、when、look、shots）；
-props 道具 / 商品 / Logo（name、note、shots）；style 整体视觉风格与调色（必须写清四要素：渲染介质［如无描边 3D CG 光追硬表面 vs 2.5D 插画 vs 2D 平涂 vs 实拍］、核心材质肌理、光影反差比、景深散景 Bokeh/辉光 Bloom 等光学特征）。
+At the top level, fill story with the video's appeal (used in the report's opening "Key appeal" section for people who want to learn from the video): summary in one sentence explaining what the video is and what draws viewers in; hook: how the first few seconds grab attention (specify the time and what the visuals and captions do); highlights: 2–4 key techniques that could make the video popular or sell a product, each with the technique, timestamp, and why it works, e.g. "0–6s: preview the AI-generated result first, so viewers see the payoff and want to watch the tutorial." Avoid vague statements such as "brisk pacing" or "beautiful visuals."
+At the top level, fill cast with the video's characters, settings, and props (refer to storyboard.jpg and shot images): one entry per main character (id, name, kind person|animal|cartoon|avatar|product|other, look detailed enough to redraw the same character, role, voice quality, and shot numbers); recognize the same character consistently across shots. Add one entry per location to scenes (id, where, when, look, shots); props for objects/products/logos (name, note, shots); style for overall visual style and grading, specifying all four elements: rendering medium [e.g. unoutlined 3D CG ray-traced hard surface vs. 2.5D illustration vs. 2D flat color vs. live action], key material textures, lighting contrast, and optical characteristics such as depth-of-field bokeh and bloom.
 
-剪辑包装（tasks.packaging，有才做）：
-- stickers：工具找到的贴纸 / 动图 / 画中画，看 image（贴纸截图）和 frame_cmd 抽的帧，在答案 packaging.stickers 里填
-  is_overlay（true = 后期贴上去的；false = 画面本身的东西，例如 3D 里突然出现的物体）和 what（表情包 / GIF / emoji / 箭头 / 小窗里放的什么）。
-- text：工具分好类的花字 / 标题 / 文字标注，分错了就在 packaging.text 里填 kind（subtitle / huazi / title / label / counter / scene；counter 是跳动的数字）。
-- 工具漏掉的贴纸、动图，写进 packaging.missed：{{"t0": 秒, "t1": 秒, "what": "...", "where": "画面位置"}}。"""
-
+Editing package (only if tasks.packaging is present):
+- stickers: for stickers/animations/picture-in-picture detected by tools, inspect image (sticker screenshot) and frames extracted with frame_cmd. Fill packaging.stickers with is_overlay (true = added in post; false = an element in the image itself, such as an object suddenly appearing in 3D) and what (describe the GIF/meme/emoji/arrow or content of the inset).
+- text: tools classify styled text/titles/annotations. If a classification is wrong, set kind in packaging.text (subtitle / huazi / title / label / counter / scene; counter is an animated number).
+- Add any stickers/animations missed by tools to packaging.missed: {{"t0": seconds, "t1": seconds, "what": "...", "where": "image location"}}."""
 
 
 def _tiles_cmd(video, t0: float, t1: float, every: float, out: str) -> str:
@@ -95,7 +85,7 @@ def _tiles_cmd(video, t0: float, t1: float, every: float, out: str) -> str:
             f"-o {shlex.quote(out)}")
 
 def _strip_glosses(d):
-    """Measured aspect values carry a reader's gloss in brackets ("正面（光从镜头方向来…）"); the agent has the
+    """Measured aspect values carry a reader's gloss in brackets; the agent has the
     field guide in the instructions, so keep the value only."""
     if isinstance(d, dict):  # also drop empty values and the code twin of a readable field (support / support_zh)
         return {k: _strip_glosses(v) for k, v in d.items()
@@ -111,16 +101,16 @@ def _priority(rec: dict, ctx: dict) -> tuple[str, list[str]]:
     label, conf = probs[0] if probs else ("", 1.0)
     why = []
     if conf < 0.65:
-        why.append(T(f"置信度低（{conf:.0%}）", f"low confidence ({conf:.0%})"))
+        why.append(T(f"low confidence ({conf:.0%})", f"low confidence ({conf:.0%})"))
     if len(probs) > 1 and probs[0][1] - probs[1][1] < 0.25:
-        why.append(T(f"次选 {LABEL_ZH.get(probs[1][0], probs[1][0])} 接近（{probs[1][1]:.0%}）", f"runner-up {LABEL_ZH.get(probs[1][0], probs[1][0])} is close ({probs[1][1]:.0%})"))
+        why.append(T(f"runner-up {LABEL_ZH.get(probs[1][0], probs[1][0])} is close ({probs[1][1]:.0%})", f"runner-up {LABEL_ZH.get(probs[1][0], probs[1][0])} is close ({probs[1][1]:.0%})"))
     if (rec.get("base") or {}).get("disputed"):
         why.append(rec["base"]["disputed"])
     facts = (rec.get("deterministic") or {}).get("facts", {})
     if label == "ai_video" and facts.get("pulldown") in ("24→30", "24→60", "25→30?"):
-        why.append(T("只有 24fps 源的帧率证据：AI 和 24p 相机实拍都会这样，看画面定", "the only frame-rate evidence is a 24 fps source, which fits both AI and a 24p camera: decide from the picture"))
+        why.append(T("the only frame-rate evidence is a 24 fps source, which fits both AI and a 24p camera: decide from the picture", "the only frame-rate evidence is a 24 fps source, which fits both AI and a 24p camera: decide from the picture"))
     if facts.get("transcode_degraded") and label in ("ai_video", "live_action"):
-        why.append(T("平台转码，实拍/AI 待确认", "platform transcode: live action vs AI to confirm"))
+        why.append(T("platform transcode: live action vs AI to confirm", "platform transcode: live action vs AI to confirm"))
     unc = (rec.get("base") or {}).get("uncertain")
     if unc and not why:
         why.append(unc)
@@ -154,7 +144,7 @@ def build_tasks(breakdown: dict, out_dir: str) -> tuple[dict, dict]:
         from .dance import maybe_motion, move_of
 
         if maybe_motion(rec, breakdown) and not move_of(rec):
-            why = why + [T("长镜头、动作量大、有配乐少台词：如果大幅度的全身动作本身是看点（舞蹈、打斗、健身），填 performance.move / movers / full_body / backdrop", "long shot with big motion, music and few lines: if large full-body movement is the point (dance, fight, fitness), fill in performance.move / movers / full_body / backdrop")]
+            why = why + [T("long shot with big motion, music and few lines: if large full-body movement is the point (dance, fight, fitness), fill in performance.move / movers / full_body / backdrop", "long shot with big motion, music and few lines: if large full-body movement is the point (dance, fight, fitness), fill in performance.move / movers / full_body / backdrop")]
         shoot_like = dl in SHOOT_LIKE or (bool(alt) and alt[0][0] in SHOOT_LIKE and alt[0][1] >= 0.35 and bool(ctx.get("native30")))
         feats = rec.get("features") or {}
         motion_facts = {k: feats[k] for k in ("camera_traj", "net_zoom_pct", "parallax_score", "motion_regime", "pose_change")
@@ -200,9 +190,11 @@ def build_tasks(breakdown: dict, out_dir: str) -> tuple[dict, dict]:
         s["tool"]["evidence"] = [e for e in s["tool"]["evidence"] if e not in common]
         if "aspects" in s:
             s["aspects"] = _strip_glosses(s["aspects"])
-    instructions = INSTRUCTIONS.replace("<PROMPT_LANG>", "英文" if breakdown.get("lang") == "en" else "中文")
+    instructions = INSTRUCTIONS.replace("<PROMPT_LANG>", "English" if breakdown.get("lang") == "en" else "Chinese")
     if breakdown.get("lang") == "en":
-        instructions += "\n\n报告语言是英文：evidence、description、image_prompt、video_prompt 和其他自由文本都用英文写（video_prompt_en 可以和 video_prompt 相同）。"
+        instructions += "\n\nThe report language is English: write evidence, description, image_prompt, video_prompt, and all other free text in English (video_prompt_en may match video_prompt)."
+    else:
+        instructions += "\n\nThe report language is Chinese: write evidence, description, image_prompt, video_prompt, and all other free text in Chinese, except verbatim dialogue/on-screen text and proper names."
     # run from the package directory: `tiles .` finds the video, so this file carries no local path
     tasks = {"instructions": instructions, "video": Path(str(video)).name, "storyboard": "storyboard.jpg",
              "zoom_cmd_cwd": "package root",
@@ -234,39 +226,39 @@ def build_tasks(breakdown: dict, out_dir: str) -> tuple[dict, dict]:
 
 
 def _clean_split(sp) -> tuple[dict | None, str | None]:
-    """Optional reviewer note that a shot is really several cuts: {cuts: [秒], labels: [类别], note}. Malformed
+    """Optional reviewer note that a shot is really several cuts: {cuts: [seconds], labels: [classes], note}. Malformed
     input is reported, not raised: the answers file is written by an agent and one bad field must not stop apply-review."""
     if not isinstance(sp, dict) or not sp.get("cuts"):
         return None, None
     cuts_in, labels_in = sp.get("cuts"), sp.get("labels") or []
     if not isinstance(cuts_in, list) or not isinstance(labels_in, list):
-        return None, "split_suggestion 的 cuts / labels 要是列表"
+        return None, "split_suggestion cuts / labels must be lists"
     try:
         cuts = [float(c) for c in cuts_in]
     except (TypeError, ValueError):
-        return None, "split_suggestion.cuts 里有不是数字的秒点"
+        return None, "split_suggestion.cuts contains a non-numeric timestamp"
     bad = [x for x in labels_in if x not in LABELS]
     if bad:
-        return None, f"split_suggestion.labels 有未知类别 {bad}（可选：{', '.join(LABELS)}）"
+        return None, f"split_suggestion.labels contains unknown class {bad} (options: {', '.join(LABELS)})"
     return {"cuts": sorted(cuts)[:12], "labels": list(labels_in)[:12], "note": str(sp.get("note", ""))[:300]}, None
 
 
 def _clean(ans: dict) -> tuple[dict | None, str | None]:
     probs = ans.get("label_probs") or {}
     if not isinstance(probs, dict):
-        return None, "label_probs 不是一个对象"
+        return None, "label_probs must be an object"
     bad = [k for k in probs if k not in LABELS]
     if bad:
-        return None, f"未知类别 {bad}（可选：{', '.join(LABELS)}）"
+        return None, f"unknown class {bad} (options: {', '.join(LABELS)})"
     vals = {}
     for k in LABELS:
         try:
             vals[k] = max(0.0, float(probs.get(k, 0) or 0))
         except (TypeError, ValueError):
-            return None, f"{k} 的概率不是数字"
+            return None, f"{k} probability must be numeric"
     total = sum(vals.values())
     if total <= 0:
-        return None, "label_probs 全为 0（没作答），跳过"
+        return None, "all label_probs are 0 (unanswered); skipping"
     u = 1.0 / len(LABELS)
     soft = {k: AGENT_WEIGHT * v / total + (1 - AGENT_WEIGHT) * u for k, v in vals.items()}
     src = ans.get("image_source") if ans.get("image_source") in IMAGE_SOURCES else "unknown"
@@ -305,33 +297,33 @@ def apply_answers(breakdown: dict, answers: dict, by: str | None = None) -> dict
     """Store answers on the shots (rec["review"]) and return a change log. Call finalize() afterwards."""
     applied, problems, changes, unanswered = [], [], [], []
     if not isinstance(answers, dict):  # the answers file is written by an agent: a wrong shape is reported, not raised
-        problems.append("答案文件不是一个对象")
+        problems.append("answer file is not an object")
         answers = {}
     by = by or answers.get("by") or "agent"
     recs = {r["id"]: r for r in breakdown["shots"]}
     shots_in = answers.get("shots") or []
     if not isinstance(shots_in, list):
-        problems.append("shots 不是一个列表，跳过")
+        problems.append("shots is not a list; skipping")
         shots_in = []
     for ans in shots_in:
         if not isinstance(ans, dict):
-            problems.append("有一条答案不是一个对象，跳过")
+            problems.append("an answer is not an object; skipping")
             continue
         sid = ans.get("id")
         try:
             known = sid in recs
         except TypeError:  # an id that is a list / dict cannot be looked up
-            problems.append(f"{sid!r}: 镜头 id 不是字符串")
+            problems.append(f"{sid!r}: shot id is not a string")
             continue
         probs = ans.get("label_probs") or {}
         if not isinstance(probs, dict):
-            problems.append(f"{sid}: label_probs 不是一个对象")
+            problems.append(f"{sid}: label_probs is not an object")
             continue
         if known and not any(probs.values()):
             unanswered.append(sid)  # left blank on purpose: listed once, not as a problem per shot
             continue
         if not known:
-            problems.append(f"{sid}: 没有这个镜头")
+            problems.append(f"{sid}: shot does not exist")
             continue
         clean, err = _clean(ans)
         if err:
@@ -356,22 +348,22 @@ def apply_answers(breakdown: dict, answers: dict, by: str | None = None) -> dict
             if not isinstance(a, dict) or not isinstance(a.get("is_overlay"), bool):
                 continue
             if "id" not in a:
-                problems.append("有一条贴纸答案没有 id，跳过")
+                problems.append("a sticker answer has no id; skipping")
                 continue
             aid = str(a["id"])
             if aid not in sticker_ids:
-                problems.append(f"{aid}: 没有这个贴纸")
+                problems.append(f"{aid}: sticker does not exist")
                 continue
             clean_pk["stickers"][aid] = {"is_overlay": bool(a["is_overlay"]), "what": str(a.get("what", ""))[:80]}
         for a in pk.get("text") or []:
             if not isinstance(a, dict) or a.get("kind") not in kinds:
                 continue
             if "id" not in a:
-                problems.append("有一条包装文字答案没有 id，跳过")
+                problems.append("a packaging-text answer has no id; skipping")
                 continue
             aid = str(a["id"])
             if aid not in text_ids:
-                problems.append(f"{aid}: 没有这个包装文字")
+                problems.append(f"{aid}: packaging text does not exist")
                 continue
             clean_pk["text"][aid] = a["kind"]
         if clean_pk["stickers"] or clean_pk["text"] or clean_pk["missed"]:

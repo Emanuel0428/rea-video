@@ -1,43 +1,43 @@
-# 看图复核规则
+# Visual Review Rules
 
-SKILL.md 第 1 节流程的补充：看图结果怎么和工具融合，以及几类容易判错的情况。
+Supplement to the workflow in section 1 of SKILL.md: how visual findings are combined with tool results, and several types of cases that are easy to misclassify.
 
-## 融合规则
+## Fusion Rules
 
-实测得来（仓库 `eval/RESULTS.md`）：
+Based on empirical results (repository `eval/RESULTS.md`):
 
-- 只有一个看图来源（只有 VLM 或只有你）时，看图结果只能在工具前两名候选里选（agent 看图且融合结果正好落在该类别时可跳出前两名）。工具在"AI / 实拍 / 数字人"上握有帧率或来源硬证据时（24→30 重复帧、原生 24fps、≥48fps 原生高帧率、拍摄设备元数据、AIGC 标识）不改；普通 30fps 视频只靠像素噪声分不出实拍和 30fps 生成视频，以看图融合为准。转码后带 24→30 重复帧的镜头不会仅凭"看起来真"改成实拍。镜头自身没有重复帧（原生 30fps 节奏）时，你的实拍判断会被采纳，哪怕整片因为混了 AI 开场而没被标成原生 30fps；工具前三名都不到 0.4、且你选的类别只比次选差一点时，也以你为准。看图结果在 3D / 代码动效 / 录屏之间的区分最有用。2D 动画、定格动画、影视片段是例外：工具测不出这三类，你判成它们时直接采纳，但只有一方看图时结论保留「待确认」。
-- VLM 和你都答了：先判大类（生成 / 渲染 / 实拍 / 录屏 / 静图），再判细类。工具首选只要有你们其中一方支持（同细类或同大类，比如工具判 AI 视频、你判数字人），就按工具首选的大类；你们两个一致反对工具时，按正常融合。
-- 标了「有分歧」的镜头（工具和 VLM 对是不是实拍意见相反）必看：核对 VLM 写的证据在截图里是否真的看得见，VLM 会编理由。
-- review_tasks.json 里写着"用户过去 n 次把工具判的 X 改成 Y"的镜头，是用户反复纠正过的类型，要重点看。
+- When there is only one source of visual review (VLM alone or you alone), visual results can select only from the tool's top two candidates (an agent's visual review can select outside the top two if the fusion result lands exactly on that category). Do not change tool classifications when it has hard frame-rate or source evidence for “AI / live action / digital human” (24→30 repeated frames, native 24fps, native high frame rate ≥48fps, camera metadata, AIGC marker). For ordinary 30fps videos, pixel noise alone cannot distinguish live action from 30fps generated video; use the fused visual result. A transcoded shot with 24→30 repeated frames must not be reclassified as live action just because it “looks real.” If a shot itself has no repeated frames (native 30fps cadence), your live-action judgment is accepted, even if the whole video was not labeled native 30fps because its AI opening was mixed in; when none of the tool's top three candidates reaches 0.4 and your selected category is only slightly behind the second candidate, your judgment also takes precedence. Visual review is most useful for distinguishing 3D / code animation / screen recording. Exceptions are 2D animation, stop motion, and film footage: tools cannot measure these types, so accept your classification directly, but if only one source reviewed the images, keep “to be confirmed” in the conclusion.
+- If both VLM and you have answered, classify the broad category first (generated / rendered / live action / screen recording / still image), then the subtype. If either of you supports the tool's top choice (same subtype or same broad category, such as the tool classifying AI video while you classify digital human), keep the tool's top-choice broad category; if both of you disagree with the tool, follow normal fusion.
+- Shots marked “disagreement” (tool and VLM conflict on whether they are live action) must be reviewed: verify whether the evidence VLM described is actually visible in the screenshot; VLM can fabricate reasons.
+- Shots listed in `review_tasks.json` as “the user changed the tool's classification from X to Y n times before” are types the user has repeatedly corrected; prioritize these.
 
-## 看不了图时的规则（重要）
+## Rules When You Cannot Inspect Images (Important)
 
-先确认你自己能不能看图（能不能读 `storyboard.jpg`、`shots/*.jpg` 并描述画面内容）。**看不了图、又没开 VLM 时：**
+First confirm whether you can inspect images yourself (read `storyboard.jpg`, `shots/*.jpg`, and describe what is shown). **If you cannot inspect images and VLM is off:**
 
-- **不要推翻工具对制作方式的判断**（实拍 / AI / 3D / 代码 / 录屏）。像素统计（用色数、平坦块、噪声）正是工具已经用过的证据，你再用一遍只会得出同样或更差的结论。实测：看不了图的 agent 把 AI 生成的铅笔素描判成"白底版式卡"、把玻璃质感 3D 元素判成"代码界面"。
-- 你能做、也应该做的：核对时间轴和切点、读 OCR 文字轨甄别误读、用 `stems/` 的电平判断有没有人声、读元数据（AIGC 标识、平台转码标记）、把工具的低置信镜头列进"不确定点"。
-- 回复开头就跟用户说清楚：这次没有看图模型看过画面，所以是实拍还是 AI 现在判断不了，工具给的只是倾向，帧率、噪声这些证据都能被插帧、转码改掉。标了"实拍还是 AI 待确认"的镜头原样保留，不要替工具选边。
-- 再告诉用户怎么补上：配一个能看图的模型（设置 `GEMINI_API_KEY`，或 `REA_VLM_BASE_URL` / `REA_VLM_API_KEY` / `REA_VLM_MODEL`，见 `setup.md`）后加 `--vlm` 重跑，或者换一个能看图的 agent 来拆。
+- **Do not overturn the tool's production-method classification** (live action / AI / 3D / code / screen recording). Pixel statistics (number of colors, flat regions, noise) are precisely the evidence the tool already used; repeating them will only yield the same or a worse conclusion. In tests, agents unable to view images classified AI-generated pencil sketches as “white-background layout cards” and glass-like 3D elements as “code interfaces.”
+- What you can and should do: check the timeline and cut points, use the OCR text track to catch transcription errors, inspect levels in `stems/` to determine whether there is voice, read metadata (AIGC markers, platform-transcoding markers), and list low-confidence shots from the tool under “Open Questions.”
+- Start the response by making clear that no visual model inspected the footage, so it is currently impossible to tell whether it is live action or AI; tool results are only leanings, and frame rate / noise evidence can be altered by interpolation or transcoding. Keep shots marked “live action or AI to be confirmed” exactly as they are; do not choose a side for the tool.
+- Then tell the user how to add visual review: configure a model that can inspect images (set `GEMINI_API_KEY`, or `REA_VLM_BASE_URL` / `REA_VLM_API_KEY` / `REA_VLM_MODEL`, see `setup.md`) and rerun with `--vlm`, or use an agent that can inspect images.
 
-## 原片 / 参考片：判 AI 前先写反方证据
+## Source / Reference Footage: State Counterevidence Before Calling It AI
 
-只有一个连续镜头、没有 AIGC 标识、也没有 24→30 重复帧的写实或手作质感视频（定格动画、俯拍生活片、手作微缩场景），工具常会判成 AI。看图后如果找不到明确的 AI 破绽（形变、纹理闪烁、物理错误、文字乱码），**不要给高置信度**：写成"AI 还是实拍 / 定格动画待确认（倾向 X）"，列出正反两方的证据，置信度不超过 0.7。
+For realistic or handcrafted videos with a single continuous shot, no AIGC marker, and no 24→30 repeated frames (stop motion, overhead lifestyle videos, handmade miniature scenes), tools often classify them as AI. If visual review finds no clear AI artifacts (deformation, texture flicker, physics errors, garbled text), **do not assign high confidence**: write “AI or live action / stop motion to be confirmed (leaning X),” list evidence for both sides, and keep confidence at or below 0.7.
 
-## 影视解说、混剪：先判是不是剪进来的影视片段
+## Film Explainers and Montages: First Determine Whether Clips Come from Film or TV
 
-画面嵌在黑边里时，工具会在证据里写「影视片段线索」，并把镜头标成「AI 视频还是影视片段待确认」或「实拍还是影视片段待确认」。工具测不出谁拍的，这一步要你看图：
+When an image is embedded within letterboxing, tools will note “film-footage clues” in the evidence and mark the shot “AI video or film footage to be confirmed” or “live action or film footage to be confirmed.” The tool cannot determine who shot it; you must inspect it visually:
 
-- 认得出演员或剧集、剧组规模的布光和布景、群演、台标或平台水印、清楚可读的场景文字 → `film_footage`。
-- 脸过于完美、不同角色长得很像、手和文字出错、纹理漂移 → `ai_video`（AI 短剧解说的版式和真人剧解说一模一样，别只看版式）。
-- 作者自己出镜的口播、插进来的截图或 AI 画面，按镜头分别标。
-- `live_action` 只给作者或客户自己拍的画面。
+- Recognizable actors or series, production-scale lighting and sets, extras, channel logo or platform watermark, legible text within the scene → `film_footage`.
+- Overly perfect faces, different characters that look alike, incorrect hands and text, drifting textures → `ai_video` (AI short-drama explainers use the same layout as explainers about live-action dramas; do not classify based on layout alone).
+- Label the creator's own talking-head footage, inserted screenshots, and AI visuals individually by shot.
+- Use `live_action` only for footage shot by the creator or client.
 
-## 平台转码视频（微信 / 抖音 / TikTok 下载的文件）
+## Platform-Transcoded Videos (Files Downloaded from WeChat / Douyin / TikTok)
 
-元数据里有 `Tencent CAPD MTS`、`Wxmm_`、`vid:v…` 时，工具会标 `video_context.transcoded`。二次压缩会抹掉传感器噪声、带来假的插帧节奏，所以：
+When metadata includes `Tencent CAPD MTS`, `Wxmm_`, or `vid:v…`, the tool sets `video_context.transcoded`. Recompression can erase sensor noise and introduce fake interpolation cadence, so:
 
-- 噪声类证据失效，"没有噪声"不再说明是 AI；工具会把这类镜头标成"实拍还是 AI 待确认"。
-- 仍然可靠的证据：24→30 的重复帧（生成模型多输出 24fps；整片原生 30fps、没有重复帧更像手机直出）、AIGC 隐式标识、画面内容（真手、真实环境、物理是否自然——这一条必须看图或开 VLM）。
-- 证据冲突时的优先级：**规律的 24→30 重复帧 + AIGC 隐式标识**同时存在时，比"看图没发现 AI 破绽"更有分量，不要据此把镜头改判成实拍；最多写"倾向 AI，实拍待确认"。反过来，整片原生 30fps、无重复帧、无 AIGC 标识，再加上看图画面正常，才判实拍。
-- 重新压缩过、平台标记被抹掉的文件（下载工具去了元数据、仓库 `docs/cases/videos/` 的样片）不会被标成转码，但同样有假的插帧节奏。只有「清晰度周期起伏」、没有重复帧的镜头，工具会标「AI 还是实拍待确认」，看图结论可以直接改判。
+- Noise-based evidence is invalid; “no noise” no longer indicates AI. The tool will mark these shots “live action or AI to be confirmed.”
+- Evidence that remains reliable: 24→30 repeated frames (generation models often output 24fps; a native 30fps video with no repeats looks more like direct phone footage), AIGC hidden markers, and visual content (real hands, real surroundings, natural physics—this last one requires visual review or VLM).
+- When evidence conflicts, prioritize **regular 24→30 repeated frames + AIGC hidden marker** over “no AI artifacts found visually”; do not reclassify the shot as live action. At most, write “leaning AI; live action to be confirmed.” Conversely, classify as live action only when the full video is native 30fps, has no repeated frames or AIGC marker, and looks normal on visual inspection.
+- Files that have been recompressed and had their platform markers removed (download tools strip metadata; sample videos in repository `docs/cases/videos/`) will not be marked transcoded, but may also have fake interpolation cadence. For shots with only “sharpness cycles” and no repeated frames, the tool marks “AI or live action to be confirmed”; visual review can directly change the classification.

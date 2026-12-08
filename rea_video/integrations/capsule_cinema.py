@@ -74,15 +74,15 @@ def export_capsule_analysis(b: dict, out_path: Path, keep_source_text: bool = Fa
         literals += [t for t in copy.split(" / ") if len(t) >= 2]
         motion = CAMERA_ZH.get(f.get("camera", "unknown"), "")
         if sh["base"]["label"] == "still_motion":
-            motion += f"；缩放 {f.get('zoom_per_s', 0) * 100:+.1f}%/s，平移 {f.get('pan_px_per_s', 0):.0f}px/s"
+            motion += f"; zoom {f.get('zoom_per_s', 0) * 100:+.1f}%/s, pan {f.get('pan_px_per_s', 0):.0f}px/s"
         segments.append({
             "start_time": _mmss(sh["start"]), "end_time": _mmss(sh["end"]),
-            "beat": f"镜头 {sh['index']}（{sh['duration']:.1f}s）",
-            "visuals": f"[{sh['base']['label_zh']} {sh['base']['confidence']:.0%}] " + ((shot_description(sh) or sh["verdict"]) if keep_source_text else "按原片的景别和机位重新设计内容"),
+            "beat": f"Shot {sh['index']} ({sh['duration']:.1f}s)",
+            "visuals": f"[{sh['base']['label_zh']} {sh['base']['confidence']:.0%}] " + ((shot_description(sh) or sh["verdict"]) if keep_source_text else "Redesign the content using the source shot size and camera angle"),
             "material": (sh.get("material") or {}).get("origin_zh", ""),
             "motion": motion, "copy": copy,
             "audio": "",
-            "reuse_lesson": f"该位置用「{LABEL_ZH[sh['base']['label']]}」制作，时长约 {sh['duration']:.1f}s，{motion}",
+            "reuse_lesson": f"Made with {LABEL_ZH[sh['base']['label']]} at this point, about {sh['duration']:.1f}s long; {motion}",
         })
     # prefer the VLM's narrative beats (with copy/audio) and attach the production method of
     # the shots they overlap; fall back to one segment per shot
@@ -100,79 +100,79 @@ def export_capsule_analysis(b: dict, out_path: Path, keep_source_text: bool = Fa
                            "visuals": f"[{kinds}] " + "；".join(((sh.get("vlm") or {}).get("description") or sh["verdict"]) for sh in over[:3]),
                            "motion": "、".join(sorted({CAMERA_ZH.get(sh["features"].get("camera", "unknown"), "") for sh in over})),
                            "copy": str(w.get("copy", "")), "audio": str(w.get("audio", "")),
-                           "reuse_lesson": f"这一段（{w.get('beat', '')}）用「{kinds}」实现"})
+                           "reuse_lesson": f"This segment ({w.get('beat', '')}) uses {kinds}"})
             if w.get("copy"):
                 literals.append(str(w["copy"]))
         if merged:
             segments = merged
     lens = [x["duration"] for x in shots]
     structure_rules = [
-        f"全片约 {s['duration']:.0f}s，{s['shots']} 个镜头，平均每镜 {s['avg_shot_s']}s（最短 {min(lens):.1f}s，最长 {max(lens):.1f}s）",
-        f"转场以 {TRANS_ZH.get(_top_tr(s), _top_tr(s))} 为主：" + "、".join(f"{TRANS_ZH.get(k, k)}×{v}" for k, v in s["transitions"].items() if k != "start"),
+        f"Video is about {s['duration']:.0f}s, with {s['shots']} shots averaging {s['avg_shot_s']}s (shortest {min(lens):.1f}s, longest {max(lens):.1f}s)",
+        f"Main transition: {TRANS_ZH.get(_top_tr(s), _top_tr(s))}: " + ", ".join(f"{TRANS_ZH.get(k, k)} ×{v}" for k, v in s["transitions"].items() if k != "start"),
     ]
     if whole.get("hook"):
-        structure_rules.append(f"开头钩子：{whole['hook']}")
-    visual_rules = [f"底层画面构成：{mix_txt}"]
+        structure_rules.append(f"Opening hook: {whole['hook']}")
+    visual_rules = [f"Underlying image composition: {mix_txt}"]
     for m in s["production_mix"]:
         if m["label"] == "ai_video":
-            visual_rules.append("AI 镜头先定首帧（或首尾帧）再生成视频，单镜 4–8 秒，同一角色跨镜头用参考图保持一致")
+            visual_rules.append("For AI shots, establish the first frame (or first and last frames) before video generation; keep shots to 4–8 seconds and use reference images for character consistency across shots.")
         if m["label"] == "code_render":
-            visual_rules.append("文字、图表、界面类画面用代码/模板渲染，不交给生成模型")
+            visual_rules.append("Render text, charts, and interface imagery with code/templates rather than a generative model.")
         if m["label"] in ("still_motion", "static_hold"):
-            visual_rules.append("部分镜头是静态图（推拉或定格），用图片 + 本地动效即可，不必生成视频")
+            visual_rules.append("Some shots are still images with pan/zoom or a hold; use an image plus local motion instead of generating video.")
     rm = s.get("real_material") or {}
     real_inputs: list[str] = []
     if rm.get("shots"):
         kinds = "、".join(rm.get("kinds", {}).keys())
-        visual_rules.append(f"引入用户真实素材（{kinds}）：约 {rm['ratio']:.0%} 的时长使用真实截图/照片/实拍，"
-                            "这些画面每期需要用户提供新素材，不能用模型生成替代")
+        visual_rules.append(f"Introduced user-provided real materials ({kinds}): about {rm['ratio']:.0%} of the runtime uses real screenshots/photos/footage. "
+                            "Users must supply new materials for each episode; do not replace these shots with generated content.")
         kind_input = {"界面截图": "screenshots", "录屏素材": "screen_recordings", "实拍视频素材": "real_footage",
                       "照片/图片素材": "photos", "真实照片": "photos", "嵌入视频片段": "video_clips", "商品实拍图": "product_photos",
                       "Logo/品牌标识": "brand_logo"}
         real_inputs = sorted({kind_input.get(k, "real_assets") for k in rm.get("kinds", {})})
     styles = sorted({(sh.get("vlm") or {}).get("style", "") for sh in shots} - {""})
     if styles:
-        visual_rules.append("画风关键词：" + "；".join(styles[:4]))
+        visual_rules.append("Style keywords: " + "; ".join(styles[:4]))
     copy_rules = []
     if "subtitle" in s.get("overlay_kinds", []) or (whole.get("subtitles") or {}).get("present"):
-        copy_rules.append("字幕由后期代码叠加（不要让模型在画面里生成文字）" + (f"：{whole['subtitles'].get('style')}" if whole.get("subtitles", {}).get("style") else ""))
+        copy_rules.append("Overlay subtitles in post with code (do not ask the model to render text in the image)" + (f": {whole['subtitles'].get('style')}" if whole.get("subtitles", {}).get("style") else ""))
     if "title" in s.get("overlay_kinds", []):
-        copy_rules.append("顶部有固定标题条，全片保持")
+        copy_rules.append("Keep a fixed title bar at the top throughout the video.")
     audio_rules = []
     a = b.get("audio", {})
     n = whole.get("narration") or {}
     if n.get("type"):
-        audio_rules.append(f"旁白：{n.get('type')} {n.get('voice', '')}".strip())
+        audio_rules.append(f"Narration: {n.get('type')} {n.get('voice', '')}".strip())
     elif a.get("speech_likely"):
-        audio_rules.append("有人声旁白/对白")
+        audio_rules.append("Include voice-over/dialogue.")
     if (whole.get("music") or {}).get("style"):
         audio_rules.append(f"BGM：{whole['music']['style']}")
     elif a.get("music_likely"):
-        audio_rules.append(f"有背景音乐，约 {a.get('tempo_bpm')} BPM" if a.get("tempo_bpm") else "有背景音乐（无明显节拍）")
+        audio_rules.append(f"Background music at about {a.get('tempo_bpm')} BPM" if a.get("tempo_bpm") else "Background music with no clear beat")
     if a.get("beat_synced_edit"):
-        audio_rules.append("切镜卡在音乐节拍上")
+        audio_rules.append("Align cuts with the music beat.")
     mu = a.get("music") or {}
     srcs = b.get("sound_sources") or {}
     if srcs.get("music"):
-        audio_rules.append(f"BGM 来源：{srcs['music']['source_zh']}（倾向 {srcs['music']['leaning']}）；"
-                           + ("MV 类内容：歌是按内容定制的，每期要重新生成歌" if (srcs.get("format_context") or {}).get("music_mv") else "垫底配乐：按风格/BPM 选曲即可"))
+        audio_rules.append(f"Music source: {srcs['music'].get('source', 'unknown')} (leaning {srcs['music']['leaning']}); "
+                           + ("for music videos, regenerate a song tailored to each episode" if (srcs.get("format_context") or {}).get("music_mv") else "for background music, choose a track by style/BPM"))
     if mu.get("present") and mu.get("tempo_bpm"):
         key = mu.get("key") or {}
-        audio_rules.append(f"BGM 约 {mu['tempo_bpm']} BPM" + (f"、{key.get('tonic')} {key.get('mode')}" if key else "")
-                           + "；有音高的音效可以对齐 BGM 调性")
+        audio_rules.append(f"Music is about {mu['tempo_bpm']} BPM" + (f", in {key.get('tonic')} {key.get('mode')}" if key else "")
+                           + "; pitch-based sound effects can be aligned to the music key")
     sfx = (b.get("audio_plan") or {}).get("sfx_merged", [])
     if sfx:
         types: dict[str, int] = {}
         for e in sfx:
             types[str(e.get("type", "other"))] = types.get(str(e.get("type", "other")), 0) + 1
-        audio_rules.append("音效：" + "、".join(f"{k}×{v}" for k, v in sorted(types.items(), key=lambda kv: -kv[1]))
-                           + "，按画面事件（切镜/文字弹出/动作）逐点摆放")
+        audio_rules.append("Sound effects: " + ", ".join(f"{k} ×{v}" for k, v in sorted(types.items(), key=lambda kv: -kv[1]))
+                           + "; place each one at its visual event (cut/text pop/action)")
     motion_rules = sorted({CAMERA_ZH.get(sh["features"].get("camera", "unknown"), "") for sh in shots} - {""})
     quality_rules = [
         {"id": "rea_production_mix", "type": "manual_qc_required", "severity": "warning",
-         "rule": f"复刻时保持各镜头的制作方式与原片一致（{mix_txt}）"},
+         "rule": f"Keep the production method of each shot consistent with the source when remaking ({mix_txt})."},
         {"id": "rea_ai_artifacts", "type": "manual_qc_required", "severity": "warning",
-         "rule": "AI 镜头逐个检查手部、文字、主体形变与闪烁"},
+         "rule": "Review AI shots for hand/text errors, subject deformation, and flicker."},
     ]
     content_scope = {
         "schema_version": "capsule.content_scope.v1",
@@ -195,17 +195,17 @@ def export_capsule_analysis(b: dict, out_path: Path, keep_source_text: bool = Fa
         "source_profile": {"likely_format": fmt, "aspect_ratio": _aspect(b), "target_platform": "", "primary_audience": ""},
         "segments": segments,
         "capsule_recipe": {
-            "when_to_use": ["想复用这条参考视频的镜头节奏、制作方式组合与叠加层风格"],
-            "when_not_to_use": ["需要与原片逐帧一致的商业复制（版权/肖像风险）"],
+            "when_to_use": ["Reuse the reference video's shot rhythm, production-method mix, and overlay style"],
+            "when_not_to_use": ["Commercial copies that must match the source frame by frame (copyright/portrait rights risk)"],
             "structure_rules": structure_rules, "copy_rules": copy_rules, "visual_rules": visual_rules,
             "audio_rules": audio_rules, "motion_rules": motion_rules, "quality_rules": quality_rules,
             "default_runtime": {"aspect_ratio": b["source"].get("aspect_ratio")},
         },
-        "execution_strategy": {"mode": "review_required", "reason": "由 rea-video 自动逆向拆解生成，需要人工确认后再固化为配方",
+        "execution_strategy": {"mode": "review_required", "reason": "Generated by rea-video's automatic reverse-engineering; requires human review before being finalized as a recipe",
                                "deterministic_steps": [], "parameterized_inputs": ["topic", "reference_images"] + real_inputs,
                                "episode_specific_values": [], "evidence": {"successful_runs": 0, "cross_topic_verified": False}},
         "content_scope": content_scope,
-        "warnings": [] if b["analysis"]["vlm"].get("used") else ["未启用 VLM：镜头描述与文案较少，建议用 --vlm 重新拆解"],
+        "warnings": [] if b["analysis"]["vlm"].get("used") else ["VLM was not enabled, so shot descriptions and copy may be limited; rerun with --vlm for a more complete breakdown."],
         "rea_video": {"verdict": s["verdict"], "production_mix": s["production_mix"], "confidence": s["confidence"],
                       **({"source": b["source"]["path"]} if keep_source_text else {})},
     }
@@ -227,7 +227,7 @@ def build_remake_jobs(b: dict, bdir: Path, capsule_root: Path) -> Path:
     cs = checks(plan, load_intent(bdir), prompts, plan.get("prompting"), sum(u["duration"] for u in plan["units"]), root=bdir) if plan["units"] else []
     errors = [c["msg"] for c in cs if c["level"] == "error"]
     if errors:
-        raise ValueError(T("方案检查没过，先改：", "the plan checks failed, fix these first: ") + semi().join(errors))
+        raise ValueError(T("the plan checks failed, fix these first: ", "the plan checks failed, fix these first: ") + semi().join(errors))
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     slug = re.sub(r"[^A-Za-z0-9_-]+", "_", Path(b["source"]["filename"]).stem)[:40]
     run_dir = capsule_root / "output" / f"rea_remake_{slug}_{stamp}"
@@ -357,7 +357,7 @@ def _unit_jobs(b: dict, bdir: Path, run_dir: Path, plan: dict, prompts: dict[str
                 times += [t for key, t in _part_frame_times(u, part)
                           if (part, key) in files and not resolve_redrawn_frame(bdir, unit_frame_aliases(u, part, key))]
             words = list(dict.fromkeys(w for t in times for w in scene_text(b, t)))
-            warning = T("参考帧里还有画面内文字（{w}），模型可能照着生成：换成干净图，或确认有授权", "the reference frames still show text in the picture ({w}), which the model may copy: use a clean image or confirm you have the rights",
+            warning = T("the reference frames still show text in the picture ({w}), which the model may copy: use a clean image or confirm you have the rights", "the reference frames still show text in the picture ({w}), which the model may copy: use a clean image or confirm you have the rights",
                         w=join(words[:6])) if words else None
             m_opts = _unit_model_options(u, spec, eng, vids, images)
             jobs.append({"shot": u["shots"][0], "id": jid, "unit": u["id"], "part": part, "parts": len(parts), "shots": u["shots"],

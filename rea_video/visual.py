@@ -18,9 +18,9 @@ LABEL_COLOR = {
 }
 # short names for the storyboard strip (the full names are too long for a 200px cell)
 LABEL_SHORT = LangDict({
-    "live_action": "实拍", "ai_video": "AI 视频", "avatar": "数字人", "cg_3d": "3D 渲染", "code_render": "代码渲染",
-    "screen_capture": "录屏/截图", "still_motion": "静图推拉", "static_hold": "静帧", "anim_2d": "2D 动画",
-    "stop_motion": "定格动画", "film_footage": "影视片段",
+    "live_action": "Live action", "ai_video": "AI video", "avatar": "Avatar", "cg_3d": "3D render", "code_render": "Code render",
+    "screen_capture": "Screen cap", "still_motion": "Pan/zoom", "static_hold": "Still", "anim_2d": "2D anim",
+    "stop_motion": "Stop motion", "film_footage": "Film clip",
 }, en={
     "live_action": "Live action", "ai_video": "AI video", "avatar": "Avatar", "cg_3d": "3D render", "code_render": "Code render",
     "screen_capture": "Screen cap", "still_motion": "Pan/zoom", "static_hold": "Still", "anim_2d": "2D anim",
@@ -141,7 +141,7 @@ def face_presence(frames: list[np.ndarray]) -> float:
 def audio_timeline(audio: dict, sfx: list[dict], cuts: list[float], duration: float, out: Path, width: int = 1200) -> Path:
     """Lanes: loudness curve, voice, music (+beats), sfx markers, picture cuts."""
     lane_h, top = 26, 24
-    lanes = [T("响度", "Level"), T("人声", "Voice"), T("音乐", "Music"), T("音效", "SFX"), T("切镜", "Cuts")]
+    lanes = [T("Level", "Level"), T("Voice", "Voice"), T("Music", "Music"), T("SFX", "SFX"), T("Cuts", "Cuts")]
     h = top + lane_h * len(lanes) + 20
     im = Image.new("RGB", (width, h), (250, 250, 249))
     d = ImageDraw.Draw(im)

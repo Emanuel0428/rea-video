@@ -1,93 +1,98 @@
-# 案例
+# Case Studies
 
-下面 7 条报告都是这一版生成的：工具测量之后，由 AI 助手逐镜看图复核（没有开看图模型），再生成报告和拆片包。拼帧图里每格是一个镜头，色条写着制作方式、把握程度和时间；完整报告里有核心看点、叙事线、分镜表、照着复刻的步骤，以及每个镜头的证据和提示词。
+The reports below were generated with this release: after tool measurements, an AI assistant visually reviewed each shot (without a vision model), then generated the report and breakdown package. Each tile in the contact sheet is a shot; the color bar shows its production method, confidence, and time. The full report includes key highlights, the narrative line, shot list, remake steps, and evidence and prompts for each shot.
 
-`docs/cases/videos/` 里的样片为了减小仓库体积重新压缩过，平台标记（抖音 / TikTok / 微信）没有保留，还多了一层压缩痕迹。自己拿它们跑，结果会和报告有出入，只用工具、不做看图复核时更明显。要复现报告，请用平台下载的原文件。
+Sample clips in `docs/cases/videos/` were recompressed to reduce repository size. Platform metadata (Douyin / TikTok / WeChat) was not retained, and the clips have an extra layer of compression. Running them yourself may produce results that differ from the reports, especially when using only the tools without visual review. To reproduce the reports, use the original files downloaded from the platform.
 
-## 1. 原片 vs AI 复刻：TikTok 实拍 → 换产品重做
+## 1. Original vs. AI Remake: TikTok Live Action → Product Swap
 
-20 秒 · 原片 14 镜 / 复刻版 21 秒 8 镜
+20 s · original: 14 shots / remake: 8 shots, 21 s
 
-![榨汁杯原片与 AI 复刻版的逐镜拆解](cases/juicer_pair.jpg)
+![Shot-by-shot breakdown of the original blender video and its AI remake](cases/juicer_pair.jpg)
 
-▶ [TikTok 原片](cases/videos/v11_tiktok_original.mp4) · [AI 复刻版](cases/videos/v12_oiioii_juicer_remake.mp4) · 完整报告：[原片](cases/v11/report.md) · [复刻版](cases/v12/report.md)
+▶ [TikTok original](cases/videos/v11_tiktok_original.mp4) · [AI remake](cases/videos/v12_oiioii_juicer_remake.mp4) · Full reports: [original](cases/v11/report.md) · [remake](cases/v12/report.md)
 
-| | 原片 | AI 复刻版 |
+| | Original | AI remake |
 |---|---|---|
-| 怎么做的 | 全部手机第一视角实拍，真人口播 | 全部 AI 生成 |
-| 怎么重做 | 1 个场景、2 个机位 | 8 个镜头合并成 3 次 Seedance 2.0 生成 |
-| 要准备什么 | 产品实物 | 产品参考图（杯身 Logo 要清楚） |
+| Production method | Entirely filmed on a phone from a first-person perspective, with human voice-over | Entirely AI-generated |
+| Remake approach | 1 location, 2 camera setups | 8 shots combined into 3 Seedance 2.0 generations |
+| Materials needed | The physical product | Product reference image (the logo on the cup should be clear) |
 
-- 原片：一开头就下结论（标题「This bottle is a GAME CHANGER」），然后一步一刀演示到能喝。手、台面上的瓶罐和背景在每一镜里都一致，有自然的手持晃动。
-- 复刻版：放料、合盖、打、倒杯，一镜一步。杯身品牌字每一镜都是乱码；整块水果半秒内变成奶昔、没有搅打过程；玻璃杯两秒里变了三次形状，这些都是生成画面的破绽。
-- 复刻版按生成来组织：8 个镜头分 3 次生成，每次用参考图保住产品长相。报告里写明每次要喂哪些输入、从哪来，以及完整的中英文提示词。
+- Original: It opens with a verdict (the title “This bottle is a GAME CHANGER”), then demonstrates each step until the drink is ready. The hands, containers on the counter, and background remain consistent across shots, with natural handheld movement.
+- Remake: Add ingredients, close the lid, blend, pour—one step per shot. The branding on the cup is garbled in every shot; whole fruit turns into a smoothie in half a second with no blending process; and the glass changes shape three times in two seconds. These are telltale signs of generated footage.
+- The remake is organized around generation units: 8 shots in 3 generations, each using reference images to preserve the product’s appearance. The report specifies the inputs for each call, where they come from, and complete prompts in Chinese and English.
 
-## 2. 混合片：AI 人物对话 + 代码界面 + 真实截图
+<a id="2-混合片ai-人物对话--代码界面--真实录屏"></a>
+## 2. Mixed-Media Clip: AI Characters + Code-Rendered UI + Real Screenshots
 
-19 秒 · 10 镜
+19 s · 10 shots
 
-![混合片拆解拼帧](cases/dual_role/storyboard.jpg)
+![Mixed-media breakdown contact sheet](cases/dual_role/storyboard.jpg)
 
-▶ [原视频](cases/videos/dual_role.mp4) · [完整报告](cases/dual_role/report.md)
+▶ [Original video](cases/videos/dual_role.mp4) · [Full report](cases/dual_role/report.md)
 
-怎么做的：代码 / 模板渲染 59% + AI 生成视频 41%。两个 AI 角色一问一答（5 镜，两个夜晚的房间），中间穿插 5 段深灰模板画面，里面是诊断报告、笔记配图和 GitHub 页面的截图，每段都在推近。没有配乐，也没有后期音效。
+How it was made: 59% code / template rendering + 41% AI-generated video. Two AI characters take turns asking and answering (5 shots in two rooms at night), interspersed with 5 dark-gray template segments showing screenshots of a diagnosis report, post images, and a GitHub page, each with a push-in. No music or post-production sound effects.
 
-怎么重做：5 个对话镜头分 4 次生成，用两张角色参考图锁定长相；5 段模板画面写成 1 个代码工程，截图换成你自己的。
+How to remake it: Generate the 5 dialogue shots in 4 calls, using two character reference images to maintain appearance. Build the 5 template segments in one code project and replace the screenshots with your own.
 
-## 3. 3D 科普片：咸鸭蛋为什么会流油
+<a id="3-3d-科普片咸鸭蛋为什么会流油"></a>
+## 3. 3D Explainer: Why Salted Duck Eggs Release Oil
 
-66 秒 · 29 镜
+66 s · 29 shots
 
-![3D 科普片拆解拼帧](cases/salted_egg/storyboard.jpg)
+![3D explainer breakdown contact sheet](cases/salted_egg/storyboard.jpg)
 
-▶ [原视频](cases/videos/salted_egg.mp4) · [完整报告](cases/salted_egg/report.md)
+▶ [Original video](cases/videos/salted_egg.mp4) · [Full report](cases/salted_egg/report.md)
 
-怎么做的：29 个镜头全是 3D 渲染。毛绒小猴负责留人，鸭蛋剖面模型分 4 步讲原理：每个看不见的过程都做成一个看得见的比喻动画。同一个剖面模型在 8 个镜头里重复出现，毛发和材质跨帧稳定。旁白配曲库配乐，有 6 处后期音效，卡在盐粒弹出、油滴落下这些动画节点上。
+How it was made: all 29 shots are 3D renders. A plush monkey draws viewers in, while a cross-section of a salted duck egg explains the process in four steps; each invisible process is turned into a visible metaphorical animation. The same cross-section model appears in 8 shots, with stable fur and materials across frames. The voice-over uses library music and 6 post-production sound effects timed to animation beats such as salt crystals popping and oil droplets falling.
 
-怎么重做，有两条路：
+There are two ways to remake it:
 
-- 交给视频模型：29 个镜头分 14 次生成。
-- 让大模型写 Blender 或 Three.js 代码：角色和剖面模型只建一次，每个镜头设好机位渲染，多角度一致性最好，改文案也只是改代码。
+- Use a video model: generate the 29 shots in 14 calls.
+- Ask an LLM to write Blender or Three.js code: build the characters and cross-section model once, then set the camera and render each shot. This gives the best multi-angle consistency, and changing the copy requires only code edits.
 
-## 4. 代码 UI 动效：产品宣传片
+<a id="4-代码-ui-动效产品宣传片"></a>
+## 4. Code-Rendered UI Motion Graphics: Product Promo
 
-70 秒 · 9 镜
+70 s · 9 shots
 
-![代码 UI 动效拆解拼帧](cases/v10/storyboard.jpg)
+![Code-rendered UI motion breakdown contact sheet](cases/v10/storyboard.jpg)
 
-▶ [原视频](cases/videos/v10_oiioii_gen_coding_first.mp4) · [完整报告](cases/v10/report.md)
+▶ [Original video](cases/videos/v10_oiioii_gen_coding_first.mp4) · [Full report](cases/v10/report.md)
 
-怎么做的：OiiOii「视频复刻」功能的宣传片，全部是代码做的界面动画，没有旁白，用「上传爆款 → 一句话改写 → 批量出片」把流程演示一遍。画面里的 AI 人物和商品是嵌在界面卡片里的静态图，不是整屏 AI 视频。结尾粒子散开时有一处后期音效。
+How it was made: a promo for OiiOii’s “Video Remake” feature, built entirely from code-rendered interface animations. There is no voice-over; the workflow is shown as “upload a hit video → rewrite it in one sentence → generate in batches.” The AI people and products on screen are still images embedded in UI cards, not full-screen AI video. A post-production sound effect plays as particles disperse at the end.
 
-怎么重做：不需要视频模型。写成 1 个 Remotion 代码工程，文字和界面完全可控，改文案只改数据，可以直接让大模型写；报告里有逐镜的动效时间轴。
+How to remake it: no video model is needed. Build one Remotion project for fully controllable text and UI; changing the copy requires only editing the data. An LLM can write the project, and the report provides a shot-by-shot motion timeline.
 
-## 5. AI 音乐 MV：古人进录音棚
+<a id="5-ai-音乐-mv歌是-ai-写的还是曲库的"></a>
+## 5. AI Music Video: A Historical Figure in the Recording Studio
 
-164 秒 · 118 镜
+164 s · 118 shots
 
-![AI 音乐 MV 拆解拼帧（前 24 镜）](cases/qing_mv/preview.jpg)
+![AI music video breakdown contact sheet (first 24 shots)](cases/qing_mv/preview.jpg)
 
-（图为旧版切分的前 24 镜）▶ [原视频](cases/videos/qing_mv.mp4) · [完整报告（118 镜）](cases/qing_mv/report.md)
+*(The image shows the first 24 shots from an earlier segmentation.)* ▶ [Original video](cases/videos/qing_mv.mp4) · [Full report (118 shots)](cases/qing_mv/report.md)
 
-怎么做的：AI 生成视频 53% + 数字人对口型 32% + 静图推拉 13% + 代码渲染的片名 3%。曾国藩戴着耳机在录音棚里唱自己的一生，每句歌词都配上对应的历史画面。片头字幕写明作词 Claude、作曲 Suno。有 5 镜是同一段成片在片中用了两次，复刻时只生成一次。
+How it was made: 53% AI-generated video + 32% digital-human lip-sync + 13% still-image motion + 3% code-rendered title. Zeng Guofan wears headphones and sings about his life in a recording studio, with a matching historical image for each lyric. Opening credits name Claude as lyricist and Suno as composer. Five shots reuse the same finished clip twice, so it only needs to be generated once for a remake.
 
-怎么重做：
+How to remake it:
 
-- 先按风格和节奏用 Suno 生成歌。
-- 录音棚里对口型的镜头，用人像加歌声驱动数字人。
-- 其余 AI 镜头分 33 次生成。
-- 静图推拉镜头在本地用一张图做，不用调模型。
+- First generate a song in Suno with the same style and rhythm.
+- For the lip-sync shots in the recording studio, drive a digital human with a portrait and the song.
+- Generate the other AI shots in 33 calls.
+- Recreate still-image motion locally from one image; no model call is needed.
 
-报告的「声音」一节在这条上不准：它把人声判成 TTS 旁白、音乐判成曲库配乐，实际是 AI 生成的歌。看图复核只看画面，判断声音要能听音频的模型。
+The “Sound” section of this report is inaccurate for this video: it labels the voice as TTS narration and the music as library music, but the audio is actually an AI-generated song. Visual review checks only the picture; sound analysis requires a model that can listen to audio.
 
-## 6. 实拍带货：沉浸式开箱
+<a id="6-实拍带货沉浸式开箱"></a>
+## 6. Live-Action Product Demo: Immersive Unboxing
 
-71 秒 · 69 镜
+71 s · 69 shots
 
-![开箱实拍拆解拼帧](cases/unboxing/storyboard.jpg)
+![Live-action unboxing breakdown contact sheet](cases/unboxing/storyboard.jpg)
 
-▶ [原视频](cases/videos/unboxing.mp4)（抖音 阿咪🍓，720p 转码） · [完整报告](cases/unboxing/report.md)
+▶ [Original video](cases/videos/unboxing.mp4) (Douyin, Ami 🍓, transcoded to 720p) · [Full report](cases/unboxing/report.md)
 
-怎么做的：实拍 99%。手机固定在头顶的俯拍支架上，一双手在地毯上逐件拆 7 样奶油色居家好物；没有口播，靠拆包装的同期声和一句一句的小字幕撑住节奏，平均 1 秒一镜。拆包装的声音都是同期录的，不算后期音效。
+How it was made: 99% live action. A phone is fixed to an overhead rig; a pair of hands unwraps 7 cream-colored household items on a rug. There is no voice-over; the recorded packaging sounds and short subtitles carry the pacing, averaging one shot per second. The unwrapping sounds were recorded on set and are not post-production effects.
 
-怎么重做：不需要模型。一部手机加俯拍支架，商品平铺在浅色地毯上，拆包时手从画面下方伸入；后期配一首轻快的曲库配乐，字幕用小字写在商品旁边。
+How to remake it: no model is needed. Use a phone on an overhead rig, lay the products out on a light-colored rug, and bring your hands into frame from below while unwrapping. Add upbeat library music in post and place small subtitles beside the products.

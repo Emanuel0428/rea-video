@@ -1,6 +1,6 @@
-# 分析侧（拉片）：VLM 负责语义，确定性工具负责精确的时间与位置
-# 原则：VLM 不擅长逐帧精度和计数（video-replicate-studio 实测让 VLM 数手指，14 张只对 7 张），
-#       精确量一律交给确定性工具，VLM 只做解释和提示词草稿。
+# Analysis (video breakdown): VLMs handle semantics; deterministic tools handle precise timing and positioning.
+# Principle: VLMs are not reliable for frame-level precision or counting (video-replicate-studio tested finger counting:
+# the VLM counted 7 correctly out of 14); use deterministic tools for precise measurements and VLMs only for interpretation and prompt drafts.
 
 models:
   # ---------- VLM ----------
@@ -14,9 +14,9 @@ models:
     limits:
       duration_s: {max: 10800}
     strengths:
-      - 视频理解综合第一；最长 3 小时；音画联合理解
+      - Best overall video understanding; up to 3 hours; joint audio-video understanding
     weaknesses:
-      - 闭源；时间戳精度未公开，需要用确定性工具校准
+      - Closed source; timestamp precision is unpublished and needs calibration with deterministic tools
     license: {commercial: true}
     sources:
       - https://usefulai.com/models/video-understanding
@@ -33,9 +33,9 @@ models:
     limits:
       duration_s: {max: 10800}
     strengths:
-      - 更快更便宜，适合批量的初筛拉片
+      - Faster and cheaper, suitable for first-pass breakdowns in batches
     weaknesses:
-      - 困难的时序推理不如 3.1 Pro
+      - Weaker than 3.1 Pro on difficult temporal reasoning
     license: {commercial: true}
     sources:
       - https://usefulai.com/models/video-understanding
@@ -43,17 +43,17 @@ models:
     confidence: medium
 
   - id: doubao-seed-2.0-pro
-    name: Doubao Seed 2.0 Pro（豆包）
+    name: Doubao Seed 2.0 Pro (Doubao)
     vendor: ByteDance
     category: analysis
     status: ga
     access: [api]
     primitives: [analyze.video_understanding]
     strengths:
-      - 音画分析；综合分接近 Gemini，价格更低
-      - 国内可直接调用，适合中文内容
+      - Audio-video analysis; overall score near Gemini at a lower price
+      - Directly accessible in China; suitable for Chinese-language content
     weaknesses:
-      - 最大时长未公开
+      - Maximum duration is unpublished
     license: {commercial: true}
     sources:
       - https://usefulai.com/models/video-understanding
@@ -70,9 +70,9 @@ models:
     limits:
       duration_s: {max: 7200}
     strengths:
-      - 直接输出带时间戳的摘要、章节和结构化 JSON
+      - Directly outputs timestamped summaries, chapters, and structured JSON
     weaknesses:
-      - 开放式内容问答较弱
+      - Weaker at open-ended questions about content
     license: {commercial: true}
     sources:
       - https://usefulai.com/models/video-understanding
@@ -80,34 +80,34 @@ models:
     confidence: medium
 
   - id: qwen3.5-397b-a17b
-    name: Qwen3.5 397B-A17B（开源）
+    name: Qwen3.5 397B-A17B (open weights)
     vendor: Alibaba
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.video_understanding]
     strengths:
-      - 开源权重中视频理解分最高，可私有化部署
+      - Highest video-understanding score among open-weight models; can be self-hosted
     weaknesses:
-      - 需要服务器级算力；音频需要单独处理
-    license: {commercial: conditional, note: 以模型许可为准}
+      - Requires server-grade compute; audio must be processed separately
+    license: {commercial: conditional, note: Subject to the model license}
     sources:
       - https://usefulai.com/models/video-understanding
     verified: {date: 2026-10-29, basis: third-party}
     confidence: medium
 
-  # ---------- 确定性工具 ----------
+  # ---------- Deterministic tools ----------
   - id: pyscenedetect
     name: PySceneDetect
-    vendor: 开源
+    vendor: Open source
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.shot_boundary]
     strengths:
-      - 轻量；内容检测或阈值检测都能快速给出硬切
+      - Lightweight; content detection or threshold detection quickly identifies hard cuts
     weaknesses:
-      - 溶解和遮挡转场容易漏检，漏检的切点用 SSIM 二分定位到帧
+      - Dissolves and occlusion transitions are easy to miss; use SSIM binary search to locate missed cut points to the exact frame
     license: {commercial: true, note: BSD-3-Clause}
     sources:
       - https://github.com/Breakthrough/PySceneDetect
@@ -116,13 +116,13 @@ models:
 
   - id: transnetv2
     name: TransNetV2
-    vendor: 开源
+    vendor: Open source
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.shot_boundary]
     strengths:
-      - 学习式切镜检测，对渐变转场比阈值法更稳
+      - Learned shot-boundary detection is more robust than threshold methods for gradual transitions
     license: {commercial: true, note: MIT}
     sources:
       - https://github.com/soCzech/TransNetV2
@@ -131,16 +131,16 @@ models:
 
   - id: whisperx
     name: WhisperX
-    vendor: 开源
+    vendor: Open source
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.asr_word_align]
     strengths:
-      - 字级时间对齐；Hypit 用它作为语义时间的基础
+      - Word-level timestamp alignment; Hypit uses it as the basis for semantic timing
     weaknesses:
-      - 生造词和陌生专名容易识别错
-      - 中文需要单独准备对齐资源
+      - Coined words and unfamiliar proper nouns are often misrecognized
+      - Chinese requires separately prepared alignment resources
     license: {commercial: true, note: BSD-2-Clause}
     sources:
       - https://github.com/m-bain/whisperX
@@ -149,14 +149,14 @@ models:
 
   - id: funasr-sensevoice
     name: FunASR / SenseVoice
-    vendor: Alibaba（开源）
+    vendor: Alibaba (open source)
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.asr_word_align]
     strengths:
-      - 中文识别与时间戳强；SenseVoice 同时输出情感和音频事件标签
-    license: {commercial: conditional, note: 以模型许可为准}
+      - Strong Chinese recognition and timestamping; SenseVoice also outputs emotion and audio-event labels
+    license: {commercial: conditional, note: Subject to the model license}
     sources:
       - https://github.com/modelscope/FunASR
       - https://github.com/FunAudioLLM/SenseVoice
@@ -165,14 +165,14 @@ models:
 
   - id: paddleocr
     name: PaddleOCR
-    vendor: Baidu（开源）
+    vendor: Baidu (open source)
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.ocr_text_track]
     strengths:
-      - 中文 OCR 强，同时给出文字框
-      - 逐帧识别后按 IoU 关联，就得到文字轨迹（出现、移动、消失）
+      - Strong Chinese OCR and outputs text bounding boxes
+      - Associate per-frame detections by IoU to obtain text tracks (appearance, movement, disappearance)
     license: {commercial: true, note: Apache 2.0}
     sources:
       - https://github.com/PaddlePaddle/PaddleOCR
@@ -180,15 +180,15 @@ models:
     confidence: high
 
   - id: sam-video
-    name: SAM 系列（SAM 2 / SAM 3）
-    vendor: Meta（开源）
+    name: SAM family (SAM 2 / SAM 3)
+    vendor: Meta (open source)
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.segmentation]
     strengths:
-      - 视频目标分割与跟踪；SAM 3 支持文本提示
-    license: {commercial: conditional, note: 以各版本许可为准}
+      - Video object segmentation and tracking; SAM 3 supports text prompts
+    license: {commercial: conditional, note: Subject to each version's license}
     sources:
       - https://github.com/facebookresearch/sam2
     verified: {date: 2026-10-29, basis: knowledge}
@@ -196,14 +196,14 @@ models:
 
   - id: matanyone-2
     name: MatAnyone 2
-    vendor: 学术开源
+    vendor: Academic research (open source)
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.matting]
     strengths:
-      - 基于记忆传播的稳定视频抠像，发丝边缘好；ComfyUI 有节点
-    license: {commercial: conditional, note: 以仓库许可为准}
+      - Stable video matting based on memory propagation, with good hair-edge detail; ComfyUI node available
+    license: {commercial: conditional, note: Subject to the repository license}
     sources:
       - https://studio.aifilms.ai/blog/matanyone-2-video-matting
     verified: {date: 2026-10-29, basis: third-party}
@@ -211,28 +211,28 @@ models:
 
   - id: robust-video-matting
     name: RobustVideoMatting（RVM）
-    vendor: 开源
+    vendor: Open source
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.matting]
     strengths:
-      - 轻量实时人像抠像；video-replicate-studio 在用
-    license: {commercial: conditional, note: "GPL-3.0，与闭源产品集成要注意"}
+      - Lightweight, real-time portrait matting; used by video-replicate-studio
+    license: {commercial: conditional, note: "GPL-3.0; take care when integrating with closed-source products"}
     sources:
       - https://github.com/PeterL1n/RobustVideoMatting
     verified: {date: 2026-10-29, basis: knowledge}
     confidence: medium
 
   - id: volcengine-matting
-    name: 火山引擎人像视频抠像
+    name: Volcengine Portrait Video Matting
     vendor: ByteDance
     category: analysis
     status: ga
     access: [api, api-aggregator]
     primitives: [analyze.matting]
     strengths:
-      - 托管 API，输出带透明通道的 WEBM/MOV；Hypit 已接入
+      - Hosted API outputs WEBM/MOV with alpha channels; integrated into Hypit
     license: {commercial: true}
     sources:
       - https://github.com/hypit-ai/hypit/blob/main/packages/provider-hypihub/README.md
@@ -241,37 +241,37 @@ models:
 
   - id: video-depth-anything
     name: Video Depth Anything
-    vendor: ByteDance（开源）
+    vendor: ByteDance (open source)
     category: analysis
     release: 2025-01
     status: ga
     access: [open-weights]
     primitives: [analyze.depth_video]
     strengths:
-      - 长视频深度估计，帧间稳定，不像逐帧深度那样闪
-      - 有 Small / Base / Large 三档，Small 消费级显卡就能跑
+      - Stable depth estimation across long videos, without the flicker of per-frame depth
+      - Small / Base / Large tiers; Small runs on consumer GPUs
     weaknesses:
-      - 快速转身、手部交叠和遮挡处仍可能缺肢体，出驱动前要整段看一遍
-    license: {commercial: conditional, note: Small 为 Apache 2.0；Base / Large 为 CC BY-NC 4.0，不能商用}
+      - Limbs may still be missing during fast turns, hand overlap, or occlusion; review the full video before using it for driving
+    license: {commercial: conditional, note: "Small is Apache 2.0; Base / Large are CC BY-NC 4.0 and cannot be used commercially"}
     sources:
       - https://github.com/DepthAnything/Video-Depth-Anything
       - https://aiidelist.com/blog/remake-viral-video-codex-depth-maps-minimax-h3
     verified: {date: 2026-11-14, basis: third-party}
     confidence: medium
-    notes: 深度驱动复刻的做法见 aiidelist 的流程：原片转灰度深度视频，再和角色设定图一起交给视频模型
+    notes: "For depth-driven recreation, see the aiidelist workflow: convert the source footage to a grayscale depth video, then provide it to a video model together with the character reference image"
 
   - id: dwpose
     name: DWPose
-    vendor: IDEA Research（开源）
+    vendor: IDEA Research (open source)
     category: analysis
     release: 2023-07
     status: ga
     access: [open-weights]
     primitives: [analyze.pose_track]
     strengths:
-      - 全身含手指和脸部关键点；ComfyUI 的 controlnet_aux 有现成节点，出骨骼视频接 Wan VACE
+      - Full-body keypoints including fingers and face; ComfyUI's controlnet_aux has a ready-made node, and the resulting skeleton video can be fed to Wan VACE
     weaknesses:
-      - 只有 2D 关键点，转身和前后遮挡时左右容易翻
+      - Only 2D keypoints; left and right can flip during turns and front-to-back occlusion
     license: {commercial: true, note: Apache 2.0}
     sources:
       - https://github.com/IDEA-Research/DWPose
@@ -286,10 +286,10 @@ models:
     access: [app]
     primitives: [analyze.body_mocap]
     strengths:
-      - 上传一段视频就出清理过的 3D 动作，导出 FBX / BVH（HIK、Mixamo 骨架），能直接进 Blender
+      - Upload a video to get cleaned-up 3D motion; exports FBX / BVH (HIK and Mixamo skeletons) for direct use in Blender
     weaknesses:
-      - 免费额度很少；BVH 导出要付费档
-    license: {commercial: conditional, note: 以平台条款为准}
+      - Very limited free quota; BVH export requires a paid tier
+    license: {commercial: conditional, note: Subject to the platform terms}
     sources:
       - https://rokoko.com/products/video
     verified: {date: 2026-11-14, basis: vendor}
@@ -297,14 +297,14 @@ models:
 
   - id: megasam
     name: MegaSaM
-    vendor: 学术开源（CVPR 2025）
+    vendor: Academic research (open source; CVPR 2025)
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.camera_motion]
     strengths:
-      - 从随手拍的动态视频中反解相机位姿与深度，对动态场景鲁棒
-    license: {commercial: conditional, note: 以仓库许可为准}
+      - Recovers camera pose and depth from casual handheld video; robust to dynamic scenes
+    license: {commercial: conditional, note: Subject to the repository license}
     sources:
       - https://arxiv.org/abs/2412.04463
     verified: {date: 2026-10-29, basis: vendor}
@@ -312,13 +312,13 @@ models:
 
   - id: demucs
     name: Demucs（htdemucs）
-    vendor: Meta（开源）
+    vendor: Meta (open source)
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.audio_separation]
     strengths:
-      - 人声、鼓、贝斯、其他四轨分离，效果是业界基线
+      - Separates vocals, drums, bass, and other into four stems; an industry baseline for quality
     license: {commercial: true, note: MIT}
     sources:
       - https://github.com/facebookresearch/demucs
@@ -327,14 +327,14 @@ models:
 
   - id: librosa-madmom
     name: librosa / madmom
-    vendor: 开源
+    vendor: Open source
     category: analysis
     status: ga
     access: [open-weights]
     primitives: [analyze.beat_tempo]
     strengths:
-      - 检测节拍、BPM 和 onset，建立剪辑节奏的节拍锚点
-    license: {commercial: true, note: "librosa 为 ISC；madmom 代码 BSD，模型 CC-BY-NC-SA"}
+      - Detects beats, BPM, and onsets to establish beat anchors for editing rhythm
+    license: {commercial: true, note: "librosa is ISC; madmom code is BSD and its model is CC-BY-NC-SA"}
     sources:
       - https://github.com/librosa/librosa
       - https://github.com/CPJKU/madmom

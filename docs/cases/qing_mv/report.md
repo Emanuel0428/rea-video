@@ -1,304 +1,304 @@
-# 这条视频是怎么做的：qing_mv.mp4
+# How this video was made: qing_mv.mp4
 
-**一句话**：AI 制作的历史说唱 MV：让曾国藩戴上耳机进录音棚，用第一人称把自己屡考屡败、屡战屡败、晚年背骂名的一生唱成「打脱牙和血吞」，靠古人进录音棚的反差和每句歌词都配上对应历史画面吸引人。
-**怎么做的**：混合制作：AI 生成视频 53% + 数字人口播 32% + 静态图 + 推拉动效 13% + 代码/模板渲染 3%
+**In one line**: An AI-made historical rap MV: Zeng Guofan puts on headphones in a recording studio and raps his own life in the first person (failing the exams again and again, losing battle after battle, ending up c
+**How it was made**: Mixed production: AI-generated video 53% + AI avatar (talking head) 32% + still image + pan/zoom 13% + code / template render 3%
 
-- 2:44 · 竖屏 9:16 · 118 个镜头，平均 1.4 秒一个
-- 判断可靠度 82%，依据：工具测量 + AI 助手看图复核 118 镜
-- ⚠️ 有 2 处拿不准，见「不确定点」
+- 2:44 · vertical 9:16 · 118 shots, 1.4s each on average
+- Confidence 82%, based on: tool measurements + AI assistant reviewed 118 shots
+- ⚠️ 2 points are uncertain, see “Open questions”
 
 <!--mix-->
 
-![storyboard](storyboard.jpg)
+![storyboard](storyboard_en.jpg)
 
-## 核心看点
+## What makes it work
 
-- **开头怎么抓人**：0–7 秒黑底片名「和血吞」和「作词 Claude 作曲 Suno」压在逐渐亮起的老者剪影上；7–16 秒他在录音棚开口第一句就是「官至极品，一无所成」，再补一句「这话，我自己写的」，17 秒把这八个字写在宣纸上给观众看。
-- 20–29 秒「上 Beat」之后连切 16 个每拍一换的静物空镜（木门、木牌、墨纸、黑水、空船、焦木、佛珠），不交代信息只卡鼓点，把气氛从念白切到说唱；同一组空镜在 85、116 秒和 152 秒片尾重复出现，成了整首歌的视觉韵脚。
-- 29–135 秒每句歌词配一个对应的历史画面：「考了七回」配伏案的少年，「文理太浅」配写着这四个字的书页，「湘江水冷」配被部下从江里拉上船，「老乡砸了」配燃烧的牌匾；观众不用懂历史也能看懂唱的是什么。
-- 66–85 秒副歌「打脱牙和血吞」全部回到录音棚，用 9 刀不同景别的说唱特写连着唱，叙事画面和录音棚表演一段一段交替，节奏清楚。
-- 145 秒唱完「德行一无可许」后，他轻声说一句「这条，过了。」，像录音师确认一条录音，同时也像给自己的一生盖章，和开头「这话，我自己写的」首尾呼应。
+- **The hook**: 0–7 s: the black title card "和血吞" and the credit "lyrics Claude, music Suno" sit over an old man's silhouette that slowly lights up; 7–16 s: his first line in the studio is "Reached the top rank, achi
+- 20–29 s: after "cue the beat" come 16 still-life inserts, one per beat (wooden door, wooden sign, inked paper, black water, empty boat, charred wood, prayer beads); they carry no information and only
+- 29–135 s: every lyric line gets a matching history scene: "took the exam seven times" over a boy writing at a desk, "文理太浅" over a book page bearing those four characters, "the Xiang river was cold" ov
+- 66–85 s: the chorus "swallow the broken teeth with the blood" goes back to the studio entirely, 9 rap close-ups in different sizes in a row; narrative blocks and studio performance alternate section b
+- 145 s: after singing "my virtue is worth nothing" he says quietly "That take's good", like an engineer approving a take and like stamping a verdict on his own life; it mirrors the opening "I wrote tha
 
-## 一眼看懂：画面、包装、声音三层
+## At a glance: picture, packaging, sound
 
-短视频都可以拆成三层：底下是画面本身，上面叠字幕、花字、贴纸，再配上声音。复刻时一层一层做。
+Any short video splits into three layers: the picture, what is laid on top of it (subtitles, styled text, stickers), and the sound. Remake it one layer at a time.
 
-| 层 | 这条视频里是什么 | 怎么做 | 细节 |
+| Layer | In this video | How to make it | Detail |
 |---|---|---|---|
-| **画面**（底层） | AI 生成视频 60 镜、数字人口播 37 镜、静态图 + 推拉动效 17 镜、代码/模板渲染 4 镜 | AI 分 33 次生成，重复出现的片段从成片里剪；数字人口播；录屏 / 代码做动效；一张图做静帧或推拉 | 「自己复刻」 |
-| **包装**（叠在画面上） | 图形贴片、文字、字幕 | 剪辑软件里加：字幕、花字、贴纸照时间轴摆 | 「剪辑包装层」 |
-| **声音** | 人声（TTS 配音）、背景音乐（178 BPM、待确认） | 人声：TTS 配音；配乐：按节奏和情绪找同类曲 | 「声音」 |
+| **Picture** (base) | AI-generated video 60 shots, AI avatar (talking head) 37 shots, still image + pan/zoom 17 shots, code / template render 4 shots | AI in 33 generations, repeated clips cut from the result; avatar talking head; screen recording / motion graphics in code; a single image held or moved | “Remake it yourself” |
+| **Packaging** (on top) | graphic, text, subtitle | add in the editor: subtitles, styled text and stickers by the timeline | “Packaging layer” |
+| **Sound** | voice（TTS voice-over）, music (178 BPM, to confirm) | voice: TTS voice-over; music: find a track with the same tempo and mood | “Sound” |
 
-## 内容与结构
+## Content and structure
 
-- 下面的叙事线来自逐镜看图；台词没有单独整理，字幕原文见「剪辑包装层」
+- The narrative line below comes from reading each shot; the lines were not transcribed separately, subtitle text is under “Packaging layer”
 
-**叙事线**
+**Narrative line**
 
-复刻时保留这条线：每一步的顺序和作用照搬，讲的那一点换成自己的案例、数据和素材，就不只是换个主角。
+Keep this line in a remake: same order, same job at each step, with the point refilled from your own cases, numbers and material, so it is more than a change of subject.
 
-| 时间 | 镜头 | 作用 | 在讲什么 |
+| Time | Shots | Job | What it says |
 |---|---|---|---|
-| 0.0–4.9s | #1–#4 | 抓注意 | 黑底片名先亮出歌名和「AI 作词作曲」的身份 → 片名压在逐渐亮起的人物剪影上，先不给正脸制造悬念 |
-| 4.9–7.2s | #5–#9 | 渲染情绪 | 用几刀极短的剪影特写卡鼓点，铺出沉郁气氛 |
-| 7.2–13.0s | #10–#13 | 抓注意 | 主角开口先甩出一句对自己一生的否定，制造反差 |
-| 13.0–15.8s | #14–#16 | 交代背景 | 补一句「这话我自己写的」，交代这是本人给自己下的评语 |
-| 15.8–18.1s | #17 | 给证据 | 把刚说出口的评语写成纸上的字，让观众再看一遍 |
-| 18.1–20.1s | #18–#20 | 转折 | 从念白切到沉默的大特写，给进入说唱留一拍 → 一句「上 Beat」从念白转进说唱 |
-| 20.1–29.2s | #21–#36 | 渲染情绪 | 进主歌前用一串每拍一换的象征静物空镜卡鼓点 |
-| 29.2–31.6s | #37 | 补信息 | 少年进考场，开讲科举经历 |
-| 31.6–31.8s | #38 | 渲染情绪 | 一闪而过的全身位置镜头，提醒观众回到录音棚 |
-| 31.8–36.7s | #39–#41 | 补信息 | 唱出屡考不中的数字 → 屡考屡败，用伏案苦读的画面配「考了七回」 → 父子同场、父亲上榜，加一层难堪 |
-| 36.7–39.5s | #42 | 给证据 | 名字被挂出来示众，用红圈特写给证据 |
-| 39.5–40.2s | #43 | 渲染情绪 | 扶耳机唱的动作，让人物更像真在录歌 |
-| 40.2–42.9s | #44 | 给证据 | 把「文理太浅」四个字直接放进画面当证据 |
-| 42.9–43.6s | #45 | 补信息 | 唱出丢脸丢到全城 |
-| 43.6–44.8s | #46 | 给证据 | 再推近一次，让四个字压满画面 |
-| 44.8–64.7s | #47–#63 | 补信息 | 说唱特写把情绪推近 → 放榜人群里挤着看名次，交代又考了三次 → 考进士又是三回 → 名次垫底，补完科举这一段 → 四十岁才学带兵，头一仗就败 →（共 12 点，逐镜见「分镜表」） |
-| 64.7–65.4s | #64 | 渲染情绪 | 唱段之间的低头停顿 |
-| 65.4–67.2s | #65 | 补信息 | 结硬寨、打呆仗，用挖壕的剪影把笨功夫画出来 |
-| 67.2–85.5s | #66–#74 | 给结论 | 副歌点题：一路挨骂一路败，牙打掉了和血咽下 |
-| 85.5–88.6s | #75–#77 | 渲染情绪 | 副歌后插回同一组静物空镜换气 → 一闪而过的全身位置镜头，提醒观众回到录音棚 |
-| 88.6–93.3s | #78–#80 | 补信息 | 晚年右眼失明 → 转入晚年段 → 头晕不止，病痛缠身 |
-| 93.3–94.0s | #81 | 渲染情绪 | 一个直视镜头的停顿，压住情绪 |
-| 94.0–106.1s | #82–#86 | 转折 | 带病去天津办案，结果背上卖国贼的骂名 → 说唱特写衔接骂名段落 → 按耳机唱的动作，转入会馆砸匾 → 家乡人砸了他的匾，骂名落到实处 |
-| 106.1–109.0s | #87–#89 | 渲染情绪 | 骂名段落用痛苦的大特写收住 → 副歌前回到录音棚中景，换一口气 |
-| 109.0–115.7s | #90–#92 | 给结论 | 副歌再来一遍，把骂名也和血吞下 |
-| 115.7–122.3s | #93–#95 | 渲染情绪 | 副歌后插回同一组静物空镜换气 → 空镜之后回到录音棚，引出洋务段 |
-| 122.3–129.2s | #96–#100 | 补信息 | 洋务成果：看着中国自造的蒸汽船下水 → 唱出洋务的成绩 → 签下幼童出洋的折子 |
-| 129.2–131.0s | #101、#102 | 渲染情绪 | 唱段间的沉默停顿 |
-| 131.0–132.6s | #103、#104 | 转折 | 摊手的动作把遗憾唱出来 |
-| 132.6–143.0s | #105–#109 | 给结论 | 临终自评：官做到顶，学业一无所成 |
-| 143.0–144.0s | #110 | 渲染情绪 | 收尾前的停顿 |
-| 144.0–152.0s | #111–#114 | 给结论 | 全身镜头把自评唱到最后一句 → 像录音师喊过一样说「这条过了」，把一生评语和录歌收在一起 → 最后一个直视镜头的沉默，把评价留给观众 |
-| 152.0–165.0s | #115–#118 | 渲染情绪 | 片尾回到开头那组静物空镜收尾，首尾呼应 → 片尾用佛珠收住，落在一生自省的意味上 |
+| 0.0–4.9s | #1–#4 | grab attention | The black title card shows the song title and that AI wrote the lyrics and music → The title sits over a silhouette that slowly lights up; the face is held back to build suspense |
+| 4.9–7.2s | #5–#9 | set the mood | A few very short silhouette close-ups hit the drums and lay down a sombre mood |
+| 7.2–13.0s | #10–#13 | grab attention | The lead opens by dismissing his whole life in one line, a jarring contrast |
+| 13.0–15.8s | #14–#16 | set the scene | Adds "I wrote that myself": the verdict is his own |
+| 15.8–18.1s | #17 | show evidence | The verdict he just spoke is shown written on paper so viewers read it again |
+| 18.1–20.1s | #18–#20 | turn | Cuts from speech to a silent extreme close-up, leaving one beat before the rap → One line, "cue the beat", turns the speech into rap |
+| 20.1–29.2s | #21–#36 | set the mood | Before the verse, a string of symbolic still-life inserts, one per beat, hits the drums |
+| 29.2–31.6s | #37 | add information | A boy enters the exam hall: the exam story begins |
+| 31.6–31.8s | #38 | set the mood | A flash of the wider studio framing reminds viewers where we are |
+| 31.8–36.7s | #39–#41 | add information | Raps the count of his failed exams → Exam after exam failed: a boy studying at a desk over "took it seven times" → Father and son sat the same exam and the father passed: one more humiliation |
+| 36.7–39.5s | #42 | show evidence | His name is posted for all to see; the red circle close-up is the evidence |
+| 39.5–40.2s | #43 | set the mood | Holding the headphones while singing makes him look like he is really recording |
+| 40.2–42.9s | #44 | show evidence | Puts the four characters 「文理太浅」 right in the picture as evidence |
+| 42.9–43.6s | #45 | add information | Sings that the whole city saw his disgrace |
+| 43.6–44.8s | #46 | show evidence | Pushes in once more so the four characters fill the frame |
+| 44.8–64.7s | #47–#63 | add information | Rap close-ups bring the emotion nearer → Pushing through the crowd to read the results: he sat the top exam three more times → Three more tries at the jinshi exam → Ranked at the very bottom: the exam chapter closes → Only learned to lead troops after forty, and lost his first battle → (… 12 points, each shot in the shot list) |
+| 64.7–65.4s | #64 | set the mood | A head-bowed pause between verses |
+| 65.4–67.2s | #65 | add information | "Build solid forts, fight dull battles": trench-digging silhouettes picture the plodding method |
+| 67.2–85.5s | #66–#74 | deliver the conclusion | The chorus states the theme: cursed everywhere, beaten everywhere, he swallows the broken teeth with the blood |
+| 85.5–88.6s | #75–#77 | set the mood | After the chorus the same still-life inserts come back for a breather → A flash of the wider studio framing reminds viewers where we are |
+| 88.6–93.3s | #78–#80 | add information | Losing the sight of his right eye in old age → Moving into his late years → Constant dizziness, worn down by illness |
+| 93.3–94.0s | #81 | set the mood | A pause staring into the lens holds the emotion down |
+| 94.0–106.1s | #82–#86 | turn | Sent to Tianjin while ill to settle the case, he ends up branded a traitor → A rap close-up leads into the section about his bad name → Singing with a hand on the headphones leads into the plaque being smashed → His home-town people smash his plaque: the bad name becomes real |
+| 106.1–109.0s | #87–#89 | set the mood | A pained extreme close-up closes the bad-name section → Back to the studio medium shot for a breath before the chorus |
+| 109.0–115.7s | #90–#92 | deliver the conclusion | The chorus again: he swallows the bad name with the blood too |
+| 115.7–122.3s | #93–#95 | set the mood | After the chorus the same still-life inserts come back for a breather → Back in the studio after the inserts, leading into the reform section |
+| 122.3–129.2s | #96–#100 | add information | Reform achievement: watching a Chinese-built steamship launch → Sings about what the reforms achieved → Signing the memorial that sent boys to study abroad |
+| 129.2–131.0s | #101, #102 | set the mood | A silent pause between verses |
+| 131.0–132.6s | #103, #104 | turn | An open-hand gesture sings out the regret |
+| 132.6–143.0s | #105–#109 | deliver the conclusion | His deathbed verdict: the highest rank, and nothing achieved in learning |
+| 143.0–144.0s | #110 | set the mood | A pause before the ending |
+| 144.0–152.0s | #111–#114 | deliver the conclusion | A full-length shot carries the self-verdict to its last line → He says "that take's good" like an engineer, closing both his life's verdict and the recording → A last silent stare into the lens leaves the judgement to the viewer |
+| 152.0–165.0s | #115–#118 | set the mood | The ending returns to the opening still-life inserts, closing the loop → The prayer beads close the film on a note of lifelong self-reflection |
 
-## 分镜表
+## Shot list
 
-「画面」「运镜」「叠加层」是画面里看得到的；「制作方式」「素材来源」是工具推断的，依据见附录逐镜取证。
+Picture, Camera and Overlays are what is visible on screen; Made with and Material are the tools' inference, with the basis in the shot-by-shot appendix.
 
-| # | 截图 | 时间 | 时长 | 在讲什么 | 画面 | 运镜 | 叠加层 | 制作方式（推断） | 素材来源（推断） | 复刻 |
+| # | Frames | Time | Length | What it says | Picture | Camera | Overlays | Made with (inferred) | Material (inferred) | Remake |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 2.1s | 抓注意：黑底片名先亮出歌名和「AI 作词作曲」的身份 | 纯黑底片名卡：上方小字「大清有说唱」，中间大字「和血吞」，下方小字署名「作词 C… | 固定 | — | 代码/模板渲染 93% | 制作方渲染 | 代码渲染 · 段1 |
-| 2 | ![#2](shots/shot_002_first.jpg) | 0:02.1 | 1.0s | 抓注意：片名压在逐渐亮起的人物剪影上，先不给正脸制造悬念 | 黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮… | 平滑运镜 | — | 代码/模板渲染 88% | 制作方渲染 | 代码渲染 · 段1 |
-| 3 | ![#3](shots/shot_003_first.jpg) | 0:03.2 | 1.0s | 抓注意：片名压在逐渐亮起的人物剪影上，先不给正脸制造悬念 | 黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮… | 平滑运镜 | — | 代码/模板渲染 77% | 制作方渲染 | 代码渲染 · 段1 |
-| 4 | ![#4](shots/shot_004_first.jpg) | 0:04.2 | 0.7s | 抓注意：片名压在逐渐亮起的人物剪影上，先不给正脸制造悬念 | 黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮… | 平滑运镜 | — | 代码/模板渲染 68% | 制作方渲染 | 代码渲染 · 段1 |
-| 5 | ![#5](shots/shot_005_first.jpg) | 0:04.9 | 0.7s | 渲染情绪：用几刀极短的剪影特写卡鼓点，铺出沉郁气氛 | 黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同… | 平滑运镜 | — | AI 生成视频 74% | AI 生成 | AI 生成 · G1 |
-| 6 | ![#6](shots/shot_006_first.jpg) | 0:05.5 | 0.3s | 渲染情绪：用几刀极短的剪影特写卡鼓点，铺出沉郁气氛 | 黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同… | 平滑运镜 | — | AI 生成视频 73% | AI 生成 | AI 生成 · G1 |
-| 7 | ![#7](shots/shot_007_first.jpg) | 0:05.9 | 0.7s | 渲染情绪：用几刀极短的剪影特写卡鼓点，铺出沉郁气氛 | 黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同… | 平滑运镜 | — | AI 生成视频 75% | AI 生成 | AI 生成 · G1 |
-| 8 | ![#8](shots/shot_008_first.jpg) | 0:06.6 | 0.3s | 渲染情绪：用几刀极短的剪影特写卡鼓点，铺出沉郁气氛 | 黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同… | 平滑运镜 | 图形贴片 | AI 生成视频 74% | AI 生成 | AI 生成 · G1 |
-| 9 | ![#9](shots/shot_009_first.jpg) | 0:06.9 | 0.3s | 渲染情绪：用几刀极短的剪影特写卡鼓点，铺出沉郁气氛 | 黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同… | 平滑运镜 | — | AI 生成视频 74% | AI 生成 | AI 生成 · G1 |
-| 10 | ![#10](shots/shot_010_first.jpg) | 0:07.2 | 1.4s | 抓注意：主角开口先甩出一句对自己一生的否定，制造反差 | 录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑… | 整图推拉/平移 | 文字、图形贴片 | 静态图 + 推拉动效 69% | AI 生成 | 本地 ffmpeg 推拉 |
-| 11 | ![#11](shots/shot_011_first.jpg) | 0:08.6 | 1.3s | 抓注意：主角开口先甩出一句对自己一生的否定，制造反差 | 录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑… | 整图推拉/平移 | 文字 | AI 生成视频 79% | AI 生成 | AI 生成 · G2 |
-| 12 | ![#12](shots/shot_012_first.jpg) | 0:10.0 | 1.7s | 抓注意：主角开口先甩出一句对自己一生的否定，制造反差 | 录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑… | 整图推拉/平移 | 文字、图形贴片 | AI 生成视频 79% | AI 生成 | AI 生成 · G2 |
-| 13 | ![#13](shots/shot_013_first.jpg) | 0:11.7 | 1.4s | 抓注意：主角开口先甩出一句对自己一生的否定，制造反差 | 录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑… | 整图推拉/平移 | 图形贴片 | AI 生成视频 79% | AI 生成 | AI 生成 · G2 |
-| 14 | ![#14](shots/shot_014_first.jpg) | 0:13.0 | 1.0s | 交代背景：补一句「这话我自己写的」，交代这是本人给自己下的评语 | 录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑… | 平滑运镜 | 文字 | AI 生成视频 77% | AI 生成 | AI 生成 · G2 |
-| 15 | ![#15](shots/shot_015_first.jpg) | 0:14.0 | 0.7s | 交代背景：补一句「这话我自己写的」，交代这是本人给自己下的评语 | 录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑… | 整图推拉/平移 | 文字 | AI 生成视频 79% | AI 生成 | AI 生成 · G2 |
-| 16 | ![#16](shots/shot_016_first.jpg) | 0:14.7 | 1.0s | 交代背景：补一句「这话我自己写的」，交代这是本人给自己下的评语 | 录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑… | 整图推拉/平移 | 文字、图形贴片 | AI 生成视频 77% | AI 生成 | AI 生成 · G2 |
-| 17 | ![#17](shots/shot_017_first.jpg) | 0:15.8 | 2.3s | 给证据：把刚说出口的评语写成纸上的字，让观众再看一遍 | 灰色台面上一张毛边宣纸，上面毛笔大字「官至极品 一无所成」，画面缓慢推近；底部是… | 整图推拉/平移 | 文字 | 静态图 + 推拉动效 77% | AI 生成 | 本地 ffmpeg 推拉 |
-| 18 | ![#18](shots/shot_018_first.jpg) | 0:18.1 | 0.7s | 转折：从念白切到沉默的大特写，给进入说唱留一拍 | 录音棚大特写：老者低头垂眼，戴着监听耳机，面部皱纹和老年斑清晰，冷灰背景。 | 手持晃动 | — | AI 生成视频 86% | AI 生成 | AI 生成 · G2 |
-| 19 | ![#19](shots/shot_019_first.jpg) | 0:18.8 | 0.7s | 转折：一句「上 Beat」从念白转进说唱 | 录音棚特写：老者从低头到抬头直视镜头，开口说「上Beat。」 | 平滑运镜 | — | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 20 | ![#20](shots/shot_020_first.jpg) | 0:19.5 | 0.7s | 转折：一句「上 Beat」从念白转进说唱 | 录音棚特写：老者从低头到抬头直视镜头，开口说「上Beat。」 | 平滑运镜 | 文字、图形贴片 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 21 | ![#21](shots/shot_021_first.jpg) | 0:20.1 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 空旷灰色空间里立着一扇半开的旧木门，左上方斜射进来一束冷光，画面缓慢推近。 | 整图推拉/平移 | — | 静态图 + 推拉动效 78% | AI 生成 | 本地 ffmpeg 推拉 |
-| 22 | ![#22](shots/shot_022_first.jpg) | 0:20.8 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰墙上用麻绳挂着一块空白的做旧木牌，左上方有斜光，画面缓慢推近。 | 整图推拉/平移 | — | 静态图 + 推拉动效 77% | AI 生成 | 本地 ffmpeg 推拉 |
-| 23 | ![#23](shots/shot_023_first.jpg) | 0:21.5 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰色桌面上铺着一张满是墨迹的皱宣纸，旁边一方黑砚台和毛笔，背景墙上有窗格投影，镜… | 平滑运镜 | — | AI 生成视频 82% | AI 生成 | AI 生成 · G3 |
-| 24 | ![#24](shots/shot_024_first.jpg) | 0:22.2 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜… | 平滑运镜 | 图形贴片 | AI 生成视频 77% | AI 生成 | AI 生成 · G33（剪自 #117） |
-| 25 | ![#25](shots/shot_025_first.jpg) | 0:22.9 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜… | 整图推拉/平移 | — | 静态图 + 推拉动效 76% | AI 生成 | 本地 ffmpeg 推拉 |
-| 26 | ![#26](shots/shot_026_first.jpg) | 0:23.5 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。 | 整图推拉/平移 | — | 静态图 + 推拉动效 83% | AI 生成 | 本地 ffmpeg 推拉 |
-| 27 | ![#27](shots/shot_027_first.jpg) | 0:24.2 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰色台面上一串黑色佛珠盘成一圈，带一颗浅色主珠和流苏，画面缓慢推近。 | 整图推拉/平移 | — | 静态图 + 推拉动效 76% | AI 生成 | 本地 ffmpeg 推拉 |
-| 28 | ![#28](shots/shot_028_first.jpg) | 0:24.9 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 空旷的灰色雾气空间，远处地平线上一叶细小的黑色木船（或木板）带着长长的投影缓慢从… | — | — | AI 生成视频 70% | AI 生成 | AI 生成 · G33（剪自 #115） |
-| 29 | ![#29](shots/shot_029_first.jpg) | 0:25.6 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜… | 平滑运镜 | 图形贴片 | AI 生成视频 78% | AI 生成 | AI 生成 · G33（剪自 #117） |
-| 30 | ![#30](shots/shot_030_first.jpg) | 0:26.2 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。 | 整图推拉/平移 | — | 静态图 + 推拉动效 85% | AI 生成 | 本地 ffmpeg 推拉 |
-| 31 | ![#31](shots/shot_031_first.jpg) | 0:26.9 | 0.7s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜… | 平滑运镜 | 图形贴片 | AI 生成视频 76% | AI 生成 | AI 生成 · G19（剪自 #75） |
-| 32 | ![#32](shots/shot_032_first.jpg) | 0:27.6 | 0.3s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰色桌面上铺着一张满是墨迹的皱宣纸，旁边一方黑砚台和毛笔，背景墙上有窗格投影，镜… | 整图推拉/平移 | — | 静态图 + 推拉动效 77% | AI 生成 | 本地 ffmpeg 推拉 |
-| 33 | ![#33](shots/shot_033_first.jpg) | 0:28.0 | 0.3s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰墙上用麻绳挂着一块空白的做旧木牌，左上方有斜光，画面缓慢推近。 | 整图推拉/平移 | — | 静态图 + 推拉动效 78% | AI 生成 | 本地 ffmpeg 推拉 |
-| 34 | ![#34](shots/shot_034_first.jpg) | 0:28.3 | 0.3s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰色台面上一串深色佛珠蜿蜒成 S 形，镜头贴着珠串缓慢移动，经过一颗带金色裂纹的… | 平滑运镜 | — | AI 生成视频 78% | AI 生成 | AI 生成 · G3 |
-| 35 | ![#35](shots/shot_035_first.jpg) | 0:28.6 | 0.4s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。 | 整图推拉/平移 | — | 静态图 + 推拉动效 84% | AI 生成 | 本地 ffmpeg 推拉 |
-| 36 | ![#36](shots/shot_036_first.jpg) | 0:29.0 | 0.2s | 渲染情绪：进主歌前用一串每拍一换的象征静物空镜卡鼓点 | 空旷灰色空间里立着一扇半开的旧木门，左上方斜射进来一束冷光，画面缓慢推近。 | 整图推拉/平移 | — | 静态图 + 推拉动效 78% | AI 生成 | 本地 ffmpeg 推拉 |
-| 37 | ![#37](shots/shot_037_first.jpg) | 0:29.2 | 2.4s | 补信息：少年进考场，开讲科举经历 | 夜色中一个梳长辫、穿灰长衫的少年背对镜头，穿过木栅门走进两旁挂着灯笼的考棚长巷，… | 平滑运镜 | 字幕 | AI 生成视频 82% | AI 生成 | AI 生成 · G4 |
-| 38 | ![#38](shots/shot_038_first.jpg) | 0:31.6 | 0.1s | 渲染情绪：一闪而过的全身位置镜头，提醒观众回到录音棚 | 录音棚中景：老者站在麦克风前，胸前仙鹤补子，短暂停在画面上。 | 平滑运镜 | 文字 | AI 生成视频 84% | AI 生成 | AI 生成 · G5 |
-| 39 | ![#39](shots/shot_039_first.jpg) | 0:31.8 | 0.4s | 补信息：唱出屡考不中的数字 | 录音棚特写：老者戴耳机对麦克风说唱「考了七回才中个秀才」。 | 平滑运镜 | 文字 | 数字人口播 83% | AI 生成 | TTS + 数字人 |
-| 40 | ![#40](shots/shot_040_first.jpg) | 0:32.2 | 2.5s | 补信息：屡考屡败，用伏案苦读的画面配「考了七回」 | 昏暗考棚里，剃了前额的少年伏案用毛笔写字，背后是一排排木格号舍和油灯，镜头缓慢推… | 平滑运镜 | 文字 | AI 生成视频 88% | AI 生成 | AI 生成 · G6 |
-| 41 | ![#41](shots/shot_041_first.jpg) | 0:34.6 | 2.0s | 补信息：父子同场、父亲上榜，加一层难堪 | 录音棚大特写：老者脸部占满画面，对口型唱「同一场我爹上了榜」。 | 平滑运镜 | 字幕 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 42 | ![#42](shots/shot_042_first.jpg) | 0:36.7 | 2.9s | 给证据：名字被挂出来示众，用红圈特写给证据 | 夜里一只手提着油灯，另一只手的手指点在墙上贴着的榜文上，榜上一个名字被红圈圈出，… | 平滑运镜 | 字幕 | AI 生成视频 81% | AI 生成 | AI 生成 · G7 |
-| 43 | ![#43](shots/shot_043_first.jpg) | 0:39.5 | 0.7s | 渲染情绪：扶耳机唱的动作，让人物更像真在录歌 | 录音棚特写：老者一手扶着耳机，边听边开口唱。 | 平滑运镜 | — | AI 生成视频 83% | AI 生成 | AI 生成 · G8 |
-| 44 | ![#44](shots/shot_044_first.jpg) | 0:40.2 | 2.6s | 给证据：把「文理太浅」四个字直接放进画面当证据 | 昏暗油灯下，一只苍老的手指按在摊开的旧书页上，页面上写着四个大字「文理太浅」，旁… | 平滑运镜 | 字幕 | AI 生成视频 74% | AI 生成 | AI 生成 · G9 |
-| 45 | ![#45](shots/shot_045_first.jpg) | 0:42.9 | 0.7s | 补信息：唱出丢脸丢到全城 | 录音棚特写：老者唱「全城都看明白」，表情苦涩。 | 平滑运镜 | 文字 | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 46 | ![#46](shots/shot_046_first.jpg) | 0:43.6 | 1.2s | 给证据：再推近一次，让四个字压满画面 | 同一页旧书的更近特写，「文理太浅」四个大字占据画面，手指在下方移动。 | 平滑运镜 | 文字 | AI 生成视频 76% | AI 生成 | AI 生成 · G10 |
-| 47 | ![#47](shots/shot_047_first.jpg) | 0:44.8 | 0.6s | 补信息：说唱特写把情绪推近 | 录音棚大特写：老者面部占满画面，边唱边皱眉。 | 平滑运镜 | — | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 48 | ![#48](shots/shot_048_first.jpg) | 0:45.4 | 0.2s | 补信息：说唱特写把情绪推近 | 录音棚大特写：老者面部占满画面，边唱边皱眉。 | 平滑运镜 | 文字 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 49 | ![#49](shots/shot_049_first.jpg) | 0:45.7 | 1.3s | 补信息：放榜人群里挤着看名次，交代又考了三次 | 阴天贡院墙下，挤满了穿长袍的读书人仰头看榜，前景一个戴瓜皮帽、梳长辫的人背对镜头… | 平滑运镜 | 文字 | AI 生成视频 78% | AI 生成 | AI 生成 · G11 |
-| 50 | ![#50](shots/shot_050_first.jpg) | 0:47.0 | 0.6s | 补信息：考进士又是三回 | 录音棚大特写：老者唱「进士又考三回」。 | 平滑运镜 | 文字 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 51 | ![#51](shots/shot_051_first.jpg) | 0:47.6 | 0.6s | 补信息：放榜人群里挤着看名次，交代又考了三次 | 阴天贡院墙下，挤满了穿长袍的读书人仰头看榜，前景一个戴瓜皮帽、梳长辫的人背对镜头… | 平滑运镜 | — | AI 生成视频 77% | AI 生成 | AI 生成 · G12 |
-| 52 | ![#52](shots/shot_052_first.jpg) | 0:48.2 | 0.6s | 补信息：名次垫底，补完科举这一段 | 录音棚特写：老者对着前景麦克风唱「三甲垫底那一排」。 | 平滑运镜 | 文字 | 数字人口播 83% | AI 生成 | TTS + 数字人 |
-| 53 | ![#53](shots/shot_053_first.jpg) | 0:48.8 | 1.6s | 补信息：名次垫底，补完科举这一段 | 录音棚特写：老者对着前景麦克风唱「三甲垫底那一排」。 | 平滑运镜 | 文字 | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 54 | ![#54](shots/shot_054_first.jpg) | 0:50.4 | 3.1s | 补信息：四十岁才学带兵，头一仗就败 | 阴云下的城墙外，左侧前景一位蓄须将领手持卷轴侧身肃立，背景大批持长矛的清军列队行… | 平滑运镜 | 字幕、文字 | AI 生成视频 78% | AI 生成 | AI 生成 · G13 |
-| 55 | ![#55](shots/shot_055_first.jpg) | 0:53.5 | 0.8s | 补信息：带兵首战即败 | 录音棚特写：老者侧脸对麦克风唱「靖港头一仗就败」。 | 平滑运镜 | 文字、图形贴片 | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 56 | ![#56](shots/shot_056_first.jpg) | 0:54.2 | 2.0s | 补信息：落水被部下捞起，配「湘江水冷」 | 夜间江上木船，浑身湿透的白须老者双手撑在船板上，被身后的部下从江水里拉上船，船头… | 平滑运镜 | 文字 | AI 生成视频 86% | AI 生成 | AI 生成 · G14 |
-| 57 | ![#57](shots/shot_057_first.jpg) | 0:56.2 | 0.7s | 补信息：说唱特写衔接下一段战败 | 录音棚大特写：老者侧脸低头唱，表情沉重。 | 平滑运镜 | 文字 | 数字人口播 82% | AI 生成 | TTS + 数字人 |
-| 58 | ![#58](shots/shot_058_first.jpg) | 0:56.9 | 1.5s | 补信息：湖口再败、座船被截，用火光战船表现 | 夜晚水战，燃烧的战船上士兵持刀剪影激烈交战，背景火光和浓烟，旗帜飘动。 | 平滑运镜 | 字幕 | AI 生成视频 84% | AI 生成 | AI 生成 · G15 |
-| 59 | ![#59](shots/shot_059_first.jpg) | 0:58.4 | 0.5s | 补信息：又一次死里逃生 | 录音棚大特写：老者张大嘴唱「我又被拉回来」，情绪激动。 | 平滑运镜 | 文字 | 数字人口播 82% | AI 生成 | TTS + 数字人 |
-| 60 | ![#60](shots/shot_060_first.jpg) | 0:58.9 | 0.6s | 补信息：又一次死里逃生 | 录音棚大特写：老者张大嘴唱「我又被拉回来」，情绪激动。 | 平滑运镜 | 文字、图形贴片 | 数字人口播 83% | AI 生成 | TTS + 数字人 |
-| 61 | ![#61](shots/shot_061_first.jpg) | 0:59.5 | 0.1s | 补信息：又一次死里逃生 | 录音棚大特写：老者张大嘴唱「我又被拉回来」，情绪激动。 | 平滑运镜 | 文字 | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 62 | ![#62](shots/shot_062_first.jpg) | 0:59.6 | 2.9s | 补信息：祁门被围先写好遗嘱 | 昏暗营帐里，白须老者低头执笔写字，背后帐门外是夜色中的营火，镜头缓慢推近。 | 平滑运镜 | 字幕 | AI 生成视频 89% | AI 生成 | AI 生成 · G16 |
-| 63 | ![#63](shots/shot_063_first.jpg) | 1:02.5 | 2.1s | 补信息：结硬寨、打呆仗，用挖壕的剪影把笨功夫画出来 | 乌云翻滚的天空下，一群士兵剪影挥锹抡锤挖壕筑寨，背景有木制瞭望塔，低机位。 | 平滑运镜 | 字幕 | AI 生成视频 77% | AI 生成 | AI 生成 · G16 |
-| 64 | ![#64](shots/shot_064_first.jpg) | 1:04.7 | 0.7s | 渲染情绪：唱段之间的低头停顿 | 录音棚中景：老者低头站在麦克风后沉默，没有开口。 | 平滑运镜 | 图形贴片 | AI 生成视频 84% | AI 生成 | AI 生成 · G17 |
-| 65 | ![#65](shots/shot_065_first.jpg) | 1:05.4 | 1.8s | 补信息：结硬寨、打呆仗，用挖壕的剪影把笨功夫画出来 | 乌云翻滚的天空下，一群士兵剪影挥锹抡锤挖壕筑寨，背景有木制瞭望塔，低机位。 | 平滑运镜 | 文字 | AI 生成视频 77% | AI 生成 | AI 生成 · G18 |
-| 66 | ![#66](shots/shot_066_first.jpg) | 1:07.2 | 2.8s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | 字幕 | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 67 | ![#67](shots/shot_067_first.jpg) | 1:10.0 | 0.5s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | 文字、图形贴片 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 68 | ![#68](shots/shot_068_first.jpg) | 1:10.5 | 1.2s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | 文字、图形贴片 | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 69 | ![#69](shots/shot_069_first.jpg) | 1:11.8 | 2.8s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 固定（主体在动） | 字幕、图形贴片 | 数字人口播 87% | AI 生成 | TTS + 数字人 |
-| 70 | ![#70](shots/shot_070_first.jpg) | 1:14.6 | 1.4s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | 字幕、图形贴片 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 71 | ![#71](shots/shot_071_first.jpg) | 1:16.0 | 1.3s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | 文字 | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 72 | ![#72](shots/shot_072_first.jpg) | 1:17.3 | 2.9s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | 字幕、文字、图形贴片 | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 73 | ![#73](shots/shot_073_first.jpg) | 1:20.2 | 1.0s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | — | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 74 | ![#74](shots/shot_074_first.jpg) | 1:21.2 | 4.2s | 给结论：副歌点题：一路挨骂一路败，牙打掉了和血咽下 | 录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂… | 平滑运镜 | 字幕 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 75 | ![#75](shots/shot_075_first.jpg) | 1:25.5 | 1.7s | 渲染情绪：副歌后插回同一组静物空镜换气 | 一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜… | 平滑运镜 | — | AI 生成视频 77% | AI 生成 | AI 生成 · G19 |
-| 76 | ![#76](shots/shot_076_first.jpg) | 1:27.1 | 1.2s | 渲染情绪：副歌后插回同一组静物空镜换气 | 黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜… | 平滑运镜 | 图形贴片 | AI 生成视频 80% | AI 生成 | AI 生成 · G33（剪自 #117） |
-| 77 | ![#77](shots/shot_077_first.jpg) | 1:28.3 | 0.2s | 渲染情绪：一闪而过的全身位置镜头，提醒观众回到录音棚 | 录音棚中景：老者站在麦克风前，胸前仙鹤补子，短暂停在画面上。 | 固定 | — | AI 生成视频 71% | AI 生成 | AI 生成 · G20 |
-| 78 | ![#78](shots/shot_078_first.jpg) | 1:28.6 | 2.2s | 补信息：晚年右眼失明 | 昏暗室内，穿官服的白须老者用右手捂住右眼，神情疲惫苍老，镜头缓慢推近。 | 平滑运镜 | 文字 | AI 生成视频 80% | AI 生成 | AI 生成 · G21 |
-| 79 | ![#79](shots/shot_079_first.jpg) | 1:30.8 | 0.7s | 补信息：转入晚年段 | 录音棚特写：老者正面直视镜头开口唱，表情沉重。 | 平滑运镜 | — | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 80 | ![#80](shots/shot_080_first.jpg) | 1:31.4 | 1.9s | 补信息：头晕不止，病痛缠身 | 白须老者闭眼按揉太阳穴和眼睛，神情眩晕痛苦，镜头缓慢推近。 | 平滑运镜 | 文字 | AI 生成视频 80% | AI 生成 | AI 生成 · G22 |
-| 81 | ![#81](shots/shot_081_first.jpg) | 1:33.3 | 0.7s | 渲染情绪：一个直视镜头的停顿，压住情绪 | 老者面部大特写，不戴耳机的写实肖像，眼神沉重地直视镜头，镜头缓慢推近。 | 平滑运镜 | — | AI 生成视频 84% | AI 生成 | AI 生成 · G23 |
-| 82 | ![#82](shots/shot_082_first.jpg) | 1:34.0 | 5.2s | 转折：带病去天津办案，结果背上卖国贼的骂名 | 清代谈判长桌前，戴官帽、穿一品官服的白须官员沉重凝视前方，前景是几位西洋人的背影… | 平滑运镜 | 字幕 | AI 生成视频 88% | AI 生成 | AI 生成 · G24 |
-| 83 | ![#83](shots/shot_083_first.jpg) | 1:39.2 | 1.1s | 转折：说唱特写衔接骂名段落 | 录音棚特写：老者正面对口型唱，眉头紧锁。 | 平滑运镜 | — | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 84 | ![#84](shots/shot_084_first.jpg) | 1:40.3 | 1.0s | 转折：按耳机唱的动作，转入会馆砸匾 | 录音棚中景：老者一手按着耳机侧头听，边唱「湖广会馆挂我的匾」。 | 平滑运镜 | 文字、图形贴片 | AI 生成视频 84% | AI 生成 | AI 生成 · G25 |
-| 85 | ![#85](shots/shot_085_first.jpg) | 1:41.3 | 1.8s | 转折：按耳机唱的动作，转入会馆砸匾 | 录音棚中景：老者一手按着耳机侧头听，边唱「湖广会馆挂我的匾」。 | 平滑运镜 | 文字、图形贴片 | AI 生成视频 84% | AI 生成 | AI 生成 · G25 |
-| 86 | ![#86](shots/shot_086_first.jpg) | 1:43.1 | 3.0s | 转折：家乡人砸了他的匾，骂名落到实处 | 夜里会馆门前，乡民举着火把把写着金字的牌匾砸落在地，牌匾燃起大火。 | 平滑运镜 | 字幕 | AI 生成视频 82% | AI 生成 | AI 生成 · G26 |
-| 87 | ![#87](shots/shot_087_first.jpg) | 1:46.1 | 1.3s | 渲染情绪：骂名段落用痛苦的大特写收住 | 录音棚大特写：老者眯眼皱眉，表情痛苦，一只手按在耳机上，唱「外惭清议」。 | 平滑运镜 | 文字 | AI 生成视频 86% | AI 生成 | AI 生成 · G27 |
-| 88 | ![#88](shots/shot_088_first.jpg) | 1:47.4 | 0.5s | 渲染情绪：骂名段落用痛苦的大特写收住 | 录音棚大特写：老者眯眼皱眉，表情痛苦，一只手按在耳机上，唱「外惭清议」。 | 平滑运镜 | 图形贴片 | AI 生成视频 81% | AI 生成 | AI 生成 · G27 |
-| 89 | ![#89](shots/shot_089_first.jpg) | 1:47.9 | 1.1s | 渲染情绪：副歌前回到录音棚中景，换一口气 | 录音棚中景：老者站在麦克风前，胸前仙鹤补子，短暂停在画面上。 | 平滑运镜 | — | AI 生成视频 76% | AI 生成 | AI 生成 · G27 |
-| 90 | ![#90](shots/shot_090_first.jpg) | 1:49.0 | 2.6s | 给结论：副歌再来一遍，把骂名也和血吞下 | 录音棚中景：老者胸前仙鹤补子，对麦克风唱「内疚神明」「打脱牙和血吞」，最后低头。 | 固定 | 字幕、图形贴片 | 数字人口播 87% | AI 生成 | TTS + 数字人 |
-| 91 | ![#91](shots/shot_091_first.jpg) | 1:51.7 | 1.3s | 给结论：副歌再来一遍，把骂名也和血吞下 | 录音棚中景：老者胸前仙鹤补子，对麦克风唱「内疚神明」「打脱牙和血吞」，最后低头。 | 平滑运镜 | 文字 | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 92 | ![#92](shots/shot_092_first.jpg) | 1:53.0 | 2.8s | 给结论：副歌再来一遍，把骂名也和血吞下 | 录音棚中景：老者胸前仙鹤补子，对麦克风唱「内疚神明」「打脱牙和血吞」，最后低头。 | 平滑运镜 | 文字 | 数字人口播 87% | AI 生成 | TTS + 数字人 |
-| 93 | ![#93](shots/shot_093_first.jpg) | 1:55.7 | 3.5s | 渲染情绪：副歌后插回同一组静物空镜换气 | 灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。 | 整图推拉/平移 | — | 静态图 + 推拉动效 85% | AI 生成 | 本地 ffmpeg 推拉 |
-| 94 | ![#94](shots/shot_094_first.jpg) | 1:59.2 | 2.4s | 渲染情绪：副歌后插回同一组静物空镜换气 | 一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜… | 整图推拉/平移 | — | 静态图 + 推拉动效 73% | AI 生成 | 本地 ffmpeg 推拉 |
-| 95 | ![#95](shots/shot_095_first.jpg) | 2:01.6 | 0.7s | 渲染情绪：空镜之后回到录音棚，引出洋务段 | 录音棚侧身中景：老者站在麦克风架前，一手按着耳机低头听。 | 整图推拉/平移 | — | 静态图 + 推拉动效 82% | AI 生成 | 本地 ffmpeg 推拉 |
-| 96 | ![#96](shots/shot_096_first.jpg) | 2:02.3 | 1.9s | 补信息：洋务成果：看着中国自造的蒸汽船下水 | 雾蒙蒙的江边，白须老者站在左侧前景岸边眺望，远处江面停着一艘冒着黑烟的明轮蒸汽船… | 整图推拉/平移 | 文字 | 静态图 + 推拉动效 75% | AI 生成 | 本地 ffmpeg 推拉 |
-| 97 | ![#97](shots/shot_097_first.jpg) | 2:04.2 | 0.6s | 补信息：唱出洋务的成绩 | 录音棚侧脸特写：老者朝画面右侧唱「黄鹄号下了水」。 | 平滑运镜 | 文字 | 数字人口播 83% | AI 生成 | TTS + 数字人 |
-| 98 | ![#98](shots/shot_098_first.jpg) | 2:04.8 | 0.6s | 补信息：洋务成果：看着中国自造的蒸汽船下水 | 雾蒙蒙的江边，白须老者站在左侧前景岸边眺望，远处江面停着一艘冒着黑烟的明轮蒸汽船… | 平滑运镜 | 文字 | AI 生成视频 76% | AI 生成 | AI 生成 · G28 |
-| 99 | ![#99](shots/shot_099_first.jpg) | 2:05.5 | 1.6s | 补信息：唱出洋务的成绩 | 录音棚侧脸特写：老者朝画面右侧唱「黄鹄号下了水」。 | 平滑运镜 | — | 数字人口播 78% | AI 生成 | TTS + 数字人 |
-| 100 | ![#100](shots/shot_100_first.jpg) | 2:07.1 | 2.1s | 补信息：签下幼童出洋的折子 | 暗色书案上摊着一本写满小字的折子，一只苍老的手按在纸上，旁边有石狮印章和红印泥，… | 平滑运镜 | 文字 | AI 生成视频 79% | AI 生成 | AI 生成 · G29 |
-| 101 | ![#101](shots/shot_101_first.jpg) | 2:09.2 | 0.9s | 渲染情绪：唱段间的沉默停顿 | 录音棚近景：老者 3/4 侧身站在防喷罩前，沉默地望向画面右侧。 | 平滑运镜 | 图形贴片 | AI 生成视频 71% | AI 生成 | AI 生成 · G30 |
-| 102 | ![#102](shots/shot_102_first.jpg) | 2:10.1 | 0.8s | 渲染情绪：唱段间的沉默停顿 | 录音棚近景：老者 3/4 侧身站在防喷罩前，沉默地望向画面右侧。 | 平滑运镜 | — | AI 生成视频 84% | AI 生成 | AI 生成 · G30 |
-| 103 | ![#103](shots/shot_103_first.jpg) | 2:11.0 | 0.7s | 转折：摊手的动作把遗憾唱出来 | 录音棚中景：老者站在麦克风前摊开一只手，边比划边唱「船开那天我没等到」。 | 平滑运镜 | 图形贴片 | AI 生成视频 84% | AI 生成 | AI 生成 · G30 |
-| 104 | ![#104](shots/shot_104_first.jpg) | 2:11.6 | 1.0s | 转折：摊手的动作把遗憾唱出来 | 录音棚中景：老者站在麦克风前摊开一只手，边比划边唱「船开那天我没等到」。 | 平滑运镜 | 文字、图形贴片 | AI 生成视频 76% | AI 生成 | AI 生成 · G30 |
-| 105 | ![#105](shots/shot_105_first.jpg) | 2:12.6 | 1.4s | 给结论：临终自评：官做到顶，学业一无所成 | 录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，… | 平滑运镜 | — | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 106 | ![#106](shots/shot_106_first.jpg) | 2:14.0 | 3.2s | 给结论：临终自评：官做到顶，学业一无所成 | 录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，… | 平滑运镜 | 文字 | 数字人口播 85% | AI 生成 | TTS + 数字人 |
-| 107 | ![#107](shots/shot_107_first.jpg) | 2:17.2 | 1.6s | 给结论：临终自评：官做到顶，学业一无所成 | 录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，… | 平滑运镜 | 文字、图形贴片 | 数字人口播 84% | AI 生成 | TTS + 数字人 |
-| 108 | ![#108](shots/shot_108_first.jpg) | 2:18.9 | 3.5s | 给结论：临终自评：官做到顶，学业一无所成 | 录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，… | 平滑运镜 | 文字 | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 109 | ![#109](shots/shot_109_first.jpg) | 2:22.3 | 0.7s | 给结论：临终自评：官做到顶，学业一无所成 | 录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，… | 平滑运镜 | 文字、图形贴片 | 数字人口播 83% | AI 生成 | TTS + 数字人 |
-| 110 | ![#110](shots/shot_110_first.jpg) | 2:23.0 | 1.0s | 渲染情绪：收尾前的停顿 | 录音棚近景：老者 3/4 侧身低头，没有开口。 | 整图推拉/平移 | 图形贴片 | AI 生成视频 70% | AI 生成 | AI 生成 · G31 |
-| 111 | ![#111](shots/shot_111_first.jpg) | 2:24.0 | 1.8s | 给结论：全身镜头把自评唱到最后一句 | 录音棚全身镜头：老者穿彩色仙鹤补服站在复古麦克风前低头，唱「德行一无可许」。 | 平滑运镜 | 文字 | AI 生成视频 77% | AI 生成 | AI 生成 · G31 |
-| 112 | ![#112](shots/shot_112_first.jpg) | 2:25.8 | 2.2s | 给结论：像录音师喊过一样说「这条过了」，把一生评语和录歌收在一起 | 录音棚近景：老者低头说「德行一无可许」，然后轻声说「这条，过了。」 | 平滑运镜 | 字幕、文字 | 数字人口播 86% | AI 生成 | TTS + 数字人 |
-| 113 | ![#113](shots/shot_113_first.jpg) | 2:28.0 | 1.1s | 给结论：最后一个直视镜头的沉默，把评价留给观众 | 录音棚大特写：老者低头后抬眼直视镜头，不再开口。 | 平滑运镜 | 文字 | AI 生成视频 84% | AI 生成 | AI 生成 · G32 |
-| 114 | ![#114](shots/shot_114_first.jpg) | 2:29.2 | 2.8s | 给结论：最后一个直视镜头的沉默，把评价留给观众 | 录音棚大特写：老者低头后抬眼直视镜头，不再开口。 | 平滑运镜 | — | AI 生成视频 86% | AI 生成 | AI 生成 · G32 |
-| 115 | ![#115](shots/shot_115_first.jpg) | 2:32.0 | 3.0s | 渲染情绪：片尾回到开头那组静物空镜收尾，首尾呼应 | 空旷的灰色雾气空间，远处地平线上一叶细小的黑色木船（或木板）带着长长的投影缓慢从… | — | — | AI 生成视频 76% | AI 生成 | AI 生成 · G33 |
-| 116 | ![#116](shots/shot_116_first.jpg) | 2:35.0 | 3.1s | 渲染情绪：片尾回到开头那组静物空镜收尾，首尾呼应 | 空旷的灰色雾气空间，远处地平线上一叶细小的黑色木船（或木板）带着长长的投影缓慢从… | 整图推拉/平移 | — | 静态图 + 推拉动效 84% | AI 生成 | 本地 ffmpeg 推拉 |
-| 117 | ![#117](shots/shot_117_first.jpg) | 2:38.1 | 2.2s | 渲染情绪：片尾回到开头那组静物空镜收尾，首尾呼应 | 黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜… | 平滑运镜 | 图形贴片 | AI 生成视频 79% | AI 生成 | AI 生成 · G33 |
-| 118 | ![#118](shots/shot_118_first.jpg) | 2:40.4 | 4.6s | 渲染情绪：片尾用佛珠收住，落在一生自省的意味上 | 灰色台面上一串深色佛珠蜿蜒成 S 形，镜头贴着珠串缓慢移动，经过一颗带金色裂纹的… | 平滑运镜 | — | AI 生成视频 77% | AI 生成 | AI 生成 · G33 |
+| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 2.1s | grab attention: The black title card shows the s… | Title card on pure black: small text 「大清… | static | — | code / template render 93% | rendered by the creator | code render · Part 1 |
+| 2 | ![#2](shots/shot_002_first.jpg) | 0:02.1 | 1.0s | grab attention: The title sits over a silhouette… | Side backlight on black: the profile of … | smooth move | — | code / template render 88% | rendered by the creator | code render · Part 1 |
+| 3 | ![#3](shots/shot_003_first.jpg) | 0:03.2 | 1.0s | grab attention: The title sits over a silhouette… | Side backlight on black: the profile of … | smooth move | — | code / template render 77% | rendered by the creator | code render · Part 1 |
+| 4 | ![#4](shots/shot_004_first.jpg) | 0:04.2 | 0.7s | grab attention: The title sits over a silhouette… | Side backlight on black: the profile of … | smooth move | — | code / template render 68% | rendered by the creator | code render · Part 1 |
+| 5 | ![#5](shots/shot_005_first.jpg) | 0:04.9 | 0.7s | set the mood: A few very short silhouette close-… | Close-up of the old man's backlit profil… | smooth move | — | AI-generated video 74% | AI-generated | AI generation · G1 |
+| 6 | ![#6](shots/shot_006_first.jpg) | 0:05.5 | 0.3s | set the mood: A few very short silhouette close-… | Close-up of the old man's backlit profil… | smooth move | — | AI-generated video 73% | AI-generated | AI generation · G1 |
+| 7 | ![#7](shots/shot_007_first.jpg) | 0:05.9 | 0.7s | set the mood: A few very short silhouette close-… | Close-up of the old man's backlit profil… | smooth move | — | AI-generated video 75% | AI-generated | AI generation · G1 |
+| 8 | ![#8](shots/shot_008_first.jpg) | 0:06.6 | 0.3s | set the mood: A few very short silhouette close-… | Close-up of the old man's backlit profil… | smooth move | graphic | AI-generated video 74% | AI-generated | AI generation · G1 |
+| 9 | ![#9](shots/shot_009_first.jpg) | 0:06.9 | 0.3s | set the mood: A few very short silhouette close-… | Close-up of the old man's backlit profil… | smooth move | — | AI-generated video 74% | AI-generated | AI generation · G1 |
+| 10 | ![#10](shots/shot_010_first.jpg) | 0:07.2 | 1.4s | grab attention: The lead opens by dismissing his… | Studio medium shot: an old Qing man (Zen… | whole-frame zoom / pan | text, graphic | still image + pan/zoom 69% | AI-generated | local ffmpeg move |
+| 11 | ![#11](shots/shot_011_first.jpg) | 0:08.6 | 1.3s | grab attention: The lead opens by dismissing his… | Studio medium shot: an old Qing man (Zen… | whole-frame zoom / pan | text | AI-generated video 79% | AI-generated | AI generation · G2 |
+| 12 | ![#12](shots/shot_012_first.jpg) | 0:10.0 | 1.7s | grab attention: The lead opens by dismissing his… | Studio medium shot: an old Qing man (Zen… | whole-frame zoom / pan | text, graphic | AI-generated video 79% | AI-generated | AI generation · G2 |
+| 13 | ![#13](shots/shot_013_first.jpg) | 0:11.7 | 1.4s | grab attention: The lead opens by dismissing his… | Studio medium shot: an old Qing man (Zen… | whole-frame zoom / pan | graphic | AI-generated video 79% | AI-generated | AI generation · G2 |
+| 14 | ![#14](shots/shot_014_first.jpg) | 0:13.0 | 1.0s | set the scene: Adds "I wrote that myself": the v… | Studio medium shot: an old Qing man (Zen… | smooth move | text | AI-generated video 77% | AI-generated | AI generation · G2 |
+| 15 | ![#15](shots/shot_015_first.jpg) | 0:14.0 | 0.7s | set the scene: Adds "I wrote that myself": the v… | Studio medium shot: an old Qing man (Zen… | whole-frame zoom / pan | text | AI-generated video 79% | AI-generated | AI generation · G2 |
+| 16 | ![#16](shots/shot_016_first.jpg) | 0:14.7 | 1.0s | set the scene: Adds "I wrote that myself": the v… | Studio medium shot: an old Qing man (Zen… | whole-frame zoom / pan | text, graphic | AI-generated video 77% | AI-generated | AI generation · G2 |
+| 17 | ![#17](shots/shot_017_first.jpg) | 0:15.8 | 2.3s | show evidence: The verdict he just spoke is show… | A deckle-edged sheet of rice paper on a … | whole-frame zoom / pan | text | still image + pan/zoom 77% | AI-generated | local ffmpeg move |
+| 18 | ![#18](shots/shot_018_first.jpg) | 0:18.1 | 0.7s | turn: Cuts from speech to a silent extreme close… | Studio extreme close-up: the old man loo… | handheld shake | — | AI-generated video 86% | AI-generated | AI generation · G2 |
+| 19 | ![#19](shots/shot_019_first.jpg) | 0:18.8 | 0.7s | turn: One line, "cue the beat", turns the speech… | Studio close-up: the old man goes from l… | smooth move | — | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 20 | ![#20](shots/shot_020_first.jpg) | 0:19.5 | 0.7s | turn: One line, "cue the beat", turns the speech… | Studio close-up: the old man goes from l… | smooth move | text, graphic | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 21 | ![#21](shots/shot_021_first.jpg) | 0:20.1 | 0.7s | set the mood: Before the verse, a string of symb… | A half-open old wooden door stands in an… | whole-frame zoom / pan | — | still image + pan/zoom 78% | AI-generated | local ffmpeg move |
+| 22 | ![#22](shots/shot_022_first.jpg) | 0:20.8 | 0.7s | set the mood: Before the verse, a string of symb… | A blank weathered wooden sign hangs by a… | whole-frame zoom / pan | — | still image + pan/zoom 77% | AI-generated | local ffmpeg move |
+| 23 | ![#23](shots/shot_023_first.jpg) | 0:21.5 | 0.7s | set the mood: Before the verse, a string of symb… | A crumpled ink-stained sheet of rice pap… | smooth move | — | AI-generated video 82% | AI-generated | AI generation · G3 |
+| 24 | ![#24](shots/shot_024_first.jpg) | 0:22.2 | 0.7s | set the mood: Before the verse, a string of symb… | Close-up of dark water in black and whit… | smooth move | graphic | AI-generated video 77% | AI-generated | AI generation · G33 (cut from #117) |
+| 25 | ![#25](shots/shot_025_first.jpg) | 0:22.9 | 0.7s | set the mood: Before the verse, a string of symb… | The curved gunwale of an old black woode… | whole-frame zoom / pan | — | still image + pan/zoom 76% | AI-generated | local ffmpeg move |
+| 26 | ![#26](shots/shot_026_first.jpg) | 0:23.5 | 0.7s | set the mood: Before the verse, a string of symb… | A few charred, carbonised pieces of wood… | whole-frame zoom / pan | — | still image + pan/zoom 83% | AI-generated | local ffmpeg move |
+| 27 | ![#27](shots/shot_027_first.jpg) | 0:24.2 | 0.7s | set the mood: Before the verse, a string of symb… | A string of black prayer beads coiled in… | whole-frame zoom / pan | — | still image + pan/zoom 76% | AI-generated | local ffmpeg move |
+| 28 | ![#28](shots/shot_028_first.jpg) | 0:24.9 | 0.7s | set the mood: Before the verse, a string of symb… | An empty misty grey void; on the distant… | — | — | AI-generated video 70% | AI-generated | AI generation · G33 (cut from #115) |
+| 29 | ![#29](shots/shot_029_first.jpg) | 0:25.6 | 0.7s | set the mood: Before the verse, a string of symb… | Close-up of dark water in black and whit… | smooth move | graphic | AI-generated video 78% | AI-generated | AI generation · G33 (cut from #117) |
+| 30 | ![#30](shots/shot_030_first.jpg) | 0:26.2 | 0.7s | set the mood: Before the verse, a string of symb… | A few charred, carbonised pieces of wood… | whole-frame zoom / pan | — | still image + pan/zoom 85% | AI-generated | local ffmpeg move |
+| 31 | ![#31](shots/shot_031_first.jpg) | 0:26.9 | 0.7s | set the mood: Before the verse, a string of symb… | The curved gunwale of an old black woode… | smooth move | graphic | AI-generated video 76% | AI-generated | AI generation · G19 (cut from #75) |
+| 32 | ![#32](shots/shot_032_first.jpg) | 0:27.6 | 0.3s | set the mood: Before the verse, a string of symb… | A crumpled ink-stained sheet of rice pap… | whole-frame zoom / pan | — | still image + pan/zoom 77% | AI-generated | local ffmpeg move |
+| 33 | ![#33](shots/shot_033_first.jpg) | 0:28.0 | 0.3s | set the mood: Before the verse, a string of symb… | A blank weathered wooden sign hangs by a… | whole-frame zoom / pan | — | still image + pan/zoom 78% | AI-generated | local ffmpeg move |
+| 34 | ![#34](shots/shot_034_first.jpg) | 0:28.3 | 0.3s | set the mood: Before the verse, a string of symb… | A string of dark prayer beads snakes in … | smooth move | — | AI-generated video 78% | AI-generated | AI generation · G3 |
+| 35 | ![#35](shots/shot_035_first.jpg) | 0:28.6 | 0.4s | set the mood: Before the verse, a string of symb… | A few charred, carbonised pieces of wood… | whole-frame zoom / pan | — | still image + pan/zoom 84% | AI-generated | local ffmpeg move |
+| 36 | ![#36](shots/shot_036_first.jpg) | 0:29.0 | 0.2s | set the mood: Before the verse, a string of symb… | A half-open old wooden door stands in an… | whole-frame zoom / pan | — | still image + pan/zoom 78% | AI-generated | local ffmpeg move |
+| 37 | ![#37](shots/shot_037_first.jpg) | 0:29.2 | 2.4s | add information: A boy enters the exam hall: the… | At night a boy with a long queue and a g… | smooth move | subtitle | AI-generated video 82% | AI-generated | AI generation · G4 |
+| 38 | ![#38](shots/shot_038_first.jpg) | 0:31.6 | 0.1s | set the mood: A flash of the wider studio framin… | Studio medium shot: the old man stands a… | smooth move | text | AI-generated video 84% | AI-generated | AI generation · G5 |
+| 39 | ![#39](shots/shot_039_first.jpg) | 0:31.8 | 0.4s | add information: Raps the count of his failed ex… | Studio close-up: wearing headphones, the… | smooth move | text | AI avatar (talking head) 83% | AI-generated | TTS + avatar |
+| 40 | ![#40](shots/shot_040_first.jpg) | 0:32.2 | 2.5s | add information: Exam after exam failed: a boy s… | In a dim exam cell a boy with a shaved f… | smooth move | text | AI-generated video 88% | AI-generated | AI generation · G6 |
+| 41 | ![#41](shots/shot_041_first.jpg) | 0:34.6 | 2.0s | add information: Father and son sat the same exa… | Studio extreme close-up: the old man's f… | smooth move | subtitle | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 42 | ![#42](shots/shot_042_first.jpg) | 0:36.7 | 2.9s | show evidence: His name is posted for all to see… | At night one hand holds an oil lamp whil… | smooth move | subtitle | AI-generated video 81% | AI-generated | AI generation · G7 |
+| 43 | ![#43](shots/shot_043_first.jpg) | 0:39.5 | 0.7s | set the mood: Holding the headphones while singi… | Studio close-up: the old man holds one h… | smooth move | — | AI-generated video 83% | AI-generated | AI generation · G8 |
+| 44 | ![#44](shots/shot_044_first.jpg) | 0:40.2 | 2.6s | show evidence: Puts the four characters 「文理太浅」 r… | Under a dim oil lamp an aged finger pres… | smooth move | subtitle | AI-generated video 74% | AI-generated | AI generation · G9 |
+| 45 | ![#45](shots/shot_045_first.jpg) | 0:42.9 | 0.7s | add information: Sings that the whole city saw h… | Studio close-up: the old man sings 「全城都看… | smooth move | text | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 46 | ![#46](shots/shot_046_first.jpg) | 0:43.6 | 1.2s | show evidence: Pushes in once more so the four c… | A tighter close-up of the same old page,… | smooth move | text | AI-generated video 76% | AI-generated | AI generation · G10 |
+| 47 | ![#47](shots/shot_047_first.jpg) | 0:44.8 | 0.6s | add information: Rap close-ups bring the emotion… | Studio extreme close-up: the old man's f… | smooth move | — | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 48 | ![#48](shots/shot_048_first.jpg) | 0:45.4 | 0.2s | add information: Rap close-ups bring the emotion… | Studio extreme close-up: the old man's f… | smooth move | text | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 49 | ![#49](shots/shot_049_first.jpg) | 0:45.7 | 1.3s | add information: Pushing through the crowd to re… | Under the examination compound wall on a… | smooth move | text | AI-generated video 78% | AI-generated | AI generation · G11 |
+| 50 | ![#50](shots/shot_050_first.jpg) | 0:47.0 | 0.6s | add information: Three more tries at the jinshi … | Studio extreme close-up: the old man sin… | smooth move | text | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 51 | ![#51](shots/shot_051_first.jpg) | 0:47.6 | 0.6s | add information: Pushing through the crowd to re… | Under the examination compound wall on a… | smooth move | — | AI-generated video 77% | AI-generated | AI generation · G12 |
+| 52 | ![#52](shots/shot_052_first.jpg) | 0:48.2 | 0.6s | add information: Ranked at the very bottom: the … | Studio close-up: the old man sings 「三甲垫底… | smooth move | text | AI avatar (talking head) 83% | AI-generated | TTS + avatar |
+| 53 | ![#53](shots/shot_053_first.jpg) | 0:48.8 | 1.6s | add information: Ranked at the very bottom: the … | Studio close-up: the old man sings 「三甲垫底… | smooth move | text | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 54 | ![#54](shots/shot_054_first.jpg) | 0:50.4 | 3.1s | add information: Only learned to lead troops aft… | Outside a city wall under heavy clouds, … | smooth move | subtitle, text | AI-generated video 78% | AI-generated | AI generation · G13 |
+| 55 | ![#55](shots/shot_055_first.jpg) | 0:53.5 | 0.8s | add information: Defeated in his first battle as… | Studio close-up: the old man's profile t… | smooth move | text, graphic | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 56 | ![#56](shots/shot_056_first.jpg) | 0:54.2 | 2.0s | add information: Fished out of the river by his … | A wooden boat on a night river: a drench… | smooth move | text | AI-generated video 86% | AI-generated | AI generation · G14 |
+| 57 | ![#57](shots/shot_057_first.jpg) | 0:56.2 | 0.7s | add information: A rap close-up leads into the n… | Studio extreme close-up: the old man's p… | smooth move | text | AI avatar (talking head) 82% | AI-generated | TTS + avatar |
+| 58 | ![#58](shots/shot_058_first.jpg) | 0:56.9 | 1.5s | add information: Beaten again at Hukou, his flag… | A night naval battle: silhouetted soldie… | smooth move | subtitle | AI-generated video 84% | AI-generated | AI generation · G15 |
+| 59 | ![#59](shots/shot_059_first.jpg) | 0:58.4 | 0.5s | add information: Escapes death once more | Studio extreme close-up: the old man sin… | smooth move | text | AI avatar (talking head) 82% | AI-generated | TTS + avatar |
+| 60 | ![#60](shots/shot_060_first.jpg) | 0:58.9 | 0.6s | add information: Escapes death once more | Studio extreme close-up: the old man sin… | smooth move | text, graphic | AI avatar (talking head) 83% | AI-generated | TTS + avatar |
+| 61 | ![#61](shots/shot_061_first.jpg) | 0:59.5 | 0.1s | add information: Escapes death once more | Studio extreme close-up: the old man sin… | smooth move | text | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 62 | ![#62](shots/shot_062_first.jpg) | 0:59.6 | 2.9s | add information: Besieged at Qimen, he writes hi… | In a dim army tent the white-bearded old… | smooth move | subtitle | AI-generated video 89% | AI-generated | AI generation · G16 |
+| 63 | ![#63](shots/shot_063_first.jpg) | 1:02.5 | 2.1s | add information: "Build solid forts, fight dull … | Under a churning stormy sky, silhouetted… | smooth move | subtitle | AI-generated video 77% | AI-generated | AI generation · G16 |
+| 64 | ![#64](shots/shot_064_first.jpg) | 1:04.7 | 0.7s | set the mood: A head-bowed pause between verses | Studio medium shot: the old man stands s… | smooth move | graphic | AI-generated video 84% | AI-generated | AI generation · G17 |
+| 65 | ![#65](shots/shot_065_first.jpg) | 1:05.4 | 1.8s | add information: "Build solid forts, fight dull … | Under a churning stormy sky, silhouetted… | smooth move | text | AI-generated video 77% | AI-generated | AI generation · G18 |
+| 66 | ![#66](shots/shot_066_first.jpg) | 1:07.2 | 2.8s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | subtitle | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 67 | ![#67](shots/shot_067_first.jpg) | 1:10.0 | 0.5s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | text, graphic | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 68 | ![#68](shots/shot_068_first.jpg) | 1:10.5 | 1.2s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | text, graphic | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 69 | ![#69](shots/shot_069_first.jpg) | 1:11.8 | 2.8s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | static (subject moves) | subtitle, graphic | AI avatar (talking head) 87% | AI-generated | TTS + avatar |
+| 70 | ![#70](shots/shot_070_first.jpg) | 1:14.6 | 1.4s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | subtitle, graphic | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 71 | ![#71](shots/shot_071_first.jpg) | 1:16.0 | 1.3s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | text | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 72 | ![#72](shots/shot_072_first.jpg) | 1:17.3 | 2.9s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | subtitle, text, graphic | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 73 | ![#73](shots/shot_073_first.jpg) | 1:20.2 | 1.0s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | — | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 74 | ![#74](shots/shot_074_first.jpg) | 1:21.2 | 4.2s | deliver the conclusion: The chorus states the th… | Studio close-up: in headphones the old m… | smooth move | subtitle | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 75 | ![#75](shots/shot_075_first.jpg) | 1:25.5 | 1.7s | set the mood: After the chorus the same still-li… | The curved gunwale of an old black woode… | smooth move | — | AI-generated video 77% | AI-generated | AI generation · G19 |
+| 76 | ![#76](shots/shot_076_first.jpg) | 1:27.1 | 1.2s | set the mood: After the chorus the same still-li… | Close-up of dark water in black and whit… | smooth move | graphic | AI-generated video 80% | AI-generated | AI generation · G33 (cut from #117) |
+| 77 | ![#77](shots/shot_077_first.jpg) | 1:28.3 | 0.2s | set the mood: A flash of the wider studio framin… | Studio medium shot: the old man stands a… | static | — | AI-generated video 71% | AI-generated | AI generation · G20 |
+| 78 | ![#78](shots/shot_078_first.jpg) | 1:28.6 | 2.2s | add information: Losing the sight of his right e… | In a dim room the white-bearded old man … | smooth move | text | AI-generated video 80% | AI-generated | AI generation · G21 |
+| 79 | ![#79](shots/shot_079_first.jpg) | 1:30.8 | 0.7s | add information: Moving into his late years | Studio close-up: the old man faces the l… | smooth move | — | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 80 | ![#80](shots/shot_080_first.jpg) | 1:31.4 | 1.9s | add information: Constant dizziness, worn down b… | The white-bearded old man presses and ru… | smooth move | text | AI-generated video 80% | AI-generated | AI generation · G22 |
+| 81 | ![#81](shots/shot_081_first.jpg) | 1:33.3 | 0.7s | set the mood: A pause staring into the lens hold… | Extreme close-up of the old man's face, … | smooth move | — | AI-generated video 84% | AI-generated | AI generation · G23 |
+| 82 | ![#82](shots/shot_082_first.jpg) | 1:34.0 | 5.2s | turn: Sent to Tianjin while ill to settle the ca… | At a long Qing negotiation table, a whit… | smooth move | subtitle | AI-generated video 88% | AI-generated | AI generation · G24 |
+| 83 | ![#83](shots/shot_083_first.jpg) | 1:39.2 | 1.1s | turn: A rap close-up leads into the section abou… | Studio close-up: the old man faces the l… | smooth move | — | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 84 | ![#84](shots/shot_084_first.jpg) | 1:40.3 | 1.0s | turn: Singing with a hand on the headphones lead… | Studio medium shot: the old man holds on… | smooth move | text, graphic | AI-generated video 84% | AI-generated | AI generation · G25 |
+| 85 | ![#85](shots/shot_085_first.jpg) | 1:41.3 | 1.8s | turn: Singing with a hand on the headphones lead… | Studio medium shot: the old man holds on… | smooth move | text, graphic | AI-generated video 84% | AI-generated | AI generation · G25 |
+| 86 | ![#86](shots/shot_086_first.jpg) | 1:43.1 | 3.0s | turn: His home-town people smash his plaque: the… | At night outside a guild hall, villagers… | smooth move | subtitle | AI-generated video 82% | AI-generated | AI generation · G26 |
+| 87 | ![#87](shots/shot_087_first.jpg) | 1:46.1 | 1.3s | set the mood: A pained extreme close-up closes t… | Studio extreme close-up: the old man squ… | smooth move | text | AI-generated video 86% | AI-generated | AI generation · G27 |
+| 88 | ![#88](shots/shot_088_first.jpg) | 1:47.4 | 0.5s | set the mood: A pained extreme close-up closes t… | Studio extreme close-up: the old man squ… | smooth move | graphic | AI-generated video 81% | AI-generated | AI generation · G27 |
+| 89 | ![#89](shots/shot_089_first.jpg) | 1:47.9 | 1.1s | set the mood: Back to the studio medium shot for… | Studio medium shot: the old man stands a… | smooth move | — | AI-generated video 76% | AI-generated | AI generation · G27 |
+| 90 | ![#90](shots/shot_090_first.jpg) | 1:49.0 | 2.6s | deliver the conclusion: The chorus again: he swa… | Studio medium shot: crane badge on his c… | static | subtitle, graphic | AI avatar (talking head) 87% | AI-generated | TTS + avatar |
+| 91 | ![#91](shots/shot_091_first.jpg) | 1:51.7 | 1.3s | deliver the conclusion: The chorus again: he swa… | Studio medium shot: crane badge on his c… | smooth move | text | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 92 | ![#92](shots/shot_092_first.jpg) | 1:53.0 | 2.8s | deliver the conclusion: The chorus again: he swa… | Studio medium shot: crane badge on his c… | smooth move | text | AI avatar (talking head) 87% | AI-generated | TTS + avatar |
+| 93 | ![#93](shots/shot_093_first.jpg) | 1:55.7 | 3.5s | set the mood: After the chorus the same still-li… | A few charred, carbonised pieces of wood… | whole-frame zoom / pan | — | still image + pan/zoom 85% | AI-generated | local ffmpeg move |
+| 94 | ![#94](shots/shot_094_first.jpg) | 1:59.2 | 2.4s | set the mood: After the chorus the same still-li… | The curved gunwale of an old black woode… | whole-frame zoom / pan | — | still image + pan/zoom 73% | AI-generated | local ffmpeg move |
+| 95 | ![#95](shots/shot_095_first.jpg) | 2:01.6 | 0.7s | set the mood: Back in the studio after the inser… | Studio side medium shot: the old man sta… | whole-frame zoom / pan | — | still image + pan/zoom 82% | AI-generated | local ffmpeg move |
+| 96 | ![#96](shots/shot_096_first.jpg) | 2:02.3 | 1.9s | add information: Reform achievement: watching a … | On a misty riverbank the white-bearded o… | whole-frame zoom / pan | text | still image + pan/zoom 75% | AI-generated | local ffmpeg move |
+| 97 | ![#97](shots/shot_097_first.jpg) | 2:04.2 | 0.6s | add information: Sings about what the reforms ac… | Studio profile close-up: the old man fac… | smooth move | text | AI avatar (talking head) 83% | AI-generated | TTS + avatar |
+| 98 | ![#98](shots/shot_098_first.jpg) | 2:04.8 | 0.6s | add information: Reform achievement: watching a … | On a misty riverbank the white-bearded o… | smooth move | text | AI-generated video 76% | AI-generated | AI generation · G28 |
+| 99 | ![#99](shots/shot_099_first.jpg) | 2:05.5 | 1.6s | add information: Sings about what the reforms ac… | Studio profile close-up: the old man fac… | smooth move | — | AI avatar (talking head) 78% | AI-generated | TTS + avatar |
+| 100 | ![#100](shots/shot_100_first.jpg) | 2:07.1 | 2.1s | add information: Signing the memorial that sent … | An open memorial document full of small … | smooth move | text | AI-generated video 79% | AI-generated | AI generation · G29 |
+| 101 | ![#101](shots/shot_101_first.jpg) | 2:09.2 | 0.9s | set the mood: A silent pause between verses | Studio close shot: the old man stands th… | smooth move | graphic | AI-generated video 71% | AI-generated | AI generation · G30 |
+| 102 | ![#102](shots/shot_102_first.jpg) | 2:10.1 | 0.8s | set the mood: A silent pause between verses | Studio close shot: the old man stands th… | smooth move | — | AI-generated video 84% | AI-generated | AI generation · G30 |
+| 103 | ![#103](shots/shot_103_first.jpg) | 2:11.0 | 0.7s | turn: An open-hand gesture sings out the regret | Studio medium shot: the old man stands a… | smooth move | graphic | AI-generated video 84% | AI-generated | AI generation · G30 |
+| 104 | ![#104](shots/shot_104_first.jpg) | 2:11.6 | 1.0s | turn: An open-hand gesture sings out the regret | Studio medium shot: the old man stands a… | smooth move | text, graphic | AI-generated video 76% | AI-generated | AI generation · G30 |
+| 105 | ![#105](shots/shot_105_first.jpg) | 2:12.6 | 1.4s | deliver the conclusion: His deathbed verdict: th… | Studio close shot: three-quarter on to t… | smooth move | — | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 106 | ![#106](shots/shot_106_first.jpg) | 2:14.0 | 3.2s | deliver the conclusion: His deathbed verdict: th… | Studio close shot: three-quarter on to t… | smooth move | text | AI avatar (talking head) 85% | AI-generated | TTS + avatar |
+| 107 | ![#107](shots/shot_107_first.jpg) | 2:17.2 | 1.6s | deliver the conclusion: His deathbed verdict: th… | Studio close shot: three-quarter on to t… | smooth move | text, graphic | AI avatar (talking head) 84% | AI-generated | TTS + avatar |
+| 108 | ![#108](shots/shot_108_first.jpg) | 2:18.9 | 3.5s | deliver the conclusion: His deathbed verdict: th… | Studio close shot: three-quarter on to t… | smooth move | text | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 109 | ![#109](shots/shot_109_first.jpg) | 2:22.3 | 0.7s | deliver the conclusion: His deathbed verdict: th… | Studio close shot: three-quarter on to t… | smooth move | text, graphic | AI avatar (talking head) 83% | AI-generated | TTS + avatar |
+| 110 | ![#110](shots/shot_110_first.jpg) | 2:23.0 | 1.0s | set the mood: A pause before the ending | Studio close shot: the old man three-qua… | whole-frame zoom / pan | graphic | AI-generated video 70% | AI-generated | AI generation · G31 |
+| 111 | ![#111](shots/shot_111_first.jpg) | 2:24.0 | 1.8s | deliver the conclusion: A full-length shot carri… | Studio full shot: the old man in a colou… | smooth move | text | AI-generated video 77% | AI-generated | AI generation · G31 |
+| 112 | ![#112](shots/shot_112_first.jpg) | 2:25.8 | 2.2s | deliver the conclusion: He says "that take's goo… | Studio close shot: head bowed, the old m… | smooth move | subtitle, text | AI avatar (talking head) 86% | AI-generated | TTS + avatar |
+| 113 | ![#113](shots/shot_113_first.jpg) | 2:28.0 | 1.1s | deliver the conclusion: A last silent stare into… | Studio extreme close-up: the old man loo… | smooth move | text | AI-generated video 84% | AI-generated | AI generation · G32 |
+| 114 | ![#114](shots/shot_114_first.jpg) | 2:29.2 | 2.8s | deliver the conclusion: A last silent stare into… | Studio extreme close-up: the old man loo… | smooth move | — | AI-generated video 86% | AI-generated | AI generation · G32 |
+| 115 | ![#115](shots/shot_115_first.jpg) | 2:32.0 | 3.0s | set the mood: The ending returns to the opening … | An empty misty grey void; on the distant… | — | — | AI-generated video 76% | AI-generated | AI generation · G33 |
+| 116 | ![#116](shots/shot_116_first.jpg) | 2:35.0 | 3.1s | set the mood: The ending returns to the opening … | An empty misty grey void; on the distant… | whole-frame zoom / pan | — | still image + pan/zoom 84% | AI-generated | local ffmpeg move |
+| 117 | ![#117](shots/shot_117_first.jpg) | 2:38.1 | 2.2s | set the mood: The ending returns to the opening … | Close-up of dark water in black and whit… | smooth move | graphic | AI-generated video 79% | AI-generated | AI generation · G33 |
+| 118 | ![#118](shots/shot_118_first.jpg) | 2:40.4 | 4.6s | set the mood: The prayer beads close the film on… | A string of dark prayer beads snakes in … | smooth move | — | AI-generated video 77% | AI-generated | AI generation · G33 |
 
-## 自己复刻：按这个顺序做
+## Remake it yourself: do it in this order
 
-复刻的是做法和节奏，不是照抄画面。
+Copy the method and the rhythm, not the pictures.
 
-1. **定内容**：照「内容与结构」的叙事线写自己的脚本
-2. **备素材**：见下方「要准备的素材」
-3. **AI 生成**：33 次生成，见下方「AI 生成」
-4. **录屏和动效**：见下方「代码合成」
-5. **静帧 / 推拉**：见下方「本地重建」
-6. **剪辑**：见下方「剪辑」
-7. **包装**：字幕文件 `packaging/subtitles.srt` 可以直接导入剪辑软件；样式和时间轴见「剪辑包装层」
-8. **声音**：见「声音」，每处音效都能先试听
-9. **对照检查**：成片和原片并排看一遍：镜头长短、字幕位置、音乐起落对不对得上
+1. **Plan the content**: write your script on the narrative line under “Content and structure”
+2. **Collect material**: see “What to prepare” below
+3. **Generate**: 33 generations, see “AI generation” below
+4. **Screen and motion graphics**: see “Code build” below
+5. **Stills / moves**: see “Local rebuild” below
+6. **Edit**: see “Edit” below
+7. **Packaging**: the subtitle file `packaging/subtitles.srt` imports straight into an editor; styles and timeline under “Packaging layer”
+8. **Sound**: see “Sound”; every effect can be played first
+9. **Compare**: watch yours next to the original: shot lengths, subtitle positions, where the music comes in and drops
 
-### 要准备的素材
+### What to prepare
 
-- `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致：曾国藩（老年，说唱者）、少年曾国藩、清军士兵 / 部下、西洋使节
+- `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots: Zeng Guofan (old, the rapper), Young Zeng Guofan, Qing soldiers / his men, Western envoys
 
-### AI 生成
+### AI generation
 
-**AI 视频 55 镜 → 33 个生成单元、33 次 Seedance 2.0（含 Mini / Fast） 调用（另有 5 镜是同一段成片重复使用，直接剪）**
+**55 AI video shots → 33 generation units, 33 Seedance 2.0 calls (plus 5 shots reusing the same clip, just cut)**
 
-- 分组规则：同场景、硬切相连的 AI 镜头合并为一次生成；单次 ≤15s；单元内连续硬切尽量 ≤8s、最多 10s；在叠化/淡入淡出和换场景处切开
-- 声音：模型可以同时生成动作音效和环境声；口播建议单独 TTS 再混进去，方便改文案和卡时间
-- 包装层：生成单元镜头上的字幕属于后期包装，不写进提示词；参考帧上带着的先擦掉，生成后按「剪辑包装层」的时间轴叠回
+- Grouping: AI shots in the same scene joined by hard cuts are generated in one call; ≤15s per call; consecutive hard cuts inside a unit preferably ≤8s, at most 10s; split at dissolves / fades and scene changes
+- Audio: the model can generate action sound effects and ambience along with the picture; voice-over is better done as separate TTS and mixed in, so copy and timing stay editable
+- Packaging: the subtitle on the generated shots is post-production packaging: keep it out of the prompts, erase it from reference frames, and lay it back on from the packaging timeline after generation
 
-AI 视频模型能吃这几种输入，每个生成单元下面写了要喂哪些、从哪来：
-- **文字提示词**：必需，描述画面、动作、运镜
-- **首帧图**：锁住第一帧的构图和主体。不给就是纯文生，构图每次都不一样
-- **尾帧图**：再锁住最后一帧，模型只补中间过程。适合单个有运镜或动作的镜头
-- **参考图**：商品、人物的样子，让多个镜头里长得一样（提示词里用 `@图片1` 指代）
-- **参考视频**：照着学动作、运镜和节奏，不复制画面（`@视频1`）；不是每个模型都支持
+A video model can take these inputs; each generation unit below lists which ones to feed and where they come from:
+- **Text prompt**: always; describes the picture, action and camera
+- **First frame**: locks the composition and subject of frame one. Without it this is plain text-to-video and framing changes every time
+- **Last frame**: also locks the final frame so the model only fills in between. Suits a single shot with a camera move or action
+- **Reference images**: how the product and people look, so they stay the same across shots (`@图片1` in the prompt)
+- **Reference video**: copy the action, camera move and rhythm, not the picture (`@视频1`); not every model takes one
 
-每个单元一次生成。表里是要喂给模型的东西，展开单元看来源和提示词。
+One generation per unit. The table lists what to feed the model; open a unit for where each input comes from and the prompt.
 
-| 单元 | 镜头 | 时间 | 时长 | 方式 | 要喂的 | 衔接 |
+| Unit | Shots | Time | Duration | Mode | Feed | Continuity |
 |---|---|---|---|---|---|---|
-| G1 | #5–#9 | 4.9–7.2s | 2.4s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G2 | #11–#16、#18 | 8.6–15.8s、18.1–18.8s | 7.8s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G3 | #23、#34 | 21.5–22.2s、28.3–28.6s | 1.0s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G4 | #37 | 29.2–31.6s | 2.4s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G5 | #38 | 31.6–31.8s | 0.1s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G6 | #40 | 32.2–34.6s | 2.5s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G7 | #42 | 36.7–39.5s | 2.9s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G8 | #43 | 39.5–40.2s | 0.7s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G9 | #44 | 40.2–42.9s | 2.6s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G10 | #46 | 43.6–44.8s | 1.2s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G11 | #49 | 45.7–47.0s | 1.3s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G12 | #51 | 47.6–48.2s | 0.6s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G13 | #54 | 50.4–53.5s | 3.1s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G14 | #56 | 54.2–56.2s | 2.0s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G15 | #58 | 56.9–58.4s | 1.5s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G16 | #62–#63 | 59.6–64.7s | 5.0s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G17 | #64 | 64.7–65.4s | 0.7s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G18 | #65 | 65.4–67.2s | 1.8s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G19 | #75 | 85.5–87.1s | 1.7s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G20 | #77 | 88.3–88.6s | 0.2s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G21 | #78 | 88.6–90.8s | 2.2s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G22 | #80 | 91.4–93.3s | 1.9s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G23 | #81 | 93.3–94.0s | 0.7s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G24 | #82 | 94.0–99.2s | 5.2s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G25 | #84–#85 | 100.3–103.1s | 2.8s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G26 | #86 | 103.1–106.1s | 3.0s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G27 | #87–#89 | 106.1–109.0s | 2.9s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G28 | #98 | 124.8–125.5s | 0.6s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G29 | #100 | 127.1–129.2s | 2.1s | 单镜 | 首帧图 + 参考图 + 参考视频 | — |
-| G30 | #101–#104 | 129.2–132.6s | 3.4s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G31 | #110–#111 | 143.0–145.8s | 2.8s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G32 | #113–#114 | 148.0–152.0s | 4.0s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
-| G33 | #115、#117、#118 | 152.0–155.0s、158.1–165.0s | 9.8s | 一次多镜头 | 首帧图 + 参考图 + 参考视频 | — |
+| G1 | #5–#9 | 4.9–7.2s | 2.4s | multi-shot | first frame + reference image + reference video | — |
+| G2 | #11–#16, #18 | 8.6–15.8s, 18.1–18.8s | 7.8s | multi-shot | first frame + reference image + reference video | — |
+| G3 | #23, #34 | 21.5–22.2s, 28.3–28.6s | 1.0s | multi-shot | first frame + reference image + reference video | — |
+| G4 | #37 | 29.2–31.6s | 2.4s | single shot | first frame + reference image + reference video | — |
+| G5 | #38 | 31.6–31.8s | 0.1s | single shot | first frame + reference image + reference video | — |
+| G6 | #40 | 32.2–34.6s | 2.5s | single shot | first frame + reference image + reference video | — |
+| G7 | #42 | 36.7–39.5s | 2.9s | single shot | first frame + reference image + reference video | — |
+| G8 | #43 | 39.5–40.2s | 0.7s | single shot | first frame + reference image + reference video | — |
+| G9 | #44 | 40.2–42.9s | 2.6s | single shot | first frame + reference image + reference video | — |
+| G10 | #46 | 43.6–44.8s | 1.2s | single shot | first frame + reference image + reference video | — |
+| G11 | #49 | 45.7–47.0s | 1.3s | single shot | first frame + reference image + reference video | — |
+| G12 | #51 | 47.6–48.2s | 0.6s | single shot | first frame + reference image + reference video | — |
+| G13 | #54 | 50.4–53.5s | 3.1s | single shot | first frame + reference image + reference video | — |
+| G14 | #56 | 54.2–56.2s | 2.0s | single shot | first frame + reference image + reference video | — |
+| G15 | #58 | 56.9–58.4s | 1.5s | single shot | first frame + reference image + reference video | — |
+| G16 | #62–#63 | 59.6–64.7s | 5.0s | multi-shot | first frame + reference image + reference video | — |
+| G17 | #64 | 64.7–65.4s | 0.7s | single shot | first frame + reference image + reference video | — |
+| G18 | #65 | 65.4–67.2s | 1.8s | single shot | first frame + reference image + reference video | — |
+| G19 | #75 | 85.5–87.1s | 1.7s | single shot | first frame + reference image + reference video | — |
+| G20 | #77 | 88.3–88.6s | 0.2s | single shot | first frame + reference image + reference video | — |
+| G21 | #78 | 88.6–90.8s | 2.2s | single shot | first frame + reference image + reference video | — |
+| G22 | #80 | 91.4–93.3s | 1.9s | single shot | first frame + reference image + reference video | — |
+| G23 | #81 | 93.3–94.0s | 0.7s | single shot | first frame + reference image + reference video | — |
+| G24 | #82 | 94.0–99.2s | 5.2s | single shot | first frame + reference image + reference video | — |
+| G25 | #84–#85 | 100.3–103.1s | 2.8s | multi-shot | first frame + reference image + reference video | — |
+| G26 | #86 | 103.1–106.1s | 3.0s | single shot | first frame + reference image + reference video | — |
+| G27 | #87–#89 | 106.1–109.0s | 2.9s | multi-shot | first frame + reference image + reference video | — |
+| G28 | #98 | 124.8–125.5s | 0.6s | single shot | first frame + reference image + reference video | — |
+| G29 | #100 | 127.1–129.2s | 2.1s | single shot | first frame + reference image + reference video | — |
+| G30 | #101–#104 | 129.2–132.6s | 3.4s | multi-shot | first frame + reference image + reference video | — |
+| G31 | #110–#111 | 143.0–145.8s | 2.8s | multi-shot | first frame + reference image + reference video | — |
+| G32 | #113–#114 | 148.0–152.0s | 4.0s | multi-shot | first frame + reference image + reference video | — |
+| G33 | #115, #117, #118 | 152.0–155.0s, 158.1–165.0s | 9.8s | multi-shot | first frame + reference image + reference video | — |
 
-同一段成片用了不止一次（看图认出的）：只生成一次，剪辑时再放到每一处。
-- #31 和 #75 是同一段画面：从 G19 的成片里剪出来
-- #24 和 #117 是同一段画面：从 G33 的成片里剪出来
-- #28 和 #115 是同一段画面：从 G33 的成片里剪出来
-- #29 和 #117 是同一段画面：从 G33 的成片里剪出来
-- #76 和 #117 是同一段画面：从 G33 的成片里剪出来
+The same clip is used more than once (spotted by the image reader): generate it once and place it at each spot in the edit.
+- #31 and #75 are the same footage: cut it from G19's result
+- #24 and #117 are the same footage: cut it from G33's result
+- #28 and #115 are the same footage: cut it from G33's result
+- #29 and #117 are the same footage: cut it from G33's result
+- #76 and #117 are the same footage: cut it from G33's result
 
-<details><summary>G1 · 镜头 #5–#9 · 2.4s · 多参考生成</summary>
+<details><summary>G1 · shots #5–#9 · 2.4s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_005_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 4.9–7.2s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_005_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 4.9–7.2s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：特写，平视，老者侧脸朝左位于画面中部，花白长须，黑色长袍，纯黑背景，单侧冷白逆光勾边，低调高反差
-- 生成 4s 后剪到 2.4s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close-up, eye level, the old man's profile facing left in the middle of frame, grey-white beard, black robe, pure black background, one-sided cool white rim light, low-key high contrast
+- Generate 4s and trim to 2.4s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–0.7s）：特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
-镜头2（0.7–1.0s）：特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
-镜头3（1.0–1.7s）：特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
-镜头4（1.7–2.0s）：特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
-镜头5（2.0–2.4s）：特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–0.7s): Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
+Shot 2 (0.7–1.0s): Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
+Shot 3 (1.0–1.7s): Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
+Shot 4 (1.7–2.0s): Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
+Shot 5 (2.0–2.4s): Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-0.7s): Close-up, eye level, old man's backlit profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
@@ -310,31 +310,31 @@ Shot 5 (2.0-2.4s): Close-up, eye level, old man's backlit profile in the middle 
 
 </details>
 
-<details><summary>G2 · 镜头 #11–#16、#18 · 7.8s · 多参考生成</summary>
+<details><summary>G2 · shots #11–#16, #18 · 7.8s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_011_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 8.6–15.8s、18.1–18.8s 片段（剪掉中间插入的画面后拼成一段） | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_011_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 8.6–15.8s, 18.1–18.8s (inserted shots removed, pieces joined) | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，平视，人物居中，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，画面右侧防喷罩和录音麦克风，灰色无缝背景，侧前方柔光，低调写实
-- 这几镜在成片里被插入画面隔开：生成时连着出，剪辑时再把插入画面放回去
+- First-frame image prompt: Medium shot, eye level, figure centred, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge, court beads, pop filter and studio mic on the right, grey seamless backdrop, soft front-side light, low-key realistic
+- In the final cut these shots are separated by inserts: generate them back to back and put the inserts back in the edit
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–1.3s）：中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
-镜头2（1.3–3.0s）：中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
-镜头3（3.0–4.4s）：中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
-镜头4（4.4–5.4s）：中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
-镜头5（5.4–6.1s）：中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
-镜头6（6.1–7.1s）：中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
-镜头7（7.1–7.8s）：大特写，平视，老者脸部占满画面；他低头垂眼，轻轻吸一口气，镜头固定
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–1.3s): Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
+Shot 2 (1.3–3.0s): Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
+Shot 3 (3.0–4.4s): Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
+Shot 4 (4.4–5.4s): Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
+Shot 5 (5.4–6.1s): Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
+Shot 6 (6.1–7.1s): Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
+Shot 7 (7.1–7.8s): Extreme close-up, eye level, the old man's face fills the frame; he looks down and takes a quiet breath, locked-off camera
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-1.3s): Medium shot, eye level, the old man centered at a studio mic; he looks down, then raises his eyes and calmly speaks into the mic with lip sync, body still, slow push-in
@@ -348,26 +348,26 @@ Shot 7 (7.1-7.8s): Extreme close-up, eye level, the old man's face fills the fra
 
 </details>
 
-<details><summary>G3 · 镜头 #23、#34 · 1.0s · 多参考生成</summary>
+<details><summary>G3 · shots #23, #34 · 1.0s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_023_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 21.5–22.2s、28.3–28.6s 片段（剪掉中间插入的画面后拼成一段） | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_023_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 21.5–22.2s, 28.3–28.6s (inserted shots removed, pieces joined) | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，略俯拍，灰色桌面上一张布满墨渍的皱宣纸，右上角一方黑色砚台和毛笔，背景墙有窗格投影，低饱和静物
-- 生成 4s 后剪到 1.0s（太短的镜头单独生成不稳定）；这几镜在成片里被插入画面隔开：生成时连着出，剪辑时再把插入画面放回去
+- First-frame image prompt: Close shot, slightly high angle, a crumpled rice paper sheet covered in ink blots on a grey table, a black inkstone and brush at upper right, window-grid shadow on the wall behind, low-saturation still life
+- Generate 4s and trim to 1.0s (very short shots are unstable when generated on their own); In the final cut these shots are separated by inserts: generate them back to back and put the inserts back in the edit
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–0.7s）：近景，略俯拍，宣纸占画面下半部；镜头缓慢向右平移
-镜头2（0.7–1.0s）：特写，低机位，珠串从前景延伸向远处；镜头贴着珠串缓慢横移，经过带裂纹的珠子
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–0.7s): Close shot, slightly high angle, the paper filling the lower half; slow pan to the right
+Shot 2 (0.7–1.0s): Macro close-up, low angle, the string running from foreground into the distance; the camera slides slowly along it past the cracked bead
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-0.7s): Close shot, slightly high angle, ink-stained crumpled rice paper with an inkstone; slow pan right
@@ -376,25 +376,25 @@ Shot 2 (0.7-1.0s): Macro close-up, low angle along a snaking string of dark pray
 
 </details>
 
-<details><summary>G4 · 镜头 #37 · 2.4s · 多参考生成</summary>
+<details><summary>G4 · shots #37 · 2.4s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_037_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 29.2–31.6s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_037_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 29.2–31.6s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：全景，平视，少年背影位于画面中下部，梳长辫穿灰布长衫，站在木栅门口，前方是两侧挂灯笼的夜间考棚长巷，雨后地面反光，冷暗调与暖灯对比
-- 生成 4s 后剪到 2.4s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Wide shot, eye level, a boy seen from behind in the lower middle of frame, long queue and grey cloth robe, at a wooden gate, a night alley of exam cells lined with lanterns ahead, wet ground reflecting, cool dark tone against warm lamps
+- Generate 4s and trim to 2.4s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-全景，平视，少年背影居中；他缓步穿过木栅门走向灯笼长巷深处，镜头缓慢跟随前推
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Wide shot, eye level, the boy seen from behind in the centre; he walks slowly through the gate toward the end of the lantern alley, camera slowly following
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Wide shot, eye level, a boy in a grey robe with a queue seen from behind; he walks through a wooden gate into a lantern-lit exam alley at night, camera slowly follows
@@ -402,25 +402,25 @@ Wide shot, eye level, a boy in a grey robe with a queue seen from behind; he wal
 
 </details>
 
-<details><summary>G5 · 镜头 #38 · 0.1s · 多参考生成</summary>
+<details><summary>G5 · shots #38 · 0.1s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_038_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 31.6–31.8s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_038_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 31.6–31.8s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 0.1s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 0.1s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-中景，平视，老者居中站在麦克风前，轻轻抬眼，镜头固定
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Medium shot, eye level, the old man centred at the mic, lifting his eyes slightly, locked-off camera
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Medium shot, eye level, the old man stands at the mic and lifts his eyes slightly, locked-off camera
@@ -428,25 +428,25 @@ Medium shot, eye level, the old man stands at the mic and lifts his eyes slightl
 
 </details>
 
-<details><summary>G6 · 镜头 #40 · 2.5s · 多参考生成</summary>
+<details><summary>G6 · shots #40 · 2.5s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_040_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 32.2–34.6s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_040_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 32.2–34.6s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，略俯拍，剃前额梳辫子的少年坐在画面中部伏案写毛笔字，穿灰布长衫，背景一排排木格号舍和小油灯，冷暗调
-- 生成 4s 后剪到 2.5s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Medium shot, slightly high angle, a boy with shaved forehead and queue sitting in the middle of frame writing with a brush, grey cloth robe, rows of wooden exam cells and small oil lamps behind, cool dark tone
+- Generate 4s and trim to 2.5s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-中景，略俯拍，少年居中伏案；他低头一笔一笔写字，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Medium shot, slightly high angle, the boy centred at the desk; he writes stroke by stroke, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Medium shot, slightly high angle, a boy with shaved forehead writing with a brush at an exam-cell desk; slow push-in
@@ -454,25 +454,25 @@ Medium shot, slightly high angle, a boy with shaved forehead writing with a brus
 
 </details>
 
-<details><summary>G7 · 镜头 #42 · 2.9s · 多参考生成</summary>
+<details><summary>G7 · shots #42 · 2.9s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_042_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 36.7–39.5s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_042_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 36.7–39.5s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，平视，左下一只手提着老式油灯，右下一只手的食指点在墙上的竖排榜文上，榜上一个名字被红色圆圈圈住，暖色灯光照亮局部，四周昏暗
-- 生成 4s 后剪到 2.9s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close shot, eye level, a hand at lower left holding an old oil lamp, an index finger at lower right pointing at a vertical posted list on the wall, one name circled in red, warm lamplight on part of the frame, darkness around
+- Generate 4s and trim to 2.9s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-近景，平视，榜文占画面右半部；手指沿榜文移到红圈处停住，油灯微微晃动，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close shot, eye level, the list filling the right half; the finger slides down the list and stops at the red circle, the lamp sways slightly, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close shot, eye level, a hand holding an oil lamp and another finger pointing at a posted list with a name circled in red; slow push-in
@@ -480,25 +480,25 @@ Close shot, eye level, a hand holding an oil lamp and another finger pointing at
 
 </details>
 
-<details><summary>G8 · 镜头 #43 · 0.7s · 多参考生成</summary>
+<details><summary>G8 · shots #43 · 0.7s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_043_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 39.5–40.2s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_043_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 39.5–40.2s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 0.7s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 0.7s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-特写，平视，老者位于画面中部；他抬手扶住左耳耳机，开口说唱，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close-up, eye level, the old man in the middle of frame; he raises a hand to his left headphone cup and starts rapping, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close-up, eye level, the old man presses one headphone cup with his hand and starts rapping; slow push-in
@@ -506,25 +506,25 @@ Close-up, eye level, the old man presses one headphone cup with his hand and sta
 
 </details>
 
-<details><summary>G9 · 镜头 #44 · 2.6s · 多参考生成</summary>
+<details><summary>G9 · shots #44 · 2.6s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_044_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 40.2–42.9s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_044_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 40.2–42.9s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：特写，略俯拍，摊开的旧书页占满画面，上面四个大号毛笔字「文理太浅」，周围是竖排小楷，一只苍老的手指按在页面下方，油灯侧光
-- 生成 4s 后剪到 2.6s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close-up, slightly high angle, an open old book page filling the frame, four large brush characters 「文理太浅」, small vertical script around them, an aged finger pressing the lower part of the page, oil lamp side light
+- Generate 4s and trim to 2.6s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-特写，略俯拍，书页占满画面；苍老的手指沿着字慢慢移动，镜头缓慢推近到「文理太浅」
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close-up, slightly high angle, the page fills the frame; an aged finger slides slowly along the text, slow push-in toward 「文理太浅」
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close-up, slightly high angle, an old book page with four large brush characters; an aged finger slides along the text, slow push-in
@@ -532,25 +532,25 @@ Close-up, slightly high angle, an old book page with four large brush characters
 
 </details>
 
-<details><summary>G10 · 镜头 #46 · 1.2s · 多参考生成</summary>
+<details><summary>G10 · shots #46 · 1.2s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_046_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 43.6–44.8s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_046_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 43.6–44.8s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：特写，略俯拍，旧书页上的四个大字「文理太浅」占满画面上半部，旁边竖排小字，下方一只手的阴影，油灯侧光
-- 生成 4s 后剪到 1.2s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close-up, slightly high angle, the four large characters 「文理太浅」 on an old page filling the upper half, small vertical text beside them, a hand's shadow below, oil lamp side light
+- Generate 4s and trim to 1.2s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-特写，略俯拍，四个大字占满画面；镜头继续缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close-up, slightly high angle, the four large characters fill the frame; the slow push-in continues
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close-up, slightly high angle, the four large characters fill the frame; continued slow push-in
@@ -558,25 +558,25 @@ Close-up, slightly high angle, the four large characters fill the frame; continu
 
 </details>
 
-<details><summary>G11 · 镜头 #49 · 1.3s · 多参考生成</summary>
+<details><summary>G11 · shots #49 · 1.3s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_049_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 45.7–47.0s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_049_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 45.7–47.0s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：全景，平视，前景一个戴瓜皮帽梳长辫的清代读书人背影位于画面左侧，前方黑压压的人群仰头看墙上的长榜，阴天，冷灰调
-- 生成 4s 后剪到 1.3s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Wide shot, eye level, a Qing scholar in a skullcap with a queue seen from behind on the left in the foreground, a dense crowd ahead looking up at a long list on the wall, overcast, cool grey tone
+- Generate 4s and trim to 1.3s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-全景，平视，前景背影在左侧；人群轻微晃动仰望榜单，前景人物慢慢转头，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Wide shot, eye level, the foreground figure on the left; the crowd sways slightly looking up at the list, the foreground man slowly turns his head, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Wide shot, eye level, a Qing scholar in a skullcap seen from behind among a crowd reading a long exam list on a palace wall; slow push-in
@@ -584,25 +584,25 @@ Wide shot, eye level, a Qing scholar in a skullcap seen from behind among a crow
 
 </details>
 
-<details><summary>G12 · 镜头 #51 · 0.6s · 多参考生成</summary>
+<details><summary>G12 · shots #51 · 0.6s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_051_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 47.6–48.2s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_051_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 47.6–48.2s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：全景，平视，前景一个戴瓜皮帽梳长辫的清代读书人背影位于画面左侧，前方黑压压的人群仰头看墙上的长榜，阴天，冷灰调
-- 生成 4s 后剪到 0.6s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Wide shot, eye level, a Qing scholar in a skullcap with a queue seen from behind on the left in the foreground, a dense crowd ahead looking up at a long list on the wall, overcast, cool grey tone
+- Generate 4s and trim to 0.6s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-全景，平视，前景背影在左侧；人群轻微晃动仰望榜单，前景人物慢慢转头，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Wide shot, eye level, the foreground figure on the left; the crowd sways slightly looking up at the list, the foreground man slowly turns his head, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Wide shot, eye level, a Qing scholar in a skullcap seen from behind among a crowd reading a long exam list on a palace wall; slow push-in
@@ -610,25 +610,25 @@ Wide shot, eye level, a Qing scholar in a skullcap seen from behind among a crow
 
 </details>
 
-<details><summary>G13 · 镜头 #54 · 3.1s · 多参考生成</summary>
+<details><summary>G13 · shots #54 · 3.1s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_054_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 50.4–53.5s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_054_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 50.4–53.5s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：全景，平视，前景左侧一位蓄须清代将领侧身手持卷轴，背景城墙下大批持长矛的清军列队，阴云密布，低饱和
-- 生成 4s 后剪到 3.1s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Wide shot, eye level, a bearded Qing commander side-on holding a scroll in the left foreground, ranks of spear-carrying Qing troops below a city wall behind, heavy clouds, low saturation
+- Generate 4s and trim to 3.1s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-全景，平视，将领位于左侧前景；背景士兵列队行进，旗帜飘动，镜头缓慢推进
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Wide shot, eye level, the commander in the left foreground; troops march behind, flags fluttering, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Wide shot, eye level, a bearded Qing commander holding a scroll in the left foreground, ranks of spear-carrying soldiers marching below a city wall; slow push-in
@@ -636,25 +636,25 @@ Wide shot, eye level, a bearded Qing commander holding a scroll in the left fore
 
 </details>
 
-<details><summary>G14 · 镜头 #56 · 2.0s · 多参考生成</summary>
+<details><summary>G14 · shots #56 · 2.0s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_056_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 54.2–56.2s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_056_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 54.2–56.2s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，浑身湿透双手撑在木船船板上位于画面中部，身后有部下伸手拉他，船头挂一盏油灯，夜晚江面浪花，冷暗调
-- 生成 4s 后剪到 2.0s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, drenched, braced with both hands on the deck of a wooden boat in the middle of frame, a man behind reaching to pull him, an oil lamp at the bow, waves on the night river, cool dark tone
+- Generate 4s and trim to 2.0s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-中景，平视，老者居中撑着船板；他喘着气抬头，身后部下拉住他的胳膊，浪花拍打船舷，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Medium shot, eye level, the old man centred, braced on the deck; panting, he lifts his head as a man behind grips his arm, waves slap the gunwale, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Medium shot, eye level, a drenched old Qing man braced on the deck of a wooden boat at night, crew pulling him up behind; slow push-in
@@ -662,25 +662,25 @@ Medium shot, eye level, a drenched old Qing man braced on the deck of a wooden b
 
 </details>
 
-<details><summary>G15 · 镜头 #58 · 1.5s · 多参考生成</summary>
+<details><summary>G15 · shots #58 · 1.5s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_058_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 56.9–58.4s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_058_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 56.9–58.4s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：全景，略仰拍，夜晚燃烧的木战船甲板上一群士兵剪影持刀交战，背后熊熊火光和浓烟，破旗飘动，高反差
-- 生成 4s 后剪到 1.5s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Wide shot, slight low angle, silhouetted soldiers fighting with blades on the deck of a burning wooden warship at night, roaring fire and thick smoke behind, torn flags fluttering, high contrast
+- Generate 4s and trim to 1.5s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-全景，略仰拍，士兵剪影在甲板上交战；火光闪烁，浓烟翻滚，镜头缓慢推进
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Wide shot, slight low angle, silhouetted soldiers fighting on deck; flames flicker, smoke billows, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Wide shot, slight low angle, silhouetted soldiers fighting on a burning wooden warship at night; flames flicker, smoke billows, slow push-in
@@ -688,25 +688,25 @@ Wide shot, slight low angle, silhouetted soldiers fighting on a burning wooden w
 
 </details>
 
-<details><summary>G16 · 镜头 #62、#63 · 5.0s · 多参考生成</summary>
+<details><summary>G16 · shots #62, #63 · 5.0s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_062_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 59.6–64.7s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_062_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 59.6–64.7s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，坐在画面中部低头执毛笔写字，背后营帐门外夜色中点点营火，冷暗调
+- First-frame image prompt: Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, sitting in the middle of frame writing with a brush, head bowed, campfires in the night outside the tent flap, cool dark tone
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–2.9s）：近景，平视，老者居中；他低头一笔一笔写字，神情凝重，镜头缓慢推近
-镜头2（2.9–5.0s）：全景，低机位，士兵剪影在前景挖土打桩；他们反复挥动工具，乌云翻滚，镜头缓慢横移
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–2.9s): Close shot, eye level, the old man centred; he writes stroke by stroke, face grave, slow push-in
+Shot 2 (2.9–5.0s): Wide shot, low angle, silhouetted soldiers digging and driving stakes in the foreground; they swing their tools again and again under churning clouds, slow lateral move
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-2.9s): Close shot, eye level, the white-bearded old man writing with a brush in a dim army tent, campfires outside; slow push-in
@@ -715,25 +715,25 @@ Shot 2 (2.9-5.0s): Wide shot, low angle, silhouetted soldiers digging trenches a
 
 </details>
 
-<details><summary>G17 · 镜头 #64 · 0.7s · 多参考生成</summary>
+<details><summary>G17 · shots #64 · 0.7s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_064_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 64.7–65.4s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_064_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 64.7–65.4s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 0.7s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 0.7s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-中景，平视，老者站在麦克风后；他低头沉默，轻轻叹气，镜头固定
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Medium shot, eye level, the old man behind the mic; he bows his head in silence and sighs softly, locked-off camera
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Medium shot, eye level, the old man stands behind the mic, head lowered in silence, locked-off camera
@@ -741,25 +741,25 @@ Medium shot, eye level, the old man stands behind the mic, head lowered in silen
 
 </details>
 
-<details><summary>G18 · 镜头 #65 · 1.8s · 多参考生成</summary>
+<details><summary>G18 · shots #65 · 1.8s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_065_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 65.4–67.2s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_065_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 65.4–67.2s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：全景，低机位略仰拍，暗色泥地上一群士兵剪影挥锹抡锤挖壕沟、打木桩，背景木制瞭望塔和乌云翻滚的天空，高反差
-- 生成 4s 后剪到 1.8s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Wide shot, low angle slightly upward, silhouetted soldiers digging trenches and driving stakes on dark muddy ground, wooden watchtowers and a churning stormy sky behind, high contrast
+- Generate 4s and trim to 1.8s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-全景，低机位，士兵剪影在前景挖土打桩；他们反复挥动工具，乌云翻滚，镜头缓慢横移
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Wide shot, low angle, silhouetted soldiers digging and driving stakes in the foreground; they swing their tools again and again under churning clouds, slow lateral move
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Wide shot, low angle, silhouetted soldiers digging trenches and driving stakes under a stormy sky with watchtowers; slow lateral move
@@ -767,25 +767,25 @@ Wide shot, low angle, silhouetted soldiers digging trenches and driving stakes u
 
 </details>
 
-<details><summary>G19 · 镜头 #75 · 1.7s · 多参考生成</summary>
+<details><summary>G19 · shots #75 · 1.7s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_075_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 85.5–87.1s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_075_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 85.5–87.1s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，略俯拍，一艘黑色旧木船的船舷弧线从画面右下斜切到上方，船舱里放着两支木桨和一捆麻绳，背景灰色雾气和斜光条纹，低饱和
-- 生成 4s 后剪到 1.7s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close shot, slightly high angle, the curved gunwale of an old black wooden boat cutting from lower right to the top, two oars and a coil of rope inside, grey mist and slanted light stripes behind, low saturation
+- Generate 4s and trim to 1.7s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-近景，略俯拍，船舷斜切画面右侧；镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close shot, slightly high angle, the gunwale cutting across the right side; slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close shot, slightly high angle, the curved gunwale of an old black wooden boat with two oars inside; slow push-in
@@ -793,25 +793,25 @@ Close shot, slightly high angle, the curved gunwale of an old black wooden boat 
 
 </details>
 
-<details><summary>G20 · 镜头 #77 · 0.2s · 多参考生成</summary>
+<details><summary>G20 · shots #77 · 0.2s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_077_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 88.3–88.6s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_077_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 88.3–88.6s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 0.2s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 0.2s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-中景，平视，老者居中站在麦克风前，轻轻抬眼，镜头固定
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Medium shot, eye level, the old man centred at the mic, lifting his eyes slightly, locked-off camera
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Medium shot, eye level, the old man stands at the mic and lifts his eyes slightly, locked-off camera
@@ -819,25 +819,25 @@ Medium shot, eye level, the old man stands at the mic and lifts his eyes slightl
 
 </details>
 
-<details><summary>G21 · 镜头 #78 · 2.2s · 多参考生成</summary>
+<details><summary>G21 · shots #78 · 2.2s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_078_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 88.6–90.8s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_078_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 88.6–90.8s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，在画面中部用右手捂住右眼，闭眼皱眉，昏暗室内，冷暗调
-- 生成 4s 后剪到 2.2s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, covering his right eye with his right hand in the middle of frame, eyes closed and brows knitted, dim room, cool dark tone
+- Generate 4s and trim to 2.2s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-近景，平视，老者居中；他缓缓抬手捂住右眼，眉头紧皱，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close shot, eye level, the old man centred; he slowly raises a hand to cover his right eye, brows knitted, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close shot, eye level, the old man slowly covers his right eye with his hand, brows knitted; slow push-in
@@ -845,25 +845,25 @@ Close shot, eye level, the old man slowly covers his right eye with his hand, br
 
 </details>
 
-<details><summary>G22 · 镜头 #80 · 1.9s · 多参考生成</summary>
+<details><summary>G22 · shots #80 · 1.9s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_080_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 91.4–93.3s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_080_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 91.4–93.3s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：特写，平视，老者脸部偏右，一只手按在额头和眼睛上，闭眼痛苦，灰暗背景，侧光
-- 生成 4s 后剪到 1.9s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close-up, eye level, the old man's face right of centre, one hand pressed on his forehead and eyes, eyes closed in pain, dim background, side light
+- Generate 4s and trim to 1.9s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-特写，平视，老者脸部在画面中部；他闭眼用手揉按太阳穴，身体微晃，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close-up, eye level, the old man's face in the middle of frame; eyes closed, he rubs his temple and sways slightly, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close-up, eye level, the old man presses his hand against his temple and eyes, swaying slightly in pain; slow push-in
@@ -871,25 +871,25 @@ Close-up, eye level, the old man presses his hand against his temple and eyes, s
 
 </details>
 
-<details><summary>G23 · 镜头 #81 · 0.7s · 多参考生成</summary>
+<details><summary>G23 · shots #81 · 0.7s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_081_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 93.3–94.0s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_081_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 93.3–94.0s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：大特写，平视，老者正面直视镜头，脸部占满画面，花白胡须，冷灰背景，侧前方柔光
-- 生成 4s 后剪到 0.7s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Extreme close-up, eye level, the old man facing the lens, face filling the frame, grey-white beard, cool grey background, soft front-side light
+- Generate 4s and trim to 0.7s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-大特写，平视，老者正面居中；他静静直视镜头，眼神沉重，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Extreme close-up, eye level, the old man centred facing the lens; he stares quietly into the lens, eyes heavy, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Extreme close-up, eye level, the old man stares straight into the lens; slow push-in
@@ -897,24 +897,24 @@ Extreme close-up, eye level, the old man stares straight into the lens; slow pus
 
 </details>
 
-<details><summary>G24 · 镜头 #82 · 5.2s · 多参考生成</summary>
+<details><summary>G24 · shots #82 · 5.2s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_082_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 94.0–99.2s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_082_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 94.0–99.2s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，平视，戴清代官帽穿一品补服的白须老官员坐在长桌后居中，前景两三位西洋人背影，桌上文书，背景雕花屏风，冷暗调侧光
+- First-frame image prompt: Medium shot, eye level, an old white-bearded official in a Qing court hat and first-rank badge robe sitting centred behind a long table, two or three Westerners seen from behind in the foreground, documents on the table, carved screens behind, cool dark side light
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-中景，平视，老官员居中；他双手按在桌上沉默凝视，前景洋人轻微侧头，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Medium shot, eye level, the old official centred; hands on the table, he stares in silence as the foreground Westerners turn their heads slightly, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Medium shot, eye level, the old Qing official in court hat at a long table facing Western envoys seen from behind; slow push-in
@@ -922,26 +922,26 @@ Medium shot, eye level, the old Qing official in court hat at a long table facin
 
 </details>
 
-<details><summary>G25 · 镜头 #84、#85 · 2.8s · 多参考生成</summary>
+<details><summary>G25 · shots #84, #85 · 2.8s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_084_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 100.3–103.1s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_084_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 100.3–103.1s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 2.8s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 2.8s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–1.0s）：中景，平视，老者居中；他一手按住耳机微微侧头，边听边唱，镜头缓慢推近
-镜头2（1.0–2.8s）：中景，平视，老者居中；他一手按住耳机微微侧头，边听边唱，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–1.0s): Medium shot, eye level, the old man centred; he presses one headphone cup and tilts his head slightly, singing as he listens, slow push-in
+Shot 2 (1.0–2.8s): Medium shot, eye level, the old man centred; he presses one headphone cup and tilts his head slightly, singing as he listens, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-1.0s): Medium shot, eye level, the old man holds one headphone cup, head tilted, singing; slow push-in
@@ -950,25 +950,25 @@ Shot 2 (1.0-2.8s): Medium shot, eye level, the old man holds one headphone cup, 
 
 </details>
 
-<details><summary>G26 · 镜头 #86 · 3.0s · 多参考生成</summary>
+<details><summary>G26 · shots #86 · 3.0s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_086_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 103.1–106.1s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_086_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 103.1–106.1s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，略仰拍，一块写着金字的木匾斜砸在地上燃烧，背景是古建筑门楼和举火把的人影，夜色，火光暖色与冷调对比
-- 生成 4s 后剪到 3.0s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close shot, slight low angle, a wooden plaque with gold characters smashed at an angle on the ground and burning, an old gatehouse and torch-bearing figures behind, night, warm firelight against cool tones
+- Generate 4s and trim to 3.0s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-近景，略仰拍，燃烧的牌匾斜倒在画面中部；火焰窜起，人影举着火把走过，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close shot, slight low angle, the burning plaque lying askew in the middle of frame; flames leap up, figures with torches walk past, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close shot, slight low angle, a gilded wooden plaque smashed on the ground and burning, torch-bearing villagers behind; slow push-in
@@ -976,27 +976,27 @@ Close shot, slight low angle, a gilded wooden plaque smashed on the ground and b
 
 </details>
 
-<details><summary>G27 · 镜头 #87–#89 · 2.9s · 多参考生成</summary>
+<details><summary>G27 · shots #87–#89 · 2.9s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_087_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 106.1–109.0s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_087_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 106.1–109.0s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 2.9s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 2.9s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–1.3s）：大特写，平视，老者脸部占满画面；他眯眼皱眉，表情痛苦，手按在耳机上，镜头缓慢推近
-镜头2（1.3–1.8s）：大特写，平视，老者脸部占满画面；他眯眼皱眉，表情痛苦，手按在耳机上，镜头缓慢推近
-镜头3（1.8–2.9s）：中景，平视，老者居中站在麦克风前，轻轻抬眼，镜头固定
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–1.3s): Extreme close-up, eye level, the old man's face fills the frame; he squints and frowns in pain, hand on the headphones, slow push-in
+Shot 2 (1.3–1.8s): Extreme close-up, eye level, the old man's face fills the frame; he squints and frowns in pain, hand on the headphones, slow push-in
+Shot 3 (1.8–2.9s): Medium shot, eye level, the old man centred at the mic, lifting his eyes slightly, locked-off camera
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-1.3s): Extreme close-up, the old man squints and frowns in pain, hand pressed on the headphone; slow push-in
@@ -1006,25 +1006,25 @@ Shot 3 (1.8-2.9s): Medium shot, eye level, the old man stands at the mic and lif
 
 </details>
 
-<details><summary>G28 · 镜头 #98 · 0.6s · 多参考生成</summary>
+<details><summary>G28 · shots #98 · 0.6s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_098_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 124.8–125.5s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_098_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 124.8–125.5s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：全景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，站在画面左侧岸边侧身眺望，右侧远处江面一艘冒黑烟的明轮蒸汽船，雾气，冷青灰调
-- 生成 4s 后剪到 0.6s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Wide shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, standing side-on on the bank at the left of frame gazing out, a paddle steamer with black smoke far away on the right, mist, cool blue-grey tone
+- Generate 4s and trim to 0.6s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-全景，平视，老者在左侧前景；他静静望向江面，远处蒸汽船冒着黑烟缓缓前行，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Wide shot, eye level, the old man in the left foreground; he gazes at the river as the distant steamer moves slowly, smoking, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Wide shot, eye level, the old man stands on the riverbank at left gazing at a smoking paddle steamer on a misty river; slow push-in
@@ -1032,25 +1032,25 @@ Wide shot, eye level, the old man stands on the riverbank at left gazing at a sm
 
 </details>
 
-<details><summary>G29 · 镜头 #100 · 2.1s · 多参考生成</summary>
+<details><summary>G29 · shots #100 · 2.1s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_100_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 这一单元用参考图保住商品和人物，这个模型在参考模式下不收尾帧 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 127.1–129.2s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_100_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | this unit uses references to keep the product and people; the model takes no last frame alongside them |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 127.1–129.2s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，略俯拍，暗色书案上摊开一本写满竖排小字的折子，一只苍老的手按在纸页右侧，左上方一枚石狮钮印章和红色印泥，冷暗调侧光
-- 生成 4s 后剪到 2.1s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close shot, slightly high angle, an open memorial full of small vertical characters on a dark desk, an aged hand resting on the right of the page, a lion-knob seal and red ink paste at upper left, cool dark side light
+- Generate 4s and trim to 2.1s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。
-近景，略俯拍，折子占画面下半部；苍老的手在纸上移动后抬起，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1.
+Close shot, slightly high angle, the memorial filling the lower half; the aged hand moves across the paper and lifts, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Close shot, slightly high angle, an aged hand resting on an open memorial document beside a lion-knob seal and red ink paste; slow push-in
@@ -1058,28 +1058,28 @@ Close shot, slightly high angle, an aged hand resting on an open memorial docume
 
 </details>
 
-<details><summary>G30 · 镜头 #101–#104 · 3.4s · 多参考生成</summary>
+<details><summary>G30 · shots #101–#104 · 3.4s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_101_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 129.2–132.6s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_101_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 129.2–132.6s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 3.4s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 3.4s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–0.9s）：近景，平视，老者 3/4 侧身位于画面中部；他静静望向画面右侧，眨眼，镜头缓慢推近
-镜头2（0.9–1.8s）：近景，平视，老者 3/4 侧身位于画面中部；他静静望向画面右侧，眨眼，镜头缓慢推近
-镜头3（1.8–2.4s）：中景，平视，老者居中站在麦克风前；他抬起一只手摊开比划，边唱边看向一侧，镜头缓慢推近
-镜头4（2.4–3.4s）：中景，平视，老者居中站在麦克风前；他抬起一只手摊开比划，边唱边看向一侧，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–0.9s): Close shot, eye level, the old man three-quarter on in the middle of frame; he looks quietly off to the right and blinks, slow push-in
+Shot 2 (0.9–1.8s): Close shot, eye level, the old man three-quarter on in the middle of frame; he looks quietly off to the right and blinks, slow push-in
+Shot 3 (1.8–2.4s): Medium shot, eye level, the old man centred at the mic; he raises one hand and opens it in a gesture, singing while looking aside, slow push-in
+Shot 4 (2.4–3.4s): Medium shot, eye level, the old man centred at the mic; he raises one hand and opens it in a gesture, singing while looking aside, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-0.9s): Close shot, three-quarter view, the old man silently looks off to the right and blinks; slow push-in
@@ -1090,26 +1090,26 @@ Shot 4 (2.4-3.4s): Medium shot, the old man at the mic opens one hand in a gestu
 
 </details>
 
-<details><summary>G31 · 镜头 #110、#111 · 2.8s · 多参考生成</summary>
+<details><summary>G31 · shots #110, #111 · 2.8s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_110_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 143.0–145.8s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_110_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 143.0–145.8s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-- 生成 4s 后剪到 2.8s（太短的镜头单独生成不稳定）
+- First-frame image prompt: Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+- Generate 4s and trim to 2.8s (very short shots are unstable when generated on their own)
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–1.0s）：近景，平视，老者 3/4 侧身；他低头沉默，镜头缓慢推近
-镜头2（1.0–2.8s）：全景，平视，老者全身站在画面中部，复古麦克风在右侧；他低头静立，镜头缓慢推近
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–1.0s): Close shot, eye level, the old man three-quarter on; he bows his head in silence, slow push-in
+Shot 2 (1.0–2.8s): Full shot, eye level, the old man standing full length in the middle of frame, a vintage mic on the right; he stands still with his head bowed, slow push-in
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-1.0s): Close shot, three-quarter view, the old man lowers his head in silence; slow push-in
@@ -1118,25 +1118,25 @@ Shot 2 (1.0-2.8s): Full shot, eye level, the old man stands at a vintage mic, he
 
 </details>
 
-<details><summary>G32 · 镜头 #113、#114 · 4.0s · 多参考生成</summary>
+<details><summary>G32 · shots #113, #114 · 4.0s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_113_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 148.0–152.0s 片段 | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_113_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 148.0–152.0s | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
+- First-frame image prompt: Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–1.1s）：大特写，平视，老者脸部占满画面；他从低头缓缓抬眼直视镜头，镜头固定
-镜头2（1.1–4.0s）：大特写，平视，老者脸部占满画面；他从低头缓缓抬眼直视镜头，镜头固定
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–1.1s): Extreme close-up, eye level, the old man's face fills the frame; he slowly raises his eyes from looking down to stare into the lens, locked-off camera
+Shot 2 (1.1–4.0s): Extreme close-up, eye level, the old man's face fills the frame; he slowly raises his eyes from looking down to stare into the lens, locked-off camera
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-1.1s): Extreme close-up, the old man slowly raises his eyes from looking down to stare into the lens, locked-off camera
@@ -1145,27 +1145,27 @@ Shot 2 (1.1-4.0s): Extreme close-up, the old man slowly raises his eyes from loo
 
 </details>
 
-<details><summary>G33 · 镜头 #115、#117、#118 · 9.8s · 多参考生成</summary>
+<details><summary>G33 · shots #115, #117, #118 · 9.8s · multi-reference generation</summary>
 
-| 输入 | 要不要 | 从哪来 | 为什么 |
+| Input | Needed | From | Why |
 |---|---|---|---|
-| 文字提示词 | 要 | 见下面的提示词 | 描述画面、动作和运镜；其他输入都只是约束它 |
-| 首帧图 | 建议 | 原片 `shots/shot_115_first.jpg`（换产品、人物或画风时，用图像模型照下面的首帧提示词重画）。这个模型首帧和参考图不能同时传：作为第 2 张参考图传入，提示词写「@图片2 作为首帧」（即梦全能参考支持，API 多半不支持） | 构图、景别、主体位置一次锁定；只给文字，每次生成的构图都不一样 |
-| 尾帧图 | 不用 | — | 一次出多个镜头，尾帧只能约束最后一镜，不用 |
-| 参考图 | 要 | `@图片1` 人物参考图（每个角色一张正脸 + 半身），保证跨镜头长相一致 | 首帧只管第一帧，后面画面里的商品和人靠参考图保持一致 |
-| 参考视频 | 建议 | `@视频1` 原片 152.0–155.0s、158.1–165.0s 片段（剪掉中间插入的画面后拼成一段） | 照着学动作、运镜和剪辑节奏；只作参考，不会复制画面 |
+| text prompt | yes | see the prompt below | describes picture, action and camera; every other input only constrains it |
+| first frame | worth it | source frame `shots/shot_115_first.jpg` (to change product, person or style, redraw it with an image model from the first-frame prompt below); this model takes frame inputs or references, not both: pass it as one more reference image and write “@图片2 as the first frame” in the prompt (Jimeng's omni-reference accepts this; most APIs do not, drop it if refused) | locks composition, shot size and subject position; with text alone every generation frames it differently |
+| last frame | no | — | several shots in one call; a last frame would only constrain the final shot |
+| reference image | yes | `@图片1` character reference images (one frontal face + one half-body per character) so the look stays consistent across shots | the first frame only fixes frame one; reference images keep the product and people consistent after it |
+| reference video | worth it | `@视频1` source clip 152.0–155.0s, 158.1–165.0s (inserted shots removed, pieces joined) | follow the action, camera move and cutting rhythm; reference only, the picture is not copied |
 
-- 首帧图像提示词：远景，平视，空旷灰色雾气空间，画面中部地平线上一叶细小黑色木船带着长投影，上方大面积留白，极简低饱和
-- 这几镜在成片里被插入画面隔开：生成时连着出，剪辑时再把插入画面放回去
+- First-frame image prompt: Extreme wide shot, eye level, an empty misty grey void, a tiny dark wooden boat with a long shadow on the horizon in the middle of frame, large empty space above, minimal low saturation
+- In the final cut these shots are separated by inserts: generate them back to back and put the inserts back in the edit
 
 ```text
-竖屏 9:16；夜景/弱光环境光，没有专门补光，柔光（明暗过渡宽），中性（约 5000K），背景明显虚化（浅景深/人像模式）。人物以 @图片1 为准。参考 @视频1 的动作、运镜和剪辑节奏。镜头之间硬切。
-镜头1（0.0–3.0s）：远景，平视，小船位于画面中部偏左；小船缓慢从左向右漂过，镜头固定
-镜头2（3.0–5.2s）：近景，低机位，水面占满下半画面；波纹持续荡漾，镜头缓慢前推
-镜头3（5.2–9.8s）：特写，低机位，珠串从前景延伸向远处；镜头贴着珠串缓慢横移，经过带裂纹的珠子
+Vertical 9:16; night / low-light ambient, no dedicated fill, soft light (wide lit-to-shadow ramp), neutral (about 5000K), background clearly blurred (shallow depth of field / portrait mode). Characters follow @图片1. Follow the action, camera movement and cutting rhythm of @视频1. Hard cuts between shots.
+Shot 1 (0.0–3.0s): Extreme wide shot, eye level, the boat left of centre; it drifts slowly from left to right, locked-off camera
+Shot 2 (3.0–5.2s): Close shot, low angle, water filling the lower half; ripples keep rolling, slow push forward
+Shot 3 (5.2–9.8s): Macro close-up, low angle, the string running from foreground into the distance; the camera slides slowly along it past the cracked bead
 ```
 
-英文提示词：
+English prompt:
 
 ```text
 Shot 1 (0.0-3.0s): Extreme wide shot, eye level, an empty grey misty void; a tiny dark boat with a long shadow drifts slowly from left to right, locked-off camera
@@ -1175,3034 +1175,3034 @@ Shot 3 (5.2-9.8s): Macro close-up, low angle along a snaking string of dark pray
 
 </details>
 
-### 代码合成
+### Code build
 
-一个 Remotion/HTML 工程，按文字轨和版式重建（文字、界面 100% 可控，改文案只改数据）；可以让 LLM 直接写这个工程。
+One Remotion / HTML project rebuilt from the text tracks and layout (text and UI are 100% controllable; changing copy is a data change). An LLM can write this project directly.
 
-- 段1：镜头 #1–#4（0.0–4.9s）
+- Part 1: shots #1–#4 (0.0–4.9s)
 
-复刻资产（都在报告目录里，复刻时和下面的数据一起交给写代码的人或 LLM）：
-- `shots/shot_XXX_first.jpg` / `_last.jpg`：每镜首尾帧原分辨率，对版式、字号、留白
-- `shots/shot_XXX_strip.jpg`：约每 0.5 秒一张的关键帧条，看动画过程
-- `shots/shot_XXX_elements.jpg` 和 `_el_NN.jpg` / `_st_NN.jpg` / `_ly_NN.jpg`：每个元素停稳后的原分辨率截图，编号对应动效时间轴；图形照着重画，图标、Logo、插画这类画不出来的可以直接抠图用
-- `packaging/overlays.ass`、`packaging/timeline.json`：文字的时间、位置、颜色
+Remake assets (all in the report folder; hand them over together with the data below to whoever writes the code, or to an LLM):
+- `shots/shot_XXX_first.jpg` / `_last.jpg`: first / last frame of each shot at full size, for layout, type size and margins
+- `shots/shot_XXX_strip.jpg`: key frames about every 0.5 s, to follow the animation
+- `shots/shot_XXX_elements.jpg` and `_el_NN.jpg` / `_st_NN.jpg` / `_ly_NN.jpg`: full-size crop of every element once settled, numbered as in the motion timeline; redraw shapes from them, cut out icons, logos and illustrations that cannot be redrawn
+- `packaging/overlays.ass`, `packaging/timeline.json`: timing, position and colour of the text
 
-画面做法（按工具测得的画面类型）：
-- 粒子/点云：Three.js 粒子系统（点按目标形状采样，形状间插值变形，加辉光后期），用 @remotion/three 逐帧渲染
+How to build the pictures (by the measured picture type):
+- particles / point cloud: Three.js particle system (points sampled on the target shape, morph between shapes, bloom), rendered frame by frame with @remotion/three
 
-粒子类镜头：每一镜粒子拼成什么形状、怎么动是复刻好坏的关键，章节牌、标注、数字等 HUD 文字用 HTML 层叠在上面，按下表逐镜做，不要所有镜头共用一个背景。
+Particle shots: what shape the particles form in each shot and how it moves decides whether the remake works; chapter cards, labels and counters go in an HTML layer on top. Build shot by shot from the table below, not one shared background.
 
-| 镜头 | 时间 | 做法 | 画面 | 运镜 | 主色 | 画面文字 |
+| Shot | Time | Build | Picture | Camera | Colours | On-screen text |
 |---|---|---|---|---|---|---|
-| #1 | 0.0–2.1s | 粒子/点云 | 纯黑底片名卡：上方小字「大清有说唱」，中间大字「和血吞」，下方小字署名「作词 Claude 作曲 Suno 演唱 曾国fan」，三行白字淡入。 | 固定 | 底 #000100 ·  | 大清有说唱 / 和血吞 / 作词Claude作曲Suno演唱曾国fan |
-| #2 | 2.1–3.2s | 粒子/点云 | 黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮廓光勾出；片名文字叠在中间，随后淡出。 | 推近 1%/s | 底 #000100 · #030d0b #0f1815 #17201d #303734 | 大清有说唱 / 和血吞 |
-| #3 | 3.2–4.2s | 粒子/点云 | 黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮廓光勾出；片名文字叠在中间，随后淡出。 | 推近 13%/s，画面向左移 | 底 #000100 · #111a17 #030d0b #2f3431 #4e5451 | 和血吞 |
-| #4 | 4.2–4.9s | 粒子/点云 | 黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮廓光勾出；片名文字叠在中间，随后淡出。 | 推近 14%/s，画面向左移 | 底 #000100 · #030d0b #0d1814 #17201d #525855 | 大清有唱 / 和血吞 |
+| #1 | 0.0–2.1s | particles / point cloud | Title card on pure black: small text 「大清有说唱」 on top, large 「和血吞」 in the middle, a small credit line 「作词 Claude 作曲 Suno 演唱 曾国fan」 below; the three white lines fade in. | static | ground #000100 ·  | 大清有说唱 / 和血吞 / 作词Claude作曲Suno演唱曾国fan |
+| #2 | 2.1–3.2s | particles / point cloud | Side backlight on black: the profile of an old man with a long beard slowly emerges from the dark, only his forehead, beard and shoulders traced by cool white rim light; the title text sits in the middle, then fades out. | push in 1%/s | ground #000100 · #030d0b #0f1815 #17201d #303734 | 大清有说唱 / 和血吞 |
+| #3 | 3.2–4.2s | particles / point cloud | Side backlight on black: the profile of an old man with a long beard slowly emerges from the dark, only his forehead, beard and shoulders traced by cool white rim light; the title text sits in the middle, then fades out. | push in 13%/s, picture drifts left | ground #000100 · #111a17 #030d0b #2f3431 #4e5451 | 和血吞 |
+| #4 | 4.2–4.9s | particles / point cloud | Side backlight on black: the profile of an old man with a long beard slowly emerges from the dark, only his forehead, beard and shoulders traced by cool white rim light; the title text sits in the middle, then fades out. | push in 14%/s, picture drifts left | ground #000100 · #030d0b #0d1814 #17201d #525855 | 大清有唱 / 和血吞 |
 
-逐镜动效时间轴（工具测量：位置是占画面宽高的百分比，颜色是元素稳定后的取色；配合关键帧条看）
+Per-shot motion timeline (measured: positions in % of frame width / height, colours sampled once the element settles; read together with the key-frame strip)
 
-<details class="ref"><summary>动效 #1 0.0–2.1s · 1 个</summary>
+<details class="ref"><summary>Motion #1 0.0–2.1s · 1 events</summary>
 
 ![#1 0.0–2.1s](shots/shot_001_strip.jpg)
 
-- 背景 #000100；其他主色 —
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #000100; other main colours —
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#1 0.0–2.1s](shots/shot_001_elements.jpg)
 
-- 持续运动层：3% 的画面整镜都在动（x 22%–78%，y 31%–54%），如漂移的渐变、粒子流、辉光呼吸
-1. 0.40–0.80s · 中（x 29%–56%，y 39%–44%） · 出现，缓入缓出 · #777b77 · 文字「和血吞」 · [截图](shots/shot_001_el_01.jpg)
+- Continuous layer: 3% of the frame moves through the whole shot (x 22%–78%, y 31%–54%), e.g. drifting gradients, particle flow, breathing glow
+1. 0.40–0.80s · middle (x 29%–56%, y 39%–44%) · appears, ease-in-out · #777b77 · text “和血吞” · [crop](shots/shot_001_el_01.jpg)
 
 </details>
 
-<details class="ref"><summary>动效 #2 2.1–3.2s · 0 个</summary>
+<details class="ref"><summary>Motion #2 2.1–3.2s · 0 events</summary>
 
 ![#2 2.1–3.2s](shots/shot_002_strip.jpg)
 
-- 背景 #000100；其他主色 #030d0b #0f1815 #17201d #303734
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #000100; other main colours #030d0b #0f1815 #17201d #303734
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#2 2.1–3.2s](shots/shot_002_elements.jpg)
 
-- S1. 整镜不动：图形/文字块 · x 0%–51%，y 16%–49% · #18211e · 文字「大清有说唱 / 和血吞」 · [截图](shots/shot_002_st_01.jpg)
-- S2. 整镜不动：图形/文字块 · x 60%–63%，y 31%–33% · #565956 · [截图](shots/shot_002_st_02.jpg)
-- S3. 整镜不动：图形/文字块 · x 57%–70%，y 37%–44% · #e0e3e0 · [截图](shots/shot_002_st_03.jpg)
-- S4. 整镜不动：图形/文字块 · x 44%–55%，y 38%–43% · #f2f5f2 · 文字「和血吞」 · [截图](shots/shot_002_st_04.jpg)
-- S5. 整镜不动：图形/文字块 · x 21%–33%，y 52%–54% · #48504b · [截图](shots/shot_002_st_05.jpg)
-- S6. 整镜不动：图形/文字块 · x 49%–58%，y 52%–54% · #3f433f · 文字「作词Claude作曲Suno演唱曾国fan / 作词ClauAe作曲Suno演唱曾国fan」 · [截图](shots/shot_002_st_06.jpg)
-- S7. 整镜不动：图形/文字块 · x 60%–66%，y 52%–54% · #4c504c · [截图](shots/shot_002_st_07.jpg)
-- S8. 整镜不动：图形/文字块 · x 67%–79%，y 52%–54% · #4b4f4b · [截图](shots/shot_002_st_08.jpg)
-- 持续运动层：2% 的画面整镜都在动（x 22%–58%，y 10%–79%），如漂移的渐变、粒子流、辉光呼吸
+- S1. never moves: shape / text block · x 0%–51%, y 16%–49% · #18211e · text “大清有说唱 / 和血吞” · [crop](shots/shot_002_st_01.jpg)
+- S2. never moves: shape / text block · x 60%–63%, y 31%–33% · #565956 · [crop](shots/shot_002_st_02.jpg)
+- S3. never moves: shape / text block · x 57%–70%, y 37%–44% · #e0e3e0 · [crop](shots/shot_002_st_03.jpg)
+- S4. never moves: shape / text block · x 44%–55%, y 38%–43% · #f2f5f2 · text “和血吞” · [crop](shots/shot_002_st_04.jpg)
+- S5. never moves: shape / text block · x 21%–33%, y 52%–54% · #48504b · [crop](shots/shot_002_st_05.jpg)
+- S6. never moves: shape / text block · x 49%–58%, y 52%–54% · #3f433f · text “作词Claude作曲Suno演唱曾国fan / 作词ClauAe作曲Suno演唱曾国fan” · [crop](shots/shot_002_st_06.jpg)
+- S7. never moves: shape / text block · x 60%–66%, y 52%–54% · #4c504c · [crop](shots/shot_002_st_07.jpg)
+- S8. never moves: shape / text block · x 67%–79%, y 52%–54% · #4b4f4b · [crop](shots/shot_002_st_08.jpg)
+- Continuous layer: 2% of the frame moves through the whole shot (x 22%–58%, y 10%–79%), e.g. drifting gradients, particle flow, breathing glow
 
 </details>
 
-<details class="ref"><summary>动效 #3 3.2–4.2s · 2 个</summary>
+<details class="ref"><summary>Motion #3 3.2–4.2s · 2 events</summary>
 
 ![#3 3.2–4.2s](shots/shot_003_strip.jpg)
 
-- 背景 #000100；其他主色 #111a17 #030d0b #2f3431 #4e5451
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #000100; other main colours #111a17 #030d0b #2f3431 #4e5451
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#3 3.2–4.2s](shots/shot_003_elements.jpg)
 
-- S1. 整镜不动：图形/文字块 · x 0%–29%，y 27%–67% · #111b18 · [截图](shots/shot_003_st_01.jpg)
-- S2. 整镜不动：图形/文字块 · x 47%–52%，y 30%–33% · #626763 · 文字「大清有说唱 / 情有说唱」 · [截图](shots/shot_003_st_02.jpg)
-- S3. 整镜不动：图形/文字块 · x 53%–58%，y 31%–33% · #50534e · 文字「情有说唱」 · [截图](shots/shot_003_st_03.jpg)
-- S4. 整镜不动：图形/文字块 · x 58%–63%，y 31%–33% · #505350 · [截图](shots/shot_003_st_04.jpg)
-- S5. 整镜不动：图形/文字块 · x 33%–38%，y 42%–49% · #131a18 · [截图](shots/shot_003_st_05.jpg)
-- S6. 整镜不动：图形/文字块 · x 21%–29%，y 50%–55% · #3c4440 · [截图](shots/shot_003_st_06.jpg)
-- S7. 整镜不动：图形/文字块 · x 60%–66%，y 52%–54% · #464a46 · [截图](shots/shot_003_st_07.jpg)
-- S8. 整镜不动：图形/文字块 · x 67%–79%，y 52%–54% · #4c504c · [截图](shots/shot_003_st_08.jpg)
-- [截图 L1](shots/shot_003_ly_01.jpg) [截图 L2](shots/shot_003_ly_02.jpg) · 持续运动层：7% 的画面整镜都在动（x 2%–58%，y 12%–100%），如漂移的渐变、粒子流、辉光呼吸
-1. 3.23–4.17s · 中（x 20%–62%，y 45%–81%） · 出现，向右移入，先慢后快 · #333734 · 文字「作词Cude作曲Suno演唱曾国fan / 作词Claude由Suno演唱曾国fan」 · [截图](shots/shot_003_el_01.jpg)
-2. 3.83–4.17s · 中（x 29%–69%，y 36%–44%） · 变化，向右移动，先慢后快 · #999c97 · 文字「和血吞」 · [截图](shots/shot_003_el_02.jpg)
+- S1. never moves: shape / text block · x 0%–29%, y 27%–67% · #111b18 · [crop](shots/shot_003_st_01.jpg)
+- S2. never moves: shape / text block · x 47%–52%, y 30%–33% · #626763 · text “大清有说唱 / 情有说唱” · [crop](shots/shot_003_st_02.jpg)
+- S3. never moves: shape / text block · x 53%–58%, y 31%–33% · #50534e · text “情有说唱” · [crop](shots/shot_003_st_03.jpg)
+- S4. never moves: shape / text block · x 58%–63%, y 31%–33% · #505350 · [crop](shots/shot_003_st_04.jpg)
+- S5. never moves: shape / text block · x 33%–38%, y 42%–49% · #131a18 · [crop](shots/shot_003_st_05.jpg)
+- S6. never moves: shape / text block · x 21%–29%, y 50%–55% · #3c4440 · [crop](shots/shot_003_st_06.jpg)
+- S7. never moves: shape / text block · x 60%–66%, y 52%–54% · #464a46 · [crop](shots/shot_003_st_07.jpg)
+- S8. never moves: shape / text block · x 67%–79%, y 52%–54% · #4c504c · [crop](shots/shot_003_st_08.jpg)
+- [crop L1](shots/shot_003_ly_01.jpg) [crop L2](shots/shot_003_ly_02.jpg) · Continuous layer: 7% of the frame moves through the whole shot (x 2%–58%, y 12%–100%), e.g. drifting gradients, particle flow, breathing glow
+1. 3.23–4.17s · middle (x 20%–62%, y 45%–81%) · appears, slides rightward, ease-in · #333734 · text “作词Cude作曲Suno演唱曾国fan / 作词Claude由Suno演唱曾国fan” · [crop](shots/shot_003_el_01.jpg)
+2. 3.83–4.17s · middle (x 29%–69%, y 36%–44%) · changes, moves rightward, ease-in · #999c97 · text “和血吞” · [crop](shots/shot_003_el_02.jpg)
 
 </details>
 
-<details class="ref"><summary>动效 #4 4.2–4.9s · 3 个</summary>
+<details class="ref"><summary>Motion #4 4.2–4.9s · 3 events</summary>
 
 ![#4 4.2–4.9s](shots/shot_004_strip.jpg)
 
-- 背景 #000100；其他主色 #030d0b #0d1814 #17201d #525855
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #000100; other main colours #030d0b #0d1814 #17201d #525855
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#4 4.2–4.9s](shots/shot_004_elements.jpg)
 
-- S1. 整镜不动：图形/文字块 · x 0%–41%，y 18%–50% · #161f1c · [截图](shots/shot_004_st_01.jpg)
-- S2. 整镜不动：图形/文字块 · x 38%–42%，y 29%–31% · #0f1916 · [截图](shots/shot_004_st_02.jpg)
-- S3. 整镜不动：图形/文字块 · x 32%–38%，y 47%–51% · #101a17 · [截图](shots/shot_004_st_03.jpg)
-- [截图 L1](shots/shot_004_ly_01.jpg) [截图 L2](shots/shot_004_ly_02.jpg) · 持续运动层：9% 的画面整镜都在动（x 11%–71%，y 11%–100%），如漂移的渐变、粒子流、辉光呼吸
-1. 4.27–4.81s · 下（x 31%–49%，y 90%–100%） · 出现，向左移入，先慢后快 · #2c3533 · [截图](shots/shot_004_el_01.jpg)
-2. 4.27–4.81s · 下（x 44%–49%，y 94%–100%） · 出现，向下移入，缓入缓出 · #0b120e · [截图](shots/shot_004_el_02.jpg)
-3. 4.34–4.54s · 上（x 36%–51%，y 30%–34%） · 消失，缓入缓出 · #2e3835 · 文字「大清有唱」 · [截图](shots/shot_004_el_03.jpg)
+- S1. never moves: shape / text block · x 0%–41%, y 18%–50% · #161f1c · [crop](shots/shot_004_st_01.jpg)
+- S2. never moves: shape / text block · x 38%–42%, y 29%–31% · #0f1916 · [crop](shots/shot_004_st_02.jpg)
+- S3. never moves: shape / text block · x 32%–38%, y 47%–51% · #101a17 · [crop](shots/shot_004_st_03.jpg)
+- [crop L1](shots/shot_004_ly_01.jpg) [crop L2](shots/shot_004_ly_02.jpg) · Continuous layer: 9% of the frame moves through the whole shot (x 11%–71%, y 11%–100%), e.g. drifting gradients, particle flow, breathing glow
+1. 4.27–4.81s · bottom (x 31%–49%, y 90%–100%) · appears, slides leftward, ease-in · #2c3533 · [crop](shots/shot_004_el_01.jpg)
+2. 4.27–4.81s · bottom (x 44%–49%, y 94%–100%) · appears, slides downward, ease-in-out · #0b120e · [crop](shots/shot_004_el_02.jpg)
+3. 4.34–4.54s · top (x 36%–51%, y 30%–34%) · disappears, ease-in-out · #2e3835 · text “大清有唱” · [crop](shots/shot_004_el_03.jpg)
 
 </details>
 
-### 本地重建
+### Local rebuild
 
-- #10 静态图 + 推拉动效 1.4s；#17 静态图 + 推拉动效 2.3s；#21 静态图 + 推拉动效 0.7s；#22 静态图 + 推拉动效 0.7s；#25 静态图 + 推拉动效 0.7s；#26 静态图 + 推拉动效 0.7s；#27 静态图 + 推拉动效 0.7s；#30 静态图 + 推拉动效 0.7s；#32 静态图 + 推拉动效 0.3s；#33 静态图 + 推拉动效 0.3s；#35 静态图 + 推拉动效 0.4s；#36 静态图 + 推拉动效 0.2s；#93 静态图 + 推拉动效 3.5s；#94 静态图 + 推拉动效 2.4s；#95 静态图 + 推拉动效 0.7s；#96 静态图 + 推拉动效 1.9s；#116 静态图 + 推拉动效 3.1s：一张图 + 测得的缩放/平移参数，ffmpeg 直接出
+- #10 still image + pan/zoom 1.4s; #17 still image + pan/zoom 2.3s; #21 still image + pan/zoom 0.7s; #22 still image + pan/zoom 0.7s; #25 still image + pan/zoom 0.7s; #26 still image + pan/zoom 0.7s; #27 still image + pan/zoom 0.7s; #30 still image + pan/zoom 0.7s; #32 still image + pan/zoom 0.3s; #33 still image + pan/zoom 0.3s; #35 still image + pan/zoom 0.4s; #36 still image + pan/zoom 0.2s; #93 still image + pan/zoom 3.5s; #94 still image + pan/zoom 2.4s; #95 still image + pan/zoom 0.7s; #96 still image + pan/zoom 1.9s; #116 still image + pan/zoom 3.1s: one image + the measured zoom / pan parameters, rendered straight from ffmpeg
 
-### 剪辑
+### Edit
 
-- 按「分镜表」的顺序和时长剪
-- 手法：按鼓点硬切，主歌叙事画面与录音棚说唱交替，副歌全用录音棚特写，静物空镜每拍一换并在片中和片尾重复
-- 节奏：每分钟 42.6 刀，实拍镜头平均 1.42s；机位/场景 2 个；同机位跳切 0 处、推近切 0 处；插入画面（截图/录屏/卡片/素材）占 68%；95% 的切点落在说话停顿处（剪气口）；转场 硬切×88、跳剪×29
+- Cut in the order and lengths of the shot list
+- Approach: Hard cuts on the beat; verses alternate narrative scenes with studio rapping, the chorus uses only studio close-ups, still-life inserts change every beat and come back mid-song and at the end
+- Rhythm: 42.6 cuts per minute, 1.42s average live-action shot; 2 camera set-up(s) / location(s); 0 jump cut(s) and 0 punch-in(s) within the same set-up; inserts (screenshots / screen recordings / cards / stock) take 68%; 95% of cuts land in pauses of the speech (cutting on breaths); transitions cut×88, jump cut×29
 
-## 角色、场景与道具
+## Cast, scenes and props
 
-| 编号 | 称呼 | 类型 | 外观 | 作用 | 声音 | 出场 |
+| Id | Name | Kind | Look | Role | Voice | Shots |
 |---|---|---|---|---|---|---|
-| A | 曾国藩（老年，说唱者） | 真人 | 六十岁上下的清代老者，前额剃光、脑后一条长辫，花白长须垂到胸口，浓八字胡，眼袋下垂，脸上有老年斑；黑色立领长袍，胸前一品文官仙鹤补子，挂朝珠；录音棚里戴黑色头戴式监听耳机，历史场景里不戴耳机，天津一场戴清代官帽 | 第一人称讲自己一生的说唱者，也是历史场景里的主角 | 低沉沙哑的老年男声，念白平静，说唱时咬字重 | #2–#20、#38、#39、#41、#43、#45、#47、#48、#50、#52、#53、#55–#57、#59–#62、#64、#66–#74、#77–#85、#87–#92、#95–#99、#101–#114 |
-| B | 少年曾国藩 | 真人 | 十四岁左右的少年，前额剃光、脑后长辫，灰色布长衫 | 科举段落里的少年时期 | — | #37、#40 |
-| C | 清军士兵 / 部下 | 真人 | 清代兵勇，短褂、头巾，持长矛或铁锹，多以剪影出现 | 带兵、水战、挖壕段落的群像 | — | #54、#56、#58、#63、#65 |
-| D | 西洋使节 | 真人 | 金发西装的西洋人，只露背影 | 天津教案谈判对手 | — | #82 |
+| A | Zeng Guofan (old, the rapper) | person | A Qing man of about sixty: shaved forehead, a long queue at the back, a grey-white beard down to his chest, a thick moustache, heavy eye bags, age spots; black stand-collar robe with a first-rank civil official's crane badge on the chest and court beads; in the studio he wears black over-ear monitor | Raps his own life in the first person, and is the lead in the history scenes | Low, husky old male voice; calm when speaking, heavy diction when rapping | #2–#20, #38, #39, #41, #43, #45, #47, #48, #50, #52, #53, #55–#57, #59–#62, #64, #66–#74, #77–#85, #87–#92, #95–#99, #101–#114 |
+| B | Young Zeng Guofan | person | A boy of about fourteen with a shaved forehead and a long queue, in a grey cloth robe | His boyhood in the exam section | — | #37, #40 |
+| C | Qing soldiers / his men | person | Qing militiamen in short jackets and head cloths, holding spears or shovels, mostly seen as silhouettes | Crowds in the army, river-battle and trench sections | — | #54, #56, #58, #63, #65 |
+| D | Western envoys | person | Blond Western men in suits, seen only from behind | The other side at the Tianjin Incident negotiations | — | #82 |
 
-**场景**
+**Scenes**
 
-| 场景 | 地点 | 时间 | 布景 / 光线 | 镜头 |
+| Scene | Where | When | Set / light | Shots |
 |---|---|---|---|---|
-| S1 | 纯黑空间 | — | 纯黑背景，单侧冷白逆光只勾出人物轮廓 | #1–#9 |
-| S2 | 录音棚 | — | 灰色无缝背景，防喷罩和电容麦克风，侧前方柔光，低调冷灰 | #10–#16、#18–#20、#38、#39、#41、#43、#45、#47、#48、#50、#52、#53、#55、#57、#59–#61、#64、#66–#74、#77、#79、#81、#83–#85、#87–#92、#95、#97、#99、#101–#114 |
-| S3 | 灰色静物台 / 雾气空间 | — | 灰色台面和灰雾背景，斜光，单个象征物居中：木门、木牌、墨纸、黑水、空船、焦木、佛珠、远处小舟 | #17、#21–#36、#75、#76、#93、#94、#115–#118 |
-| S4 | 清代考场与贡院 | 夜晚 / 阴天 | 灯笼长巷、木格号舍、贡院墙下看榜人群 | #37、#40、#42、#44、#46、#49、#51 |
-| S5 | 战场与军营 | 阴天 / 夜晚 | 城墙下列队清军、夜江木船、燃烧战船、营帐、挖壕工地 | #54、#56、#58、#62、#63、#65 |
-| S6 | 晚年：内室、天津谈判厅、会馆门前、江边 | 夜晚 / 雾天 | 昏暗内室，雕花屏风的谈判厅，火把与燃烧牌匾，雾中江面蒸汽船，书案折子 | #78、#80、#82、#86、#96、#98、#100 |
+| S1 | Pure black space | — | Pure black backdrop; a single cool white backlight only outlines the figure | #1–#9 |
+| S2 | Recording studio | — | Grey seamless backdrop, pop filter and condenser mic, soft light from the front side, low-key cool grey | #10–#16, #18–#20, #38, #39, #41, #43, #45, #47, #48, #50, #52, #53, #55, #57, #59–#61, #64, #66–#74, #77, #79, #81, #83–#85, #87–#92, #95, #97, #99, #101–#114 |
+| S3 | Grey still-life table / misty void | — | Grey tabletop and grey haze, slanted light, one symbolic object in the middle: wooden door, wooden sign, inked paper, black water, empty boat, charred wood, prayer beads, a tiny boat far away | #17, #21–#36, #75, #76, #93, #94, #115–#118 |
+| S4 | Qing exam halls and the examination compound | Night / overcast | Lantern-lit alley, wooden exam cells, a crowd reading the results list under the compound wall | #37, #40, #42, #44, #46, #49, #51 |
+| S5 | Battlefield and army camp | Overcast / night | Qing troops lined up below a city wall, a wooden boat on a night river, burning warships, an army tent, a trench-digging site | #54, #56, #58, #62, #63, #65 |
+| S6 | Late life: an inner room, the Tianjin negotiation hall, outside a guild hall, a  | Night / fog | Dim inner room, a negotiation hall with carved screens, torches and a burning plaque, a steamship on a misty river, a memorial document on a desk | #78, #80, #82, #86, #96, #98, #100 |
 
-**道具 / 商品 / Logo**
+**Props / products / logos**
 
-- 监听耳机与录音麦克风（镜头 #10、#19、#43、#84、#95、#111）：古人进录音棚的核心反差道具
-- 一品仙鹤补子官服（镜头 #10、#89、#90、#111）：胸前补子交代官至极品
-- 宣纸「官至极品 一无所成」（镜头 #17）：开场把自评写成字
-- 旧书页「文理太浅」（镜头 #44、#46）：科举被评语羞辱的证据
-- 佛珠（镜头 #27、#34、#118）：静物空镜和片尾收束
-- 黄鹄号蒸汽船（镜头 #96、#98）：洋务成果
+- Monitor headphones and studio mic (shots #10, #19, #43, #84, #95, #111): The core prop of the ancient-man-in-a-studio contrast
+- First-rank official robe with crane badge (shots #10, #89, #90, #111): The badge on the chest shows he reached the top rank
+- Rice paper reading 「官至极品 一无所成」 (shots #17): The opening turns his self-verdict into written words
+- Old book page reading 「文理太浅」 (shots #44, #46): Evidence of the examiners' humiliating verdict
+- Prayer beads (shots #27, #34, #118): Still-life inserts and the closing shot
+- The steamship Huanghu (shots #96, #98): Achievement of the Self-Strengthening reforms
 
-## 拍法与打光
+## Camera and lighting
 
-- 视觉风格：低饱和冷灰暗调、接近黑白的写实电影感；录音棚用灰色无缝背景和单侧柔光，历史场景以夜景、阴天和火光为主。
-- 取景：景别 大特写 68%、特写 27%、近景 5%；机位角度 平视；主体是人脸（按脸高算景别）
-- 机位：移动机位（稳定器/手持平移） 90%、固定机位（三脚架/支架/放在桌上） 10%；常见运镜 摇/移
-- 打光：录音棚：单盏大柔光箱侧前方主光 + 灰背景 + 弱轮廓光；开场黑底侧逆光；历史场景是夜景暖灯、火光和阴天冷光（看图判断；像素测量见下方折叠）
-- 调色：暗调低饱和（电影感）；低饱和、对比正常、黑位正常、整体偏冷
-- 形式：人物口播（人脸为主体 97%、物品/手为主体 3%、手持 90%）；看图判断：竖屏 9:16 AI 历史说唱 MV，底部逐句歌词字幕
+- Visual style: Low-saturation cool grey, close to black and white, realistic film look; the studio uses a grey seamless backdrop and one-sided soft light, the history scenes are mostly night, overcast and firelight.
+- Framing: shot size extreme close-up 68%, close-up 27%, medium close-up 5%; camera angle eye level; subject is a face (shot size from face height)
+- Camera: moving camera (gimbal / handheld pan) 90%, fixed camera (tripod / mount / on the desk) 10%; typical move pan / track
+- Lighting: Studio: one large softbox key from the front side + grey backdrop + faint rim light; the opening is side backlight on black; history scenes use warm night lamps, firelight and overcast cool light (image reading; pixel measurements in the fold below)
+- Grade: dark and desaturated (cinematic); low saturation, normal contrast, normal blacks, overall cool
+- Format: talking head (face as subject 97%, objects / hands as subject 3%, handheld 90%); image readers: Vertical 9:16 AI historical rap MV with line-by-line lyric captions at the bottom
 
-<details class="ref"><summary>逐项测量与看图结果（22 项）</summary>
+<details class="ref"><summary>Per-item measurements and image readings (22)</summary>
 
-| 维度 | 项目 | 结论 | 来源 |
+| Aspect | Item | Verdict | Sources |
 |---|---|---|---|
-| 取景 | 景别 | 大特写 | 测量；看图：特写 |
-| 取景 | 机位角度 | 平视 | 看图 |
-| 取景 | 构图 | 竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风 | 看图 |
-| 机位 | 拍摄方式 | 三脚架/支架固定 | 测量：移动机位（稳定器/手持平移）；看图 |
-| 机位 | 镜头 | 相机人像/长焦 | 看图 |
-| 机位 | 速度 | 正常 | 看图 |
-| 机位 | 机位/场景 | 全片是生成画面：录音棚固定机位（中景、近景、特写、大特写轮换）+ 历史场景（全景、近景为主）+ 静物空镜，几乎所有镜头都是缓慢推近 | 看图 |
-| 机位 | 推测设备 | 无实拍设备；人像用 AI 生图定角色，再用图生视频 / 数字人对口型驱动 | 看图 |
-| 打光 | 场景 | 室内；录音棚；灰色无缝背景 | 看图 |
-| 打光 | 主光 | 画面左前方约 45° 略高的大柔光箱 | 看图 |
-| 打光 | 软硬 | 柔光（明暗过渡宽） | 测量；看图：柔光 |
-| 打光 | 补光 | 补光很弱，暗部压得很深 | 看图 |
-| 打光 | 轮廓光 | 头顶和肩部有弱轮廓光 | 看图 |
-| 打光 | 眼神光 | 小块方形眼神光（柔光箱） | 看图 |
-| 打光 | 可见光源 | 无 | 看图 |
-| 打光 | 色温 | 中性（约 5000K） | 测量；看图：冷 |
-| 打光 | 布光方案 | 单盏大柔光箱侧前方主光 + 灰背景 + 弱轮廓光，低调人像 | 看图 |
-| 打光 | 整体布光 | 录音棚：单盏大柔光箱侧前方主光 + 灰背景 + 弱轮廓光；开场黑底侧逆光；历史场景是夜景暖灯、火光和阴天冷光 | 看图 |
-| 调色 | 调色风格 | 暗调低饱和（电影感） | 测量；看图：暗调低饱和冷灰，黑位压低，接近黑白 |
-| 调色 | 整体调色 | 整片低饱和冷灰暗调，接近黑白，只有油灯和火光保留暖色 | 看图 |
-| 剪辑 | 剪辑手法 | 按鼓点硬切，主歌叙事画面与录音棚说唱交替，副歌全用录音棚特写，静物空镜每拍一换并在片中和片尾重复 | 看图 |
-| 形式 | 视频形式 | 竖屏 9:16 AI 历史说唱 MV，底部逐句歌词字幕 | 测量：人物口播；看图 |
+| Framing | shot size | extreme close-up | measured; agent review: close-up |
+| Framing | camera angle | eye level | agent review |
+| Framing | composition | Vertical; figure centred or slightly left, pop filter / mic visible on the right | agent review |
+| Camera | camera support | tripod / mount | measured: moving camera (gimbal / handheld pan); agent review |
+| Camera | lens | camera portrait / telephoto | agent review |
+| Camera | speed | normal | agent review |
+| Camera | set-ups / locations | Every shot is generated: fixed studio setups (medium, close, close-up and extreme close-up in rotation) + history scenes (mostly wide and close shots) + still-life inserts; almost every shot is a slow push-in | agent review |
+| Camera | likely gear | No real camera; an AI image fixes the character, then image-to-video / avatar lip-sync drives it | agent review |
+| Lighting | location | Indoors; recording studio; grey seamless backdrop | agent review |
+| Lighting | key light | Large softbox front-left of frame, about 45°, slightly high | agent review |
+| Lighting | soft / hard | soft light (wide lit-to-shadow ramp) | measured; agent review: soft |
+| Lighting | fill | Very little fill; shadows are deep | agent review |
+| Lighting | rim / backlight | Faint rim light on the head and shoulders | agent review |
+| Lighting | catchlight | Small square catchlight (softbox) | agent review |
+| Lighting | practicals | none | agent review |
+| Lighting | colour temperature | neutral (about 5000K) | measured; agent review: cool |
+| Lighting | lighting set-up | One large softbox key from the front side + grey backdrop + faint rim light, low-key portrait | agent review |
+| Lighting | overall lighting | Studio: one large softbox key from the front side + grey backdrop + faint rim light; the opening is side backlight on black; history scenes use warm night lamps, firelight and overcast cool light | agent review |
+| Grade | colour grade | dark and desaturated (cinematic) | measured; agent review: Low-key, low-saturation cool grey, crushed blacks, close to black and white |
+| Grade | overall grade | Low-saturation cool grey low-key look across the whole piece, close to black and white; only oil lamps and fire keep warm colour | agent review |
+| Editing | editing style | Hard cuts on the beat; verses alternate narrative scenes with studio rapping, the chorus uses only studio close-ups, still-life inserts change every beat and come back mid-song and at the end | agent review |
+| Format | video format | Vertical 9:16 AI historical rap MV with line-by-line lyric captions at the bottom | measured: talking head; agent review |
 
 </details>
 
-- 说明：光比、软硬、色温、景别由主体像素测得（有人脸用人脸，没有用画面清晰区域，后者是估算）；平台转码会压暗部，软硬和补光偏保守；机位角度、光源种类、眼神光、轮廓光以看图结果为准。测量和看图不一致时两者都列出。
+- Note: lighting ratio, soft / hard, colour temperature and shot size are measured on the subject's pixels (the face when there is one, otherwise the in-focus region, which is an estimate); platform transcodes crush the shadows, so hardness and fill read conservative; camera angle, light source, catchlight and rim light follow the image readers. Where measurement and readers disagree, both are listed.
 
-## 剪辑包装层（字幕 / 花字 / 贴纸 / 音效卡点）
+## Packaging layer (subtitles / styled text / stickers / sound-effect hits)
 
-- 字幕 43 句（底部，最多 1 行）：黑字、关键词白色高亮、字高 3.9%；入场：直接出现×25、淡入×6、滑入×2、缩放弹出×1；说到关键词时变色
-- 导出：`packaging/subtitles.srt`、`packaging/overlays.ass`、`packaging/timeline.json`（SRT 是字幕时间轴；ASS 带颜色、描边、位置和入场动画，字体需要换成原片字体；timeline.json 是完整时间轴）
+- 43 subtitle lines (bottom, up to 1 rows): black text, keywords highlighted in white, line height 3.9%; entrance: hard in×25, fade in×6, slide in×2, scale pop×1; keywords change colour as they are spoken
+- Exports: `packaging/subtitles.srt`, `packaging/overlays.ass`, `packaging/timeline.json` (SRT is the subtitle timeline; ASS carries colour, outline, position and entrance animation, swap in the original font; timeline.json is the full timeline)
 
-<details class="ref"><summary>文字时间轴（43 条）</summary>
+<details class="ref"><summary>text timeline (43 rows)</summary>
 
-| 时间 | 类型 | 文字 | 样式 | 入场 / 出场 | 音效 |
+| Time | Kind | Text | Style | In / out | SFX |
 |---|---|---|---|---|---|
-| 7.60–11.30s | 字幕 | 官至极品，一无所成。 | 黑字、关键词白色高亮、字高 4.3%（约 37px） | 淡入 / 淡出 | — |
-| 13.10–16.80s | 字幕 | 这话，我自己写的。 | 黑字、关键词白色高亮、字高 4.2%（约 36px） | 弹出 / 淡出 | — |
-| 19.20–19.30s | 字幕 | 上Beat. | 黑字、字高 4.0%（约 34px） | 直接出现 / 直接消失 | — |
-| 29.30–31.30s | 字幕 | 十四岁进考棚 | 黑字、关键词白色高亮、字高 3.8%（约 32px） | 直接出现 / 直接消失 | — |
-| 31.60–34.00s | 字幕 | 考了七回才中个秀才 | 黑字、关键词白色高亮、字高 4.1%（约 35px） | 直接出现 / 淡出 | — |
-| 35.00–35.80s | 字幕 | 同一场我参上了榜 | 黑字、关键词白色高亮、字高 3.8%（约 32px） | 直接出现 / 直接消失 | — |
-| 36.40–39.50s | 字幕 | 我名字被学合挂出来 | 黑字、关键词白色高亮、字高 3.8%（约 32px） | 直接消失 | — |
-| 40.60–41.30s | 字幕 | 文理太浅四个大字 | 黑字、白描边、字高 4.0%（约 34px） | 直接出现 / 滑出 | — |
-| 41.90–44.80s | 字幕 | 全城都看明白 | 黑字、灰描边、字高 4.0%（约 34px） | 直接消失 | — |
-| 45.70–47.00s | 字幕 | 进士又考三回 | 黑字、灰描边、字高 3.9%（约 34px） | 直接出现 / 直接消失 | — |
-| 48.10–49.60s | 字幕 | 三甲垫底那一排 | 黑字、关键词白色高亮、字高 4.3%（约 37px） | 直接出现 / 直接消失 | — |
-| 50.20–52.30s | 字幕 | 四十出头才学带兵 | 黑字、字高 3.6%（约 31px） | 直接消失 | — |
-| 52.20–54.20s | 字幕 | 靖港头一仗就败 | 黑字、字高 3.8%（约 32px） | 直接消失 | — |
-| 54.20–55.70s | 字幕 | 湘江水冷是部下把我捞上来 | 黑字、关键词灰色高亮、字高 3.8%（约 32px） | 直接出现 / 淡出 | — |
-| 57.00–57.40s | 字幕 | 湖口再败座船被截 | 黑字、关键词白色高亮、字高 3.5%（约 30px） | 直接出现 / 淡出 | — |
-| 57.70–59.70s | 字幕 | 我又被拉回来 | 黑字、关键词白色高亮、字高 3.8%（约 32px） | 直接消失 | — |
-| 59.70–60.90s | 字幕 | 祁门被围遗嘱写好 | 黑字、白描边、字高 3.6%（约 31px） | 直接出现 / 直接消失 | — |
-| 60.90–62.50s | 字幕 | 不肯退营等最坏 | 黑字、白描边、字高 3.6%（约 31px） | 直接出现 / 直接消失 | — |
-| 62.50–64.70s | 字幕 | 结硬寨打呆仗 | 黑字、字高 4.1%（约 35px） | 直接消失 | — |
-| 65.70–67.30s | 字幕 | 笨人只会慢慢挨 | 黑字、灰描边、字高 4.2%（约 36px） | 直接出现 | — |
-| 67.30–70.00s | 字幕 | 打脱牙和血吞 | 黑字、灰描边、关键词白色高亮、字高 4.0%（约 35px） | 直接出现 / 直接消失 | — |
-| 70.00–72.70s | 字幕 | 京城骂完长沙骂 | 黑字、灰描边、字高 3.9%（约 33px） | 直接出现 / 直接消失 | — |
-| 72.70–75.70s | 字幕 | 打脱牙和血吞 | 黑字、灰描边、字高 4.1%（约 35px） | 直接出现 / 直接消失 | — |
-| 75.60–77.80s | 字幕 | 长沙骂完江西骂 | 黑字、灰描边、关键词灰色高亮、字高 3.9%（约 33px） | — | — |
-| 78.30–79.80s | 字幕 | 岳州败靖港败湖口败 | 黑字、灰描边、粗体、字高 3.8%（约 32px） | 直接出现 / 直接消失 | — |
-| 79.60–79.80s | 字幕 | D | 黑字、灰描边、粗体、字高 2.9%（约 25px） | 滑入 / 直接消失 | — |
-| 82.50–85.00s | 字幕 | 一口一口和血吞 | 黑字、关键词白色高亮、字高 3.8%（约 32px） | 直接出现 / 淡出 | — |
-| 88.60–90.70s | 字幕 | 同治九年右眼失明 | 黑字、关键词白色高亮、字高 3.9%（约 33px） | 直接出现 / 直接消失 | — |
-| 91.70–93.30s | 字幕 | 床在转头晕个不停 | 黑字、关键词白色高亮、字高 3.6%（约 31px） | 淡入 | — |
-| 94.10–96.10s | 字幕 | 带着病被派去天津 | 黑字、关键词白色高亮、字高 3.6%（约 31px） | 直接出现 / 缩小消失 | — |
-| 96.80–99.30s | 字幕 | 案子一结卖国贼成了我的名 | 黑字、关键词灰色高亮、字高 3.8%（约 32px） | 直接出现 / 淡出 | — |
-| 100.30–103.10s | 字幕 | 湖广会馆挂我的匾 | 黑字、关键词白色高亮、字高 4.0%（约 34px） | 直接出现 / 直接消失 | — |
-| 103.10–104.60s | 字幕 | 老乡砸了烧成灰烟 | 黑字、字高 4.0%（约 34px） | 淡出 | — |
-| 105.10–106.00s | 字幕 | 外惭清议 | 黑字、灰底框、字高 4.3%（约 37px） | 滑入 / 淡出 | — |
-| 109.00–110.70s | 字幕 | 内疾神明 | 黑字、关键词灰色高亮、字高 4.3%（约 37px） | 直接出现 / 淡出 | — |
-| 111.30–115.50s | 字幕 | 打脱牙和血吞 | 黑字、关键词白色高亮、字高 3.6%（约 31px） | 淡入 / 直接消失 | — |
-| 122.30–125.40s | 字幕 | 黄号下了水 | 黑字、关键词灰色高亮、字高 4.1%（约 35px） | 直接出现 / 直接消失 | — |
-| 127.20–129.30s | 字幕 | 幼童出洋的折子我签了 | 黑字、关键词灰色高亮、字高 3.8%（约 32px） | 淡入 / 滑出 | — |
-| 131.30–132.30s | 字幕 | 船开那天我没等到 | 黑字、字高 3.6%（约 31px） | 直接出现 / 直接消失 | — |
-| 135.40–136.80s | 字幕 | 通籍三十年官至极品 | 黑字、关键词灰色高亮、字高 4.1%（约 35px） | 淡入 / 直接消失 | — |
-| 140.80–142.70s | 字幕 | 学业一无所成 | 黑字、关键词白色高亮、字高 4.2%（约 36px） | 直接出现 / 淡出 | — |
-| 144.30–146.80s | 字幕 | 德行一无可许 | 黑字、关键词白色高亮、字高 3.8%（约 33px） | 淡入（中途有弹跳/变色） | — |
-| 146.80–149.00s | 字幕 | 这条，过了。 | 黑字、关键词白色高亮、字高 4.3%（约 37px） | 滑出 | — |
+| 7.60–11.30s | subtitle | 官至极品，一无所成。 | black text, keywords highlighted in white, line height 4.3% (about 37px) | fade in / fade out | — |
+| 13.10–16.80s | subtitle | 这话，我自己写的。 | black text, keywords highlighted in white, line height 4.2% (about 36px) | pop / fade out | — |
+| 19.20–19.30s | subtitle | 上Beat. | black text, line height 4.0% (about 34px) | hard in / hard out | — |
+| 29.30–31.30s | subtitle | 十四岁进考棚 | black text, keywords highlighted in white, line height 3.8% (about 32px) | hard in / hard out | — |
+| 31.60–34.00s | subtitle | 考了七回才中个秀才 | black text, keywords highlighted in white, line height 4.1% (about 35px) | hard in / fade out | — |
+| 35.00–35.80s | subtitle | 同一场我参上了榜 | black text, keywords highlighted in white, line height 3.8% (about 32px) | hard in / hard out | — |
+| 36.40–39.50s | subtitle | 我名字被学合挂出来 | black text, keywords highlighted in white, line height 3.8% (about 32px) | hard out | — |
+| 40.60–41.30s | subtitle | 文理太浅四个大字 | black text, white outline, line height 4.0% (about 34px) | hard in / slide out | — |
+| 41.90–44.80s | subtitle | 全城都看明白 | black text, grey outline, line height 4.0% (about 34px) | hard out | — |
+| 45.70–47.00s | subtitle | 进士又考三回 | black text, grey outline, line height 3.9% (about 34px) | hard in / hard out | — |
+| 48.10–49.60s | subtitle | 三甲垫底那一排 | black text, keywords highlighted in white, line height 4.3% (about 37px) | hard in / hard out | — |
+| 50.20–52.30s | subtitle | 四十出头才学带兵 | black text, line height 3.6% (about 31px) | hard out | — |
+| 52.20–54.20s | subtitle | 靖港头一仗就败 | black text, line height 3.8% (about 32px) | hard out | — |
+| 54.20–55.70s | subtitle | 湘江水冷是部下把我捞上来 | black text, keywords highlighted in grey, line height 3.8% (about 32px) | hard in / fade out | — |
+| 57.00–57.40s | subtitle | 湖口再败座船被截 | black text, keywords highlighted in white, line height 3.5% (about 30px) | hard in / fade out | — |
+| 57.70–59.70s | subtitle | 我又被拉回来 | black text, keywords highlighted in white, line height 3.8% (about 32px) | hard out | — |
+| 59.70–60.90s | subtitle | 祁门被围遗嘱写好 | black text, white outline, line height 3.6% (about 31px) | hard in / hard out | — |
+| 60.90–62.50s | subtitle | 不肯退营等最坏 | black text, white outline, line height 3.6% (about 31px) | hard in / hard out | — |
+| 62.50–64.70s | subtitle | 结硬寨打呆仗 | black text, line height 4.1% (about 35px) | hard out | — |
+| 65.70–67.30s | subtitle | 笨人只会慢慢挨 | black text, grey outline, line height 4.2% (about 36px) | hard in | — |
+| 67.30–70.00s | subtitle | 打脱牙和血吞 | black text, grey outline, keywords highlighted in white, line height 4.0% (about 35px) | hard in / hard out | — |
+| 70.00–72.70s | subtitle | 京城骂完长沙骂 | black text, grey outline, line height 3.9% (about 33px) | hard in / hard out | — |
+| 72.70–75.70s | subtitle | 打脱牙和血吞 | black text, grey outline, line height 4.1% (about 35px) | hard in / hard out | — |
+| 75.60–77.80s | subtitle | 长沙骂完江西骂 | black text, grey outline, keywords highlighted in grey, line height 3.9% (about 33px) | — | — |
+| 78.30–79.80s | subtitle | 岳州败靖港败湖口败 | black text, grey outline, bold, line height 3.8% (about 32px) | hard in / hard out | — |
+| 79.60–79.80s | subtitle | D | black text, grey outline, bold, line height 2.9% (about 25px) | slide in / hard out | — |
+| 82.50–85.00s | subtitle | 一口一口和血吞 | black text, keywords highlighted in white, line height 3.8% (about 32px) | hard in / fade out | — |
+| 88.60–90.70s | subtitle | 同治九年右眼失明 | black text, keywords highlighted in white, line height 3.9% (about 33px) | hard in / hard out | — |
+| 91.70–93.30s | subtitle | 床在转头晕个不停 | black text, keywords highlighted in white, line height 3.6% (about 31px) | fade in | — |
+| 94.10–96.10s | subtitle | 带着病被派去天津 | black text, keywords highlighted in white, line height 3.6% (about 31px) | hard in / shrink out | — |
+| 96.80–99.30s | subtitle | 案子一结卖国贼成了我的名 | black text, keywords highlighted in grey, line height 3.8% (about 32px) | hard in / fade out | — |
+| 100.30–103.10s | subtitle | 湖广会馆挂我的匾 | black text, keywords highlighted in white, line height 4.0% (about 34px) | hard in / hard out | — |
+| 103.10–104.60s | subtitle | 老乡砸了烧成灰烟 | black text, line height 4.0% (about 34px) | fade out | — |
+| 105.10–106.00s | subtitle | 外惭清议 | black text, grey box, line height 4.3% (about 37px) | slide in / fade out | — |
+| 109.00–110.70s | subtitle | 内疾神明 | black text, keywords highlighted in grey, line height 4.3% (about 37px) | hard in / fade out | — |
+| 111.30–115.50s | subtitle | 打脱牙和血吞 | black text, keywords highlighted in white, line height 3.6% (about 31px) | fade in / hard out | — |
+| 122.30–125.40s | subtitle | 黄号下了水 | black text, keywords highlighted in grey, line height 4.1% (about 35px) | hard in / hard out | — |
+| 127.20–129.30s | subtitle | 幼童出洋的折子我签了 | black text, keywords highlighted in grey, line height 3.8% (about 32px) | fade in / slide out | — |
+| 131.30–132.30s | subtitle | 船开那天我没等到 | black text, line height 3.6% (about 31px) | hard in / hard out | — |
+| 135.40–136.80s | subtitle | 通籍三十年官至极品 | black text, keywords highlighted in grey, line height 4.1% (about 35px) | fade in / hard out | — |
+| 140.80–142.70s | subtitle | 学业一无所成 | black text, keywords highlighted in white, line height 4.2% (about 36px) | hard in / fade out | — |
+| 144.30–146.80s | subtitle | 德行一无可许 | black text, keywords highlighted in white, line height 3.8% (about 33px) | fade in (bounces / changes colour midway) | — |
+| 146.80–149.00s | subtitle | 这条，过了。 | black text, keywords highlighted in white, line height 4.3% (about 37px) | slide out | — |
 
 </details>
 
-复刻：字幕和花字用 `packaging/overlays.ass` 直接压制（ffmpeg -vf ass=overlays.ass），或按 timeline.json 在剪映 / Remotion 里重建；贴纸和动图要找同款素材（表情包库 / GIF 库），截图在 packaging/ 下。
+Remake: burn subtitles and styled text in with `packaging/overlays.ass` (ffmpeg -vf ass=overlays.ass), or rebuild them from timeline.json in CapCut / Remotion; stickers and GIFs need matching assets (meme / GIF libraries), crops are under packaging/.
 
-## 声音
+## Sound
 
-![audio](audio.png)
+![audio](audio_en.png)
 
-- 响度 -17.4 dBFS，峰值 -0.1 dBFS；声音跨切点连续，是后期整体铺的（切点处背景声变化 6.2dB，镜头内 5.7dB）
-- 来源判断：视频类型：旁白/口播 + 配乐 → 人声TTS 配音；音乐现成曲库配乐（倾向，待确认）
+- loudness -17.4 dBFS, peak -0.1 dBFS; sound runs across cuts, laid in post as one bed (background changes 6.2dB at cuts vs 5.7dB within shots)
+- Sources: Video type: voice-over / talking head + music → voice: TTS voice-over; music: stock library music (leaning, to confirm)
 
-**人声**
+**Voice**
 
-- 占 22% 时长；基频约 127.5Hz（偏男声）
-- 来源：TTS 配音（TTS 配音 64%，真人录音 27%，AI 视频原生对白（随画面生成） 9%）
-  - 人声和背景声跨切点连续：整条旁白是后期单独配上去的（TTS 或真人配音）
-- 复刻：TTS 配音：剪映「文本朗读」或其他配音工具，选相近的音色和语速
+- 22% of the duration; pitch about 127.5Hz (male-leaning)
+- Source: TTS voice-over (TTS voice-over 64%, human recording 27%, native dialogue from the AI video model 9%)
+  - Voice and background sound run across cuts: the voice-over was laid on separately in post (TTS or a human voice-over)
+- Remake: TTS voice-over: CapCut text-to-speech or another TTS tool, with a similar voice and pace
 
-**背景音乐**
+**Music**
 
-- 节奏：178.2 BPM（也可能是 89.1/356.4）；调性 A minor（置信 0.669）；占 100% 时长（0.0–164.5s）；段落变化点 4.0s, 19.0s, 63.5s, 68.0s, 107.5s, 111.5s, 123.0s, 133.5s；片尾ends_with_video
-- 剪辑与节拍：41% 的切点落在节拍上（随机约 42%）
-- 来源：待确认（现成曲库配乐 52%，AI 生成音乐 30%，现成知名歌曲 17%）
-  - 音乐是给画面垫底的配乐：普通视频的配乐大概率来自现成曲库（先验）
-  - 人声是说话/旁白而不是唱歌（持续音高占比 0.29）：属于「旁白 + BGM」的普通视频形式
-  - 音乐与视频同时收尾：按片长剪辑或定制过（两种来源都可能，弱证据）
-  - 除了视频形式的先验和片尾形状这类弱证据，没有关于这段音乐本身的证据（没听出来源、没有平台音乐信息）：来源待确认，AI 生成的配乐在这里和曲库配乐分不开
-  - 确认方法：在抖音/小红书原视频页面看音乐标签：显示歌名 → 现成曲目；显示「@作者创作的原声」→ 作者自己上传（MV 类多为 AI 歌）
-  - 确认方法：用汽水音乐/QQ 音乐「听歌识曲」或 ACRCloud 识别：识别得到就是现成歌曲
-- 复刻：原曲倾向现成曲库配乐：按 BPM/情绪/调性在曲库检索同类曲，或用 AI 生成相近风格的免版权曲
+- Tempo: 178.2 BPM (or 89.1/356.4); key A minor (confidence 0.669); 100% of the duration (0.0–164.5s); section changes at 4.0s, 19.0s, 63.5s, 68.0s, 107.5s, 111.5s, 123.0s, 133.5s; ending: ends_with_video
+- Cuts vs beat: 41% of cuts land on a beat (chance: about 42%)
+- Source: to confirm (stock library music 52%, AI-generated music 30%, well-known song 17%)
+  - The music is a bed under the picture: in a regular video the bed usually comes from a stock library (prior)
+  - The voice is speech / narration, not singing (sustained-pitch ratio 0.29): a regular "voice-over + music bed" video
+  - Music and video end together: edited to length or custom-made (either source possible, weak evidence)
+  - Nothing about this track beyond the format prior and weak cues like the ending (no source heard, no platform music tag): source to confirm; an AI-generated bed cannot be told from a library bed here
+  - How to confirm: Check the music tag on the original Douyin / Xiaohongshu / TikTok post: a song title → existing track; "original sound - @creator" → uploaded by the creator (for music videos, usually an AI song)
+  - How to confirm: Run it through Shazam / ACRCloud or another song-ID service: a hit means an existing song
+- Remake: The original track leans stock library music: search a library by BPM / mood / key for a similar track, or generate a royalty-free track in a similar style with AI
 
-**音效**
+**Sound effects**
 
-- 没有找到明显的音效（人声和音乐下面很轻的音效可能漏掉）
+- No clear sound effects found (very quiet ones under the voice and music may be missed)
 
-- 分离出的音轨：`stems/original.wav`（原声）、`stems/vocals.wav`（人声干声）、`stems/music.wav`（配乐 + 环境声）、`stems/effects.wav`（音效轨）
+- Separated stems: `stems/original.wav` (original), `stems/vocals.wav` (dry voice), `stems/music.wav` (music + ambience), `stems/effects.wav` (effects track)
 <!--stems-->
 
-## 不确定点
+## Open questions
 
-- 声音没有 AI 听过（复核只看了画面）：人声是真人还是 TTS 是按波形推断的；音效是从单独分离出的音效轨里找的，类型是按声音特征估的。可以在「声音」里试听分轨和每处音效核对
-- 背景音乐来源待确认：更像现成曲库配乐（52%），确认方法见「声音」
+- No AI listened to the soundtrack (the review covered the picture only): real voice versus TTS is inferred from the waveform; the effects were found on the separated effects track and their types are estimated from the sound. Play the stems and each effect under “Sound” to check
+- music source to confirm: most likely stock library music (52%); how to check is under “Sound”
 
-## 附录
+## Appendix
 
-### 逐镜取证
+### Shot by shot
 
-每个镜头分两块：画面里看得到的，和工具推断的制作方式（附判断依据）；最后是复刻提示词。默认折叠，点开看。
+Each shot has two parts: what is visible on screen, and how the tools infer it was made (with the basis); remake prompts last. Folded by default.
 
-<details class="ref"><summary>#1 00:00.000–00:02.125 · 代码/模板渲染</summary>
+<details class="ref"><summary>#1 00:00.000–00:02.125 · code / template render</summary>
 
 ![shot_001](shots/shot_001.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：纯黑底片名卡：上方小字「大清有说唱」，中间大字「和血吞」，下方小字署名「作词 Claude 作曲 Suno 演唱 曾国fan」，三行白字淡入。
-- 文字轨（画面内容文字/middle）：大清有说唱
-- 文字轨（画面内容文字/middle）：和血吞
-- 文字轨（画面内容文字/middle）：作词Claude作曲Suno演唱曾国fan
-- [AI 助手 看图] 纯黑底上只有三行居中文字依次淡入，没有任何画面内容
-- [AI 助手 看图] 字是后期排版的衬线字体，边缘干净无形变
+**Visible on screen** (check against the frames)
+- Picture: Title card on pure black: small text 「大清有说唱」 on top, large 「和血吞」 in the middle, a small credit line 「作词 Claude 作曲 Suno 演唱 曾国fan」 below; the three white lines fade in.
+- Text track (text in the picture/middle): 大清有说唱
+- Text track (text in the picture/middle): 和血吞
+- Text track (text in the picture/middle): 作词Claude作曲Suno演唱曾国fan
+- [AI assistant review] Only three centred lines of text fade in on pure black; no picture content
+- [AI assistant review] The text is typeset in post in a serif font, with clean undistorted edges
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 89%，2D 动画 2%，3D 渲染 2%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 80% 的相邻帧完全重复，只有局部元素在动（典型的模板/MG 动画或定格后局部动效）
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 13%，每百个亮像素 24 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 96%、95% 像素仅用 1 种颜色、横竖直边 40%
-  - 背景 100% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 89%, 2D animation 2%, 3D render 2% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 80% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 13% of lit pixels shade gently, 24 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 96% flat colour blocks, 95% of pixels use only 1 colours, 40% axis-aligned edges
+  - 100% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#2 00:02.125–00:03.167 · 代码/模板渲染</summary>
+<details class="ref"><summary>#2 00:02.125–00:03.167 · code / template render</summary>
 
 ![shot_002](shots/shot_002.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮廓光勾出；片名文字叠在中间，随后淡出。
-- 文字轨（画面内容文字/middle）：大清有说唱
-- 文字轨（画面内容文字/middle）：和血吞
-- 文字轨（画面内容文字/middle）：作词Claude作曲Suno演唱曾国fan / 作词ClauAe作曲Suno演唱曾国fan
-- [AI 助手 看图] 黑底中人物侧脸逐渐被侧逆光照亮，胡须、衣褶有细微连续运动
-- [AI 助手 看图] 片名文字叠在画面上，第 4 镜中文字淡出
+**Visible on screen** (check against the frames)
+- Picture: Side backlight on black: the profile of an old man with a long beard slowly emerges from the dark, only his forehead, beard and shoulders traced by cool white rim light; the title text sits in the middle, then fades out.
+- Text track (text in the picture/middle): 大清有说唱
+- Text track (text in the picture/middle): 和血吞
+- Text track (text in the picture/middle): 作词Claude作曲Suno演唱曾国fan / 作词ClauAe作曲Suno演唱曾国fan
+- [AI assistant review] On black, a figure's profile is gradually lit by side backlight; the beard and robe folds move slightly and continuously
+- [AI assistant review] The title text sits over the picture and fades out in shot 4
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 88%，3D 渲染 4%，屏幕录制/截图 4%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 8%，每百个亮像素 14 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 79%、95% 像素仅用 4 种颜色、横竖直边 25%
-  - 背景 96% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 88%, 3D render 4%, screen recording / screenshot 4% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 8% of lit pixels shade gently, 14 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 79% flat colour blocks, 95% of pixels use only 4 colours, 25% axis-aligned edges
+  - 96% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#3 00:03.167–00:04.208 · 代码/模板渲染</summary>
+<details class="ref"><summary>#3 00:03.167–00:04.208 · code / template render</summary>
 
 ![shot_003](shots/shot_003.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮廓光勾出；片名文字叠在中间，随后淡出。
-- 文字轨（画面内容文字/middle）：大清有说唱 / 情有说唱
-- 文字轨（画面内容文字/middle）：和血吞
-- 文字轨（画面内容文字/middle）：作词Cude作曲Suno演唱曾国fan / 作词Claude由Suno演唱曾国fan
-- [AI 助手 看图] 黑底中人物侧脸逐渐被侧逆光照亮，胡须、衣褶有细微连续运动
-- [AI 助手 看图] 片名文字叠在画面上，第 4 镜中文字淡出
+**Visible on screen** (check against the frames)
+- Picture: Side backlight on black: the profile of an old man with a long beard slowly emerges from the dark, only his forehead, beard and shoulders traced by cool white rim light; the title text sits in the middle, then fades out.
+- Text track (text in the picture/middle): 大清有说唱 / 情有说唱
+- Text track (text in the picture/middle): 和血吞
+- Text track (text in the picture/middle): 作词Cude作曲Suno演唱曾国fan / 作词Claude由Suno演唱曾国fan
+- [AI assistant review] On black, a figure's profile is gradually lit by side backlight; the beard and robe folds move slightly and continuously
+- [AI assistant review] The title text sits over the picture and fades out in shot 4
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 77%，3D 渲染 11%，屏幕录制/截图 6%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 9%，每百个亮像素 9 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 75%、95% 像素仅用 5 种颜色、横竖直边 20%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 77%, 3D render 11%, screen recording / screenshot 6% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 9% of lit pixels shade gently, 9 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 75% flat colour blocks, 95% of pixels use only 5 colours, 20% axis-aligned edges
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#4 00:04.208–00:04.875 · 代码/模板渲染</summary>
+<details class="ref"><summary>#4 00:04.208–00:04.875 · code / template render</summary>
 
 ![shot_004](shots/shot_004.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光：一位长须老者的侧脸剪影从黑暗中慢慢浮现，只有额头、胡须和肩部被冷白轮廓光勾出；片名文字叠在中间，随后淡出。
-- 文字轨（画面内容文字/middle）：大清有唱
-- 文字轨（画面内容文字/middle）：和血吞
-- 文字轨（画面内容文字/middle）：作词Clauo / ‘Suno演唱曾国fan
-- [AI 助手 看图] 黑底中人物侧脸逐渐被侧逆光照亮，胡须、衣褶有细微连续运动
-- [AI 助手 看图] 片名文字叠在画面上，第 4 镜中文字淡出
+**Visible on screen** (check against the frames)
+- Picture: Side backlight on black: the profile of an old man with a long beard slowly emerges from the dark, only his forehead, beard and shoulders traced by cool white rim light; the title text sits in the middle, then fades out.
+- Text track (text in the picture/middle): 大清有唱
+- Text track (text in the picture/middle): 和血吞
+- Text track (text in the picture/middle): 作词Clauo / ‘Suno演唱曾国fan
+- [AI assistant review] On black, a figure's profile is gradually lit by side backlight; the beard and robe folds move slightly and continuously
+- [AI assistant review] The title text sits over the picture and fades out in shot 4
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 68%，3D 渲染 15%，AI 生成视频 6%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 8%，每百个亮像素 6 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 73%、95% 像素仅用 7 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 68%, 3D render 15%, AI-generated video 6% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 8% of lit pixels shade gently, 6 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 73% flat colour blocks, 95% of pixels use only 7 colours, 14% axis-aligned edges
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#5 00:04.875–00:05.542 · AI 生成视频</summary>
+<details class="ref"><summary>#5 00:04.875–00:05.542 · AI-generated video</summary>
 
 ![shot_005](shots/shot_005.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同景别的短切。
-- 拍法/打光：特写；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面右侧（侧光）；光比约 3.2:1（相差 1.7 档）；硬光（明暗分界清楚）
-- [AI 助手 看图] 同一侧逆光人物，头部和嘴唇有细微连续运动，不是整图推拉
-- [AI 助手 看图] 每刀不到 1 秒，按鼓点切换景别
+**Visible on screen** (check against the frames)
+- Picture: Close-up of the old man's backlit profile on black: white beard and forehead caught by the rim light, he parts his lips and tilts his head; several short cuts in different sizes.
+- Camera / lighting: close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame right (side light); lighting ratio about 3.2:1 (1.7 stops); hard light (sharp shadow edge)
+- [AI assistant review] The same backlit figure; head and lips move slightly and continuously, not a whole-image move
+- [AI assistant review] Each cut is under 1 second, switching shot size on the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 67%，数字人口播 8%，3D 渲染 6%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 14%，每百个亮像素 4 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 72%、95% 像素仅用 17 种颜色、横竖直边 12%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 67%, AI avatar (talking head) 8%, 3D render 6% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 14% of lit pixels shade gently, 4 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 72% flat colour blocks, 95% of pixels use only 17 colours, 12% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面左侧。特写，平视，老者侧脸朝左位于画面中部，花白长须，黑色长袍，纯黑背景，单侧冷白逆光勾边，低调高反差
-  - 视频提示词：主体在画面左侧，镜头推。特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, subject in the left of the frame. Close-up, eye level, the old man's profile facing left in the middle of frame, grey-white beard, black robe, pure black background, one-sided cool white rim light, low-key high contrast
+  - Video prompt: close-up, subject in the left of the frame, camera push-in. Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#6 00:05.542–00:05.875 · AI 生成视频</summary>
+<details class="ref"><summary>#6 00:05.542–00:05.875 · AI-generated video</summary>
 
 ![shot_006](shots/shot_006.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同景别的短切。
-- 拍法/打光：特写；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.7:1（相差 0.8 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 同一侧逆光人物，头部和嘴唇有细微连续运动，不是整图推拉
-- [AI 助手 看图] 每刀不到 1 秒，按鼓点切换景别
+**Visible on screen** (check against the frames)
+- Picture: Close-up of the old man's backlit profile on black: white beard and forehead caught by the rim light, he parts his lips and tilts his head; several short cuts in different sizes.
+- Camera / lighting: close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.7:1 (0.8 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] The same backlit figure; head and lips move slightly and continuously, not a whole-image move
+- [AI assistant review] Each cut is under 1 second, switching shot size on the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 66%，数字人口播 8%，代码/模板渲染 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 11%，每百个亮像素 5 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 71%、95% 像素仅用 14 种颜色、横竖直边 12%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 66%, AI avatar (talking head) 8%, code / template render 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 11% of lit pixels shade gently, 5 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 71% flat colour blocks, 95% of pixels use only 14 colours, 12% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面左侧。特写，平视，老者侧脸朝左位于画面中部，花白长须，黑色长袍，纯黑背景，单侧冷白逆光勾边，低调高反差
-  - 视频提示词：主体在画面左侧，镜头推。特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, subject in the left of the frame. Close-up, eye level, the old man's profile facing left in the middle of frame, grey-white beard, black robe, pure black background, one-sided cool white rim light, low-key high contrast
+  - Video prompt: close-up, subject in the left of the frame, camera push-in. Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#7 00:05.875–00:06.583 · AI 生成视频</summary>
+<details class="ref"><summary>#7 00:05.875–00:06.583 · AI-generated video</summary>
 
 ![shot_007](shots/shot_007.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同景别的短切。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面右侧（侧光）；光比约 5.5:1（相差 2.5 档）；硬光（明暗分界清楚）
-- [AI 助手 看图] 同一侧逆光人物，头部和嘴唇有细微连续运动，不是整图推拉
-- [AI 助手 看图] 每刀不到 1 秒，按鼓点切换景别
+**Visible on screen** (check against the frames)
+- Picture: Close-up of the old man's backlit profile on black: white beard and forehead caught by the rim light, he parts his lips and tilts his head; several short cuts in different sizes.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame right (side light); lighting ratio about 5.5:1 (2.5 stops); hard light (sharp shadow edge)
+- [AI assistant review] The same backlit figure; head and lips move slightly and continuously, not a whole-image move
+- [AI assistant review] Each cut is under 1 second, switching shot size on the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 67%，数字人口播 8%，3D 渲染 6%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 72%、95% 像素仅用 21 种颜色、横竖直边 11%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 67%, AI avatar (talking head) 8%, 3D render 6% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 72% flat colour blocks, 95% of pixels use only 21 colours, 11% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面左侧。特写，平视，老者侧脸朝左位于画面中部，花白长须，黑色长袍，纯黑背景，单侧冷白逆光勾边，低调高反差
-  - 视频提示词：近景，主体在画面左侧，镜头推。特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the left of the frame. Close-up, eye level, the old man's profile facing left in the middle of frame, grey-white beard, black robe, pure black background, one-sided cool white rim light, low-key high contrast
+  - Video prompt: medium close-up, subject in the left of the frame, camera push-in. Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#8 00:06.583–00:06.917 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#8 00:06.583–00:06.917 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_008](shots/shot_008.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同景别的短切。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面右侧（侧光）；光比约 4.6:1（相差 2.2 档）；硬光（明暗分界清楚）
-- [AI 助手 看图] 同一侧逆光人物，头部和嘴唇有细微连续运动，不是整图推拉
-- [AI 助手 看图] 每刀不到 1 秒，按鼓点切换景别
+**Visible on screen** (check against the frames)
+- Picture: Close-up of the old man's backlit profile on black: white beard and forehead caught by the rim light, he parts his lips and tilts his head; several short cuts in different sizes.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame right (side light); lighting ratio about 4.6:1 (2.2 stops); hard light (sharp shadow edge)
+- [AI assistant review] The same backlit figure; head and lips move slightly and continuously, not a whole-image move
+- [AI assistant review] Each cut is under 1 second, switching shot size on the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 66%，数字人口播 8%，代码/模板渲染 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 13%，每百个亮像素 6 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 71%、95% 像素仅用 15 种颜色、横竖直边 11%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 66%, AI avatar (talking head) 8%, code / template render 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 13% of lit pixels shade gently, 6 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 71% flat colour blocks, 95% of pixels use only 15 colours, 11% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面正中。特写，平视，老者侧脸朝左位于画面中部，花白长须，黑色长袍，纯黑背景，单侧冷白逆光勾边，低调高反差
-  - 视频提示词：近景，主体在画面正中，镜头推。特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject centred in frame. Close-up, eye level, the old man's profile facing left in the middle of frame, grey-white beard, black robe, pure black background, one-sided cool white rim light, low-key high contrast
+  - Video prompt: medium close-up, subject centred in frame, camera push-in. Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#9 00:06.917–00:07.250 · AI 生成视频</summary>
+<details class="ref"><summary>#9 00:06.917–00:07.250 · AI-generated video</summary>
 
 ![shot_009](shots/shot_009.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑底侧逆光老者侧脸特写：白色长须、额头被轮廓光照亮，老者微微张嘴、偏头；几刀不同景别的短切。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧（侧光）；光比约 2.6:1（相差 1.4 档）；硬光（明暗分界清楚）
-- [AI 助手 看图] 同一侧逆光人物，头部和嘴唇有细微连续运动，不是整图推拉
-- [AI 助手 看图] 每刀不到 1 秒，按鼓点切换景别
+**Visible on screen** (check against the frames)
+- Picture: Close-up of the old man's backlit profile on black: white beard and forehead caught by the rim light, he parts his lips and tilts his head; several short cuts in different sizes.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left (side light); lighting ratio about 2.6:1 (1.4 stops); hard light (sharp shadow edge)
+- [AI assistant review] The same backlit figure; head and lips move slightly and continuously, not a whole-image move
+- [AI assistant review] Each cut is under 1 second, switching shot size on the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 67%，3D 渲染 8%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 75%、95% 像素仅用 20 种颜色、横竖直边 12%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 67%, 3D render 8%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 75% flat colour blocks, 95% of pixels use only 20 colours, 12% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面左侧。特写，平视，老者侧脸朝左位于画面中部，花白长须，黑色长袍，纯黑背景，单侧冷白逆光勾边，低调高反差
-  - 视频提示词：近景，主体在画面左侧，镜头推。特写，平视，老者侧脸在画面中部；他微张嘴唇、轻轻偏头，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the left of the frame. Close-up, eye level, the old man's profile facing left in the middle of frame, grey-white beard, black robe, pure black background, one-sided cool white rim light, low-key high contrast
+  - Video prompt: medium close-up, subject in the left of the frame, camera push-in. Close-up, eye level, the old man's profile in the middle of frame; he parts his lips and tilts his head slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#10 00:07.250–00:08.625 · 静态图 + 推拉动效（AI 生成图） + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#10 00:07.250–00:08.625 · still image + pan/zoom (AI-generated image) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_010](shots/shot_010.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，右侧有防喷罩和麦克风；他低头又抬眼，平静地念出「官至极品，一无所成。这话，我自己写的。」
-- 文字轨（文字/bottom）：官至极品，一无所成。
-- [AI 助手 看图] 眼皮、嘴唇随念白开合，身体几乎不动，是一张人像被音频驱动的效果
-- [AI 助手 看图] 镜头有很慢的推近，背景灰布和防喷罩不变形
-- [AI 助手 看图] 胸前一品文官仙鹤补子的刺绣细节在帧间轻微游移，像生成画面
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge on the chest, court beads, pop filter and mic on the right; he looks down, then raises his eyes and calmly says 「官至极品，一无所成。这话，我自己写的。」
+- Text track (text/bottom): 官至极品，一无所成。
+- [AI assistant review] Eyelids and lips open and close with the speech while the body barely moves: a portrait driven by audio
+- [AI assistant review] A very slow push-in; the grey backdrop and pop filter do not warp
+- [AI assistant review] The embroidery of the first-rank crane badge drifts slightly between frames, typical of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 69%，屏幕录制/截图 15%，AI 生成视频 11%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.09px，无局部运动）→ 静态图推拉：缩放 -0.1%/s，平移 5px/s
-  - 纹理呈渲染特征：平坦色块 52%、95% 像素仅用 23 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 69%, screen recording / screenshot 15%, AI-generated video 11% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.09px residual, no local motion) → pan/zoom on a still image: zoom -0.1%/s, pan 5px/s
+  - Rendered texture: 52% flat colour blocks, 95% of pixels use only 23 colours, 14% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#11 00:08.625–00:09.958 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#11 00:08.625–00:09.958 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_011](shots/shot_011.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，右侧有防喷罩和麦克风；他低头又抬眼，平静地念出「官至极品，一无所成。这话，我自己写的。」
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.9:1（相差 1.0 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：官至极品，一无所成。
-- [AI 助手 看图] 眼皮、嘴唇随念白开合，身体几乎不动，是一张人像被音频驱动的效果
-- [AI 助手 看图] 镜头有很慢的推近，背景灰布和防喷罩不变形
-- [AI 助手 看图] 胸前一品文官仙鹤补子的刺绣细节在帧间轻微游移，像生成画面
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge on the chest, court beads, pop filter and mic on the right; he looks down, then raises his eyes and calmly says 「官至极品，一无所成。这话，我自己写的。」
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.9:1 (1.0 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 官至极品，一无所成。
+- [AI assistant review] Eyelids and lips open and close with the speech while the body barely moves: a portrait driven by audio
+- [AI assistant review] A very slow push-in; the grey backdrop and pop filter do not warp
+- [AI assistant review] The embroidery of the first-rank crane badge drifts slightly between frames, typical of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 77%，静态图 + 推拉动效 7%，屏幕录制/截图 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.13px，无局部运动）→ 静态图推拉：缩放 -0.1%/s，平移 3px/s
-  - 纹理呈渲染特征：平坦色块 43%、95% 像素仅用 32 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 77%, still image + pan/zoom 7%, screen recording / screenshot 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.13px residual, no local motion) → pan/zoom on a still image: zoom -0.1%/s, pan 3px/s
+  - Rendered texture: 43% flat colour blocks, 95% of pixels use only 32 colours, 14% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，人物居中，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，画面右侧防喷罩和录音麦克风，灰色无缝背景，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, figure centred, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge, court beads, pop filter and studio mic on the right, grey seamless backdrop, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#12 00:09.958–00:11.667 · AI 生成视频 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#12 00:09.958–00:11.667 · AI-generated video + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_012](shots/shot_012.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，右侧有防喷罩和麦克风；他低头又抬眼，平静地念出「官至极品，一无所成。这话，我自己写的。」
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.4:1（相差 1.2 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：官至极品，一无所成。
-- [AI 助手 看图] 眼皮、嘴唇随念白开合，身体几乎不动，是一张人像被音频驱动的效果
-- [AI 助手 看图] 镜头有很慢的推近，背景灰布和防喷罩不变形
-- [AI 助手 看图] 胸前一品文官仙鹤补子的刺绣细节在帧间轻微游移，像生成画面
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge on the chest, court beads, pop filter and mic on the right; he looks down, then raises his eyes and calmly says 「官至极品，一无所成。这话，我自己写的。」
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.4:1 (1.2 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 官至极品，一无所成。
+- [AI assistant review] Eyelids and lips open and close with the speech while the body barely moves: a portrait driven by audio
+- [AI assistant review] A very slow push-in; the grey backdrop and pop filter do not warp
+- [AI assistant review] The embroidery of the first-rank crane badge drifts slightly between frames, typical of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 78%，静态图 + 推拉动效 7%，屏幕录制/截图 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.10px，无局部运动）→ 静态图推拉：缩放 +0.1%/s，平移 3px/s
-  - 纹理呈渲染特征：平坦色块 47%、95% 像素仅用 29 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 78%, still image + pan/zoom 7%, screen recording / screenshot 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.10px residual, no local motion) → pan/zoom on a still image: zoom +0.1%/s, pan 3px/s
+  - Rendered texture: 47% flat colour blocks, 95% of pixels use only 29 colours, 14% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，人物居中，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，画面右侧防喷罩和录音麦克风，灰色无缝背景，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, figure centred, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge, court beads, pop filter and studio mic on the right, grey seamless backdrop, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#13 00:11.667–00:13.042 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#13 00:11.667–00:13.042 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_013](shots/shot_013.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，右侧有防喷罩和麦克风；他低头又抬眼，平静地念出「官至极品，一无所成。这话，我自己写的。」
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.0:1（相差 1.0 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 眼皮、嘴唇随念白开合，身体几乎不动，是一张人像被音频驱动的效果
-- [AI 助手 看图] 镜头有很慢的推近，背景灰布和防喷罩不变形
-- [AI 助手 看图] 胸前一品文官仙鹤补子的刺绣细节在帧间轻微游移，像生成画面
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge on the chest, court beads, pop filter and mic on the right; he looks down, then raises his eyes and calmly says 「官至极品，一无所成。这话，我自己写的。」
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.0:1 (1.0 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Eyelids and lips open and close with the speech while the body barely moves: a portrait driven by audio
+- [AI assistant review] A very slow push-in; the grey backdrop and pop filter do not warp
+- [AI assistant review] The embroidery of the first-rank crane badge drifts slightly between frames, typical of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 78%，静态图 + 推拉动效 8%，2D 动画 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.08px，无局部运动）→ 静态图推拉：缩放 -0.6%/s，平移 2px/s
-  - 纹理呈渲染特征：平坦色块 43%、95% 像素仅用 32 种颜色、横竖直边 13%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 78%, still image + pan/zoom 8%, 2D animation 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.08px residual, no local motion) → pan/zoom on a still image: zoom -0.6%/s, pan 2px/s
+  - Rendered texture: 43% flat colour blocks, 95% of pixels use only 32 colours, 13% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，人物居中，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，画面右侧防喷罩和录音麦克风，灰色无缝背景，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, figure centred, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge, court beads, pop filter and studio mic on the right, grey seamless backdrop, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#14 00:13.042–00:14.042 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#14 00:13.042–00:14.042 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_014](shots/shot_014.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，右侧有防喷罩和麦克风；他低头又抬眼，平静地念出「官至极品，一无所成。这话，我自己写的。」
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.2:1（相差 1.1 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：这话，我自己写的。
-- [AI 助手 看图] 眼皮、嘴唇随念白开合，身体几乎不动，是一张人像被音频驱动的效果
-- [AI 助手 看图] 镜头有很慢的推近，背景灰布和防喷罩不变形
-- [AI 助手 看图] 胸前一品文官仙鹤补子的刺绣细节在帧间轻微游移，像生成画面
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge on the chest, court beads, pop filter and mic on the right; he looks down, then raises his eyes and calmly says 「官至极品，一无所成。这话，我自己写的。」
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.2:1 (1.1 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 这话，我自己写的。
+- [AI assistant review] Eyelids and lips open and close with the speech while the body barely moves: a portrait driven by audio
+- [AI assistant review] A very slow push-in; the grey backdrop and pop filter do not warp
+- [AI assistant review] The embroidery of the first-rank crane badge drifts slightly between frames, typical of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 70%，3D 渲染 8%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 51%、95% 像素仅用 24 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 70%, 3D render 8%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 51% flat colour blocks, 95% of pixels use only 24 colours, 14% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，人物居中，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，画面右侧防喷罩和录音麦克风，灰色无缝背景，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, figure centred, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge, court beads, pop filter and studio mic on the right, grey seamless backdrop, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#15 00:14.042–00:14.708 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#15 00:14.042–00:14.708 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_015](shots/shot_015.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，右侧有防喷罩和麦克风；他低头又抬眼，平静地念出「官至极品，一无所成。这话，我自己写的。」
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.2:1（相差 1.1 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：这话，我自己写的。
-- [AI 助手 看图] 眼皮、嘴唇随念白开合，身体几乎不动，是一张人像被音频驱动的效果
-- [AI 助手 看图] 镜头有很慢的推近，背景灰布和防喷罩不变形
-- [AI 助手 看图] 胸前一品文官仙鹤补子的刺绣细节在帧间轻微游移，像生成画面
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge on the chest, court beads, pop filter and mic on the right; he looks down, then raises his eyes and calmly says 「官至极品，一无所成。这话，我自己写的。」
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.2:1 (1.1 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 这话，我自己写的。
+- [AI assistant review] Eyelids and lips open and close with the speech while the body barely moves: a portrait driven by audio
+- [AI assistant review] A very slow push-in; the grey backdrop and pop filter do not warp
+- [AI assistant review] The embroidery of the first-rank crane badge drifts slightly between frames, typical of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 77%，静态图 + 推拉动效 7%，屏幕录制/截图 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.13px，无局部运动）→ 静态图推拉：缩放 +0.1%/s，平移 3px/s
-  - 纹理呈渲染特征：平坦色块 42%、95% 像素仅用 32 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 77%, still image + pan/zoom 7%, screen recording / screenshot 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.13px residual, no local motion) → pan/zoom on a still image: zoom +0.1%/s, pan 3px/s
+  - Rendered texture: 42% flat colour blocks, 95% of pixels use only 32 colours, 14% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，人物居中，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，画面右侧防喷罩和录音麦克风，灰色无缝背景，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, figure centred, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge, court beads, pop filter and studio mic on the right, grey seamless backdrop, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#16 00:14.708–00:15.750 · AI 生成视频 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#16 00:14.708–00:15.750 · AI-generated video + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_016](shots/shot_016.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，右侧有防喷罩和麦克风；他低头又抬眼，平静地念出「官至极品，一无所成。这话，我自己写的。」
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.3:1（相差 1.2 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：这话，我自己写的。
-- [AI 助手 看图] 眼皮、嘴唇随念白开合，身体几乎不动，是一张人像被音频驱动的效果
-- [AI 助手 看图] 镜头有很慢的推近，背景灰布和防喷罩不变形
-- [AI 助手 看图] 胸前一品文官仙鹤补子的刺绣细节在帧间轻微游移，像生成画面
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge on the chest, court beads, pop filter and mic on the right; he looks down, then raises his eyes and calmly says 「官至极品，一无所成。这话，我自己写的。」
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.3:1 (1.2 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 这话，我自己写的。
+- [AI assistant review] Eyelids and lips open and close with the speech while the body barely moves: a portrait driven by audio
+- [AI assistant review] A very slow push-in; the grey backdrop and pop filter do not warp
+- [AI assistant review] The embroidery of the first-rank crane badge drifts slightly between frames, typical of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，静态图 + 推拉动效 9%，屏幕录制/截图 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.10px，无局部运动）→ 静态图推拉：缩放 -0.1%/s，平移 5px/s
-  - 纹理呈渲染特征：平坦色块 48%、95% 像素仅用 29 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, still image + pan/zoom 9%, screen recording / screenshot 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.10px residual, no local motion) → pan/zoom on a still image: zoom -0.1%/s, pan 5px/s
+  - Rendered texture: 48% flat colour blocks, 95% of pixels use only 29 colours, 14% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，人物居中，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，胸前一品仙鹤补子，挂朝珠，画面右侧防喷罩和录音麦克风，灰色无缝背景，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前；他先低头，再抬眼对着麦克风平静念白，嘴型对上台词，身体基本不动，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, figure centred, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, first-rank crane badge, court beads, pop filter and studio mic on the right, grey seamless backdrop, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic; he looks down, then raises his eyes and speaks calmly into the mic with lip sync, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#17 00:15.750–00:18.083 · 静态图 + 推拉动效（AI 生成图） + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#17 00:15.750–00:18.083 · still image + pan/zoom (AI-generated image) + code / editor overlays (text labels)</summary>
 
 ![shot_017](shots/shot_017.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上一张毛边宣纸，上面毛笔大字「官至极品 一无所成」，画面缓慢推近；底部是字幕「这话，我自己写的。」
-- 文字轨（文字/bottom）：这话，我自己写的。
-- [AI 助手 看图] 整张纸按单一刚体缩放平移，纸面和背景之间没有相对运动
-- [AI 助手 看图] 毛笔字和毛边纸纹理清楚，字形正确，是生成图里的字而不是后期字幕
+**Visible on screen** (check against the frames)
+- Picture: A deckle-edged sheet of rice paper on a grey table, brushed with large characters 「官至极品 一无所成」, slow push-in; the caption 「这话，我自己写的。」 at the bottom
+- Text track (text/bottom): 这话，我自己写的。
+- [AI assistant review] The whole sheet scales and shifts as one rigid image; paper and background never move relative to each other
+- [AI assistant review] The brush characters and deckle-edged paper are crisp and correctly formed: text generated in the image, not a caption added in post
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 77%，AI 生成视频 16%，2D 动画 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 98%，残差 0.12px，无局部运动）→ 静态图推拉：缩放 +10.9%/s，平移 54px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 77%, AI-generated video 16%, 2D animation 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (98% inliers, 0.12px residual, no local motion) → pan/zoom on a still image: zoom +10.9%/s, pan 54px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#18 00:18.083–00:18.792 · AI 生成视频</summary>
+<details class="ref"><summary>#18 00:18.083–00:18.792 · AI-generated video</summary>
 
 ![shot_018](shots/shot_018.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者低头垂眼，戴着监听耳机，面部皱纹和老年斑清晰，冷灰背景。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.7:1（相差 0.8 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 人脸大特写，眼皮和头部有连续细微运动，皮肤纹理、老年斑在帧间稳定
-- [AI 助手 看图] 没有对口型，只是低头沉默
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man looks down with lowered eyes, wearing monitor headphones; wrinkles and age spots are clear, cool grey background.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.7:1 (0.8 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Extreme close-up of the face; eyelids and head move slightly and continuously, skin texture and age spots stay stable between frames
+- [AI assistant review] No lip sync, he just looks down in silence
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 78%，数字人口播 8%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：38% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 4%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.36、用色 40 种、平坦块 21%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 78%, AI avatar (talking head) 8%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 38% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 4% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.36, 40 colours, 21% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视略俯，老者脸部占满画面，低头垂眼，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色背景，侧前方柔光，皮肤纹理写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，老者脸部占满画面；他低头垂眼，轻轻吸一口气，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level slightly from above, the old man's face fills the frame, looking down, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey background, soft front-side light, realistic skin texture
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, the old man's face fills the frame; he looks down and takes a quiet breath, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#19 00:18.792–00:19.458 · 数字人口播</summary>
+<details class="ref"><summary>#19 00:18.792–00:19.458 · AI avatar (talking head)</summary>
 
 ![shot_019](shots/shot_019.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者从低头到抬头直视镜头，开口说「上Beat。」
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.8:1（相差 0.9 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 老者抬头直视镜头并开口，嘴型对上「上 Beat」
-- [AI 助手 看图] 头部和胡须连续运动，背景不变形
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man goes from looking down to looking straight into the lens and says 「上Beat。」
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.8:1 (0.9 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] He lifts his head, looks into the lens and speaks, lips matching "cue the beat"
+- [AI assistant review] Head and beard move continuously; the background does not warp
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：38% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 3%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.32、用色 40 种、平坦块 20%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 38% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 3% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.32, 40 colours, 20% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，老者正面直视镜头位于画面中央，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色背景，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。特写，平视，老者居中；他慢慢抬头直视镜头，开口说一句短词，镜头固定
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, the old man facing the lens in the centre of frame, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey background, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Close-up, eye level, the old man centred; he slowly lifts his head, looks straight into the lens and says a short line, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#20 00:19.458–00:20.125 · 数字人口播 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#20 00:19.458–00:20.125 · AI avatar (talking head) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_020](shots/shot_020.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者从低头到抬头直视镜头，开口说「上Beat。」
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.9:1（相差 0.9 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：上Beat.
-- [AI 助手 看图] 老者抬头直视镜头并开口，嘴型对上「上 Beat」
-- [AI 助手 看图] 头部和胡须连续运动，背景不变形
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man goes from looking down to looking straight into the lens and says 「上Beat。」
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.9:1 (0.9 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 上Beat.
+- [AI assistant review] He lifts his head, looks into the lens and speaks, lips matching "cue the beat"
+- [AI assistant review] Head and beard move continuously; the background does not warp
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 30%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.10、用色 34 种、平坦块 41%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 30% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.10, 34 colours, 41% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，老者正面直视镜头位于画面中央，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色背景，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中；他慢慢抬头直视镜头，开口说一句短词，镜头固定
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, the old man facing the lens in the centre of frame, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey background, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred; he slowly lifts his head, looks straight into the lens and says a short line, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#21 00:20.125–00:20.833 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#21 00:20.125–00:20.833 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_021](shots/shot_021.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：空旷灰色空间里立着一扇半开的旧木门，左上方斜射进来一束冷光，画面缓慢推近。
-- [AI 助手 看图] 门、门框和地面投影按同一比例缩放，画面内部没有独立运动
+**Visible on screen** (check against the frames)
+- Picture: A half-open old wooden door stands in an empty grey space, a shaft of cool light slanting in from the upper left, slow push-in.
+- [AI assistant review] Door, frame and floor shadow scale together; nothing moves inside the picture
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 78%，AI 生成视频 14%，2D 动画 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.07px，无局部运动）→ 静态图推拉：缩放 +2.4%/s，平移 11px/s
-  - 纹理呈渲染特征：平坦色块 30%、95% 像素仅用 26 种颜色、横竖直边 28%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 78%, AI-generated video 14%, 2D animation 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.07px residual, no local motion) → pan/zoom on a still image: zoom +2.4%/s, pan 11px/s
+  - Rendered texture: 30% flat colour blocks, 95% of pixels use only 26 colours, 28% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#22 00:20.833–00:21.500 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#22 00:20.833–00:21.500 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_022](shots/shot_022.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰墙上用麻绳挂着一块空白的做旧木牌，左上方有斜光，画面缓慢推近。
-- [AI 助手 看图] 木牌、麻绳和墙面一起刚体平移，木牌本身没有晃动
+**Visible on screen** (check against the frames)
+- Picture: A blank weathered wooden sign hangs by a rope on a grey wall, slanted light from the upper left, slow push-in.
+- [AI assistant review] Sign, rope and wall shift together as one rigid image; the sign itself does not swing
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 77%，AI 生成视频 15%，2D 动画 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.06px，无局部运动）→ 静态图推拉：缩放 +1.2%/s，平移 7px/s
-  - 纹理呈渲染特征：平坦色块 27%、95% 像素仅用 40 种颜色、横竖直边 19%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 77%, AI-generated video 15%, 2D animation 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.06px residual, no local motion) → pan/zoom on a still image: zoom +1.2%/s, pan 7px/s
+  - Rendered texture: 27% flat colour blocks, 95% of pixels use only 40 colours, 19% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#23 00:21.500–00:22.167 · AI 生成视频</summary>
+<details class="ref"><summary>#23 00:21.500–00:22.167 · AI-generated video</summary>
 
 ![shot_023](shots/shot_023.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色桌面上铺着一张满是墨迹的皱宣纸，旁边一方黑砚台和毛笔，背景墙上有窗格投影，镜头缓慢平移。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；正面柔光（平光）；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 纸面、砚台和背景窗影之间有轻微视差，不是单张图整体推拉
-- [AI 助手 看图] 墨迹纹理在帧间轻微游移，是生成画面
+**Visible on screen** (check against the frames)
+- Picture: A crumpled ink-stained sheet of rice paper on a grey table with a black inkstone and a brush beside it, a window-grid shadow on the wall behind, slow pan.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); soft frontal light (flat light); key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] Slight parallax between the paper, the inkstone and the window shadow behind: not a single image being moved
+- [AI assistant review] The ink texture drifts slightly between frames: generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 80%，3D 渲染 6%，2D 动画 4%（fused_agent）
-- 素材来源：AI 生成
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 80%, 3D render 6%, 2D animation 4% (fused_agent)
+- Material: AI-generated
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面正中。近景，略俯拍，灰色桌面上一张布满墨渍的皱宣纸，右上角一方黑色砚台和毛笔，背景墙有窗格投影，低饱和静物
-  - 视频提示词：主体在画面正中，镜头摇/移。近景，略俯拍，宣纸占画面下半部；镜头缓慢向右平移
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject centred in frame. Close shot, slightly high angle, a crumpled rice paper sheet covered in ink blots on a grey table, a black inkstone and brush at upper right, window-grid shadow on the wall behind, low-saturation still life
+  - Video prompt: medium close-up, subject centred in frame, camera pan / track. Close shot, slightly high angle, the paper filling the lower half; slow pan to the right
 
 </details>
 
-<details class="ref"><summary>#24 00:22.167–00:22.875 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#24 00:22.167–00:22.875 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_024](shots/shot_024.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜光。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；正面柔光（平光）；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.2:1（相差 0.3 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 水面波纹持续自然流动，高光在波纹上闪动，不是整图推拉
-- [AI 助手 看图] 远处弧形水平线和天空光斑稳定
+**Visible on screen** (check against the frames)
+- Picture: Close-up of dark water in black and white tones, fine ripples rolling continuously, a curved horizon in the distance, a gloomy sky casting slanted light.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); soft frontal light (flat light); key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.2:1 (0.3 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] The ripples keep flowing naturally and highlights glint on them: not a whole-image move
+- [AI assistant review] The curved horizon and the light patches in the sky stay stable
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 71%，3D 渲染 7%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 71%, 3D render 7%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面下部左侧。近景，低机位贴近水面，暗色水面占画面下三分之二，远处弧形水平线，上方灰暗天空有斜光斑，黑白低饱和
-  - 视频提示词：中景，主体在画面下部左侧，镜头拉。近景，低机位，水面占满下半画面；波纹持续荡漾，镜头缓慢前推
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the lower left of the frame. Close shot, low angle close to the water, dark water filling the lower two thirds, a curved horizon far away, a dim sky with slanted light patches above, black and white low saturation
+  - Video prompt: medium shot, subject in the lower left of the frame, camera pull-out. Close shot, low angle, water filling the lower half; ripples keep rolling, slow push forward
 
 </details>
 
-<details class="ref"><summary>#25 00:22.875–00:23.542 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#25 00:22.875–00:23.542 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_025](shots/shot_025.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜光条纹，画面缓慢推移。
-- [AI 助手 看图] 船沿、船桨和背景光斑同步平移缩放，画面内部无独立运动
+**Visible on screen** (check against the frames)
+- Picture: The curved gunwale of an old black wooden boat cuts diagonally across the frame, two oars and a coil of rope inside, grey mist and slanted light stripes behind, slow move.
+- [AI assistant review] Gunwale, oars and background light shift and scale together; nothing moves inside the picture
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 76%，AI 生成视频 16%，2D 动画 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 99%，残差 0.14px，无局部运动）→ 静态图推拉：缩放 +5.7%/s，平移 29px/s
-  - 纹理呈渲染特征：平坦色块 37%、95% 像素仅用 27 种颜色、横竖直边 9%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 76%, AI-generated video 16%, 2D animation 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (99% inliers, 0.14px residual, no local motion) → pan/zoom on a still image: zoom +5.7%/s, pan 29px/s
+  - Rendered texture: 37% flat colour blocks, 95% of pixels use only 27 colours, 9% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#26 00:23.542–00:24.208 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#26 00:23.542–00:24.208 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_026](shots/shot_026.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。
-- [AI 助手 看图] 焦木上方的白烟持续飘动变形，烟和木头之间有相对运动，不是静图推拉
+**Visible on screen** (check against the frames)
+- Picture: A few charred, carbonised pieces of wooden board on a grey table, wisps of white smoke rising, grey haze behind.
+- [AI assistant review] The white smoke above the charred wood keeps drifting and changing shape, moving relative to the wood: not a still image being moved
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 83%，AI 生成视频 10%，屏幕录制/截图 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.07px，无局部运动）→ 静态图推拉：缩放 +1.4%/s，平移 7px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 83%, AI-generated video 10%, screen recording / screenshot 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.07px residual, no local motion) → pan/zoom on a still image: zoom +1.4%/s, pan 7px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#27 00:24.208–00:24.917 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#27 00:24.208–00:24.917 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_027](shots/shot_027.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上一串黑色佛珠盘成一圈，带一颗浅色主珠和流苏，画面缓慢推近。
-- [AI 助手 看图] 整串佛珠和台面一起刚体缩放，珠子本身不动
+**Visible on screen** (check against the frames)
+- Picture: A string of black prayer beads coiled into a loop on a grey table, with a pale guru bead and a tassel, slow push-in.
+- [AI assistant review] The whole string of beads and the tabletop scale as one rigid image; the beads themselves do not move
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 76%，AI 生成视频 16%，2D 动画 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 99%，残差 0.16px，无局部运动）→ 静态图推拉：缩放 +14.1%/s，平移 60px/s
-  - 纹理呈渲染特征：平坦色块 26%、95% 像素仅用 18 种颜色、横竖直边 11%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 76%, AI-generated video 16%, 2D animation 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (99% inliers, 0.16px residual, no local motion) → pan/zoom on a still image: zoom +14.1%/s, pan 60px/s
+  - Rendered texture: 26% flat colour blocks, 95% of pixels use only 18 colours, 11% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#28 00:24.917–00:25.583 · AI 生成视频</summary>
+<details class="ref"><summary>#28 00:24.917–00:25.583 · AI-generated video</summary>
 
 ![shot_028](shots/shot_028.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：空旷的灰色雾气空间，远处地平线上一叶细小的黑色木船（或木板）带着长长的投影缓慢从左漂向右，大量留白。
-- 拍法/打光：近景；正面柔光（平光）；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.2:1（相差 0.2 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 远处小物体和它的投影在帧间从左向右平移，背景不动，是画面内部的运动
+**Visible on screen** (check against the frames)
+- Picture: An empty misty grey void; on the distant horizon a tiny dark wooden boat (or plank) with a long shadow drifts slowly from left to right, lots of empty space.
+- Camera / lighting: medium close-up; soft frontal light (flat light); key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.2:1 (0.2 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] The small object far away and its shadow move from left to right between frames while the background stays still: motion inside the picture
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 61%，3D 渲染 10%，数字人口播 9%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 28%、95% 像素仅用 21 种颜色、横竖直边 56%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 61%, 3D render 10%, AI avatar (talking head) 9% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 28% flat colour blocks, 95% of pixels use only 21 colours, 56% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面下部正中。远景，平视，空旷灰色雾气空间，画面中部地平线上一叶细小黑色木船带着长投影，上方大面积留白，极简低饱和
-  - 视频提示词：近景，主体在画面下部正中。远景，平视，小船位于画面中部偏左；小船缓慢从左向右漂过，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Extreme wide shot, eye level, an empty misty grey void, a tiny dark wooden boat with a long shadow on the horizon in the middle of frame, large empty space above, minimal low saturation
+  - Video prompt: medium close-up, subject in the lower middle of the frame. Extreme wide shot, eye level, the boat left of centre; it drifts slowly from left to right, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#29 00:25.583–00:26.250 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#29 00:25.583–00:26.250 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_029](shots/shot_029.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜光。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；侧前方主光 + 补光（标准布光）；主光画面左侧偏前方；光比约 1.5:1（相差 0.6 档）；中等柔度
-- [AI 助手 看图] 水面波纹持续自然流动，高光在波纹上闪动，不是整图推拉
-- [AI 助手 看图] 远处弧形水平线和天空光斑稳定
+**Visible on screen** (check against the frames)
+- Picture: Close-up of dark water in black and white tones, fine ripples rolling continuously, a curved horizon in the distance, a gloomy sky casting slanted light.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); three-quarter key + fill (standard set-up); key light frame left, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); medium-soft
+- [AI assistant review] The ripples keep flowing naturally and highlights glint on them: not a whole-image move
+- [AI assistant review] The curved horizon and the light patches in the sky stay stable
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 71%，3D 渲染 7%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 71%, 3D render 7%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面下部左侧。近景，低机位贴近水面，暗色水面占画面下三分之二，远处弧形水平线，上方灰暗天空有斜光斑，黑白低饱和
-  - 视频提示词：中景，主体在画面下部左侧，镜头拉。近景，低机位，水面占满下半画面；波纹持续荡漾，镜头缓慢前推
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the lower left of the frame. Close shot, low angle close to the water, dark water filling the lower two thirds, a curved horizon far away, a dim sky with slanted light patches above, black and white low saturation
+  - Video prompt: medium shot, subject in the lower left of the frame, camera pull-out. Close shot, low angle, water filling the lower half; ripples keep rolling, slow push forward
 
 </details>
 
-<details class="ref"><summary>#30 00:26.250–00:26.917 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#30 00:26.250–00:26.917 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_030](shots/shot_030.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。
-- [AI 助手 看图] 焦木上方的白烟持续飘动变形，烟和木头之间有相对运动，不是静图推拉
+**Visible on screen** (check against the frames)
+- Picture: A few charred, carbonised pieces of wooden board on a grey table, wisps of white smoke rising, grey haze behind.
+- [AI assistant review] The white smoke above the charred wood keeps drifting and changing shape, moving relative to the wood: not a still image being moved
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 85%，AI 生成视频 9%，屏幕录制/截图 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.07px，无局部运动）→ 静态图推拉：缩放 +1.9%/s，平移 9px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 85%, AI-generated video 9%, screen recording / screenshot 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.07px residual, no local motion) → pan/zoom on a still image: zoom +1.9%/s, pan 9px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#31 00:26.917–00:27.625 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#31 00:26.917–00:27.625 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_031](shots/shot_031.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜光条纹，画面缓慢推移。
-- 拍法/打光：特写；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧（侧光）；光比约 3.6:1（相差 1.9 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 船舷、木桨和背景光斑之间有视差，镜头有真实的前推感，不是单张图推拉
-- [AI 助手 看图] 船内麻绳纹理在帧间轻微游移，是生成画面
+**Visible on screen** (check against the frames)
+- Picture: The curved gunwale of an old black wooden boat cuts diagonally across the frame, two oars and a coil of rope inside, grey mist and slanted light stripes behind, slow move.
+- Camera / lighting: close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left (side light); lighting ratio about 3.6:1 (1.9 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Parallax between gunwale, oars and background light, a real sense of the camera pushing forward: not a single image being moved
+- [AI assistant review] The rope texture inside the boat drifts slightly between frames: generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 73%，3D 渲染 9%，2D 动画 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 42%、95% 像素仅用 28 种颜色、横竖直边 6%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 73%, 3D render 9%, 2D animation 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 42% flat colour blocks, 95% of pixels use only 28 colours, 6% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，主体在画面下部正中。近景，略俯拍，一艘黑色旧木船的船舷弧线从画面右下斜切到上方，船舱里放着两支木桨和一捆麻绳，背景灰色雾气和斜光条纹，低饱和
-  - 视频提示词：特写，主体在画面下部正中，镜头推。近景，略俯拍，船舷斜切画面右侧；镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, subject in the lower middle of the frame. Close shot, slightly high angle, the curved gunwale of an old black wooden boat cutting from lower right to the top, two oars and a coil of rope inside, grey mist and slanted light stripes behind, low saturation
+  - Video prompt: close-up, subject in the lower middle of the frame, camera push-in. Close shot, slightly high angle, the gunwale cutting across the right side; slow push-in
 
 </details>
 
-<details class="ref"><summary>#32 00:27.625–00:27.958 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#32 00:27.625–00:27.958 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_032](shots/shot_032.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色桌面上铺着一张满是墨迹的皱宣纸，旁边一方黑砚台和毛笔，背景墙上有窗格投影，镜头缓慢平移。
-- [AI 助手 看图] 纸、砚台、背景窗影一起整体平移，没有墨迹扩散或其他局部运动
+**Visible on screen** (check against the frames)
+- Picture: A crumpled ink-stained sheet of rice paper on a grey table with a black inkstone and a brush beside it, a window-grid shadow on the wall behind, slow pan.
+- [AI assistant review] Paper, inkstone and window shadow move as one; no ink spreading or other local motion
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 77%，AI 生成视频 15%，屏幕录制/截图 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.10px，无局部运动）→ 静态图推拉：缩放 +0.3%/s，平移 9px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 77%, AI-generated video 15%, screen recording / screenshot 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.10px residual, no local motion) → pan/zoom on a still image: zoom +0.3%/s, pan 9px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#33 00:27.958–00:28.292 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#33 00:27.958–00:28.292 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_033](shots/shot_033.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰墙上用麻绳挂着一块空白的做旧木牌，左上方有斜光，画面缓慢推近。
-- [AI 助手 看图] 木牌、麻绳和墙面一起刚体平移，木牌本身没有晃动
+**Visible on screen** (check against the frames)
+- Picture: A blank weathered wooden sign hangs by a rope on a grey wall, slanted light from the upper left, slow push-in.
+- [AI assistant review] Sign, rope and wall shift together as one rigid image; the sign itself does not swing
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 78%，AI 生成视频 15%，2D 动画 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.11px，无局部运动）→ 静态图推拉：缩放 +2.9%/s，平移 16px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 78%, AI-generated video 15%, 2D animation 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.11px residual, no local motion) → pan/zoom on a still image: zoom +2.9%/s, pan 16px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#34 00:28.292–00:28.625 · AI 生成视频</summary>
+<details class="ref"><summary>#34 00:28.292–00:28.625 · AI-generated video</summary>
 
 ![shot_034](shots/shot_034.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上一串深色佛珠蜿蜒成 S 形，镜头贴着珠串缓慢移动，经过一颗带金色裂纹的珠子和一颗浅青色珠子。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；侧前方主光 + 补光（标准布光）；主光画面右侧偏前方；光比约 1.4:1（相差 0.5 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 镜头沿珠串移动时近处珠子和远处珠子有视差，不是单张图推拉
-- [AI 助手 看图] 一颗带金色裂纹的珠子和一颗浅青色珠子做点缀
+**Visible on screen** (check against the frames)
+- Picture: A string of dark prayer beads snakes in an S across a grey table; the camera glides along it past a bead with gold cracks and a pale green bead.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); three-quarter key + fill (standard set-up); key light frame right, three-quarter front; lighting ratio about 1.4:1 (0.5 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Near and far beads show parallax as the camera moves along the string: not a single image being moved
+- [AI assistant review] One bead with gold cracks and one pale green bead as accents
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 71%，3D 渲染 8%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 23%、95% 像素仅用 24 种颜色、横竖直边 11%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 71%, 3D render 8%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 23% flat colour blocks, 95% of pixels use only 24 colours, 11% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面下部正中。特写，低机位贴近台面，深色木佛珠沿 S 形从前景延伸到远处，前景一颗带金色裂纹的珠子，浅景深，灰色背景，低饱和
-  - 视频提示词：近景，主体在画面下部正中，镜头推。特写，低机位，珠串从前景延伸向远处；镜头贴着珠串缓慢横移，经过带裂纹的珠子
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Macro close-up, low angle near the table, dark wooden prayer beads snaking in an S from foreground into the distance, a gold-veined cracked bead in the foreground, shallow depth of field, grey background, low saturation
+  - Video prompt: medium close-up, subject in the lower middle of the frame, camera push-in. Macro close-up, low angle, the string running from foreground into the distance; the camera slides slowly along it past the cracked bead
 
 </details>
 
-<details class="ref"><summary>#35 00:28.625–00:29.000 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#35 00:28.625–00:29.000 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_035](shots/shot_035.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。
-- [AI 助手 看图] 焦木上方的白烟持续飘动变形，烟和木头之间有相对运动，不是静图推拉
+**Visible on screen** (check against the frames)
+- Picture: A few charred, carbonised pieces of wooden board on a grey table, wisps of white smoke rising, grey haze behind.
+- [AI assistant review] The white smoke above the charred wood keeps drifting and changing shape, moving relative to the wood: not a still image being moved
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 84%，AI 生成视频 10%，屏幕录制/截图 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.08px，无局部运动）→ 静态图推拉：缩放 +1.7%/s，平移 9px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 84%, AI-generated video 10%, screen recording / screenshot 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.08px residual, no local motion) → pan/zoom on a still image: zoom +1.7%/s, pan 9px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#36 00:29.000–00:29.250 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#36 00:29.000–00:29.250 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_036](shots/shot_036.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：空旷灰色空间里立着一扇半开的旧木门，左上方斜射进来一束冷光，画面缓慢推近。
-- [AI 助手 看图] 门、门框和地面投影按同一比例缩放，画面内部没有独立运动
+**Visible on screen** (check against the frames)
+- Picture: A half-open old wooden door stands in an empty grey space, a shaft of cool light slanting in from the upper left, slow push-in.
+- [AI assistant review] Door, frame and floor shadow scale together; nothing moves inside the picture
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 78%，AI 生成视频 15%，2D 动画 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.11px，无局部运动）→ 静态图推拉：缩放 +3.0%/s，平移 16px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 78%, AI-generated video 15%, 2D animation 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.11px residual, no local motion) → pan/zoom on a still image: zoom +3.0%/s, pan 16px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#37 00:29.250–00:31.625 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#37 00:29.250–00:31.625 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_037](shots/shot_037.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：夜色中一个梳长辫、穿灰长衫的少年背对镜头，穿过木栅门走进两旁挂着灯笼的考棚长巷，镜头缓慢跟进。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.2:1（相差 0.2 档）；硬光（明暗分界清楚）
-- 文字轨（字幕/bottom）：十四岁进考棚 / 考了七回才中个秀才
-- [AI 助手 看图] 人物行走时长衫和辫子运动连贯，灯笼排列整齐但远处细节糊成一片
-- [AI 助手 看图] 整体是生成画面常见的冷暗调与暖灯对比
+**Visible on screen** (check against the frames)
+- Picture: At night a boy with a long queue and a grey robe, seen from behind, walks through a wooden gate into a long exam-cell alley lined with lanterns; the camera slowly follows.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.2:1 (0.2 stops); hard light (sharp shadow edge)
+- Text track (subtitle/bottom): 十四岁进考棚 / 考了七回才中个秀才
+- [AI assistant review] Robe and queue move coherently as he walks; the lanterns line up neatly but far details melt together
+- [AI assistant review] The cool dark tone with warm lamps is a common generated look
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 75%，数字人口播 6%，3D 渲染 6%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.60），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 75%, AI avatar (talking head) 6%, 3D render 6% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.60) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面下部正中。全景，平视，少年背影位于画面中下部，梳长辫穿灰布长衫，站在木栅门口，前方是两侧挂灯笼的夜间考棚长巷，雨后地面反光，冷暗调与暖灯对比
-  - 视频提示词：近景，主体在画面下部正中，镜头推。全景，平视，少年背影居中；他缓步穿过木栅门走向灯笼长巷深处，镜头缓慢跟随前推
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Wide shot, eye level, a boy seen from behind in the lower middle of frame, long queue and grey cloth robe, at a wooden gate, a night alley of exam cells lined with lanterns ahead, wet ground reflecting, cool dark tone against warm lamps
+  - Video prompt: medium close-up, subject in the lower middle of the frame, camera push-in. Wide shot, eye level, the boy seen from behind in the centre; he walks slowly through the gate toward the end of the lantern alley, camera slowly following
 
 </details>
 
-<details class="ref"><summary>#38 00:31.625–00:31.750 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#38 00:31.625–00:31.750 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_038](shots/shot_038.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者站在麦克风前，胸前仙鹤补子，短暂停在画面上。
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.4:1（相差 1.2 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：考了七回才中介秀才
-- [AI 助手 看图] 与开场录音棚中景同一角色同一布景，人物有细微动作
-- [AI 助手 看图] 极短的一刀，用来卡节拍
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man stands at the mic, crane badge on his chest, held on screen for a moment.
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.4:1 (1.2 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 考了七回才中介秀才
+- [AI assistant review] Same character and set as the opening studio medium shot, with slight movement
+- [AI assistant review] A very short cut used to hit the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 7%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.01、用色 25 种、平坦块 52%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 7% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.01, 25 colours, 52% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。中景，平视，老者居中站在麦克风前，轻轻抬眼，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Medium shot, eye level, the old man centred at the mic, lifting his eyes slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#39 00:31.750–00:32.167 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#39 00:31.750–00:32.167 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_039](shots/shot_039.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对麦克风说唱「考了七回才中个秀才」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.8:1（相差 0.8 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：考了七回才中个秀才
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: wearing headphones, the old man raps 「考了七回才中个秀才」 into the mic.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.8:1 (0.8 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 考了七回才中个秀才
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 37%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 34%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.15、用色 37 种、平坦块 36%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 37%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 34% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.15, 37 colours, 36% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#40 00:32.167–00:34.625 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#40 00:32.167–00:34.625 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_040](shots/shot_040.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：昏暗考棚里，剃了前额的少年伏案用毛笔写字，背后是一排排木格号舍和油灯，镜头缓慢推近。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：考了七回才中个秀才
-- [AI 助手 看图] 毛笔笔尖和纸面接触处有轻微变形，纸上小字是无意义的字形
-- [AI 助手 看图] 背景号舍排列规律但细节模糊
+**Visible on screen** (check against the frames)
+- Picture: In a dim exam cell a boy with a shaved forehead writes with a brush at a desk, rows of wooden cells and oil lamps behind, slow push-in.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 考了七回才中个秀才
+- [AI assistant review] The brush tip deforms slightly where it meets the paper; the small characters are meaningless shapes
+- [AI assistant review] The exam cells behind are regular but blurry
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 79%，数字人口播 8%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：43% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 0%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.43、用色 32 种、平坦块 6%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 79%, AI avatar (talking head) 8%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 43% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 0% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.43, 32 colours, 6% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面右侧。中景，略俯拍，剃前额梳辫子的少年坐在画面中部伏案写毛笔字，穿灰布长衫，背景一排排木格号舍和小油灯，冷暗调
-  - 视频提示词：近景，主体在画面右侧，镜头推。中景，略俯拍，少年居中伏案；他低头一笔一笔写字，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the right of the frame. Medium shot, slightly high angle, a boy with shaved forehead and queue sitting in the middle of frame writing with a brush, grey cloth robe, rows of wooden exam cells and small oil lamps behind, cool dark tone
+  - Video prompt: medium close-up, subject in the right of the frame, camera push-in. Medium shot, slightly high angle, the boy centred at the desk; he writes stroke by stroke, slow push-in
 
 </details>
 
-<details class="ref"><summary>#41 00:34.625–00:36.667 · 数字人口播 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#41 00:34.625–00:36.667 · AI avatar (talking head) + code / editor overlays (subtitles)</summary>
 
 ![shot_041](shots/shot_041.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者脸部占满画面，对口型唱「同一场我爹上了榜」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.7:1（相差 0.8 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：同一场我参上了榜 / 同一场我爹上了榜
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man's face fills the frame, lip-syncing 「同一场我爹上了榜」.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.7:1 (0.8 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 同一场我参上了榜 / 同一场我爹上了榜
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：28% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 5%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.36、用色 39 种、平坦块 12%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 28% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 5% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.36, 39 colours, 12% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#42 00:36.667–00:39.542 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#42 00:36.667–00:39.542 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_042](shots/shot_042.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：夜里一只手提着油灯，另一只手的手指点在墙上贴着的榜文上，榜上一个名字被红圈圈出，镜头近景缓慢推移。
-- 拍法/打光：特写；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（几乎没有明暗分界）
-- 画面里物体上的字（不是后期字幕）：环来驳范烧林子安、聚流棒烧林子安、汽、汽烧林子安、光港、茶
-- 文字轨（字幕/bottom）：我名字被学合挂出来 / 我名字被学台挂出来
-- [AI 助手 看图] 榜文竖排小字大多是不成字的笔画，红圈里的名字也不对应真实人名，是生成画面里的字
-- [AI 助手 看图] 手指关节在帧间轻微变形
+**Visible on screen** (check against the frames)
+- Picture: At night one hand holds an oil lamp while a finger of the other points at a list posted on the wall, one name circled in red; close shot with a slow move.
+- Camera / lighting: close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (almost no lit / shadow edge)
+- Text on objects in the scene (not subtitles): 环来驳范烧林子安, 聚流棒烧林子安, 汽, 汽烧林子安, 光港, 茶
+- Text track (subtitle/bottom): 我名字被学合挂出来 / 我名字被学台挂出来
+- [AI assistant review] Most of the small vertical text on the list is not real characters, and the circled name matches no real name: text generated in the picture
+- [AI assistant review] Finger joints deform slightly between frames
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 75%，数字人口播 6%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈照片/视频特征：噪声 σ=0.40、用色 70 种、平坦块 10%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 75%, AI avatar (talking head) 6%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Photographic texture: noise σ=0.40, 70 colours, 10% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，主体在画面下部正中。近景，平视，左下一只手提着老式油灯，右下一只手的食指点在墙上的竖排榜文上，榜上一个名字被红色圆圈圈住，暖色灯光照亮局部，四周昏暗
-  - 视频提示词：特写，主体在画面下部正中，镜头推。近景，平视，榜文占画面右半部；手指沿榜文移到红圈处停住，油灯微微晃动，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, subject in the lower middle of the frame. Close shot, eye level, a hand at lower left holding an old oil lamp, an index finger at lower right pointing at a vertical posted list on the wall, one name circled in red, warm lamplight on part of the frame, darkness around
+  - Video prompt: close-up, subject in the lower middle of the frame, camera push-in. Close shot, eye level, the list filling the right half; the finger slides down the list and stops at the red circle, the lamp sways slightly, slow push-in
 
 </details>
 
-<details class="ref"><summary>#43 00:39.542–00:40.250 · AI 生成视频</summary>
+<details class="ref"><summary>#43 00:39.542–00:40.250 · AI-generated video</summary>
 
 ![shot_043](shots/shot_043.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者一手扶着耳机，边听边开口唱。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.9:1（相差 0.9 档）；中等柔度
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man holds one headphone cup and starts singing as he listens.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.9:1 (0.9 stops); medium-soft
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 75%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 27%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.07、用色 35 种、平坦块 43%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 75%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 27% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.07, 35 colours, 43% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者位于画面中部；他抬手扶住左耳耳机，开口说唱，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man in the middle of frame; he raises a hand to his left headphone cup and starts rapping, slow push-in
 
 </details>
 
-<details class="ref"><summary>#44 00:40.250–00:42.875 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#44 00:40.250–00:42.875 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_044](shots/shot_044.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：昏暗油灯下，一只苍老的手指按在摊开的旧书页上，页面上写着四个大字「文理太浅」，旁边满是竖排小字，镜头缓慢推近。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.2:1（相差 0.2 档）；柔光（几乎没有明暗分界）
-- 画面里物体上的字（不是后期字幕）：治国之道道捷栏、榄税、梭小、枝协憶虎花杨、植施清地提上文
-- 文字轨（字幕/bottom）：理太浅四个 / 文理太浅四个大字 / 全城都看明白
-- 文字轨（字幕/middle）：文理太浅
-- [AI 助手 看图] 四个大字可读，周围小字多是乱码笔画，是生成画面的典型破绽
-- [AI 助手 看图] 手指轮廓在帧间漂移
+**Visible on screen** (check against the frames)
+- Picture: Under a dim oil lamp an aged finger presses on an open old book page bearing four large characters 「文理太浅」 surrounded by small vertical text, slow push-in.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.2:1 (0.2 stops); soft light (almost no lit / shadow edge)
+- Text on objects in the scene (not subtitles): 治国之道道捷栏, 榄税, 梭小, 枝协憶虎花杨, 植施清地提上文
+- Text track (subtitle/bottom): 理太浅四个 / 文理太浅四个大字 / 全城都看明白
+- Text track (subtitle/middle): 文理太浅
+- [AI assistant review] The four large characters are readable, the small ones around them are mostly garbled strokes: a typical generation flaw
+- [AI assistant review] The finger outline drifts between frames
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 67%，3D 渲染 9%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 34%、95% 像素仅用 26 种颜色、横竖直边 12%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 67%, 3D render 9%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 34% flat colour blocks, 95% of pixels use only 26 colours, 12% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面左侧。特写，略俯拍，摊开的旧书页占满画面，上面四个大号毛笔字「文理太浅」，周围是竖排小楷，一只苍老的手指按在页面下方，油灯侧光
-  - 视频提示词：中景，主体在画面左侧，镜头推。特写，略俯拍，书页占满画面；苍老的手指沿着字慢慢移动，镜头缓慢推近到「文理太浅」
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the left of the frame. Close-up, slightly high angle, an open old book page filling the frame, four large brush characters 「文理太浅」, small vertical script around them, an aged finger pressing the lower part of the page, oil lamp side light
+  - Video prompt: medium shot, subject in the left of the frame, camera push-in. Close-up, slightly high angle, the page fills the frame; an aged finger slides slowly along the text, slow push-in toward 「文理太浅」
 
 </details>
 
-<details class="ref"><summary>#45 00:42.875–00:43.583 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#45 00:42.875–00:43.583 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_045](shots/shot_045.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者唱「全城都看明白」，表情苦涩。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.6 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：全城都看明白
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man sings 「全城都看明白」 with a bitter look.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 全城都看明白
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 26%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.09、用色 31 种、平坦块 40%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 26% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.09, 31 colours, 40% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#46 00:43.583–00:44.792 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#46 00:43.583–00:44.792 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_046](shots/shot_046.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：同一页旧书的更近特写，「文理太浅」四个大字占据画面，手指在下方移动。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.0:1（相差 0.0 档）；柔光（几乎没有明暗分界）
-- 画面里物体上的字（不是后期字幕）：文理太浅、臣枝槎徳协、治国之道趙焚洼播、台国之道随挞洼
-- 文字轨（文字/bottom）：全城都看明白
-- [AI 助手 看图] 小字仍是不成字的笔画
-- [AI 助手 看图] 与第 44 镜同一场景、景别更近
+**Visible on screen** (check against the frames)
+- Picture: A tighter close-up of the same old page, the four large characters 「文理太浅」 dominating the frame, the finger moving below.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.0:1 (0.0 stops); soft light (almost no lit / shadow edge)
+- Text on objects in the scene (not subtitles): 文理太浅, 臣枝槎徳协, 治国之道趙焚洼播, 台国之道随挞洼
+- Text track (text/bottom): 全城都看明白
+- [AI assistant review] The small characters are still not real characters
+- [AI assistant review] Same scene as shot 44, tighter
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 69%，3D 渲染 7%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 69%, 3D render 7%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面左侧。特写，略俯拍，旧书页上的四个大字「文理太浅」占满画面上半部，旁边竖排小字，下方一只手的阴影，油灯侧光
-  - 视频提示词：近景，主体在画面左侧，镜头推。特写，略俯拍，四个大字占满画面；镜头继续缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the left of the frame. Close-up, slightly high angle, the four large characters 「文理太浅」 on an old page filling the upper half, small vertical text beside them, a hand's shadow below, oil lamp side light
+  - Video prompt: medium close-up, subject in the left of the frame, camera push-in. Close-up, slightly high angle, the four large characters fill the frame; the slow push-in continues
 
 </details>
 
-<details class="ref"><summary>#47 00:44.792–00:45.417 · 数字人口播</summary>
+<details class="ref"><summary>#47 00:44.792–00:45.417 · AI avatar (talking head)</summary>
 
 ![shot_047](shots/shot_047.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者面部占满画面，边唱边皱眉。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.6:1（相差 0.6 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man's face fills the frame, frowning as he sings.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.6:1 (0.6 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，3D 渲染 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：42% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 17%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 人脸占画面 38%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.21、用色 33 种、平坦块 30%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, 3D render 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 42% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 17% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - A face covers 38% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.21, 33 colours, 30% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#48 00:45.417–00:45.667 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#48 00:45.417–00:45.667 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_048](shots/shot_048.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者面部占满画面，边唱边皱眉。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.6 档）；硬光（明暗分界清楚）
-- 文字轨（文字/middle）：18
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man's face fills the frame, frowning as he sings.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); hard light (sharp shadow edge)
+- Text track (text/middle): 18
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：37% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 5%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.32、用色 34 种、平坦块 18%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 37% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 5% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.32, 34 colours, 18% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#49 00:45.667–00:46.958 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#49 00:45.667–00:46.958 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_049](shots/shot_049.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：阴天贡院墙下，挤满了穿长袍的读书人仰头看榜，前景一个戴瓜皮帽、梳长辫的人背对镜头，镜头缓慢推近。
-- 拍法/打光：全景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧偏前方；光比约 2.4:1（相差 1.3 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：进士又考三回
-- [AI 助手 看图] 远处人群的脸和身体糊成一片、有重复形体
-- [AI 助手 看图] 墙上榜文没有可读的字
+**Visible on screen** (check against the frames)
+- Picture: Under the examination compound wall on an overcast day, scholars in long robes crowd to read the list; in the foreground a man in a skullcap with a queue stands with his back to the camera, slow push-in.
+- Camera / lighting: full shot; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left, three-quarter front; lighting ratio about 2.4:1 (1.3 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 进士又考三回
+- [AI assistant review] Faces and bodies in the distant crowd melt together, with repeated shapes
+- [AI assistant review] The list on the wall has no readable text
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 71%，3D 渲染 7%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 71%, 3D render 7%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面下部正中。全景，平视，前景一个戴瓜皮帽梳长辫的清代读书人背影位于画面左侧，前方黑压压的人群仰头看墙上的长榜，阴天，冷灰调
-  - 视频提示词：主体在画面下部正中，镜头推。全景，平视，前景背影在左侧；人群轻微晃动仰望榜单，前景人物慢慢转头，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: full shot, subject in the lower middle of the frame. Wide shot, eye level, a Qing scholar in a skullcap with a queue seen from behind on the left in the foreground, a dense crowd ahead looking up at a long list on the wall, overcast, cool grey tone
+  - Video prompt: full shot, subject in the lower middle of the frame, camera push-in. Wide shot, eye level, the foreground figure on the left; the crowd sways slightly looking up at the list, the foreground man slowly turns his head, slow push-in
 
 </details>
 
-<details class="ref"><summary>#50 00:46.958–00:47.583 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#50 00:46.958–00:47.583 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_050](shots/shot_050.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者唱「进士又考三回」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.4:1（相差 0.5 档）；硬光（明暗分界清楚）
-- 文字轨（文字/bottom）：进士又考三回
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man sings 「进士又考三回」.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.4:1 (0.5 stops); hard light (sharp shadow edge)
+- Text track (text/bottom): 进士又考三回
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：33% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 7%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.34、用色 35 种、平坦块 17%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 33% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 7% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.34, 35 colours, 17% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#51 00:47.583–00:48.208 · AI 生成视频</summary>
+<details class="ref"><summary>#51 00:47.583–00:48.208 · AI-generated video</summary>
 
 ![shot_051](shots/shot_051.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：阴天贡院墙下，挤满了穿长袍的读书人仰头看榜，前景一个戴瓜皮帽、梳长辫的人背对镜头，镜头缓慢推近。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.0:1（相差 0.0 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 远处人群的脸和身体糊成一片、有重复形体
-- [AI 助手 看图] 墙上榜文没有可读的字
+**Visible on screen** (check against the frames)
+- Picture: Under the examination compound wall on an overcast day, scholars in long robes crowd to read the list; in the foreground a man in a skullcap with a queue stands with his back to the camera, slow push-in.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.0:1 (0.0 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] Faces and bodies in the distant crowd melt together, with repeated shapes
+- [AI assistant review] The list on the wall has no readable text
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 70%，3D 渲染 8%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 23%、95% 像素仅用 36 种颜色、横竖直边 27%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 70%, 3D render 8%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 23% flat colour blocks, 95% of pixels use only 36 colours, 27% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面左侧。全景，平视，前景一个戴瓜皮帽梳长辫的清代读书人背影位于画面左侧，前方黑压压的人群仰头看墙上的长榜，阴天，冷灰调
-  - 视频提示词：中景，主体在画面左侧，镜头推。全景，平视，前景背影在左侧；人群轻微晃动仰望榜单，前景人物慢慢转头，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the left of the frame. Wide shot, eye level, a Qing scholar in a skullcap with a queue seen from behind on the left in the foreground, a dense crowd ahead looking up at a long list on the wall, overcast, cool grey tone
+  - Video prompt: medium shot, subject in the left of the frame, camera push-in. Wide shot, eye level, the foreground figure on the left; the crowd sways slightly looking up at the list, the foreground man slowly turns his head, slow push-in
 
 </details>
 
-<details class="ref"><summary>#52 00:48.208–00:48.792 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#52 00:48.208–00:48.792 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_052](shots/shot_052.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者对着前景麦克风唱「三甲垫底那一排」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.5 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：三甲垫底那一排
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man sings 「三甲垫底那一排」 into a foreground mic.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.5 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 三甲垫底那一排
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 37%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 39%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.18、用色 35 种、平坦块 32%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 37%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 39% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.18, 35 colours, 32% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#53 00:48.792–00:50.375 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#53 00:48.792–00:50.375 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_053](shots/shot_053.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者对着前景麦克风唱「三甲垫底那一排」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.6 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：三甲垫底那一排
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man sings 「三甲垫底那一排」 into a foreground mic.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 三甲垫底那一排
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 21%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.02、用色 31 种、平坦块 50%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.50），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 21% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.02, 31 colours, 50% flat blocks
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.50) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#54 00:50.375–00:53.458 · AI 生成视频 + 代码/剪辑叠加（字幕、文字标注）</summary>
+<details class="ref"><summary>#54 00:50.375–00:53.458 · AI-generated video + code / editor overlays (subtitles, text labels)</summary>
 
 ![shot_054](shots/shot_054.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：阴云下的城墙外，左侧前景一位蓄须将领手持卷轴侧身肃立，背景大批持长矛的清军列队行进，镜头缓慢推进。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧偏前方；光比约 1.8:1（相差 0.9 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：四十出头才学带兵 / 靖港头一仗就败
-- 文字轨（文字/middle）：A
-- [AI 助手 看图] 远处士兵形体重复、动作同步，细节糊
-- [AI 助手 看图] 旗帜和长矛轮廓在帧间轻微闪烁
+**Visible on screen** (check against the frames)
+- Picture: Outside a city wall under heavy clouds, a bearded commander holding a scroll stands sideways in the left foreground while ranks of spear-carrying Qing troops march behind, slow push-in.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left, three-quarter front; lighting ratio about 1.8:1 (0.9 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 四十出头才学带兵 / 靖港头一仗就败
+- Text track (text/middle): A
+- [AI assistant review] Distant soldiers repeat in shape and move in sync; details are mushy
+- [AI assistant review] Flags and spear outlines flicker slightly between frames
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 71%，3D 渲染 9%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 29%、95% 像素仅用 24 种颜色、横竖直边 21%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 71%, 3D render 9%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 29% flat colour blocks, 95% of pixels use only 24 colours, 21% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面下部正中。全景，平视，前景左侧一位蓄须清代将领侧身手持卷轴，背景城墙下大批持长矛的清军列队，阴云密布，低饱和
-  - 视频提示词：中景，主体在画面下部正中，镜头推。全景，平视，将领位于左侧前景；背景士兵列队行进，旗帜飘动，镜头缓慢推进
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the lower middle of the frame. Wide shot, eye level, a bearded Qing commander side-on holding a scroll in the left foreground, ranks of spear-carrying Qing troops below a city wall behind, heavy clouds, low saturation
+  - Video prompt: medium shot, subject in the lower middle of the frame, camera push-in. Wide shot, eye level, the commander in the left foreground; troops march behind, flags fluttering, slow push-in
 
 </details>
 
-<details class="ref"><summary>#55 00:53.458–00:54.208 · 数字人口播 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#55 00:53.458–00:54.208 · AI avatar (talking head) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_055](shots/shot_055.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者侧脸对麦克风唱「靖港头一仗就败」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.2 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：靖港头一仗就败
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man's profile to the mic as he sings 「靖港头一仗就败」.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.2 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 靖港头一仗就败
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 23%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.06、用色 36 种、平坦块 45%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 23% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.06, 36 colours, 45% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#56 00:54.208–00:56.208 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#56 00:54.208–00:56.208 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_056](shots/shot_056.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：夜间江上木船，浑身湿透的白须老者双手撑在船板上，被身后的部下从江水里拉上船，船头挂着一盏油灯，背后浪花翻涌。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.3 档）；硬光（明暗分界清楚）
-- 文字轨（文字/bottom）：湘江水冷是部下把我捞上来
-- [AI 助手 看图] 湿衣服的反光和水滴过于均匀
-- [AI 助手 看图] 身后部下的手和脸被裁切、轮廓不稳定
+**Visible on screen** (check against the frames)
+- Picture: A wooden boat on a night river: a drenched white-bearded old man braced on the deck with both hands as his men haul him out of the water, an oil lamp at the bow, waves churning behind.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.3 stops); hard light (sharp shadow edge)
+- Text track (text/bottom): 湘江水冷是部下把我捞上来
+- [AI assistant review] Reflections on the wet clothes and the water drops are too uniform
+- [AI assistant review] The hands and faces of the men behind are cropped and unstable
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 78%，数字人口播 8%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：50% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 3%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.41、用色 39 种、平坦块 8%
-  - 逐帧清晰度呈周期性起伏（周期 2 帧，相关 0.04），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 78%, AI avatar (talking head) 8%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 50% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 3% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.41, 39 colours, 8% flat blocks
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.04) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面上部右侧。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，浑身湿透双手撑在木船船板上位于画面中部，身后有部下伸手拉他，船头挂一盏油灯，夜晚江面浪花，冷暗调
-  - 视频提示词：近景，主体在画面上部右侧，镜头推。中景，平视，老者居中撑着船板；他喘着气抬头，身后部下拉住他的胳膊，浪花拍打船舷，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the upper right of the frame. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, drenched, braced with both hands on the deck of a wooden boat in the middle of frame, a man behind reaching to pull him, an oil lamp at the bow, waves on the night river, cool dark tone
+  - Video prompt: medium close-up, subject in the upper right of the frame, camera push-in. Medium shot, eye level, the old man centred, braced on the deck; panting, he lifts his head as a man behind grips his arm, waves slap the gunwale, slow push-in
 
 </details>
 
-<details class="ref"><summary>#57 00:56.208–00:56.917 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#57 00:56.208–00:56.917 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_057](shots/shot_057.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者侧脸低头唱，表情沉重。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.2:1（相差 0.3 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/middle）：天
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man's profile, head lowered as he sings, heavy expression.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.2:1 (0.3 stops); soft light (almost no lit / shadow edge)
+- Text track (text/middle): 天
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 45%，AI 生成视频 36%，3D 渲染 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 44%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.21、用色 42 种、平坦块 22%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 45%, AI-generated video 36%, 3D render 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 44% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.21, 42 colours, 22% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#58 00:56.917–00:58.417 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#58 00:56.917–00:58.417 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_058](shots/shot_058.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：夜晚水战，燃烧的战船上士兵持刀剪影激烈交战，背景火光和浓烟，旗帜飘动。
-- 拍法/打光：特写；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧偏前方；光比约 1.8:1（相差 0.9 档）；中等柔度
-- 文字轨（字幕/bottom）：湖口再败座船被截 / 我又被拉回来
-- [AI 助手 看图] 人物剪影的四肢和兵器在帧间粘连变形
-- [AI 助手 看图] 火焰和烟的运动是生成视频常见的流动感
+**Visible on screen** (check against the frames)
+- Picture: A night naval battle: silhouetted soldiers fighting with blades on a burning warship, fire and thick smoke behind, flags fluttering.
+- Camera / lighting: close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left, three-quarter front; lighting ratio about 1.8:1 (0.9 stops); medium-soft
+- Text track (subtitle/bottom): 湖口再败座船被截 / 我又被拉回来
+- [AI assistant review] Silhouetted limbs and weapons stick together and deform between frames
+- [AI assistant review] The flames and smoke have the fluid motion common in generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 78%，数字人口播 6%，3D 渲染 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈照片/视频特征：噪声 σ=0.35、用色 82 种、平坦块 8%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 78%, AI avatar (talking head) 6%, 3D render 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Photographic texture: noise σ=0.35, 82 colours, 8% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，主体在画面下部正中。全景，略仰拍，夜晚燃烧的木战船甲板上一群士兵剪影持刀交战，背后熊熊火光和浓烟，破旗飘动，高反差
-  - 视频提示词：特写，主体在画面下部正中，镜头推。全景，略仰拍，士兵剪影在甲板上交战；火光闪烁，浓烟翻滚，镜头缓慢推进
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, subject in the lower middle of the frame. Wide shot, slight low angle, silhouetted soldiers fighting with blades on the deck of a burning wooden warship at night, roaring fire and thick smoke behind, torn flags fluttering, high contrast
+  - Video prompt: close-up, subject in the lower middle of the frame, camera push-in. Wide shot, slight low angle, silhouetted soldiers fighting on deck; flames flicker, smoke billows, slow push-in
 
 </details>
 
-<details class="ref"><summary>#59 00:58.417–00:58.917 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#59 00:58.417–00:58.917 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_059](shots/shot_059.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者张大嘴唱「我又被拉回来」，情绪激动。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.2:1（相差 0.2 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：我又被拉回来
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man sings 「我又被拉回来」 with his mouth wide open, agitated.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.2:1 (0.2 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 我又被拉回来
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 45%，AI 生成视频 37%，3D 渲染 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 47%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.27、用色 45 种、平坦块 19%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 45%, AI-generated video 37%, 3D render 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 47% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.27, 45 colours, 19% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#60 00:58.917–00:59.500 · 数字人口播 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#60 00:58.917–00:59.500 · AI avatar (talking head) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_060](shots/shot_060.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者张大嘴唱「我又被拉回来」，情绪激动。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：我又被拉回来
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man sings 「我又被拉回来」 with his mouth wide open, agitated.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 我又被拉回来
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 37%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 31%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.17、用色 42 种、平坦块 31%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 37%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 31% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.17, 42 colours, 31% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#61 00:59.500–00:59.625 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#61 00:59.500–00:59.625 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_061](shots/shot_061.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者张大嘴唱「我又被拉回来」，情绪激动。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：我又被拉回来
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man sings 「我又被拉回来」 with his mouth wide open, agitated.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 我又被拉回来
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 21%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.03、用色 33 种、平坦块 47%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 21% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.03, 33 colours, 47% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。大特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Extreme close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#62 00:59.625–01:02.542 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#62 00:59.625–01:02.542 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_062](shots/shot_062.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：昏暗营帐里，白须老者低头执笔写字，背后帐门外是夜色中的营火，镜头缓慢推近。
-- 拍法/打光：特写；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.8:1（相差 0.9 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：祁门被围遗瞩写好 / 祁门被围遗嘱写好 / 不肯退营等最坏
-- [AI 助手 看图] 笔杆与手指交接处轻微变形
-- [AI 助手 看图] 背景营火是模糊光点
+**Visible on screen** (check against the frames)
+- Picture: In a dim army tent the white-bearded old man writes with a brush, head bowed, campfires in the night outside the tent flap, slow push-in.
+- Camera / lighting: close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.8:1 (0.9 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 祁门被围遗瞩写好 / 祁门被围遗嘱写好 / 不肯退营等最坏
+- [AI assistant review] The brush shaft and fingers blend slightly where they meet
+- [AI assistant review] The campfires behind are blurry points of light
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 81%，数字人口播 8%，2D 动画 2%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：45% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 0%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.39、用色 38 种、平坦块 8%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 81%, AI avatar (talking head) 8%, 2D animation 2% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 45% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 0% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.39, 38 colours, 8% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，主体在画面上部正中。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，坐在画面中部低头执毛笔写字，背后营帐门外夜色中点点营火，冷暗调
-  - 视频提示词：特写，主体在画面上部正中。近景，平视，老者居中；他低头一笔一笔写字，神情凝重，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, subject in the upper middle of the frame. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, sitting in the middle of frame writing with a brush, head bowed, campfires in the night outside the tent flap, cool dark tone
+  - Video prompt: close-up, subject in the upper middle of the frame. Close shot, eye level, the old man centred; he writes stroke by stroke, face grave, slow push-in
 
 </details>
 
-<details class="ref"><summary>#63 01:02.542–01:04.667 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#63 01:02.542–01:04.667 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_063](shots/shot_063.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：乌云翻滚的天空下，一群士兵剪影挥锹抡锤挖壕筑寨，背景有木制瞭望塔，低机位。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：结硬寨打呆仗 / 结硬寨打果仗
-- [AI 助手 看图] 剪影人物的工具和手臂在帧间粘连
-- [AI 助手 看图] 动作节奏一致，像生成的循环动作
+**Visible on screen** (check against the frames)
+- Picture: Under a churning stormy sky, silhouetted soldiers swing shovels and hammers digging trenches and building a fort, wooden watchtowers behind, low angle.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 结硬寨打呆仗 / 结硬寨打果仗
+- [AI assistant review] Silhouetted tools and arms stick together between frames
+- [AI assistant review] The movements repeat at the same rhythm, like a generated loop
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 70%，3D 渲染 9%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 37%、95% 像素仅用 26 种颜色、横竖直边 13%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.68），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 70%, 3D render 9%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 37% flat colour blocks, 95% of pixels use only 26 colours, 13% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.68) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面下部正中。全景，低机位略仰拍，暗色泥地上一群士兵剪影挥锹抡锤挖壕沟、打木桩，背景木制瞭望塔和乌云翻滚的天空，高反差
-  - 视频提示词：中景，主体在画面下部正中，镜头摇/移。全景，低机位，士兵剪影在前景挖土打桩；他们反复挥动工具，乌云翻滚，镜头缓慢横移
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the lower middle of the frame. Wide shot, low angle slightly upward, silhouetted soldiers digging trenches and driving stakes on dark muddy ground, wooden watchtowers and a churning stormy sky behind, high contrast
+  - Video prompt: medium shot, subject in the lower middle of the frame, camera pan / track. Wide shot, low angle, silhouetted soldiers digging and driving stakes in the foreground; they swing their tools again and again under churning clouds, slow lateral move
 
 </details>
 
-<details class="ref"><summary>#64 01:04.667–01:05.375 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#64 01:04.667–01:05.375 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_064](shots/shot_064.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者低头站在麦克风后沉默，没有开口。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.6 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man stands silent behind the mic, head bowed, not singing.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 12%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.01、用色 26 种、平坦块 52%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 12% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.01, 26 colours, 52% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。中景，平视，老者站在麦克风后；他低头沉默，轻轻叹气，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Medium shot, eye level, the old man behind the mic; he bows his head in silence and sighs softly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#65 01:05.375–01:07.167 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#65 01:05.375–01:07.167 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_065](shots/shot_065.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：乌云翻滚的天空下，一群士兵剪影挥锹抡锤挖壕筑寨，背景有木制瞭望塔，低机位。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧偏前方；光比约 2.3:1（相差 1.2 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：笨人只会慢慢挨
-- [AI 助手 看图] 剪影人物的工具和手臂在帧间粘连
-- [AI 助手 看图] 动作节奏一致，像生成的循环动作
+**Visible on screen** (check against the frames)
+- Picture: Under a churning stormy sky, silhouetted soldiers swing shovels and hammers digging trenches and building a fort, wooden watchtowers behind, low angle.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left, three-quarter front; lighting ratio about 2.3:1 (1.2 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 笨人只会慢慢挨
+- [AI assistant review] Silhouetted tools and arms stick together between frames
+- [AI assistant review] The movements repeat at the same rhythm, like a generated loop
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 69%，3D 渲染 9%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 37%、95% 像素仅用 25 种颜色、横竖直边 13%
-  - 逐帧清晰度呈周期性起伏（周期 6 帧，相关 0.18），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 69%, 3D render 9%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 37% flat colour blocks, 95% of pixels use only 25 colours, 13% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 6 frames, correlation 0.18) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面下部正中。全景，低机位略仰拍，暗色泥地上一群士兵剪影挥锹抡锤挖壕沟、打木桩，背景木制瞭望塔和乌云翻滚的天空，高反差
-  - 视频提示词：中景，主体在画面下部正中，镜头摇/移。全景，低机位，士兵剪影在前景挖土打桩；他们反复挥动工具，乌云翻滚，镜头缓慢横移
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the lower middle of the frame. Wide shot, low angle slightly upward, silhouetted soldiers digging trenches and driving stakes on dark muddy ground, wooden watchtowers and a churning stormy sky behind, high contrast
+  - Video prompt: medium shot, subject in the lower middle of the frame, camera pan / track. Wide shot, low angle, silhouetted soldiers digging and driving stakes in the foreground; they swing their tools again and again under churning clouds, slow lateral move
 
 </details>
 
-<details class="ref"><summary>#66 01:07.167–01:10.000 · 数字人口播 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#66 01:07.167–01:10.000 · AI avatar (talking head) + code / editor overlays (subtitles)</summary>
 
 ![shot_066](shots/shot_066.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.3:1（相差 1.2 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：笨人只会慢慢挨 / 打脱牙和血吞
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.3:1 (1.2 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 笨人只会慢慢挨 / 打脱牙和血吞
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 23%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.03、用色 33 种、平坦块 48%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.30），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 23% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.03, 33 colours, 48% flat blocks
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.30) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#67 01:10.000–01:10.542 · 数字人口播 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#67 01:10.000–01:10.542 · AI avatar (talking head) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_067](shots/shot_067.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.8:1（相差 0.8 档）；硬光（明暗分界清楚）
-- 文字轨（文字/bottom）：京城骂完长沙骂
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.8:1 (0.8 stops); hard light (sharp shadow edge)
+- Text track (text/bottom): 京城骂完长沙骂
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 16%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.03、用色 28 种、平坦块 50%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 16% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.03, 28 colours, 50% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#68 01:10.542–01:11.792 · 数字人口播 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#68 01:10.542–01:11.792 · AI avatar (talking head) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_068](shots/shot_068.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.2 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：京城骂完长沙骂
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.2 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 京城骂完长沙骂
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 24%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.10、用色 34 种、平坦块 40%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 24% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.10, 34 colours, 40% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#69 01:11.792–01:14.583 · 数字人口播 + 代码/剪辑叠加（字幕、图形贴片）</summary>
+<details class="ref"><summary>#69 01:11.792–01:14.583 · AI avatar (talking head) + code / editor overlays (subtitles, static graphics)</summary>
 
 ![shot_069](shots/shot_069.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.2 档）；柔光（几乎没有明暗分界）
-- 文字轨（字幕/bottom）：京城骂完长沙骂 / 打脱牙和血吞
-- 文字轨（字幕/bottom）：2 / COD
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.2 stops); soft light (almost no lit / shadow edge)
+- Text track (subtitle/bottom): 京城骂完长沙骂 / 打脱牙和血吞
+- Text track (subtitle/bottom): 2 / COD
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 53%，AI 生成视频 34%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 15%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.03、用色 34 种、平坦块 46%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
-  - 100% 的采样帧有正脸且机位固定，音轨有人声
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 53%, AI-generated video 34%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 15% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.03, 34 colours, 46% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
+  - 100% of sampled frames show a frontal face on a fixed camera, voice on the audio track
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#70 01:14.583–01:16.000 · 数字人口播 + 代码/剪辑叠加（字幕、图形贴片）</summary>
+<details class="ref"><summary>#70 01:14.583–01:16.000 · AI avatar (talking head) + code / editor overlays (subtitles, static graphics)</summary>
 
 ![shot_070](shots/shot_070.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：打脱牙和血吞 / 长沙骂完江西骂
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 打脱牙和血吞 / 长沙骂完江西骂
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 23%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.10、用色 35 种、平坦块 40%
-  - 逐帧清晰度呈周期性起伏（周期 2 帧，相关 0.51），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 23% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.10, 35 colours, 40% flat blocks
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.51) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#71 01:16.000–01:17.292 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#71 01:16.000–01:17.292 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_071](shots/shot_071.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：长沙骂完江西骂
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 长沙骂完江西骂
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 27%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.08、用色 35 种、平坦块 41%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 27% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.08, 35 colours, 41% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#72 01:17.292–01:20.208 · 数字人口播 + 代码/剪辑叠加（字幕、文字标注、图形贴片）</summary>
+<details class="ref"><summary>#72 01:17.292–01:20.208 · AI avatar (talking head) + code / editor overlays (subtitles, text labels, static graphics)</summary>
 
 ![shot_072](shots/shot_072.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面左侧偏前方；光比约 1.5:1（相差 0.6 档）；硬光（明暗分界清楚）
-- 文字轨（字幕/bottom）：长沙骂完江西骂 / 岳州败靖港败湖口败 / D
-- 文字轨（文字/bottom）：C
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame left, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); hard light (sharp shadow edge)
+- Text track (subtitle/bottom): 长沙骂完江西骂 / 岳州败靖港败湖口败 / D
+- Text track (text/bottom): C
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 16%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.04、用色 35 种、平坦块 44%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 16% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.04, 35 colours, 44% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#73 01:20.208–01:21.208 · 数字人口播</summary>
+<details class="ref"><summary>#73 01:20.208–01:21.208 · AI avatar (talking head)</summary>
 
 ![shot_073](shots/shot_073.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：37% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 19%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 人脸占画面 36%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.19、用色 36 种、平坦块 29%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 37% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 19% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - A face covers 36% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.19, 36 colours, 29% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#74 01:21.208–01:25.458 · 数字人口播 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#74 01:21.208–01:25.458 · AI avatar (talking head) + code / editor overlays (subtitles)</summary>
 
 ![shot_074](shots/shot_074.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者戴耳机对着麦克风唱副歌「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」，几刀景别和角度轮换。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；硬光（明暗分界清楚）
-- 文字轨（字幕/bottom）：口一口和血吞 / 一口一口和血吞
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: in headphones the old man sings the chorus into the mic: 「打脱牙和血吞」「京城骂完长沙骂」「长沙骂完江西骂」「岳州败靖港败湖口败」「一口一口和血吞」, with shot size and angle rotating across the cuts.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); hard light (sharp shadow edge)
+- Text track (subtitle/bottom): 口一口和血吞 / 一口一口和血吞
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 25%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.08、用色 34 种、平坦块 41%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 25% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.08, 34 colours, 41% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#75 01:25.458–01:27.125 · AI 生成视频</summary>
+<details class="ref"><summary>#75 01:25.458–01:27.125 · AI-generated video</summary>
 
 ![shot_075](shots/shot_075.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜光条纹，画面缓慢推移。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧（侧光）；光比约 5.1:1（相差 2.4 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 船舷、木桨和背景光斑之间有视差，镜头有真实的前推感，不是单张图推拉
-- [AI 助手 看图] 船内麻绳纹理在帧间轻微游移，是生成画面
+**Visible on screen** (check against the frames)
+- Picture: The curved gunwale of an old black wooden boat cuts diagonally across the frame, two oars and a coil of rope inside, grey mist and slanted light stripes behind, slow move.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left (side light); lighting ratio about 5.1:1 (2.4 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Parallax between gunwale, oars and background light, a real sense of the camera pushing forward: not a single image being moved
+- [AI assistant review] The rope texture inside the boat drifts slightly between frames: generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 74%，3D 渲染 9%，2D 动画 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 41%、95% 像素仅用 26 种颜色、横竖直边 8%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.95），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 74%, 3D render 9%, 2D animation 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 41% flat colour blocks, 95% of pixels use only 26 colours, 8% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.95) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面下部正中。近景，略俯拍，一艘黑色旧木船的船舷弧线从画面右下斜切到上方，船舱里放着两支木桨和一捆麻绳，背景灰色雾气和斜光条纹，低饱和
-  - 视频提示词：主体在画面下部正中，镜头推。近景，略俯拍，船舷斜切画面右侧；镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Close shot, slightly high angle, the curved gunwale of an old black wooden boat cutting from lower right to the top, two oars and a coil of rope inside, grey mist and slanted light stripes behind, low saturation
+  - Video prompt: medium close-up, subject in the lower middle of the frame, camera push-in. Close shot, slightly high angle, the gunwale cutting across the right side; slow push-in
 
 </details>
 
-<details class="ref"><summary>#76 01:27.125–01:28.333 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#76 01:27.125–01:28.333 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_076](shots/shot_076.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜光。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；侧前方主光 + 补光（标准布光）；主光画面左侧偏前方；光比约 1.6:1（相差 0.7 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 水面波纹持续自然流动，高光在波纹上闪动，不是整图推拉
-- [AI 助手 看图] 远处弧形水平线和天空光斑稳定
+**Visible on screen** (check against the frames)
+- Picture: Close-up of dark water in black and white tones, fine ripples rolling continuously, a curved horizon in the distance, a gloomy sky casting slanted light.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); three-quarter key + fill (standard set-up); key light frame left, three-quarter front; lighting ratio about 1.6:1 (0.7 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] The ripples keep flowing naturally and highlights glint on them: not a whole-image move
+- [AI assistant review] The curved horizon and the light patches in the sky stay stable
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 74%，3D 渲染 7%，数字人口播 6%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.53），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 74%, 3D render 7%, AI avatar (talking head) 6% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.53) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面下部正中。近景，低机位贴近水面，暗色水面占画面下三分之二，远处弧形水平线，上方灰暗天空有斜光斑，黑白低饱和
-  - 视频提示词：主体在画面下部正中，镜头拉。近景，低机位，水面占满下半画面；波纹持续荡漾，镜头缓慢前推
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Close shot, low angle close to the water, dark water filling the lower two thirds, a curved horizon far away, a dim sky with slanted light patches above, black and white low saturation
+  - Video prompt: medium close-up, subject in the lower middle of the frame, camera pull-out. Close shot, low angle, water filling the lower half; ripples keep rolling, slow push forward
 
 </details>
 
-<details class="ref"><summary>#77 01:28.333–01:28.583 · AI 生成视频</summary>
+<details class="ref"><summary>#77 01:28.333–01:28.583 · AI-generated video</summary>
 
 ![shot_077](shots/shot_077.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者站在麦克风前，胸前仙鹤补子，短暂停在画面上。
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.5:1（相差 1.3 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 与开场录音棚中景同一角色同一布景，人物有细微动作
-- [AI 助手 看图] 极短的一刀，用来卡节拍
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man stands at the mic, crane badge on his chest, held on screen for a moment.
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.5:1 (1.3 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Same character and set as the opening studio medium shot, with slight movement
+- [AI assistant review] A very short cut used to hit the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 63%，数字人口播 8%，代码/模板渲染 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 75% 的相邻帧完全重复，只有局部元素在动（典型的模板/MG 动画或定格后局部动效）
-  - 纹理呈渲染特征：平坦色块 59%、95% 像素仅用 21 种颜色、横竖直边 13%
-  - 背景 97% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
-  - 100% 的采样帧有正脸且机位固定，音轨有人声
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 63%, AI avatar (talking head) 8%, code / template render 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 75% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - Rendered texture: 59% flat colour blocks, 95% of pixels use only 21 colours, 13% axis-aligned edges
+  - 97% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
+  - 100% of sampled frames show a frontal face on a fixed camera, voice on the audio track
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前，轻轻抬眼，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic, lifting his eyes slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#78 01:28.583–01:30.750 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#78 01:28.583–01:30.750 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_078](shots/shot_078.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：昏暗室内，穿官服的白须老者用右手捂住右眼，神情疲惫苍老，镜头缓慢推近。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；中等柔度
-- 文字轨（文字/bottom）：同治九年右眼失明
-- [AI 助手 看图] 手指和眼窝交接处轻微融合
-- [AI 助手 看图] 皮肤纹理过于均匀
+**Visible on screen** (check against the frames)
+- Picture: In a dim room the white-bearded old man in official robes covers his right eye with his right hand, tired and aged, slow push-in.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); medium-soft
+- Text track (text/bottom): 同治九年右眼失明
+- [AI assistant review] Fingers and eye socket merge slightly where they meet
+- [AI assistant review] Skin texture is too even
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 73%，数字人口播 6%，3D 渲染 6%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.73），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 73%, AI avatar (talking head) 6%, 3D render 6% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.73) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面正中。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，在画面中部用右手捂住右眼，闭眼皱眉，昏暗室内，冷暗调
-  - 视频提示词：主体在画面正中，镜头推。近景，平视，老者居中；他缓缓抬手捂住右眼，眉头紧皱，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject centred in frame. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, covering his right eye with his right hand in the middle of frame, eyes closed and brows knitted, dim room, cool dark tone
+  - Video prompt: medium close-up, subject centred in frame, camera push-in. Close shot, eye level, the old man centred; he slowly raises a hand to cover his right eye, brows knitted, slow push-in
 
 </details>
 
-<details class="ref"><summary>#79 01:30.750–01:31.417 · 数字人口播</summary>
+<details class="ref"><summary>#79 01:30.750–01:31.417 · AI avatar (talking head)</summary>
 
 ![shot_079](shots/shot_079.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者正面直视镜头开口唱，表情沉重。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.1:1（相差 1.1 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man faces the lens and sings, heavy expression.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.1:1 (1.1 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：43% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 14%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.18、用色 35 种、平坦块 30%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 43% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 14% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.18, 35 colours, 30% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#80 01:31.417–01:33.333 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#80 01:31.417–01:33.333 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_080](shots/shot_080.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：白须老者闭眼按揉太阳穴和眼睛，神情眩晕痛苦，镜头缓慢推近。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧偏前方；光比约 1.7:1（相差 0.8 档）；中等柔度
-- 文字轨（文字/bottom）：床在转头晕个不停
-- [AI 助手 看图] 手指在面部滑动时与皮肤轻微粘连
-- [AI 助手 看图] 胡须纹理在帧间游移
+**Visible on screen** (check against the frames)
+- Picture: The white-bearded old man presses and rubs his temple and eyes with eyes closed, dizzy and in pain, slow push-in.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left, three-quarter front; lighting ratio about 1.7:1 (0.8 stops); medium-soft
+- Text track (text/bottom): 床在转头晕个不停
+- [AI assistant review] The fingers stick to the skin slightly as they slide across the face
+- [AI assistant review] Beard texture drifts between frames
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 73%，数字人口播 6%，3D 渲染 6%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.34），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 73%, AI avatar (talking head) 6%, 3D render 6% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.34) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面下部正中。特写，平视，老者脸部偏右，一只手按在额头和眼睛上，闭眼痛苦，灰暗背景，侧光
-  - 视频提示词：近景，主体在画面下部正中，镜头推。特写，平视，老者脸部在画面中部；他闭眼用手揉按太阳穴，身体微晃，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Close-up, eye level, the old man's face right of centre, one hand pressed on his forehead and eyes, eyes closed in pain, dim background, side light
+  - Video prompt: medium close-up, subject in the lower middle of the frame, camera push-in. Close-up, eye level, the old man's face in the middle of frame; eyes closed, he rubs his temple and sways slightly, slow push-in
 
 </details>
 
-<details class="ref"><summary>#81 01:33.333–01:34.000 · AI 生成视频</summary>
+<details class="ref"><summary>#81 01:33.333–01:34.000 · AI-generated video</summary>
 
 ![shot_081](shots/shot_081.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：老者面部大特写，不戴耳机的写实肖像，眼神沉重地直视镜头，镜头缓慢推近。
-- 拍法/打光：大特写；移动机位（稳定器/手持平移）；侧前方主光 + 补光（标准布光）；主光画面右侧偏前方；光比约 1.7:1（相差 0.7 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 皮肤毛孔和皱纹过于规整
-- [AI 助手 看图] 没有口型，只有眨眼和细微呼吸
+**Visible on screen** (check against the frames)
+- Picture: Extreme close-up of the old man's face, a realistic portrait without headphones, staring heavily into the lens, slow push-in.
+- Camera / lighting: extreme close-up; moving camera (gimbal / handheld pan); three-quarter key + fill (standard set-up); key light frame right, three-quarter front; lighting ratio about 1.7:1 (0.7 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Pores and wrinkles are too regular
+- [AI assistant review] No lip movement, only blinking and slight breathing
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，影视片段 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：21% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 4%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.38、用色 41 种、平坦块 8%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, film / TV footage 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 21% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 4% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.38, 41 colours, 8% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面正中。大特写，平视，老者正面直视镜头，脸部占满画面，花白胡须，冷灰背景，侧前方柔光
-  - 视频提示词：主体在画面正中，镜头拉。大特写，平视，老者正面居中；他静静直视镜头，眼神沉重，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: extreme close-up, subject centred in frame. Extreme close-up, eye level, the old man facing the lens, face filling the frame, grey-white beard, cool grey background, soft front-side light
+  - Video prompt: extreme close-up, subject centred in frame, camera pull-out. Extreme close-up, eye level, the old man centred facing the lens; he stares quietly into the lens, eyes heavy, slow push-in
 
 </details>
 
-<details class="ref"><summary>#82 01:34.000–01:39.208 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#82 01:34.000–01:39.208 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_082](shots/shot_082.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：清代谈判长桌前，戴官帽、穿一品官服的白须官员沉重凝视前方，前景是几位西洋人的背影，桌上放着文书，冷调侧光，镜头缓慢推近。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；侧前方主光 + 补光（标准布光）；主光画面右侧偏前方；光比约 1.7:1（相差 0.8 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：带着病被派去天津 / 案子一结卖国贼成了我的名
-- [AI 助手 看图] 前景洋人后脑和肩膀轮廓模糊变形
-- [AI 助手 看图] 桌面反光和文书字迹不可读
+**Visible on screen** (check against the frames)
+- Picture: At a long Qing negotiation table, a white-bearded official in a court hat and first-rank robe stares ahead heavily, several Westerners seen from behind in the foreground, documents on the table, cool side light, slow push-in.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); three-quarter key + fill (standard set-up); key light frame right, three-quarter front; lighting ratio about 1.7:1 (0.8 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 带着病被派去天津 / 案子一结卖国贼成了我的名
+- [AI assistant review] The back of the foreground Westerners' heads and shoulders blur and warp
+- [AI assistant review] Table reflections and document text are unreadable
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 79%，数字人口播 8%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：33% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 1%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.44、用色 55 种、平坦块 3%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 79%, AI avatar (talking head) 8%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 33% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 1% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.44, 55 colours, 3% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面上部正中。中景，平视，戴清代官帽穿一品补服的白须老官员坐在长桌后居中，前景两三位西洋人背影，桌上文书，背景雕花屏风，冷暗调侧光
-  - 视频提示词：近景，主体在画面上部正中，镜头推。中景，平视，老官员居中；他双手按在桌上沉默凝视，前景洋人轻微侧头，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the upper middle of the frame. Medium shot, eye level, an old white-bearded official in a Qing court hat and first-rank badge robe sitting centred behind a long table, two or three Westerners seen from behind in the foreground, documents on the table, carved screens behind, cool dark side light
+  - Video prompt: medium close-up, subject in the upper middle of the frame, camera push-in. Medium shot, eye level, the old official centred; hands on the table, he stares in silence as the foreground Westerners turn their heads slightly, slow push-in
 
 </details>
 
-<details class="ref"><summary>#83 01:39.208–01:40.333 · 数字人口播</summary>
+<details class="ref"><summary>#83 01:39.208–01:40.333 · AI avatar (talking head)</summary>
 
 ![shot_083](shots/shot_083.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚特写：老者正面对口型唱，眉头紧锁。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.6:1（相差 0.7 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close-up: the old man faces the lens lip-syncing, brows knitted.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.6:1 (0.7 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，3D 渲染 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：53% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 10%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.16、用色 35 种、平坦块 34%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, 3D render 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 53% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 10% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.16, 35 colours, 34% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#84 01:40.333–01:41.333 · AI 生成视频 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#84 01:40.333–01:41.333 · AI-generated video + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_084](shots/shot_084.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者一手按着耳机侧头听，边唱「湖广会馆挂我的匾」。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：湖广会馆挂我的匾
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man holds one headphone cup, head tilted as he listens, singing 「湖广会馆挂我的匾」.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 湖广会馆挂我的匾
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 9%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.02、用色 28 种、平坦块 49%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 9% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.02, 28 colours, 49% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中；他一手按住耳机微微侧头，边听边唱，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred; he presses one headphone cup and tilts his head slightly, singing as he listens, slow push-in
 
 </details>
 
-<details class="ref"><summary>#85 01:41.333–01:43.125 · AI 生成视频 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#85 01:41.333–01:43.125 · AI-generated video + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_085](shots/shot_085.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者一手按着耳机侧头听，边唱「湖广会馆挂我的匾」。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：湖广会馆挂我的匾
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man holds one headphone cup, head tilted as he listens, singing 「湖广会馆挂我的匾」.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 湖广会馆挂我的匾
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 12%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.04、用色 30 种、平坦块 47%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 12% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.04, 30 colours, 47% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中；他一手按住耳机微微侧头，边听边唱，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred; he presses one headphone cup and tilts his head slightly, singing as he listens, slow push-in
 
 </details>
 
-<details class="ref"><summary>#86 01:43.125–01:46.125 · AI 生成视频 + 代码/剪辑叠加（字幕）</summary>
+<details class="ref"><summary>#86 01:43.125–01:46.125 · AI-generated video + code / editor overlays (subtitles)</summary>
 
 ![shot_086](shots/shot_086.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：夜里会馆门前，乡民举着火把把写着金字的牌匾砸落在地，牌匾燃起大火。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.6:1（相差 0.7 档）；中等柔度
-- 文字轨（字幕/bottom）：老乡砸了烧成灰烟 / 外惭清议
-- [AI 助手 看图] 牌匾上的金字是不成字的笔画
-- [AI 助手 看图] 人影的手和火把在帧间融合
+**Visible on screen** (check against the frames)
+- Picture: At night outside a guild hall, villagers with torches smash a plaque with gold characters to the ground and it bursts into flames.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.6:1 (0.7 stops); medium-soft
+- Text track (subtitle/bottom): 老乡砸了烧成灰烟 / 外惭清议
+- [AI assistant review] The gold characters on the plaque are not real characters
+- [AI assistant review] The figures' hands and torches merge between frames
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 6%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈照片/视频特征：噪声 σ=0.46、用色 70 种、平坦块 8%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 6%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Photographic texture: noise σ=0.46, 70 colours, 8% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面正中。近景，略仰拍，一块写着金字的木匾斜砸在地上燃烧，背景是古建筑门楼和举火把的人影，夜色，火光暖色与冷调对比
-  - 视频提示词：主体在画面正中，镜头摇/移。近景，略仰拍，燃烧的牌匾斜倒在画面中部；火焰窜起，人影举着火把走过，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject centred in frame. Close shot, slight low angle, a wooden plaque with gold characters smashed at an angle on the ground and burning, an old gatehouse and torch-bearing figures behind, night, warm firelight against cool tones
+  - Video prompt: medium close-up, subject centred in frame, camera pan / track. Close shot, slight low angle, the burning plaque lying askew in the middle of frame; flames leap up, figures with torches walk past, slow push-in
 
 </details>
 
-<details class="ref"><summary>#87 01:46.125–01:47.417 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#87 01:46.125–01:47.417 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_087](shots/shot_087.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者眯眼皱眉，表情痛苦，一只手按在耳机上，唱「外惭清议」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.1:1（相差 1.1 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：外惭清议
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man squints and frowns in pain, one hand on the headphones, singing 「外惭清议」.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.1:1 (1.1 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 外惭清议
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 78%，数字人口播 8%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：29% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 0%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.34、用色 41 种、平坦块 12%
-  - 逐帧清晰度呈周期性起伏（周期 2 帧，相关 0.04），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 78%, AI avatar (talking head) 8%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 29% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 0% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.34, 41 colours, 12% flat blocks
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.04) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。大特写，平视，老者脸部占满画面；他眯眼皱眉，表情痛苦，手按在耳机上，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Extreme close-up, eye level, the old man's face fills the frame; he squints and frowns in pain, hand on the headphones, slow push-in
 
 </details>
 
-<details class="ref"><summary>#88 01:47.417–01:47.917 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#88 01:47.417–01:47.917 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_088](shots/shot_088.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者眯眼皱眉，表情痛苦，一只手按在耳机上，唱「外惭清议」。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.6 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man squints and frowns in pain, one hand on the headphones, singing 「外惭清议」.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 73%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 47%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.26、用色 39 种、平坦块 25%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 73%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 47% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.26, 39 colours, 25% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。大特写，平视，老者脸部占满画面；他眯眼皱眉，表情痛苦，手按在耳机上，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Extreme close-up, eye level, the old man's face fills the frame; he squints and frowns in pain, hand on the headphones, slow push-in
 
 </details>
 
-<details class="ref"><summary>#89 01:47.917–01:49.042 · AI 生成视频</summary>
+<details class="ref"><summary>#89 01:47.917–01:49.042 · AI-generated video</summary>
 
 ![shot_089](shots/shot_089.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者站在麦克风前，胸前仙鹤补子，短暂停在画面上。
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.4:1（相差 1.3 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 与开场录音棚中景同一角色同一布景，人物有细微动作
-- [AI 助手 看图] 极短的一刀，用来卡节拍
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man stands at the mic, crane badge on his chest, held on screen for a moment.
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.4:1 (1.3 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] Same character and set as the opening studio medium shot, with slight movement
+- [AI assistant review] A very short cut used to hit the beat
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 67%，数字人口播 9%，3D 渲染 9%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 55%、95% 像素仅用 22 种颜色、横竖直边 12%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 67%, AI avatar (talking head) 9%, 3D render 9% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 55% flat colour blocks, 95% of pixels use only 22 colours, 12% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中站在麦克风前，轻轻抬眼，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred at the mic, lifting his eyes slightly, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#90 01:49.042–01:51.667 · 数字人口播 + 代码/剪辑叠加（字幕、图形贴片）</summary>
+<details class="ref"><summary>#90 01:49.042–01:51.667 · AI avatar (talking head) + code / editor overlays (subtitles, static graphics)</summary>
 
 ![shot_090](shots/shot_090.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者胸前仙鹤补子，对麦克风唱「内疚神明」「打脱牙和血吞」，最后低头。
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.4:1（相差 1.3 档）；柔光（明暗过渡宽）
-- 文字轨（字幕/bottom）：内疚神明 / 打脱牙和血吞
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: crane badge on his chest, the old man sings 「内疚神明」「打脱牙和血吞」 into the mic, then lowers his head.
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.4:1 (1.3 stops); soft light (wide lit-to-shadow ramp)
+- Text track (subtitle/bottom): 内疚神明 / 打脱牙和血吞
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 53%，AI 生成视频 34%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 7%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.04、用色 27 种、平坦块 46%
-  - 逐帧清晰度呈周期性起伏（周期 2 帧，相关 0.03），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
-  - 100% 的采样帧有正脸且机位固定，音轨有人声
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 53%, AI-generated video 34%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 7% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.04, 27 colours, 46% flat blocks
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.03) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
+  - 100% of sampled frames show a frontal face on a fixed camera, voice on the audio track
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#91 01:51.667–01:52.958 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#91 01:51.667–01:52.958 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_091](shots/shot_091.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者胸前仙鹤补子，对麦克风唱「内疚神明」「打脱牙和血吞」，最后低头。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.2:1（相差 1.1 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：打脱牙和血吞
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: crane badge on his chest, the old man sings 「内疚神明」「打脱牙和血吞」 into the mic, then lowers his head.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.2:1 (1.1 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 打脱牙和血吞
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 11%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.09、用色 32 种、平坦块 41%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.72），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 11% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.09, 32 colours, 41% flat blocks
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.72) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#92 01:52.958–01:55.708 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#92 01:52.958–01:55.708 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_092](shots/shot_092.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者胸前仙鹤补子，对麦克风唱「内疚神明」「打脱牙和血吞」，最后低头。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 2.2:1（相差 1.2 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：打脱牙和血吞
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: crane badge on his chest, the old man sings 「内疚神明」「打脱牙和血吞」 into the mic, then lowers his head.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 2.2:1 (1.2 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 打脱牙和血吞
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 40%，3D 渲染 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：42% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 27%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 人脸占画面 17%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.12、用色 36 种、平坦块 36%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.48），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 40%, 3D render 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 42% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 27% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - A face covers 17% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.12, 36 colours, 36% flat blocks
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.48) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。中景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Medium shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#93 01:55.708–01:59.208 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#93 01:55.708–01:59.208 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_093](shots/shot_093.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上几块烧焦碳化的木板残片，上方升起几缕白烟，背景灰雾。
-- [AI 助手 看图] 焦木上方的白烟持续飘动变形，烟和木头之间有相对运动，不是静图推拉
+**Visible on screen** (check against the frames)
+- Picture: A few charred, carbonised pieces of wooden board on a grey table, wisps of white smoke rising, grey haze behind.
+- [AI assistant review] The white smoke above the charred wood keeps drifting and changing shape, moving relative to the wood: not a still image being moved
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 85%，AI 生成视频 9%，屏幕录制/截图 2%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.06px，无局部运动）→ 静态图推拉：缩放 +1.9%/s，平移 9px/s
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 85%, AI-generated video 9%, screen recording / screenshot 2% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.06px residual, no local motion) → pan/zoom on a still image: zoom +1.9%/s, pan 9px/s
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#94 01:59.208–02:01.583 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#94 01:59.208–02:01.583 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_094](shots/shot_094.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：一艘黑色旧木船的船舷弧线斜切画面，舱内横放两支木桨和一捆麻绳，背景是灰色雾气和斜光条纹，画面缓慢推移。
-- [AI 助手 看图] 船沿、船桨和背景光斑同步平移缩放，画面内部无独立运动
+**Visible on screen** (check against the frames)
+- Picture: The curved gunwale of an old black wooden boat cuts diagonally across the frame, two oars and a coil of rope inside, grey mist and slanted light stripes behind, slow move.
+- [AI assistant review] Gunwale, oars and background light shift and scale together; nothing moves inside the picture
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 73%，AI 生成视频 18%，2D 动画 3%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 97%，残差 0.17px，无局部运动）→ 静态图推拉：缩放 +6.6%/s，平移 38px/s
-  - 纹理呈渲染特征：平坦色块 40%、95% 像素仅用 28 种颜色、横竖直边 7%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 73%, AI-generated video 18%, 2D animation 3% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (97% inliers, 0.17px residual, no local motion) → pan/zoom on a still image: zoom +6.6%/s, pan 38px/s
+  - Rendered texture: 40% flat colour blocks, 95% of pixels use only 28 colours, 7% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#95 02:01.583–02:02.292 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#95 02:01.583–02:02.292 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_095](shots/shot_095.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚侧身中景：老者站在麦克风架前，一手按着耳机低头听。
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio side medium shot: the old man stands at a mic stand, one hand on his headphones, head down, listening.
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 82%，AI 生成视频 10%，屏幕录制/截图 3%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.09px，无局部运动）→ 静态图推拉：缩放 -0.3%/s，平移 3px/s
-  - 纹理呈渲染特征：平坦色块 57%、95% 像素仅用 15 种颜色、横竖直边 23%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 82%, AI-generated video 10%, screen recording / screenshot 3% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.09px residual, no local motion) → pan/zoom on a still image: zoom -0.3%/s, pan 3px/s
+  - Rendered texture: 57% flat colour blocks, 95% of pixels use only 15 colours, 23% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#96 02:02.292–02:04.208 · 静态图 + 推拉动效（AI 生成图） + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#96 02:02.292–02:04.208 · still image + pan/zoom (AI-generated image) + code / editor overlays (text labels)</summary>
 
 ![shot_096](shots/shot_096.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：雾蒙蒙的江边，白须老者站在左侧前景岸边眺望，远处江面停着一艘冒着黑烟的明轮蒸汽船，冷青灰调。
-- 文字轨（文字/bottom）：黄号下了水
-- [AI 助手 看图] 蒸汽船的结构细节糊在一起
-- [AI 助手 看图] 江面倒影和雾气过于均匀
+**Visible on screen** (check against the frames)
+- Picture: On a misty riverbank the white-bearded old man stands in the left foreground gazing out, a paddle steamer belching black smoke on the river far away, cool blue-grey tone.
+- Text track (text/bottom): 黄号下了水
+- [AI assistant review] The steamship's structure melts together
+- [AI assistant review] River reflections and mist are too uniform
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 75%，AI 生成视频 14%，屏幕录制/截图 4%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 97%，残差 0.21px，无局部运动）→ 静态图推拉：缩放 +2.8%/s，平移 14px/s
-  - 纹理呈渲染特征：平坦色块 28%、95% 像素仅用 19 种颜色、横竖直边 24%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 75%, AI-generated video 14%, screen recording / screenshot 4% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (97% inliers, 0.21px residual, no local motion) → pan/zoom on a still image: zoom +2.8%/s, pan 14px/s
+  - Rendered texture: 28% flat colour blocks, 95% of pixels use only 19 colours, 24% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#97 02:04.208–02:04.833 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#97 02:04.208–02:04.833 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_097](shots/shot_097.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚侧脸特写：老者朝画面右侧唱「黄鹄号下了水」。
-- 拍法/打光：大特写；平视；三脚架/支架固定
-- 文字轨（文字/bottom）：黄号下了水
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio profile close-up: the old man faces frame right singing 「黄鹄号下了水」.
+- Camera / lighting: extreme close-up; eye level; tripod / mount
+- Text track (text/bottom): 黄号下了水
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 37%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 19%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.14、用色 39 种、平坦块 37%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 37%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 19% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.14, 39 colours, 37% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#98 02:04.833–02:05.458 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#98 02:04.833–02:05.458 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_098](shots/shot_098.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：雾蒙蒙的江边，白须老者站在左侧前景岸边眺望，远处江面停着一艘冒着黑烟的明轮蒸汽船，冷青灰调。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）
-- 文字轨（文字/bottom）：黄号下了水
-- [AI 助手 看图] 蒸汽船的结构细节糊在一起
-- [AI 助手 看图] 江面倒影和雾气过于均匀
+**Visible on screen** (check against the frames)
+- Picture: On a misty riverbank the white-bearded old man stands in the left foreground gazing out, a paddle steamer belching black smoke on the river far away, cool blue-grey tone.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan)
+- Text track (text/bottom): 黄号下了水
+- [AI assistant review] The steamship's structure melts together
+- [AI assistant review] River reflections and mist are too uniform
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 67%，数字人口播 9%，3D 渲染 9%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 34%、95% 像素仅用 17 种颜色、横竖直边 25%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 67%, AI avatar (talking head) 9%, 3D render 9% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 34% flat colour blocks, 95% of pixels use only 17 colours, 25% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面上部左侧。全景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，站在画面左侧岸边侧身眺望，右侧远处江面一艘冒黑烟的明轮蒸汽船，雾气，冷青灰调
-  - 视频提示词：中景，主体在画面上部左侧，镜头推。全景，平视，老者在左侧前景；他静静望向江面，远处蒸汽船冒着黑烟缓缓前行，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the upper left of the frame. Wide shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, standing side-on on the bank at the left of frame gazing out, a paddle steamer with black smoke far away on the right, mist, cool blue-grey tone
+  - Video prompt: medium shot, subject in the upper left of the frame, camera push-in. Wide shot, eye level, the old man in the left foreground; he gazes at the river as the distant steamer moves slowly, smoking, slow push-in
 
 </details>
 
-<details class="ref"><summary>#99 02:05.458–02:07.083 · 数字人口播</summary>
+<details class="ref"><summary>#99 02:05.458–02:07.083 · AI avatar (talking head)</summary>
 
 ![shot_099](shots/shot_099.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚侧脸特写：老者朝画面右侧唱「黄鹄号下了水」。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；硬光（明暗分界清楚）
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio profile close-up: the old man faces frame right singing 「黄鹄号下了水」.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); hard light (sharp shadow edge)
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 40%，AI 生成视频 37%，3D 渲染 8%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 25%、95% 像素仅用 38 种颜色、横竖直边 12%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.60），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 40%, AI-generated video 37%, 3D render 8% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 25% flat colour blocks, 95% of pixels use only 38 colours, 12% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.60) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。特写，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close-up, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#100 02:07.083–02:09.208 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#100 02:07.083–02:09.208 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_100](shots/shot_100.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：暗色书案上摊着一本写满小字的折子，一只苍老的手按在纸上，旁边有石狮印章和红印泥，镜头缓慢推近。
-- 拍法/打光：中景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧（侧光）；光比约 4.0:1（相差 2.0 档）；柔光（明暗过渡宽）
-- 文字轨（文字/bottom）：幼童出洋的折子我签了
-- [AI 助手 看图] 纸上小字不成字
-- [AI 助手 看图] 手背青筋和手指在帧间轻微变形
+**Visible on screen** (check against the frames)
+- Picture: An open memorial document full of small characters on a dark desk, an aged hand resting on it, a lion-knob seal and red ink paste beside it, slow push-in.
+- Camera / lighting: medium shot; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left (side light); lighting ratio about 4.0:1 (2.0 stops); soft light (wide lit-to-shadow ramp)
+- Text track (text/bottom): 幼童出洋的折子我签了
+- [AI assistant review] The small text on the paper is not real characters
+- [AI assistant review] Veins and fingers on the back of the hand deform slightly between frames
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 73%，3D 渲染 7%，数字人口播 6%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.75），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 73%, 3D render 7%, AI avatar (talking head) 6% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.75) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，主体在画面下部正中。近景，略俯拍，暗色书案上摊开一本写满竖排小字的折子，一只苍老的手按在纸页右侧，左上方一枚石狮钮印章和红色印泥，冷暗调侧光
-  - 视频提示词：中景，主体在画面下部正中，镜头推。近景，略俯拍，折子占画面下半部；苍老的手在纸上移动后抬起，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, subject in the lower middle of the frame. Close shot, slightly high angle, an open memorial full of small vertical characters on a dark desk, an aged hand resting on the right of the page, a lion-knob seal and red ink paste at upper left, cool dark side light
+  - Video prompt: medium shot, subject in the lower middle of the frame, camera push-in. Close shot, slightly high angle, the memorial filling the lower half; the aged hand moves across the paper and lifts, slow push-in
 
 </details>
 
-<details class="ref"><summary>#101 02:09.208–02:10.125 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#101 02:09.208–02:10.125 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_101](shots/shot_101.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身站在防喷罩前，沉默地望向画面右侧。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: the old man stands three-quarter on before the pop filter, silently looking off to the right.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 70%，静态图 + 推拉动效 17%，2D 动画 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 94%，残差 0.21px，无局部运动）→ 静态图推拉：缩放 -3.6%/s，平移 37px/s
-  - 纹理呈渲染特征：平坦色块 55%、95% 像素仅用 24 种颜色、横竖直边 14%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 70%, still image + pan/zoom 17%, 2D animation 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (94% inliers, 0.21px residual, no local motion) → pan/zoom on a still image: zoom -3.6%/s, pan 37px/s
+  - Rendered texture: 55% flat colour blocks, 95% of pixels use only 24 colours, 14% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。近景，平视，老者 3/4 侧身位于画面中部；他静静望向画面右侧，眨眼，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Close shot, eye level, the old man three-quarter on in the middle of frame; he looks quietly off to the right and blinks, slow push-in
 
 </details>
 
-<details class="ref"><summary>#102 02:10.125–02:10.958 · AI 生成视频</summary>
+<details class="ref"><summary>#102 02:10.125–02:10.958 · AI-generated video</summary>
 
 ![shot_102](shots/shot_102.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身站在防喷罩前，沉默地望向画面右侧。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: the old man stands three-quarter on before the pop filter, silently looking off to the right.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 14%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.01、用色 27 种、平坦块 55%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 14% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.01, 27 colours, 55% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。近景，平视，老者 3/4 侧身位于画面中部；他静静望向画面右侧，眨眼，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Close shot, eye level, the old man three-quarter on in the middle of frame; he looks quietly off to the right and blinks, slow push-in
 
 </details>
 
-<details class="ref"><summary>#103 02:10.958–02:11.625 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#103 02:10.958–02:11.625 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_103](shots/shot_103.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者站在麦克风前摊开一只手，边比划边唱「船开那天我没等到」。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.2 档）；柔光（几乎没有明暗分界）
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man stands at the mic, opening one hand in a gesture as he sings 「船开那天我没等到」.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.2 stops); soft light (almost no lit / shadow edge)
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 9%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.02、用色 26 种、平坦块 51%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 9% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.02, 26 colours, 51% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。中景，平视，老者居中站在麦克风前；他抬起一只手摊开比划，边唱边看向一侧，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Medium shot, eye level, the old man centred at the mic; he raises one hand and opens it in a gesture, singing while looking aside, slow push-in
 
 </details>
 
-<details class="ref"><summary>#104 02:11.625–02:12.583 · AI 生成视频 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#104 02:11.625–02:12.583 · AI-generated video + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_104](shots/shot_104.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚中景：老者站在麦克风前摊开一只手，边比划边唱「船开那天我没等到」。
-- 拍法/打光：近景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：船开那天我没等到
-- 文字轨（文字/bottom）：C
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio medium shot: the old man stands at the mic, opening one hand in a gesture as he sings 「船开那天我没等到」.
+- Camera / lighting: medium close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 船开那天我没等到
+- Text track (text/bottom): C
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 67%，数字人口播 9%，3D 渲染 9%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 53%、95% 像素仅用 22 种颜色、横竖直边 18%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 67%, AI avatar (talking head) 9%, 3D render 9% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 53% flat colour blocks, 95% of pixels use only 22 colours, 18% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。中景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：近景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。中景，平视，老者居中站在麦克风前；他抬起一只手摊开比划，边唱边看向一侧，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Medium shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: medium close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Medium shot, eye level, the old man centred at the mic; he raises one hand and opens it in a gesture, singing while looking aside, slow push-in
 
 </details>
 
-<details class="ref"><summary>#105 02:12.583–02:14.000 · 数字人口播</summary>
+<details class="ref"><summary>#105 02:12.583–02:14.000 · AI avatar (talking head)</summary>
 
 ![shot_105](shots/shot_105.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，语气平静。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.4:1（相差 0.4 档）；硬光（明暗分界清楚）
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: three-quarter on to the mic, the old man sings 「通籍三十年官至极品」「学业一无所成」 in a calm voice.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.4:1 (0.4 stops); hard light (sharp shadow edge)
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 21%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.04、用色 30 种、平坦块 47%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.66），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 21% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.04, 30 colours, 47% flat blocks
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.66) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#106 02:14.000–02:17.250 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#106 02:14.000–02:17.250 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_106](shots/shot_106.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，语气平静。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：通籍三十年官至极品
-- 文字轨（文字/middle）：大
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: three-quarter on to the mic, the old man sings 「通籍三十年官至极品」「学业一无所成」 in a calm voice.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 通籍三十年官至极品
+- Text track (text/middle): 大
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 24%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.11、用色 32 种、平坦块 39%
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 24% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.11, 32 colours, 39% flat blocks
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头拉。近景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pull-out. Close shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#107 02:17.250–02:18.875 · 数字人口播 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#107 02:17.250–02:18.875 · AI avatar (talking head) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_107](shots/shot_107.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，语气平静。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.6 档）；中等柔度
-- 文字轨（文字/middle）：大
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: three-quarter on to the mic, the old man sings 「通籍三十年官至极品」「学业一无所成」 in a calm voice.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.6 stops); medium-soft
+- Text track (text/middle): 大
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 38%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 27%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.19、用色 34 种、平坦块 32%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.47），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 38%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 27% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.19, 34 colours, 32% flat blocks
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.47) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。近景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#108 02:18.875–02:22.333 · 数字人口播 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#108 02:18.875–02:22.333 · AI avatar (talking head) + code / editor overlays (text labels)</summary>
 
 ![shot_108](shots/shot_108.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，语气平静。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.4:1（相差 0.5 档）；中等柔度
-- 文字轨（文字/bottom）：学业一无所成
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: three-quarter on to the mic, the old man sings 「通籍三十年官至极品」「学业一无所成」 in a calm voice.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.4:1 (0.5 stops); medium-soft
+- Text track (text/bottom): 学业一无所成
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 40%，影视片段 3%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：38% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 7%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 纹理呈照片/视频特征：噪声 σ=0.30、用色 33 种、平坦块 20%
-  - 逐帧清晰度呈周期性起伏（周期 2 帧，相关 0.14），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 40%, film / TV footage 3% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 38% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 7% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - Photographic texture: noise σ=0.30, 33 colours, 20% flat blocks
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.14) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。近景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#109 02:22.333–02:23.042 · 数字人口播 + 代码/剪辑叠加（文字标注、图形贴片）</summary>
+<details class="ref"><summary>#109 02:22.333–02:23.042 · AI avatar (talking head) + code / editor overlays (text labels, static graphics)</summary>
 
 ![shot_109](shots/shot_109.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身对麦克风唱「通籍三十年官至极品」「学业一无所成」，语气平静。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.3 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：学业一无所成
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: three-quarter on to the mic, the old man sings 「通籍三十年官至极品」「学业一无所成」 in a calm voice.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.3 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 学业一无所成
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 46%，AI 生成视频 37%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 26%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.16、用色 33 种、平坦块 34%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 46%, AI-generated video 37%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 26% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.16, 33 colours, 34% flat blocks
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：大特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。近景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Close shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#110 02:23.042–02:24.000 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#110 02:23.042–02:24.000 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_110](shots/shot_110.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者 3/4 侧身低头，没有开口。
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光画面右侧偏前方；光比约 1.5:1（相差 0.5 档）；中等柔度
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: the old man three-quarter on, head bowed, not singing.
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frame right, three-quarter front; lighting ratio about 1.5:1 (0.5 stops); medium-soft
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 68%，静态图 + 推拉动效 17%，屏幕录制/截图 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 96%，残差 0.19px，无局部运动）→ 静态图推拉：缩放 +0.1%/s，平移 15px/s
-  - 纹理呈渲染特征：平坦色块 52%、95% 像素仅用 30 种颜色、横竖直边 16%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 68%, still image + pan/zoom 17%, screen recording / screenshot 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (96% inliers, 0.19px residual, no local motion) → pan/zoom on a still image: zoom +0.1%/s, pan 15px/s
+  - Rendered texture: 52% flat colour blocks, 95% of pixels use only 30 colours, 16% axis-aligned edges
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。近景，平视，老者 3/4 侧身；他低头沉默，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Close shot, eye level, the old man three-quarter on; he bows his head in silence, slow push-in
 
 </details>
 
-<details class="ref"><summary>#111 02:24.000–02:25.833 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#111 02:24.000–02:25.833 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_111](shots/shot_111.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚全身镜头：老者穿彩色仙鹤补服站在复古麦克风前低头，唱「德行一无可许」。
-- 拍法/打光：中景；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：德行一无可许
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio full shot: the old man in a colourful crane-badge robe stands head bowed before a vintage mic, singing 「德行一无可许」.
+- Camera / lighting: medium shot; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 德行一无可许
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 68%，3D 渲染 9%，数字人口播 9%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 49%、95% 像素仅用 26 种颜色、横竖直边 17%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.91），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 68%, 3D render 9%, AI avatar (talking head) 9% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 49% flat colour blocks, 95% of pixels use only 26 colours, 17% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.91) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：中景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。全景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：中景，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。全景，平视，老者全身站在画面中部，复古麦克风在右侧；他低头静立，镜头缓慢推近
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium shot, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Full shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: medium shot, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Full shot, eye level, the old man standing full length in the middle of frame, a vintage mic on the right; he stands still with his head bowed, slow push-in
 
 </details>
 
-<details class="ref"><summary>#112 02:25.833–02:28.042 · 数字人口播 + 代码/剪辑叠加（字幕、文字标注）</summary>
+<details class="ref"><summary>#112 02:25.833–02:28.042 · AI avatar (talking head) + code / editor overlays (subtitles, text labels)</summary>
 
 ![shot_112](shots/shot_112.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚近景：老者低头说「德行一无可许」，然后轻声说「这条，过了。」
-- 拍法/打光：特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.3 档）；硬光（明暗分界清楚）
-- 文字轨（字幕/bottom）：德行一无可许 / 这条，过了。 / 这条，过了
-- 文字轨（文字/bottom）：福
-- [AI 助手 看图] 嘴型随歌词开合，眼神和头部有轻微摆动，身体几乎不动：人像被歌声驱动
-- [AI 助手 看图] 背景灰布、耳机和麦克风在帧间不变形，皮肤纹理和胡须细节有生成画面的均匀感
+**Visible on screen** (check against the frames)
+- Picture: Studio close shot: head bowed, the old man says 「德行一无可许」, then softly 「这条，过了。」
+- Camera / lighting: close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.3 stops); hard light (sharp shadow edge)
+- Text track (subtitle/bottom): 德行一无可许 / 这条，过了。 / 这条，过了
+- Text track (text/bottom): 福
+- [AI assistant review] Lips open and close with the lyrics, eyes and head sway slightly, the body barely moves: a portrait driven by the vocal
+- [AI assistant review] The grey backdrop, headphones and mic do not warp between frames; skin and beard detail have the even look of generated footage
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：数字人口播 47%，AI 生成视频 39%，3D 渲染 5%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 人脸占画面 11%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.02、用色 29 种、平坦块 54%
-  - 逐帧清晰度呈周期性起伏（周期 2 帧，相关 0.03），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI avatar (talking head) 47%, AI-generated video 39%, 3D render 5% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - A face covers 11% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.02, 29 colours, 54% flat blocks
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.03) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：数字人口播：先克隆/合成配音，再用数字人模型由人像 + 音频驱动
-  - 首帧图像提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。近景，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，人物位于画面中央，灰色无缝背景，前景或侧边露出录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：特写，竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头推。近景，平视，老者居中对着麦克风说唱，嘴型对上歌词，表情随情绪变化，身体基本不动，镜头缓慢推近
+- Remake: Digital-avatar talking head: clone or synthesize the voice first, then drive an avatar model from a portrait + the audio
+  - First-frame image prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Close shot, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, figure centred, grey seamless backdrop, studio mic in the foreground or at the side, soft front-side light, low-key realistic
+  - Video prompt: close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera push-in. Close shot, eye level, the old man centred rapping into the mic with lip sync, expression following the lyrics, body still, slow push-in
 
 </details>
 
-<details class="ref"><summary>#113 02:28.042–02:29.167 · AI 生成视频 + 代码/剪辑叠加（文字标注）</summary>
+<details class="ref"><summary>#113 02:28.042–02:29.167 · AI-generated video + code / editor overlays (text labels)</summary>
 
 ![shot_113](shots/shot_113.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者低头后抬眼直视镜头，不再开口。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.0:1（相差 0.1 档）；柔光（几乎没有明暗分界）
-- 文字轨（文字/bottom）：这条，过了。
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man looks down, then raises his eyes to the lens and says nothing more.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.0:1 (0.1 stops); soft light (almost no lit / shadow edge)
+- Text track (text/bottom): 这条，过了。
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 76%，数字人口播 8%，3D 渲染 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：27% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 20%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 人脸占画面 43%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.28、用色 32 种、平坦块 23%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 76%, AI avatar (talking head) 8%, 3D render 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 27% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 20% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - A face covers 43% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.28, 32 colours, 23% flat blocks
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风，镜头摇/移。大特写，平视，老者脸部占满画面；他从低头缓缓抬眼直视镜头，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right, camera pan / track. Extreme close-up, eye level, the old man's face fills the frame; he slowly raises his eyes from looking down to stare into the lens, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#114 02:29.167–02:32.000 · AI 生成视频</summary>
+<details class="ref"><summary>#114 02:29.167–02:32.000 · AI-generated video</summary>
 
 ![shot_114](shots/shot_114.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：录音棚大特写：老者低头后抬眼直视镜头，不再开口。
-- 拍法/打光：大特写；平视；三脚架/支架固定；夜景/弱光环境光，没有专门补光；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.3:1（相差 0.4 档）；硬光（明暗分界清楚）
-- [AI 助手 看图] 身体有抬手、转头等较大动作，不是只驱动嘴型的数字人
-- [AI 助手 看图] 背景和耳机细节稳定，皮肤和胡须纹理均匀，是生成视频
+**Visible on screen** (check against the frames)
+- Picture: Studio extreme close-up: the old man looks down, then raises his eyes to the lens and says nothing more.
+- Camera / lighting: extreme close-up; eye level; tripod / mount; night / low-light ambient, no dedicated fill; key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.3:1 (0.4 stops); hard light (sharp shadow edge)
+- [AI assistant review] Bigger body movement such as raising a hand or turning the head: not an avatar that only drives the mouth
+- [AI assistant review] Background and headphone detail are stable, skin and beard texture even: generated video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 78%，数字人口播 8%，3D 渲染 4%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 低照度画面：34% 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 23%、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算
-  - 人脸占画面 29%、100% 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权
-  - 纹理呈照片/视频特征：噪声 σ=0.26、用色 34 种、平坦块 30%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.07），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 78%, AI avatar (talking head) 8%, 3D render 4% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Low-light shot: 34% of the frame is near-black but grainy (not a solid fill), flat blocks cover only 23% of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture
+  - A face covers 29% of the frame and appears in 100% of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted
+  - Photographic texture: noise σ=0.26, 34 colours, 30% flat blocks
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.07) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，清代老者（曾国藩）：前额剃光、脑后长辫，花白长须垂到胸口，八字胡，黑色立领长袍，戴黑色头戴式监听耳机，灰色无缝背景，录音麦克风，侧前方柔光，低调写实
-  - 视频提示词：竖屏，人物居中或略偏左，右侧露出防喷罩/麦克风。大特写，平视，老者脸部占满画面；他从低头缓缓抬眼直视镜头，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, an old Qing man (Zeng Guofan): shaved forehead, long queue, grey-white beard down to the chest, moustache, black stand-collar robe, black over-ear monitor headphones, grey seamless backdrop, studio mic, soft front-side light, low-key realistic
+  - Video prompt: extreme close-up, Vertical; figure centred or slightly left, pop filter / mic visible on the right. Extreme close-up, eye level, the old man's face fills the frame; he slowly raises his eyes from looking down to stare into the lens, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#115 02:32.000–02:35.000 · AI 生成视频</summary>
+<details class="ref"><summary>#115 02:32.000–02:35.000 · AI-generated video</summary>
 
 ![shot_115](shots/shot_115.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：空旷的灰色雾气空间，远处地平线上一叶细小的黑色木船（或木板）带着长长的投影缓慢从左漂向右，大量留白。
-- 拍法/打光：近景；正面柔光（平光）；主光正面（光从镜头方向来，主体两侧亮度接近）；光比约 1.1:1（相差 0.2 档）；中等柔度
-- [AI 助手 看图] 远处小物体和它的投影在帧间从左向右平移，背景不动，是画面内部的运动
+**Visible on screen** (check against the frames)
+- Picture: An empty misty grey void; on the distant horizon a tiny dark wooden boat (or plank) with a long shadow drifts slowly from left to right, lots of empty space.
+- Camera / lighting: medium close-up; soft frontal light (flat light); key light frontal (from the camera side; both sides of the subject about equally bright); lighting ratio about 1.1:1 (0.2 stops); medium-soft
+- [AI assistant review] The small object far away and its shadow move from left to right between frames while the background stays still: motion inside the picture
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 68%，3D 渲染 9%，数字人口播 8%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 21%、95% 像素仅用 21 种颜色、横竖直边 46%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.63），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 68%, 3D render 9%, AI avatar (talking head) 8% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 21% flat colour blocks, 95% of pixels use only 21 colours, 46% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.63) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面下部正中。远景，平视，空旷灰色雾气空间，画面中部地平线上一叶细小黑色木船带着长投影，上方大面积留白，极简低饱和
-  - 视频提示词：近景，主体在画面下部正中。远景，平视，小船位于画面中部偏左；小船缓慢从左向右漂过，镜头固定
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Extreme wide shot, eye level, an empty misty grey void, a tiny dark wooden boat with a long shadow on the horizon in the middle of frame, large empty space above, minimal low saturation
+  - Video prompt: medium close-up, subject in the lower middle of the frame. Extreme wide shot, eye level, the boat left of centre; it drifts slowly from left to right, locked-off camera
 
 </details>
 
-<details class="ref"><summary>#116 02:35.000–02:38.125 · 静态图 + 推拉动效（AI 生成图）</summary>
+<details class="ref"><summary>#116 02:35.000–02:38.125 · still image + pan/zoom (AI-generated image)</summary>
 
 ![shot_116](shots/shot_116.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：空旷的灰色雾气空间，远处地平线上一叶细小的黑色木船（或木板）带着长长的投影缓慢从左漂向右，大量留白。
-- [AI 助手 看图] 远处小物体和它的投影在帧间从左向右平移，背景不动，是画面内部的运动
+**Visible on screen** (check against the frames)
+- Picture: An empty misty grey void; on the distant horizon a tiny dark wooden boat (or plank) with a long shadow drifts slowly from left to right, lots of empty space.
+- [AI assistant review] The small object far away and its shadow move from left to right between frames while the background stays still: motion inside the picture
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 84%，AI 生成视频 9%，屏幕录制/截图 3%（fused_agent）
-- 静帧来源：ai_image
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.10px，无局部运动）→ 静态图推拉：缩放 -8.8%/s，平移 72px/s
-  - 纹理呈渲染特征：平坦色块 31%、95% 像素仅用 18 种颜色、横竖直边 49%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 84%, AI-generated video 9%, screen recording / screenshot 3% (fused_agent)
+- Still source: ai_image
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.10px residual, no local motion) → pan/zoom on a still image: zoom -8.8%/s, pan 72px/s
+  - Rendered texture: 31% flat colour blocks, 95% of pixels use only 18 colours, 49% axis-aligned edges
 
-- 复刻：静态图推拉：用一张图 + 测得的缩放/平移参数在本地 ffmpeg 精确复刻
+- Remake: Still-image move: one image + the measured zoom / pan parameters, reproduced exactly with local ffmpeg
 
 </details>
 
-<details class="ref"><summary>#117 02:38.125–02:40.375 · AI 生成视频 + 代码/剪辑叠加（图形贴片）</summary>
+<details class="ref"><summary>#117 02:38.125–02:40.375 · AI-generated video + code / editor overlays (static graphics)</summary>
 
 ![shot_117](shots/shot_117.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：黑白调的暗色水面特写，细密波纹持续荡漾，远处一道弧形水平线，上方阴沉的天空投下斜光。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；夜景/弱光环境光，没有专门补光；主光画面左侧偏前方；光比约 1.6:1（相差 0.7 档）；柔光（明暗过渡宽）
-- [AI 助手 看图] 水面波纹持续自然流动，高光在波纹上闪动，不是整图推拉
-- [AI 助手 看图] 远处弧形水平线和天空光斑稳定
+**Visible on screen** (check against the frames)
+- Picture: Close-up of dark water in black and white tones, fine ripples rolling continuously, a curved horizon in the distance, a gloomy sky casting slanted light.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); night / low-light ambient, no dedicated fill; key light frame left, three-quarter front; lighting ratio about 1.6:1 (0.7 stops); soft light (wide lit-to-shadow ramp)
+- [AI assistant review] The ripples keep flowing naturally and highlights glint on them: not a whole-image move
+- [AI assistant review] The curved horizon and the light patches in the sky stay stable
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 72%，3D 渲染 8%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 20%、95% 像素仅用 21 种颜色、横竖直边 32%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.47），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 72%, 3D render 8%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 20% flat colour blocks, 95% of pixels use only 21 colours, 32% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.47) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：主体在画面正中。近景，低机位贴近水面，暗色水面占画面下三分之二，远处弧形水平线，上方灰暗天空有斜光斑，黑白低饱和
-  - 视频提示词：主体在画面正中，镜头拉。近景，低机位，水面占满下半画面；波纹持续荡漾，镜头缓慢前推
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject centred in frame. Close shot, low angle close to the water, dark water filling the lower two thirds, a curved horizon far away, a dim sky with slanted light patches above, black and white low saturation
+  - Video prompt: medium close-up, subject centred in frame, camera pull-out. Close shot, low angle, water filling the lower half; ripples keep rolling, slow push forward
 
 </details>
 
-<details class="ref"><summary>#118 02:40.375–02:44.958 · AI 生成视频</summary>
+<details class="ref"><summary>#118 02:40.375–02:44.958 · AI-generated video</summary>
 
 ![shot_118](shots/shot_118.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：灰色台面上一串深色佛珠蜿蜒成 S 形，镜头贴着珠串缓慢移动，经过一颗带金色裂纹的珠子和一颗浅青色珠子。
-- 拍法/打光：近景；移动机位（稳定器/手持平移）；侧前方主光 + 补光（标准布光）；主光画面右侧偏前方；光比约 1.6:1（相差 0.7 档）；中等柔度
-- [AI 助手 看图] 镜头沿珠串移动时近处珠子和远处珠子有视差，不是单张图推拉
-- [AI 助手 看图] 一颗带金色裂纹的珠子和一颗浅青色珠子做点缀
+**Visible on screen** (check against the frames)
+- Picture: A string of dark prayer beads snakes in an S across a grey table; the camera glides along it past a bead with gold cracks and a pale green bead.
+- Camera / lighting: medium close-up; moving camera (gimbal / handheld pan); three-quarter key + fill (standard set-up); key light frame right, three-quarter front; lighting ratio about 1.6:1 (0.7 stops); medium-soft
+- [AI assistant review] Near and far beads show parallax as the camera moves along the string: not a single image being moved
+- [AI assistant review] One bead with gold cracks and one pale green bead as accents
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：AI 生成视频 70%，3D 渲染 9%，数字人口播 7%（fused_agent）
-- 素材来源：AI 生成
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 28%、95% 像素仅用 15 种颜色、横竖直边 12%
-  - 逐帧清晰度呈周期性起伏（周期 4 帧，相关 0.83），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: AI-generated video 70%, 3D render 9%, AI avatar (talking head) 7% (fused_agent)
+- Material: AI-generated
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 28% flat colour blocks, 95% of pixels use only 15 colours, 12% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 4 frames, correlation 0.83) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：原片为 AI 生成：取原镜头首尾帧做首尾帧生成，可高度还原构图与动作；换主体时先用图像模型改首帧
-  - 首帧图像提示词：近景，主体在画面下部正中。特写，低机位贴近台面，深色木佛珠沿 S 形从前景延伸到远处，前景一颗带金色裂纹的珠子，浅景深，灰色背景，低饱和
-  - 视频提示词：近景，主体在画面下部正中，镜头推。特写，低机位，珠串从前景延伸向远处；镜头贴着珠串缓慢横移，经过带裂纹的珠子
+- Remake: Source is AI-generated: use the shot's first and last frames for first/last-frame generation to closely match composition and motion; to change the subject, edit the first frame with an image model first
+  - First-frame image prompt: medium close-up, subject in the lower middle of the frame. Macro close-up, low angle near the table, dark wooden prayer beads snaking in an S from foreground into the distance, a gold-veined cracked bead in the foreground, shallow depth of field, grey background, low saturation
+  - Video prompt: medium close-up, subject in the lower middle of the frame, camera push-in. Macro close-up, low angle, the string running from foreground into the distance; the camera slides slowly along it past the cracked bead
 
 </details>
 
-### 元数据线索
+### Metadata clues
 
-- 编码器：`Lavf61.7.100`
+- Encoder: `Lavf61.7.100`
 
-### 说明
+### Notes
 
-- 确定性取证对「是否在动、是否整图推拉、是否渲染纹理、是否 24→30 帧率转换」很可靠；对实拍 / AI / 3D 的区分要靠看图（看图模型或 AI 助手复核），最好再自己对照截图看一眼。
-- 元数据经平台转码常被清除，缺失不代表没有。
-- 完整数据在 `breakdown.json`；给模型读的拆片包从 `VIDEO.md` 开始。
+- Deterministic forensics is reliable on motion, whole-frame pan/zoom, rendered texture and 24→30 fps conversion; telling live action from AI from 3D needs image reading (a VLM or an AI assistant's review), and a look at the frames yourself.
+- Platform transcoding usually strips metadata; missing metadata proves nothing.
+- The full data is in `breakdown.json`; the package for models starts at `VIDEO.md`.

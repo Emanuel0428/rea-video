@@ -1,4 +1,4 @@
-# 图像模型（关键帧 / 首帧 / 分镜 / 画内文字）
+# Image models (keyframes / first frames / storyboards / in-image text)
 
 models:
   - id: gpt-image-2.5
@@ -10,17 +10,17 @@ models:
     access: [api, app, api-aggregator]
     primitives: [image.t2i, image.edit_multi_ref, image.text_render]
     strengths:
-      - "【用户实测】中文字体效果最好、真实感最高，是中文画内文字和写实首帧的首选"
-      - 指令遵循稳定；可输出透明背景（PNG/WebP）；质量档位可到 xhigh 和 max
+      - "[User-tested] Best Chinese typography and realism; top choice for Chinese in-image text and photorealistic first frames"
+      - Reliable instruction following; can output transparent backgrounds (PNG/WebP); quality settings up to xhigh and max
     weaknesses:
-      - 价格与速度取决于质量档位
+      - Price and speed depend on the quality setting
     license: {commercial: true}
     sources:
       - https://www.eachlabs.ai/blog/best-ai-image-generation-models-2026
       - https://developers.openai.com/api/docs/models
     verified: {date: 2026-10-29, basis: user}
     confidence: high
-    notes: 分 sunburst（质量）和 flare（快速）两个版本，已被 gpt-image-2.6 取代；发布日期 9 月或 10 月，来源不一；Hypit 目前接入的是 GPT Image 2（通过 HypiHub，2K/4K 部分画幅不可用）
+    notes: Available in sunburst (quality) and flare (fast) versions, superseded by gpt-image-2.6; sources disagree on whether the release was in September or October; Hypit currently integrates GPT Image 2 through HypiHub (some 2K/4K aspect ratios are unavailable)
 
   - id: gpt-image-2.6
     name: GPT Image 2.6（Sunburst / Flare）
@@ -31,11 +31,11 @@ models:
     access: [api, app, api-aggregator]
     primitives: [image.t2i, image.edit_multi_ref, image.text_render]
     strengths:
-      - Artificial Analysis 文生图榜第一（Sunburst 最高质量档）
-      - 可以在图上圈出要改的地方（markup 编辑）；能出透明背景、SVG 和动图
+      - Ranked first on the Artificial Analysis text-to-image leaderboard (Sunburst highest-quality tier)
+      - Can circle areas to edit directly on an image (markup editing); supports transparent backgrounds, SVG, and animation
     weaknesses:
-      - 最高质量档一张最长约 2 分钟、价格高；连续多次编辑会漂
-      - 文字的精确位置仍可能不准；中文文字效果官方没有说明
+      - A highest-quality image can take up to about 2 minutes and costs more; repeated edits may drift
+      - Exact text placement may still be inaccurate; official documentation does not specify Chinese-text performance
     license: {commercial: true}
     sources:
       - https://developers.openai.com/api/docs/guides/image-generation
@@ -43,7 +43,7 @@ models:
       - https://kingy.ai/ai-launch-tracker/chatgpt-images-2-6-2026-11-04/
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-11-04 发布；模型 ID gpt-image-2.6-sunburst（质量）/ gpt-image-2.6-flare（快速）；边长 3840 以内且是 16 的倍数，长宽比 1:3–3:1
+    notes: Released 2026-11-04; model IDs gpt-image-2.6-sunburst (quality) / gpt-image-2.6-flare (fast); side length up to 3840 and divisible by 16, aspect ratio 1:3–3:1
 
   - id: nano-banana-2.1
     name: Nano Banana 2.1
@@ -56,14 +56,14 @@ models:
     limits:
       resolutions: [4K]
     strengths:
-      - 速度快；画内文字清晰；支持宽幅和全景
+      - Fast; clear in-image text; supports wide and panoramic formats
     license: {commercial: true}
     sources:
       - https://www.eachlabs.ai/blog/best-ai-image-generation-models-2026
       - https://aistudio.google.com/docs/models/gemini-nano-banana-2.1
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-10-06 发布，模型 ID gemini-nano-banana-2.1；最多 14 张参考图（10 个物体 + 4 个角色）；分辨率写 1K / 2K / 4K（必须大写）；输出都带 SynthID 水印
+    notes: Released 2026-10-06, model ID gemini-nano-banana-2.1; up to 14 reference images (10 objects + 4 characters); specify resolution as 1K / 2K / 4K (uppercase required); all outputs include a SynthID watermark
 
   - id: nano-banana-2-lite
     name: Nano Banana 2 Lite（Gemini 3.1 Flash Lite Image）
@@ -74,15 +74,15 @@ models:
     access: [api, api-aggregator]
     primitives: [image.t2i]
     strengths:
-      - 家族里最快最便宜，适合批量出草稿
+      - Fastest and cheapest in the family, suitable for generating drafts in batches
     weaknesses:
-      - 官方说不针对多参考图和多轮编辑优化，不适合锁人物或出一组关键帧
+      - Officially not optimized for multiple references or multi-turn editing; not suitable for locking characters or producing a keyframe set
     license: {commercial: true}
     sources:
       - https://aistudio.google.com/docs/image-generation
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 模型 ID gemini-3.1-flash-lite-image
+    notes: Model ID gemini-3.1-flash-lite-image
 
   - id: seedream-5.0
     name: Seedream 5.0（Lite / Pro / Flash）
@@ -93,15 +93,15 @@ models:
     access: [app, api, api-aggregator]
     primitives: [image.t2i, image.edit_multi_ref, image.text_render, image.storyboard_series, analyze.image_layer_decompose]
     strengths:
-      - 图层分解：输出背景加若干透明 PNG 层，可以用来逆向一帧的版式
-      - 擅长信息图、交互式编辑、写实和多语种文字
-    license: {commercial: true, note: 以平台条款为准}
+      - "Layer decomposition: outputs a background plus several transparent PNG layers, useful for reconstructing a frame's layout"
+      - Strong at infographics, interactive editing, realism, and multilingual text
+    license: {commercial: true, note: Subject to the platform terms}
     sources:
       - https://www.eachlabs.ai/blog/best-ai-image-generation-models-2026
       - https://docs.volcengine.com/docs/82379/1824121
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: Lite 2026-02（doubao-seedream-5-0-260128）；Pro 2026-06 发布、07-08 上 API（doubao-seedream-5-0-pro-260628）；Flash 2026-09（doubao-seedream-5-0-flash-260915）；组图只有 Lite 支持；参考图 Lite 最多 14 张，Pro / Flash 最多 10 张；Hypit 接入的是 Lite；已有更新的 5.5
+    notes: Lite released 2026-02 (doubao-seedream-5-0-260128); Pro released 2026-06 and reached the API on 07-08 (doubao-seedream-5-0-pro-260628); Flash released 2026-09 (doubao-seedream-5-0-flash-260915); only Lite supports image sets; Lite accepts up to 14 references, Pro / Flash up to 10; Hypit integrates Lite; a newer 5.5 version is available
 
   - id: seedream-5.5
     name: Seedream 5.5
@@ -114,18 +114,18 @@ models:
     limits:
       refs: {image: 10}
     strengths:
-      - 多轮编辑稳定：官方称可以连续改 100 轮，没改的区域保持不动
-      - 密集小字和复杂字形更准；能直接出透明背景、拆图层
+      - "Stable across multiple editing rounds: the vendor says up to 100 consecutive edits are possible while unchanged areas remain intact"
+      - More accurate with dense small text and complex glyphs; can output transparent backgrounds and separate layers
     weaknesses:
-      - 不支持组图，一组关键帧要逐张出
-      - 第三方测试复杂海报上的小字仍会出错
-    license: {commercial: true, note: 以平台条款为准}
+      - Does not support image sets; generate keyframes one at a time
+      - Third-party tests found errors in small text on complex posters
+    license: {commercial: true, note: Subject to the platform terms}
     sources:
       - https://seed.bytedance.com/zh/blog/生成更真实-百轮编辑更稳定-seedream-5-5-发布
       - https://docs.volcengine.com/docs/82379/1824121
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-11-09 发布，模型 ID doubao-seedream-5-5-261028；即梦、豆包、火山方舟可用；Pro 版还没发布
+    notes: Released 2026-11-09, model ID doubao-seedream-5-5-261028; available through Jimeng, Doubao, and Volcengine Ark; Pro version not yet released
 
   - id: qwen-image-3.0-pro
     name: Qwen Image 3.0 Pro
@@ -136,14 +136,14 @@ models:
     access: [api]
     primitives: [image.t2i, image.edit_multi_ref, image.text_render]
     strengths:
-      - 擅长大段密集文字和长版式；提示词最长 4500 tokens；每次最多 6 张图
+      - Strong at long passages of dense text and tall layouts; prompts up to 4,500 tokens; up to 6 images per request
     license: {commercial: true}
     sources:
       - https://www.eachlabs.ai/blog/best-ai-image-generation-models-2026
       - https://help.aliyun.com/zh/document_detail/2713156.html
     verified: {date: 2026-10-29, basis: third-party}
     confidence: medium
-    notes: 2026-07-21 邀测、08-05 全面开放；生成和编辑是同一个模型；另有更快更便宜的非 Pro 版 qwen-image-3.0
+    notes: Invited testing began 2026-07-21 and general availability started 08-05; generation and editing use the same model; a faster, cheaper non-Pro version, qwen-image-3.0, is also available
 
   - id: qwen-image-3.0
     name: Qwen Image 3.0
@@ -156,9 +156,9 @@ models:
     limits:
       resolutions: [2048x2048]
     strengths:
-      - 能力和 3.0 Pro 相同（生成和编辑在一个模型里），更快更便宜；一次最多出 6 张
+      - Same capabilities as 3.0 Pro (generation and editing in one model), but faster and cheaper; up to 6 images per request
     weaknesses:
-      - 不开源
+      - Not open source
     license: {commercial: true}
     sources:
       - https://help.aliyun.com/zh/document_detail/2713156.html
@@ -166,7 +166,7 @@ models:
     confidence: medium
 
   - id: qwen-image-2.1
-    name: Qwen Image 2.1（开源 7B，含 Pro / Turbo API）
+    name: Qwen Image 2.1 (open-source 7B, with Pro / Turbo API)
     vendor: Alibaba
     category: image
     release: 2026-09
@@ -177,18 +177,18 @@ models:
       resolutions: [2K]
       refs: {image: 10}
     strengths:
-      - 7B 小模型，本地能跑；Turbo 约 0.016 美元/张
-      - 生成、编辑、抠图在一个模型里，能直接出透明背景；可以圈选、涂抹或给蒙版做局部编辑
+      - Small 7B model that runs locally; Turbo costs about $0.016 per image
+      - Generation, editing, and matting in one model; can output transparent backgrounds and supports local edits by selecting, painting, or masking
     weaknesses:
-      - 开源权重只能研究用，商用要走 API 或单独授权
-      - 榜单排名低于 3.0
-    license: {commercial: conditional, note: 权重为 Qwen Research License，仅限研究；API 可商用}
+      - Open weights are for research only; commercial use requires the API or separate authorization
+      - Ranks below 3.0 on benchmarks
+    license: {commercial: conditional, note: "Weights are under the Qwen Research License for research only; API can be used commercially"}
     sources:
       - https://www.alibabacloud.com/blog/qwen-image-2-1-pro-and-turbo-apis-are-live-one-7b-model-to-generate-edit-and-cut-out_603679
       - https://huggingface.co/Qwen/Qwen-Image-2.1
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 权重 2026-09-20 开放，Pro / Turbo API 2026-10-09 上线
+    notes: Weights released 2026-09-20; Pro / Turbo API launched 2026-10-09
 
   - id: flux-3
     name: FLUX 3 Image
@@ -202,16 +202,16 @@ models:
       resolutions: [768p, 1K, 2K, 4K]
       refs: {image: 10}
     strengths:
-      - 可以按包围框精确摆放元素，适合按原片布局复刻版式；多语种文字
+      - Precisely positions elements by bounding box, useful for recreating layouts from source footage; multilingual text
     weaknesses:
-      - 默认开启网页和图片搜索 grounding
+      - Web and image-search grounding enabled by default
     license: {commercial: true}
     sources:
       - https://www.eachlabs.ai/blog/best-ai-image-generation-models-2026
       - https://docs.bfl.ai/release-notes
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-07-23 发布家族预告，FLUX 3 Image 2026-10-01 上 API；用参考图时输出最高 4MP；10-22 起支持 256px 到 16.8MP 的自定义尺寸
+    notes: Family announced 2026-07-23; FLUX 3 Image reached the API on 2026-10-01; outputs up to 4 MP when using reference images; custom dimensions from 256 px to 16.8 MP supported starting 10-22
 
   - id: flux-3-klein
     name: FLUX 3 Image Klein
@@ -225,15 +225,15 @@ models:
       resolutions: [768p, 1K, 2K, 4K]
       refs: {image: 10}
     strengths:
-      - 5.6B 参数，消费级显卡（RTX 3090）能跑；每张 0.008–0.036 美元
+      - 5.6B parameters; runs on a consumer GPU (RTX 3090); $0.008–0.036 per image
     weaknesses:
-      - 开源许可的名称和商用条款没有核实
-    license: {commercial: conditional, note: 开源权重的商用条款待核实}
+      - The name of the open-source license and commercial terms have not been verified
+    license: {commercial: conditional, note: Commercial terms for the open weights need verification}
     sources:
       - https://docs.bfl.ai/release-notes
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-10-15 发布；有蒸馏版（16 步）和基础版（50 步）
+    notes: Released 2026-10-15; available in a distilled version (16 steps) and a base version (50 steps)
 
   - id: kling-o3-image
     name: Kling Image 3.0 / 3.0 Omni（O3 Image）
@@ -246,19 +246,19 @@ models:
     limits:
       resolutions: [1K, 2K, 4K]
     strengths:
-      - 支持参考图和 element 锁定身份与风格
-      - 分镜组图模式适合一次出整套关键帧
-    license: {commercial: true, note: 以平台条款为准}
+      - Supports reference images and elements to lock identity and style
+      - Storyboard image-set mode is suitable for generating a complete keyframe set at once
+    license: {commercial: true, note: Subject to the platform terms}
     sources:
       - https://help.artlist.io/hc/en-us/articles/37026869403933-Kling-3-Model-Family
       - https://kling.ai/document-api/api/image/3-0-omni/image-omni.md
       - https://kling.ai/blog/kling-image-3-vs-omni
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-02-05 起向高级会员开放；API 名 kling-v3-omni；提示词最长 2500 字符；图片加主体最多 10 个；组图 2–9 张（只有 Omni 版有）
+    notes: Available to premium subscribers from 2026-02-05; API name kling-v3-omni; prompts up to 2,500 characters; up to 10 images plus subjects; image sets of 2–9 images (Omni version only)
 
   - id: minimax-h3-image
-    name: MiniMax H3 Image（含 Highspeed）
+    name: MiniMax H3 Image (including Highspeed)
     vendor: MiniMax
     category: image
     release: 2026-11
@@ -269,11 +269,11 @@ models:
       resolutions: [1K, 2K, 4K]
       refs: {image: 16}
     strengths:
-      - 4K 出图快（厂商称约 10 秒）；提示词可以很长（最长 32000 字符）
-      - 权重开放
+      - Fast 4K image generation (vendor reports about 10 seconds); prompts can be long (up to 32,000 characters)
+      - Open weights
     weaknesses:
-      - 本地运行要约 135 GB；许可限制多（据报道排除欧盟、英国、韩国、美国，营收超 100 万美元要授权）
-      - 质量证据主要来自厂商；中文文字没有测试
+      - Requires about 135 GB to run locally; numerous license restrictions (reportedly excludes the EU, UK, South Korea, and US; authorization required above $1 million in revenue)
+      - Quality evidence is mainly from the vendor; Chinese text has not been tested
     license: {commercial: conditional, note: MiniMax-H3-Image Community License}
     sources:
       - https://platform.minimax.io/docs/api-reference/image-generation-h3-generations.md
@@ -281,7 +281,7 @@ models:
       - https://www.ifanr.com/1688790
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-11-10 发布；请求不是幂等的，重试会再计费
+    notes: Released 2026-11-10; requests are not idempotent, so retries incur additional charges
 
   - id: grok-imagine-image-2.0
     name: Grok Imagine Image 2.0
@@ -295,10 +295,10 @@ models:
       resolutions: [1K, 2K]
       refs: {image: 5}
     strengths:
-      - 一次最多出 10 张；16 种画幅
+      - Up to 10 images per request; 16 aspect ratios
     weaknesses:
-      - 文字渲染和中文官方没有说明
-    license: {commercial: true, note: 以平台条款为准}
+      - Official documentation does not specify text rendering or Chinese-language support
+    license: {commercial: true, note: Subject to the platform terms}
     sources:
       - https://docs.x.ai/docs/models/grok-imagine-image-2.0
       - https://docs.x.ai/docs/guides/image-generations
@@ -306,7 +306,7 @@ models:
     confidence: medium
 
   - id: mai-image-2.6
-    name: MAI-Image-2.6（含 Flash）
+    name: MAI-Image-2.6 (including Flash)
     vendor: Microsoft AI
     category: image
     release: 2026-08
@@ -317,15 +317,15 @@ models:
       resolutions: [1.5K]
       refs: {image: 5}
     strengths:
-      - 带联网 grounding；厂商称文字渲染精准
+      - Includes web grounding; vendor claims accurate text rendering
     weaknesses:
-      - 最高 1.5K；榜单中游
-    license: {commercial: true, note: 以 Azure 条款为准}
+      - Up to 1.5K; mid-ranked on benchmarks
+    license: {commercial: true, note: Subject to Azure terms}
     sources:
       - https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/mai-image-2-6-and-mai-image-2-6-flash-quality-and-speed-at/ba-p/4550970
     verified: {date: 2026-11-12, basis: vendor}
     confidence: medium
-    notes: 2026-08-10 发布，09-04 进 Foundry 公测；2026-10-27 另有只做编辑的 MAI-Image-2.7 Preview
+    notes: Released 2026-08-10, entered Foundry public preview on 09-04; an editing-only MAI-Image-2.7 Preview was also released on 2026-10-27
 
   - id: ideogram-4.5
     name: Ideogram 4.5
@@ -339,15 +339,15 @@ models:
       resolutions: [2K]
       refs: {image: 4}
     strengths:
-      - 主打精确编辑：反复修改不漂移，可以加蒙版
+      - "Focuses on precise editing: repeated changes do not drift and masks are supported"
     weaknesses:
-      - 中文文字没有核实；价格各来源说法不一
-    license: {commercial: conditional, note: 以 Ideogram 条款为准；4.0 的开源权重是非商用协议}
+      - Chinese text has not been verified; sources disagree on pricing
+    license: {commercial: conditional, note: "Subject to Ideogram terms; version 4.0 open weights are under a noncommercial license"}
     sources:
       - https://ideogram.ai/licensing/
     verified: {date: 2026-11-12, basis: third-party}
     confidence: low
-    notes: 2026-09-30 发布；4.0 于 2026-06 发布
+    notes: Released 2026-09-30; version 4.0 released 2026-06
 
   - id: midjourney-v8.2
     name: Midjourney V8.2
@@ -360,15 +360,15 @@ models:
     limits:
       resolutions: [2K]
     strengths:
-      - 画面美感和风格化强，很多创作者用它出首帧；--sref 风格参考可以锁住统一画风
+      - Strong visual aesthetics and stylization; many creators use it for first frames; --sref style references can maintain a consistent look
     weaknesses:
-      - 只有 App，没有官方 API
-      - 角色参考 --oref 在 V8 上的支持情况各来源说法不一；--cref 不支持
-    license: {commercial: conditional, note: 以 Midjourney 订阅条款为准}
+      - App only, with no official API
+      - Sources disagree on --oref character-reference support in V8; --cref is not supported
+    license: {commercial: conditional, note: Subject to Midjourney subscription terms}
     sources:
       - https://vidmuse.ai/blog/midjourney-8-2
       - https://evolink.ai/docs/en/api-manual/image-series/midjourney/midjourney-v8-1-prompt-guide.md
       - https://blakecrosley.com/en/guides/midjourney
     verified: {date: 2026-11-12, basis: third-party}
     confidence: low
-    notes: 2026-07-24 成为默认版本；V8.1 于 2026-04 推出，原生 2K
+    notes: Became the default version on 2026-07-24; V8.1 launched in 2026-04 with native 2K output

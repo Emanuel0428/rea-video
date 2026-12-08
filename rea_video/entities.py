@@ -10,7 +10,7 @@ from __future__ import annotations
 from .classify import LABEL_ZH
 from .i18n import LangDict, T, join, semi
 
-KIND_ZH = LangDict({"person": "真人", "animal": "动物", "cartoon": "卡通形象", "avatar": "数字人", "product": "商品", "other": "其他"},
+KIND_ZH = LangDict({"person": "person", "animal": "animal", "cartoon": "cartoon character", "avatar": "digital avatar", "product": "product", "other": "other"},
                    en={"person": "person", "animal": "animal", "cartoon": "cartoon character", "avatar": "digital avatar", "product": "product", "other": "other"})
 _KINDS = tuple(KIND_ZH)
 _MAX = 12
@@ -93,10 +93,10 @@ def cast(b: dict) -> dict:
 
 
 def speaker_label(b: dict, sid: str) -> str:
-    """How a separated voice (S1, S2 ...) is called in the report: the name a viewer gave it, else "说话人 N"."""
+    """How a separated voice (S1, S2 ...) is named in the report: the name a viewer gave it, or "speaker N"."""
     for sp in (b.get("speakers") or {}).get("speakers") or []:
         if sp.get("id") == sid:
-            return sp.get("name") or T("说话人 {n}", "Speaker {n}", n=sid[1:])
+            return sp.get("name") or T("Speaker {n}", "Speaker {n}", n=sid[1:])
     return ""
 
 
@@ -169,47 +169,48 @@ def open_questions(b: dict) -> list[str]:
     status = vlm.get("status") or ("ok" if vlm.get("used") else "off")
     reviewed = ((b.get("analysis") or {}).get("review") or {}).get("shots")
     if s.get("vlm") and status in ("off", "not_configured", "failed") and not reviewed:
-        q.append(T("VLM 没有生效（{v}）：实拍 / AI / 3D 的区分只靠信号取证，建议配置多模态模型后加 --vlm 重跑，或由 agent 看图复核",
+        q.append(T("The VLM did not run ({v}): live action / AI / 3D is decided by signal forensics alone; configure a multimodal model and rerun with --vlm, or have an agent review the frames",
                    "The VLM did not run ({v}): live action / AI / 3D is decided by signal forensics alone; configure a multimodal model and rerun with --vlm, or have an agent review the frames", v=s["vlm"]))
     for r in b.get("shots", []):
         base = r.get("base") or {}
-        tag = T("镜头 #{i}（{a:.1f}–{z:.1f}s）", "Shot #{i} ({a:.1f}–{z:.1f}s)", i=r["index"], a=r["start"], z=r["end"])
+        tag = T("Shot #{i} ({a:.1f}–{z:.1f}s)", "Shot #{i} ({a:.1f}–{z:.1f}s)", i=r["index"], a=r["start"], z=r["end"])
         if base.get("disputed"):
             q.append(f"{tag}{T('：', ': ')}{base['disputed']}")
         elif base.get("uncertain"):
             q.append(f"{tag}{T('：', ': ')}{base['uncertain']}")
         elif base.get("confidence", 1) < 0.6:
             alt = [kv for kv in sorted((base.get("probs") or {}).items(), key=lambda kv: -kv[1]) if kv[0] != base.get("label")]
-            q.append(tag + T("：{l} 只有 {c:.0%} 置信", ": {l} at only {c:.0%} confidence", l=base.get("label_zh", ""), c=base["confidence"])
-                     + (T("，次选 {a}", ", runner-up {a}", a=LABEL_ZH.get(alt[0][0], alt[0][0])) if alt else ""))
+            q.append(tag + T(": {l} at only {c:.0%} confidence", ": {l} at only {c:.0%} confidence", l=base.get("label_zh", ""), c=base["confidence"])
+                     + (T(", runner-up {a}", ", runner-up {a}", a=LABEL_ZH.get(alt[0][0], alt[0][0])) if alt else ""))
         unsure = sorted({it.get("kind_zh", "") for it in (r.get("material") or {}).get("items", []) if it.get("real_material") is None})
         if unsure:
-            q.append(tag + T("：{k} 是真实素材还是生成的，待确认", ": {k}: real material or generated, to confirm", k=join(unsure)))
+            q.append(tag + T(": {k}: real material or generated, to confirm", ": {k}: real material or generated, to confirm", k=join(unsure)))
     if (b.get("audio") or {}).get("has_audio") and not (vlm.get("whole_ok") and vlm.get("whole_media", "clip") == "clip"):
         # an image review covers the picture; the soundtrack is only heard by a model that takes video
         # (a whole-video pass over frame sheets succeeds without hearing anything)
         fx = bool((b.get("stems") or {}).get("effects"))
-        q.append(T("声音没有 AI 听过{r}：人声是真人还是 TTS 是按波形推断的；音效{f}。可以在「声音」里试听分轨和每处音效核对",
+        q.append(T("No AI listened to the soundtrack{r}: real voice versus TTS is inferred from the waveform; the effects {f}. "
+                   "Play the stems and each effect under “Sound” to check",
                    "No AI listened to the soundtrack{r}: real voice versus TTS is inferred from the waveform; the effects {f}. "
                    "Play the stems and each effect under “Sound” to check",
-                   r=T("（复核只看了画面）", " (the review covered the picture only)") if reviewed else "",
-                   f=T("是从单独分离出的音效轨里找的，类型是按声音特征估的", "were found on the separated effects track and their types are estimated from the sound")
-                   if fx else T("是从混音里按突然变响的点找的，人声的爆破音、配乐的鼓点也可能被算进去", "were picked off the mix where the sound jumps, so plosives and drum hits can be counted too")))
+                   r=T(" (the review covered the picture only)", " (the review covered the picture only)") if reviewed else "",
+                   f=T("were found on the separated effects track and their types are estimated from the sound", "were found on the separated effects track and their types are estimated from the sound")
+                   if fx else T("were picked off the mix where the sound jumps, so plosives and drum hits can be counted too", "were picked off the mix where the sound jumps, so plosives and drum hits can be counted too")))
     from .sound_source import MUSIC_ZH, VOICE_ZH
 
     src = b.get("sound_sources") or {}
-    for k, name, names in (("music", T("背景音乐", "music"), MUSIC_ZH), ("voice", T("人声", "voice"), VOICE_ZH)):
+    for k, name, names in (("music", T("music", "music"), MUSIC_ZH), ("voice", T("voice", "voice"), VOICE_ZH)):
         v = src.get(k) or {}
         probs = v.get("probs") or {}
         top = max(probs.values()) if probs else 1.0
         if v and (v.get("source") == "unknown" or top < 0.6):
             lean = v.get("leaning") or (max(probs, key=probs.get) if probs else "")
-            q.append(T("{n}来源待确认：更像{s}（{p:.0%}），确认方法见「声音」", "{n} source to confirm: most likely {s} ({p:.0%}); how to check is under “Sound”",
+            q.append(T("{n} source to confirm: most likely {s} ({p:.0%}); how to check is under “Sound”", "{n} source to confirm: most likely {s} ({p:.0%}); how to check is under “Sound”",
                        n=name, s=names.get(lean, v.get("source_zh", "")), p=top))
     pack = b.get("packaging") or {}
     low = [st for st in pack.get("stickers", []) if not st.get("in_picture") and st.get("confidence") in ("low", "vlm")]
     if low:
-        q.append(T("贴纸 / 动图 {n} 处需要看图确认是不是后期贴的（截图在 packaging/）：{ids}",
+        q.append(T("{n} stickers / GIFs need a look to confirm they were added in post (crops under packaging/): {ids}",
                    "{n} stickers / GIFs need a look to confirm they were added in post (crops under packaging/): {ids}",
                    n=len(low), ids=join(f"{st['id']} {st['t0']:.1f}s" for st in low[:6])))
     seen: set[str] = set()

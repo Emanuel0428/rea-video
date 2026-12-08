@@ -1,17 +1,17 @@
-# 拍法分析维度（aspects）：怎么扩展
+# Filming Analysis Dimensions (Aspects): How to Extend Them
 
-每个维度是 `rea_video/aspects/` 下的一个模块，负责一个问题的全流程，加新维度不用改流水线、提示词、复核模板、报告或评测：
+Each dimension is a module under `rea_video/aspects/` that handles the full workflow for one question. Adding a dimension does not require changes to the pipeline, prompts, review templates, reports, or evaluations:
 
-| 步骤 | 方法 | 产出 |
+| Step | Method | Output |
 |---|---|---|
-| 逐镜测量 | `measure(ctx)`：`ctx.frames` 采样帧、`ctx.subjects` 每帧主体（人脸 / 清晰区域 / 画面中心）、`ctx.features` 运动和纹理特征 | `shot.aspects.<key>.measured` |
-| 看图提问 | `shot_fields` / `video_fields`：`Field(key, 中文名, 问题, prefer)` | 自动进 VLM 提示词和 `review_answers.json` |
-| 逐镜解读 | `interpret(shot)` | `shot.aspects.<key>.result` |
-| 整片汇总 | `summarize(shots, b)`：返回 `result`（可评测的值）、`lines`（摘要行）、`fields`（测量 / VLM / 看图 / 结论对照表） | `breakdown.aspects.<key>` |
-| 评测 | `check(gt, summary)`，默认比较 `result` 里的字段 | `eval/*.yaml` 里写 `aspects: {<key>: {<字段>: 可接受值}}` |
+| Per-shot measurement | `measure(ctx)`: sampled frames in `ctx.frames`, per-frame subjects in `ctx.subjects` (face / clearest region / frame center), motion and texture features in `ctx.features` | `shot.aspects.<key>.measured` |
+| Visual-review questions | `shot_fields` / `video_fields`: `Field(key, display name, question, prefer)` | Automatically included in VLM prompts and `review_answers.json` |
+| Per-shot interpretation | `interpret(shot)` | `shot.aspects.<key>.result` |
+| Video-level summary | `summarize(shots, b)`: returns `result` (evaluable values), `lines` (summary lines), and `fields` (comparison of measurements / VLM / visual review / conclusion) | `breakdown.aspects.<key>` |
+| Evaluation | `check(gt, summary)`, which by default compares fields in `result` | Define `aspects: {<key>: {<field>: acceptable value}}` in `eval/*.yaml` |
 
-`prefer="seen"` 的字段以看图结论为准（agent 优先于 VLM），`prefer="measured"` 以测量为准、看图结论并列显示。
+For fields with `prefer="seen"`, use the visual-review conclusion (agent takes precedence over VLM). For `prefer="measured"`, use the measurement and show visual-review findings alongside it.
 
-现有维度：`framing` 取景（景别、机位角度、构图）、`camera` 机位（手持/固定、运镜、镜头、设备）、`lighting` 打光（主光方向、光比、软硬、色温、布光方案 + 器材，规则表 `SETUPS` 可加行）、`editing` 剪辑（节奏、机位数、跳切、推近切、剪气口、插入占比）、`format` 形式（口播 / 桌拍 / 手持拍物品 / vlog）。
+Existing dimensions: `framing` (shot size, camera angle, composition), `camera` (handheld / static, camera movement, lens, equipment), `lighting` (key-light direction, contrast ratio, softness, color temperature, lighting setup + equipment; add entries to the `SETUPS` rule table), `editing` (pacing, number of camera setups, jump cuts, punch-in cuts, pauses cut from speech, proportion of inserts), and `format` (talking head / tabletop / handheld product shots / vlog).
 
-新增维度：写一个 `Aspect` 子类，模块末尾 `register(...)`，在 `aspects/__init__.py` 里按依赖顺序 import。要用别的维度结果的（如 `format` 用 `editing`），放在它们后面。
+To add a dimension, create an `Aspect` subclass, call `register(...)` at the end of the module, and import it in dependency order in `aspects/__init__.py`. Dimensions that depend on others (for example, `format` depends on `editing`) must come after them.

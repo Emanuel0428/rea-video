@@ -1,17 +1,17 @@
 """Production-method classification: deterministic forensics + optional VLM, fused.
 
 Base layer labels (what produced the moving picture of the shot):
-  live_action    实拍（摄像机/手机拍摄）
-  ai_video       AI 生成视频（文生/图生/参考生视频）
-  avatar         数字人口播（AI 驱动的说话人）
-  cg_3d          3D 渲染（Blender/C4D/UE 等）
-  code_render    代码/模板渲染（MG、文字、UI、图表、PPT 式卡片）
-  screen_capture 屏幕录制/网页截图
-  still_motion   静态图片 + 推拉摇移（Ken Burns 图片动效）
-  static_hold    静帧停留（图片或卡片定格，无运动）
-  anim_2d        2D 动画（手绘逐帧、Live2D、AE/Spine 角色动画、Flash 风格）
-  stop_motion    定格动画（实物/黏土/纸偶逐帧拍摄）
-  film_footage   影视片段（剪进来的电影、电视剧、短剧画面：影视解说、混剪、名场面）
+  live_action    live-action footage (camera/phone-shot)
+  ai_video       AI-generated video (text-to-video/image-to-video/reference-to-video)
+  avatar         talking digital avatar (AI-driven speaker)
+  cg_3d          3D render (Blender/C4D/UE, etc.)
+  code_render    code/template render (motion graphics, text, UI, charts, slide-style cards)
+  screen_capture screen recording/webpage capture
+  still_motion   still image with pan/zoom (Ken Burns effect)
+  static_hold    held still (static image or card, no motion)
+  anim_2d        2D animation (hand-drawn frame-by-frame, Live2D, AE/Spine character animation, Flash style)
+  stop_motion    stop-motion animation (physical objects/clay/puppets shot frame by frame)
+  film_footage   film/TV footage (inserted movie, TV, or short-drama scenes: commentary, montage, iconic scenes)
 anim_2d / stop_motion have no pixel test yet (held frames "on twos" look like a frame-rate conversion); film_footage is
 camera footage like any other, so pixels cannot tell who shot it (the tools only collect hints: letterbox, 24/25fps
 source). Only an image reader (VLM or agent) can call these three, see UNMEASURED.
@@ -34,17 +34,17 @@ LABELS = ["live_action", "ai_video", "avatar", "cg_3d", "code_render", "screen_c
 # labels the deterministic layer cannot score: decided by image readers only (see pipeline._vlm_gate)
 UNMEASURED = ("anim_2d", "stop_motion", "film_footage")
 LABEL_ZH = LangDict({
-    "live_action": "实拍",
-    "ai_video": "AI 生成视频",
-    "avatar": "数字人口播",
-    "cg_3d": "3D 渲染",
-    "code_render": "代码/模板渲染",
-    "screen_capture": "屏幕录制/截图",
-    "still_motion": "静态图 + 推拉动效",
-    "static_hold": "静帧停留",
-    "anim_2d": "2D 动画",
-    "stop_motion": "定格动画",
-    "film_footage": "影视片段",
+    "live_action": "live action",
+    "ai_video": "AI-generated video",
+    "avatar": "AI avatar (talking head)",
+    "cg_3d": "3D render",
+    "code_render": "code / template render",
+    "screen_capture": "screen recording / screenshot",
+    "still_motion": "still image + pan/zoom",
+    "static_hold": "static hold",
+    "anim_2d": "2D animation",
+    "stop_motion": "stop motion",
+    "film_footage": "film / TV footage",
 }, en={
     "live_action": "live action",
     "ai_video": "AI-generated video",
@@ -58,7 +58,7 @@ LABEL_ZH = LangDict({
     "stop_motion": "stop motion",
     "film_footage": "film / TV footage",
 })
-IMAGE_SOURCE_ZH = LangDict({"ai_image": "AI 生成图", "photo": "真实照片", "graphic": "设计/渲染图形", "screenshot": "截图", "unknown": "未知"},
+IMAGE_SOURCE_ZH = LangDict({"ai_image": "AI-generated image", "photo": "photo", "graphic": "designed / rendered graphic", "screenshot": "screenshot", "unknown": "unknown"},
                            en={"ai_image": "AI-generated image", "photo": "photo", "graphic": "designed / rendered graphic", "screenshot": "screenshot", "unknown": "unknown"})
 # how much to trust the deterministic layer per label (VLM weight is 1.0)
 DET_WEIGHT = {"static_hold": 1.6, "still_motion": 1.4, "code_render": 1.0, "screen_capture": 0.6,
@@ -73,13 +73,13 @@ VLM_WEIGHT = 0.7
 
 
 def mix_text(m: dict) -> str:
-    """One production-mix entry for people: "实拍 100%", with the share no image reader has confirmed yet."""
+    """One production-mix entry for people: "live action 100%", with the share no image reader has confirmed yet."""
     s = f"{m['label_zh']} {m['ratio']:.0%}"
     u = m.get("unconfirmed") or 0.0
     if u >= m["ratio"] - 0.005 and u > 0:
-        return s + T("（待确认）", " (to confirm)")
+        return s + T(" (to confirm)", " (to confirm)")
     if u >= 0.005:
-        return s + T("（其中 {u:.0%} 待确认）", " ({u:.0%} of it to confirm)", u=u)
+        return s + T(" ({u:.0%} of it to confirm)", " ({u:.0%} of it to confirm)", u=u)
     return s
 
 
@@ -135,8 +135,8 @@ RULES = {
 }
 
 
-FILM_HINT_ZH = LangDict({"letterbox": "画面嵌在上下或左右的黑边里（影视解说常见的版式）",
-                         "source_24": "素材是 24/25fps 源（电影、电视剧的帧率；AI 视频也常是这个帧率）"},
+FILM_HINT_ZH = LangDict({"letterbox": "the picture sits inside black bars (the usual film-recap layout)",
+                         "source_24": "the source is 24/25fps (the frame rate of films and TV; AI video often uses it too)"},
                         en={"letterbox": "the picture sits inside black bars (the usual film-recap layout)",
                             "source_24": "the source is 24/25fps (the frame rate of films and TV; AI video often uses it too)"})
 
@@ -211,17 +211,17 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     sparse_anim = dup > 0.6 and moving > 0.01
     if frozen and not sparse_anim and f.get("start_end_mad", 0) < 1.0:
         family = "frozen"
-        ev.append(T("画面几乎完全静止：{dup:.0%} 的相邻帧逐像素重复，首尾帧差 {mad:.2f}",
+        ev.append(T("Picture is almost entirely still: {dup:.0%} of adjacent frames are pixel-identical, first-to-last frame difference {mad:.2f}",
                     "Picture is almost entirely still: {dup:.0%} of adjacent frames are pixel-identical, first-to-last frame difference {mad:.2f}",
                     dup=dup, mad=f.get('start_end_mad', 0)))
     elif kb > 0.45:
         family = "planar"
-        ev.append(T("整帧按单一刚体变换运动（拟合内点 {inl:.0%}，残差 {res:.2f}px，无局部运动）→ 静态图推拉：缩放 {zoom:+.1f}%/s，平移 {pan:.0f}px/s",
+        ev.append(T("Whole frame moves as one rigid transform ({inl:.0%} inliers, {res:.2f}px residual, no local motion) → pan/zoom on a still image: zoom {zoom:+.1f}%/s, pan {pan:.0f}px/s",
                     "Whole frame moves as one rigid transform ({inl:.0%} inliers, {res:.2f}px residual, no local motion) → pan/zoom on a still image: zoom {zoom:+.1f}%/s, pan {pan:.0f}px/s",
                     inl=f.get('rigid_inlier_ratio', 0), res=f.get('rigid_residual', 0), zoom=f.get('zoom_per_s', 0) * 100, pan=f.get('pan_px_per_s', 0)))
     elif dup > 0.5:
         family = "mostly_static"
-        ev.append(T("{dup:.0%} 的相邻帧完全重复，只有局部元素在动（典型的模板/MG 动画或定格后局部动效）",
+        ev.append(T("{dup:.0%} of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)",
                     "{dup:.0%} of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)", dup=dup))
     else:
         family = "dynamic"
@@ -237,7 +237,7 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
         # judge texture on the lit part only; the palette is small because the shadows are crushed
         lit_graphic = 0.75 * _sig((f.get("flat_lit", 0) - 0.20) / 0.05) + 0.25 * _sig((axis - 0.33) / 0.03)
         if lit_graphic < graphic:
-            ev.append(T("低照度画面：{dark:.0%} 的区域接近全黑但带颗粒（不是纯色底），亮部平坦块只有 {lit:.0%}、且有人脸：平坦块/少色是暗部被压缩造成的，不按渲染特征算",
+            ev.append(T("Low-light shot: {dark:.0%} of the frame is near-black but grainy (not a solid fill), flat blocks cover only {lit:.0%} of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture",
                         "Low-light shot: {dark:.0%} of the frame is near-black but grainy (not a solid fill), flat blocks cover only {lit:.0%} of the lit part, and there is a face: the flat blocks / small palette come from crushed shadows, not counted as rendered texture",
                         dark=f.get('dark_ratio', 0), lit=f.get('flat_lit', 0)))
             graphic = lit_graphic
@@ -248,7 +248,7 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     facts["big_face"] = big_face
     facts["face_area"] = round(f.get("face_area", 0.0), 3) if faces >= 0.3 else 0.0
     if big_face and graphic > 0.25:
-        ev.append(T("人脸占画面 {area:.0%}、{faces:.0%} 的采样帧都有：是人物近景画面，平坦色块多来自墙面/衣服，渲染特征降权",
+        ev.append(T("A face covers {area:.0%} of the frame and appears in {faces:.0%} of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted",
                     "A face covers {area:.0%} of the frame and appears in {faces:.0%} of sampled frames: a close-up of a person, flat colour blocks mostly come from walls / clothing, rendered-texture cues down-weighted",
                     area=f.get('face_area', 0), faces=faces))
         graphic *= bf["graphic_factor"]
@@ -267,11 +267,11 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     facts["fine_dark"] = round(fine_dark, 3)
     if fine_dark > 0.5:
         sm, pk = (f.get("detail_smooth", 0.0), f.get("detail_peaks", 0.0)) if by_detail else (f.get("lit_smooth", 0.0), f.get("lit_peaks", 0.0))
-        ev.append(T("暗底上的亮部几乎全是细碎亮点/细线（{halo}亮部平滑过渡只占 {sm:.0%}，每百个亮像素 {pk:.0f} 个亮峰）：粒子/点云/线框类图形，"
-                    "不是有明暗过渡的实拍、3D 表面或 AI 画面",
+        ev.append(T("On a dark ground the lit part is almost all fine dots / thin lines ({halo}only {sm:.0%} of lit pixels shade gently, "
+                    "{pk:.0f} bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture",
                     "On a dark ground the lit part is almost all fine dots / thin lines ({halo}only {sm:.0%} of lit pixels shade gently, "
                     "{pk:.0f} bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture",
-                    sm=sm, pk=pk, halo=T("去掉平滑背景后，", "with the smooth background taken out, ") if by_detail else ""))
+                    sm=sm, pk=pk, halo=T("with the smooth background taken out, ", "with the smooth background taken out, ") if by_detail else ""))
         graphic = max(graphic, fine_dark)
     # the same on a light ground: thin dark lines / dots (line art, generative ink, dot matrices). Pages of small text
     # are left to the screenshot cues (RULES["ui_text"]), they are a document rather than line art
@@ -285,7 +285,8 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
                       * (1.0 - _sig((small_lines - ut["mid"]) / ut["width"])))
     facts["fine_light"] = round(fine_light, 3)
     if fine_light > 0.5:
-        ev.append(T("浅色底上的深色部分几乎全是细线/细点（平滑过渡只占 {sm:.0%}）：线稿、生成式线条或点阵图形，不是有明暗的实拍或 3D 表面",
+        ev.append(T("On a light ground the dark part is almost all thin lines / dots (only {sm:.0%} shade gently): line art, generative strokes "
+                    "or dot graphics, not a shaded photo or 3D surface",
                     "On a light ground the dark part is almost all thin lines / dots (only {sm:.0%} shade gently): line art, generative strokes "
                     "or dot graphics, not a shaded photo or 3D surface", sm=f.get("ink_smooth", 0.0)))
         graphic = max(graphic, fine_light)
@@ -311,9 +312,9 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     kind = max(vec_parts, key=vec_parts.get)
     facts["vector_kind"] = kind if vector > 0.5 else None
     if vector > 0.5:
-        what = {"gradient": T("平滑彩色渐变", "smooth colour gradients"), "colour_fields": T("大块饱和纯色", "large saturated colour fields"),
-                "neon": T("暗底上的饱和辉光", "saturated glow on a dark ground"), "procedural": T("程序生成的彩虹色场（分形/着色器）", "procedural rainbow colour fields (fractal / shader)")}[kind]
-        ev.append(T("画面由{what}构成、几乎没有材质纹理（细纹理像素 {tex:.0%}；实拍、AI 和 3D 渲染的布料/皮肤/噪点都会留下纹理）：代码绘制的矢量/渐变图形",
+        what = {"gradient": T("smooth colour gradients", "smooth colour gradients"), "colour_fields": T("large saturated colour fields", "large saturated colour fields"),
+                "neon": T("saturated glow on a dark ground", "saturated glow on a dark ground"), "procedural": T("procedural rainbow colour fields (fractal / shader)", "procedural rainbow colour fields (fractal / shader)")}[kind]
+        ev.append(T("The picture is {what} with almost no material texture ({tex:.0%} fine-texture pixels; footage, AI and 3D renders keep fabric / skin / noise texture): vector / gradient graphics drawn by code",
                     "The picture is {what} with almost no material texture ({tex:.0%} fine-texture pixels; footage, AI and 3D renders keep fabric / skin / noise texture): vector / gradient graphics drawn by code",
                     what=what, tex=tex))
         graphic = max(graphic, vector)
@@ -328,23 +329,23 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     ui_text = _sig((small_lines - ut["mid"]) / ut["width"])
     facts["ui_text"] = round(ui_text, 3)
     if ui_text > 0.5:
-        ev.append(T("OCR 读到 {n} 行小字号文字：画面里有界面/文档截图", "OCR reads {n} lines of small text: the frame holds a UI / document screenshot", n=small_lines))
+        ev.append(T("OCR reads {n} lines of small text: the frame holds a UI / document screenshot", "OCR reads {n} lines of small text: the frame holds a UI / document screenshot", n=small_lines))
     # background pixels exactly unchanged while something moves = 2D compositing (code/MG)
     rsb = _sig((zero - 0.94) / 0.015) * _sig((0.1 - tnoise) / 0.03)
     facts["graphic_score"] = round(graphic, 3)
     facts["text_like"] = round(text_like, 3)
     facts["static_composite"] = round(rsb, 3)
     if graphic > 0.6:
-        ev.append(T("纹理呈渲染特征：平坦色块 {flat:.0%}、95% 像素仅用 {pal} 种颜色、横竖直边 {axis:.0%}",
+        ev.append(T("Rendered texture: {flat:.0%} flat colour blocks, 95% of pixels use only {pal} colours, {axis:.0%} axis-aligned edges",
                     "Rendered texture: {flat:.0%} flat colour blocks, 95% of pixels use only {pal} colours, {axis:.0%} axis-aligned edges", flat=flat, pal=pal, axis=axis))
     elif graphic < 0.35:
-        ev.append(T("纹理呈照片/视频特征：噪声 σ={noise:.2f}、用色 {pal} 种、平坦块 {flat:.0%}",
+        ev.append(T("Photographic texture: noise σ={noise:.2f}, {pal} colours, {flat:.0%} flat blocks",
                     "Photographic texture: noise σ={noise:.2f}, {pal} colours, {flat:.0%} flat blocks", noise=noise, pal=pal, flat=flat))
     if text_like > 0.6:
-        ev.append(T("平坦底色上有大量细小高频细节（小字号文字/界面），像截图或文档画面",
+        ev.append(T("Dense fine high-frequency detail on a flat background (small text / UI), looks like a screenshot or document",
                     "Dense fine high-frequency detail on a flat background (small text / UI), looks like a screenshot or document"))
     if rsb > 0.6 and family != "frozen":
-        ev.append(T("背景 {zero:.0%} 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征",
+        ev.append(T("{zero:.0%} of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics",
                     "{zero:.0%} of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics", zero=zero))
 
     # ---- frame-rate fingerprints -------------------------------------------------
@@ -362,7 +363,7 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     resampled = (f.get("sharp_alt", 0) > 0.025 or f.get("sharp_period_ac", 0) > 0.45) and not ctx.get("transcoded")
     if resampled and not pulldown and family == "dynamic":
         pulldown = "interpolated"
-        ev.append(T("逐帧清晰度呈周期性起伏（周期 {p} 帧，相关 {ac:.2f}），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI",
+        ev.append(T("Per-frame sharpness oscillates periodically (period {p} frames, correlation {ac:.2f}) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI",
                     "Per-frame sharpness oscillates periodically (period {p} frames, correlation {ac:.2f}) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI",
                     p=f.get('sharp_period'), ac=f.get('sharp_period_ac', 0)))
     facts["pulldown"] = pulldown
@@ -375,7 +376,7 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     facts["native_cadence"] = bool(fps and 29 <= fps <= 31 and no_repeats(f) and not pulldown
                                    and (ctx.get("transcoded") or f.get("sharp_period_ac", 0) < 0.45))
     if dup_pd:
-        ev.append(T("重复帧呈 {pd} 规律（{dup:.0%}，周期 {per}）：原始素材为 24/25fps 后转码，常见于 AI 生成视频、3D/动画渲染或电影素材",
+        ev.append(T("Duplicate frames follow a {pd} pattern ({dup:.0%}, period {per}): a 24/25fps source transcoded up, typical of AI-generated video, 3D / animation renders or cinema footage",
                     "Duplicate frames follow a {pd} pattern ({dup:.0%}, period {per}): a 24/25fps source transcoded up, typical of AI-generated video, 3D / animation renders or cinema footage",
                     pd=pulldown, dup=dup, per=per))
 
@@ -385,7 +386,8 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     hints = film_hints(f, fps, pulldown) if photo > 0.5 and family in ("dynamic", "mostly_static", "planar") else []
     facts["film_hints"] = hints
     if hints:
-        ev.append(T("影视片段线索：{h}。这些只说明可能是剪进来的影视剧画面，和 AI 视频、自己拍的实拍在像素上分不开，要看图确认",
+        ev.append(T("Film / TV footage hints: {h}. They only suggest a clip cut from a film or series; pixels cannot tell it from AI video "
+                    "or self-shot footage, an image reader has to confirm",
                     "Film / TV footage hints: {h}. They only suggest a clip cut from a film or series; pixels cannot tell it from AI video "
                     "or self-shot footage, an image reader has to confirm", h=join(FILM_HINT_ZH[k] for k in hints)))
 
@@ -401,17 +403,17 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     native_hfr = bool(fps and fps >= 47 and dup < 0.05 and not pulldown)
     if native_hfr:
         live_hint += 1.0
-        ev.append(T("原生 {fps:.0f}fps 且几乎无重复帧：生成模型通常输出 24/30fps，高帧率原生素材多为手机/相机拍摄",
+        ev.append(T("Native {fps:.0f}fps with almost no duplicate frames: generators usually output 24/30fps, native high-frame-rate footage is mostly phone / camera captured",
                     "Native {fps:.0f}fps with almost no duplicate frames: generators usually output 24/30fps, native high-frame-rate footage is mostly phone / camera captured", fps=fps))
     facts["native_hfr"] = native_hfr
     cam_tags = bool((provenance or {}).get("hints", {}).get("camera"))
     if cam_tags:
         live_hint += 1.0
-        ev.append(T("容器元数据含拍摄设备信息（make/model/location）", "Container metadata carries capture-device tags (make/model/location)"))
+        ev.append(T("Container metadata carries capture-device tags (make/model/location)", "Container metadata carries capture-device tags (make/model/location)"))
     if ctx.get("native30") and no_repeats(f) and not pulldown:
         # weak: generators also emit 30fps, and frame interpolation leaves no duplicate frames
         live_hint += 0.4
-        ev.append(T("整片是原生 30fps、实拍类镜头没有 24fps 源的重复帧（{share:.0%} 时长）：手机直出常见，但生成模型也能出 30fps、插帧也不留重复帧，只算弱证据",
+        ev.append(T("The whole file is native 30fps and photographic shots carry no 24fps-source duplicate frames ({share:.0%} of the duration): common in straight-from-phone footage, but generators can output 30fps and frame interpolation leaves no duplicates, so this is weak evidence",
                     "The whole file is native 30fps and photographic shots carry no 24fps-source duplicate frames ({share:.0%} of the duration): common in straight-from-phone footage, but generators can output 30fps and frame interpolation leaves no duplicates, so this is weak evidence",
                     share=ctx.get('native30_share', 0)))
     live_hint = min(1.0, max(0.0, live_hint / 2.9))
@@ -426,28 +428,28 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     if degraded and not pulldown and not (gen_tags0 or plat_aigc) and ctx.get("native30") and facts["native_cadence"] and live_hint < 0.55:
         # the noise is gone but the camera cadence is not: native 30fps file, and this shot has it too (a weak lean only)
         live_hint = 0.52
-        ev.append(T("经过平台二次转码（{plat}），传感器噪声被压没了；但整片和这一镜都是原生 30fps、没有 24fps 源的重复帧，略偏手机实拍（生成模型也能出 30fps，插帧也不留重复帧）",
+        ev.append(T("Platform transcode ({plat}) has compressed the sensor noise away, but the file and this shot are native 30fps with no 24fps-source duplicate frames: a slight lean to phone footage (generators can output 30fps too, and frame interpolation leaves no duplicates)",
                     "Platform transcode ({plat}) has compressed the sensor noise away, but the file and this shot are native 30fps with no 24fps-source duplicate frames: a slight lean to phone footage (generators can output 30fps too, and frame interpolation leaves no duplicates)",
                     plat=join(ctx.get("platform", []))))
     elif degraded and not pulldown and not (gen_tags0 or plat_aigc) and live_hint < 0.45:
         # compression erased the sensor noise: its absence no longer argues for AI
         live_hint = 0.45
-        ev.append(T("经过平台二次转码（{plat}），传感器噪声被压没了：噪声类证据失效，实拍还是 AI 主要看帧率和画面内容",
+        ev.append(T("Platform transcode ({plat}) has compressed the sensor noise away: noise cues no longer apply, live action vs AI rests on frame rate and picture content",
                     "Platform transcode ({plat}) has compressed the sensor noise away: noise cues no longer apply, live action vs AI rests on frame rate and picture content",
                     plat=join(ctx.get("platform", []))))
     if live_hint > 0.6 and (noise > 0.9 or tnoise > 0.8):
-        ev.append(T("时域噪声 {tn:.2f}、逐像素不变比例 {zero:.0%}：存在传感器噪声，符合实拍",
+        ev.append(T("Temporal noise {tn:.2f}, {zero:.0%} of pixels unchanged frame to frame: sensor noise is present, consistent with live action",
                     "Temporal noise {tn:.2f}, {zero:.0%} of pixels unchanged frame to frame: sensor noise is present, consistent with live action", tn=tnoise, zero=zero))
     gen_tags = bool((provenance or {}).get("hints", {}).get("generator"))
     if gen_tags:
-        ev.append(T("容器元数据包含生成式工具/AIGC 标识：", "Container metadata carries a generative tool / AIGC label: ") + ", ".join(provenance["hints"]["generator"][:3]))
+        ev.append(T("Container metadata carries a generative tool / AIGC label: ", "Container metadata carries a generative tool / AIGC label: ") + ", ".join(provenance["hints"]["generator"][:3]))
     if plat_aigc:
-        ev.append(T("平台元数据声明内容由 AI 生成", "Platform metadata declares AI-generated content"))
+        ev.append(T("Platform metadata declares AI-generated content", "Platform metadata declares AI-generated content"))
 
     speech = bool((audio or {}).get("speech_likely"))
     if faces > 0.6 and family in ("dynamic", "mostly_static") and f.get("camera") in ("static", "static_with_subject_motion"):
-        ev.append(T("{faces:.0%} 的采样帧有正脸且机位固定", "{faces:.0%} of sampled frames show a frontal face on a fixed camera", faces=faces)
-                  + (T("，音轨有人声", ", voice on the audio track") if speech else ""))
+        ev.append(T("{faces:.0%} of sampled frames show a frontal face on a fixed camera", "{faces:.0%} of sampled frames show a frontal face on a fixed camera", faces=faces)
+                  + (T(", voice on the audio track", ", voice on the audio track") if speech else ""))
 
     # ---- assemble scores ---------------------------------------------------------
     s = {k: 0.02 for k in LABELS}
@@ -461,7 +463,7 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
     elif family == "planar":
         s["still_motion"] += 3.0 * kb * (0.35 if pulldown else 1.0)
         if pulldown:
-            ev.append(T("但运动带有 24fps 源的帧率转换痕迹：更像生成视频里的缓慢推镜，而不是剪辑软件对静图做推拉",
+            ev.append(T("But the motion carries 24fps-source frame-rate conversion marks: more likely a slow push-in inside a generated video than an editor's pan/zoom on a still",
                         "But the motion carries 24fps-source frame-rate conversion marks: more likely a slow push-in inside a generated video than an editor's pan/zoom on a still"))
             s["ai_video"] += 1.2
         s["screen_capture"] += 0.5 * graphic * (1 if abs(f.get("zoom_per_s", 0)) < 0.003 else 0.2)  # pure scroll
@@ -485,7 +487,7 @@ def deterministic(f: dict, overlay: dict | None = None, text: dict | None = None
         s["cg_3d"] += 1.5 * graphic * max(0.0, 1.1 - rsb - 0.8 * text_like) * (1 - 0.8 * ui_gray) * (1 - 0.8 * ui_text) * (1 - 0.8 * code_cue)
         s["screen_capture"] += 1.2 * graphic * ui_text
         if ui_gray > 0.5 and graphic > 0.6:
-            ev.append(T("画面几乎无彩色（饱和度 {sat:.2f}）、只用 {pal} 种颜色：界面/文档类平面画面，不是有光影的 3D 渲染",
+            ev.append(T("Nearly colourless frame (saturation {sat:.2f}) with only {pal} colours: a flat UI / document picture, not a shaded 3D render",
                         "Nearly colourless frame (saturation {sat:.2f}) with only {pal} colours: a flat UI / document picture, not a shaded 3D render",
                         sat=f.get('saturation', 0), pal=pal))
         s["screen_capture"] += 1.2 * graphic * text_like * (0.3 + _sig((0.12 - f.get("saturation", 0.3)) / 0.04))
@@ -674,8 +676,8 @@ def drop_scene_text(layers: list[dict], label: str, vlm_overlay: list | None) ->
     return keep, list(dict.fromkeys(t for l in dropped for t in l["texts"][:3]))
 
 
-OVERLAY_KIND_ZH = LangDict({"subtitle": "字幕", "title": "标题", "label": "文字标注", "static_graphic": "图形贴片", "layout_template": "版式模板",
-                            "huazi": "花字", "animated_sticker": "动态贴纸/GIF", "static_sticker": "静态贴纸", "pip": "画中画"},
+OVERLAY_KIND_ZH = LangDict({"subtitle": "subtitles", "title": "title", "label": "text labels", "static_graphic": "static graphics", "layout_template": "layout template",
+                            "huazi": "styled text", "animated_sticker": "animated sticker / GIF", "static_sticker": "static sticker", "pip": "picture-in-picture"},
                            en={"subtitle": "subtitles", "title": "title", "label": "text labels", "static_graphic": "static graphics", "layout_template": "layout template",
                                "huazi": "styled text", "animated_sticker": "animated sticker / GIF", "static_sticker": "static sticker", "pip": "picture-in-picture"})
 
@@ -690,5 +692,5 @@ def verdict_text(label: str, image_source: str | None, layers: list[dict]) -> st
         if name not in kinds:
             kinds.append(name)
     if kinds:
-        return T("{base} + 代码/剪辑叠加（{kinds}）", "{base} + code / editor overlays ({kinds})", base=base, kinds=join(kinds))
+        return T("{base} + code / editor overlays ({kinds})", "{base} + code / editor overlays ({kinds})", base=base, kinds=join(kinds))
     return base

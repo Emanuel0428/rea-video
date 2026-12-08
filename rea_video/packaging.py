@@ -1,4 +1,4 @@
-"""Packaging layer (剪辑包装): what an editor puts on top of the picture, on one timeline.
+"""Editing package: what an editor puts on top of the picture, on one timeline.
 
 1. Text cues: OCR over the whole video (about 2 frames/s), lines grouped into blocks (multi-line subtitles),
    blocks tracked over time into cues with start / end. A dense grey pass (about 10 frames/s) then refines
@@ -6,12 +6,12 @@
    typewriter reveal). Each cue gets a style read from its pixels (fill / stroke / box colours, gradient,
    two-colour keyword highlight, size, tilt) and a kind:
      subtitle  a lane of changing lines at a fixed place
-     huazi     花字: decorative text (large, coloured, tilted, thick stroke, multi-colour, pop-in)
+     huazi     styled text: decorative text (large, coloured, tilted, thick stroke, multi-colour, pop-in)
      title     long-lived text at the top
      label     other overlay text (chapter cards, captions, tags; "follows" when it moves with an object)
      scene     words printed on things in the picture (moves with the picture, no stroke / box)
 2. Stickers: regions that appear and disappear mid-shot as a block, or survive a cut while the rest of the
-   frame changes. Inside: animated (GIF / 表情包, looping or not), static (sticker / picture) or a
+   frame changes. Inside: animated (GIF / meme, looping or not), static (sticker / picture) or a
    picture-in-picture video.
 3. Sound effects lined up with what happens on screen (text pops, sticker entrances, cuts), and extra
    SFX candidates found at those moments (a transient right on a visual event is much more likely an
@@ -45,22 +45,22 @@ SMALL_W = 160            # sticker search resolution
 CELL = 8                 # sticker search cell size (px at SMALL_W)
 MIN_CONF = 0.6
 
-KIND_ZH = LangDict({"subtitle": "字幕", "huazi": "花字", "title": "标题", "label": "文字标注", "counter": "数字计数", "scene": "画面里的字"},
+KIND_ZH = LangDict({"subtitle": "subtitle", "huazi": "styled text", "title": "title", "label": "text label", "counter": "counter", "scene": "text in the scene"},
                    en={"subtitle": "subtitle", "huazi": "styled text", "title": "title", "label": "text label", "counter": "counter",
                        "scene": "text in the scene"})
-ANIM_ZH = LangDict({"cut": "直接出现", "pop": "缩放弹出", "fade": "淡入", "slide": "滑入", "reveal": "逐字出现",
-                    "cut_out": "直接消失", "pop_out": "缩小消失", "fade_out": "淡出", "slide_out": "滑出"},
+ANIM_ZH = LangDict({"cut": "hard in", "pop": "scale pop", "fade": "fade in", "slide": "slide in", "reveal": "type-on",
+                    "cut_out": "hard out", "pop_out": "shrink out", "fade_out": "fade out", "slide_out": "slide out"},
                    en={"cut": "hard in", "pop": "scale pop", "fade": "fade in", "slide": "slide in", "reveal": "type-on",
                        "cut_out": "hard out", "pop_out": "shrink out", "fade_out": "fade out", "slide_out": "slide out"})
-STICKER_ZH = LangDict({"animated_sticker": "动态贴纸/GIF", "static_sticker": "静态贴纸/图片", "pip": "画中画小窗"},
+STICKER_ZH = LangDict({"animated_sticker": "animated sticker / GIF", "static_sticker": "static sticker / image", "pip": "picture-in-picture"},
                       en={"animated_sticker": "animated sticker / GIF", "static_sticker": "static sticker / image", "pip": "picture-in-picture"})
-COLOR_ZH = LangDict({"black": "黑", "white": "白", "grey": "灰", "red": "红", "brown": "棕", "orange": "橙", "yellow": "黄", "green": "绿",
-                     "cyan": "青", "blue": "蓝", "purple": "紫", "pink": "粉"},
+COLOR_ZH = LangDict({"black": "black", "white": "white", "grey": "grey", "red": "red", "brown": "brown", "orange": "orange", "yellow": "yellow", "green": "green",
+                     "cyan": "cyan", "blue": "blue", "purple": "purple", "pink": "pink"},
                     en={"black": "black", "white": "white", "grey": "grey", "red": "red", "brown": "brown", "orange": "orange", "yellow": "yellow",
                         "green": "green", "cyan": "cyan", "blue": "blue", "purple": "purple", "pink": "pink"})
-BAND_ZH = LangDict({"top": "顶部", "middle": "中部", "bottom": "底部"}, en={"top": "top", "middle": "middle", "bottom": "bottom"})
-EVENT_ZH = LangDict({"subtitle_in": "字幕出现", "huazi_in": "花字出现", "title_in": "标题出现", "label_in": "文字标注出现",
-                     "sticker_in": "贴纸出现", "sticker_out": "贴纸消失", "cut": "切镜"},
+BAND_ZH = LangDict({"top": "top", "middle": "middle", "bottom": "bottom"}, en={"top": "top", "middle": "middle", "bottom": "bottom"})
+EVENT_ZH = LangDict({"subtitle_in": "subtitle in", "huazi_in": "styled text in", "title_in": "title in", "label_in": "text label in",
+                     "sticker_in": "sticker in", "sticker_out": "sticker out", "cut": "cut"},
                     en={"subtitle_in": "subtitle in", "huazi_in": "styled text in", "title_in": "title in", "label_in": "text label in",
                         "sticker_in": "sticker in", "sticker_out": "sticker out", "cut": "cut"})
 
@@ -223,7 +223,7 @@ def text_style(frame: np.ndarray, box: tuple[int, int, int, int], rendered: bool
         ratio = float(sm.sum()) / perim / lh
         bg_c = int(np.argmax(ring_share))
         if rendered and ring_share[bg_c] >= 0.6 and contrast(fill, bg_c) < 12 and contrast(s_c, bg_c) > 60:
-            # the "fill" is the background showing through closed glyph counters (口, 日, 回) and the "outline" is
+            # the "fill" is the background showing through enclosed glyph counters and the "outline" is
             # the text itself: dark text on a plain light ground (or the reverse)
             fill = s_c
             fm = enc_mask == fill if (enc_mask == s_c).any() else (lbl == s_c)
@@ -246,7 +246,7 @@ def text_style(frame: np.ndarray, box: tuple[int, int, int, int], rendered: bool
         cm = enc_mask == c
         if core(cm) / max(1.0, float(cm.sum())) < 0.5 * fill_core:
             continue
-        # the ground seen through closed glyph counters (口, 日, o) is a ring colour, not a second text colour
+        # the ground seen through enclosed glyph counters is a ring colour, not a second text colour
         if rendered and any(ring_share[x] >= 0.2 and contrast(c, x) < 15 for x in range(k)):
             continue
         # a colour between the fill and the stroke / background in lightness with the same hue is an edge blend
@@ -268,7 +268,7 @@ def text_style(frame: np.ndarray, box: tuple[int, int, int, int], rendered: bool
                     span = abs(float(np.polyfit(coord, fl[:, chn], 1)[0])) * float(np.ptp(coord))
                     if abs(r) > 0.55 and span > 28:
                         out["gradient"] = True
-    # box (底框 / pill): the strips just left and right of the text (inside a pill's side margins) are one
+    # box (base panel / pill): the strips just left and right of the text (inside a pill's side margins) are one
     # uniform colour that differs from what lies further out
     def strip(xa: int, xb: int, ya: int, yb: int):
         xa, xb, ya, yb = max(0, xa), min(W, xb), max(0, ya), min(H, yb)
@@ -410,7 +410,7 @@ def _numbers(s: str) -> tuple[str, tuple[str, ...]]:
 
 
 def _split_numbered(c: dict) -> list[dict]:
-    """Same words, different number (SHOT 01 → SHOT 02, 第 1 步 → 第 2 步) read for two samples or more in a row:
+    """Same words, different number (SHOT 01 → SHOT 02, Step 1 → Step 2) read for two samples or more in a row:
     one label per shot, not one cue. A number misread in a single frame stays part of its run."""
     runs: list[list] = []
     for o in c["obs"]:
@@ -573,36 +573,36 @@ def merge_style(styles: list[dict]) -> dict:
 def style_text(st: dict, line_h: float | None = None, frame_h: int | None = None) -> str:
     if not st:
         return ""
-    parts = [T("{c}字", "{c} text", c=st.get('fill_name', '?'))]
+    parts = [T("{c} text", "{c} text", c=st.get('fill_name', '?'))]
     if st.get("stroke"):
-        parts.append(T("{c}描边", "{c} outline", c=st['stroke_name']))
+        parts.append(T("{c} outline", "{c} outline", c=st['stroke_name']))
     if st.get("box"):
-        parts.append(T("{c}底框", "{c} box", c=st.get('box_name', '')).strip())
+        parts.append(T("{c} box", "{c} box", c=st.get('box_name', '')).strip())
     if st.get("gradient"):
-        parts.append(T("渐变", "gradient"))
+        parts.append(T("gradient", "gradient"))
     if st.get("multicolor"):
         parts.append(T("关键词{c}色高亮", "keywords highlighted in {c}" if st.get('highlight_name') else "keyword highlight", c=st.get('highlight_name', '')))
     if st.get("weight", 0) > 0.2:
-        parts.append(T("粗体", "bold"))
+        parts.append(T("bold", "bold"))
     if line_h:
-        parts.append(T("字高 {h:.1%}", "line height {h:.1%}", h=line_h) + (T("（约 {px:.0f}px）", " (about {px:.0f}px)", px=line_h * frame_h) if frame_h else ""))
+        parts.append(T("line height {h:.1%}", "line height {h:.1%}", h=line_h) + (T(" (about {px:.0f}px)", " (about {px:.0f}px)", px=line_h * frame_h) if frame_h else ""))
     return join(parts)
 
 
 def _decor_score(c: dict) -> tuple[int, list[str]]:
     st, why = c.get("style") or {}, []
     if c["line_h"] >= 0.045:
-        why.append(T("字号大", "large size"))
+        why.append(T("large size", "large size"))
     if abs(c["angle"]) >= 4:
-        why.append(T("倾斜", "tilted"))
+        why.append(T("tilted", "tilted"))
     if st.get("fill_name") not in (None, COLOR_ZH["white"], COLOR_ZH["black"], COLOR_ZH["grey"]):
-        why.append(T("{c}色字", "{c} fill", c=st['fill_name']))
+        why.append(T("{c} fill", "{c} fill", c=st['fill_name']))
     if st.get("multicolor") or st.get("gradient"):
-        why.append(T("多色/渐变", "multi-colour / gradient"))
+        why.append(T("multi-colour / gradient", "multi-colour / gradient"))
     if st.get("stroke") and st.get("stroke_ratio", 0) >= 0.06:
-        why.append(T("粗描边", "thick outline"))
+        why.append(T("thick outline", "thick outline"))
     if (c.get("anim_in") or {}).get("kind") == "pop":
-        why.append(T("弹出入场", "pop-in entrance"))
+        why.append(T("pop-in entrance", "pop-in entrance"))
     return len(why), why
 
 
@@ -677,7 +677,7 @@ def classify_cues(cues: list[dict], duration: float) -> None:
         # readable lines (kinetic typography flashing words for a fraction of a second is not a subtitle track)
         # a lane of changing numbers is a counter / chart value drawn by the picture, not a subtitle track
         counter = changing >= 2 and all(_NUMERIC.fullmatch(_norm(c["text"])) for c in lane)
-        # SHOT 01 → SHOT 02 → …, 第 1 步 → 第 2 步: the same words with a running number are a label, not lines read out
+        # SHOT 01 → SHOT 02 → …, Step 1 → Step 2: the same words with a running number are a label, not lines read out
         numbered = changing >= 2 and len({_numbers(c["text"])[0] for c in lane}) == 1 and all(_numbers(c["text"])[1] for c in lane)
         is_sub = ((changing >= 3 or (changing >= 2 and duration < 15)) and 0.7 <= med <= 7.0 and h < h_max and not tilted
                   and not counter and not numbered)
@@ -721,19 +721,20 @@ def classify_cues(cues: list[dict], duration: float) -> None:
         moving = c["drift"] > 0.04 and c["samples"] >= 2
         # one band carries the captions. Two caption lanes can run together only when one sits directly under the
         # other (a Chinese line with the English under it); further apart they are two places in the frame, and only
-        # the line read across can be the caption -- a one- or two-character word drawn elsewhere ("中" popping over
+        # the line read across can be the caption -- a short word drawn elsewhere popping over
         # the caption for 0.8 s) is a graphic on the picture, not a line of dialogue.
         side = _caption_beside(c, cues) if c.get("_sub_lane") else None
         if moving and not (st.get("stroke") or st.get("box")):
             kind = "scene"
-            why = [T("跟着画面移动、没有描边或底框", "moves with the picture, no outline or box")]
+            why = [T("moves with the picture, no outline or box", "moves with the picture, no outline or box")]
         elif c.get("_page"):
             kind = "scene"
-            why = [T("画面里页面/屏幕上的字：和好几行同字号的字同时出现",
+            why = [T("text of a page / screen in the picture: one line among several same-size lines on screen together",
                      "text of a page / screen in the picture: one line among several same-size lines on screen together")]
         elif side is not None:
             kind = "label"
-            why = [T("同一时刻画面别处还有一句更长的字幕：这一条只有一两个字，是画在画面上的字，不是台词",
+            why = [T("a longer caption is on screen at the same time, elsewhere in the frame: a one- or two-character "
+                     "text there is a graphic on the picture, not a line",
                      "a longer caption is on screen at the same time, elsewhere in the frame: a one- or two-character "
                      "text there is a graphic on the picture, not a line")]
         elif c.get("_sub_lane") and not (score >= 3 and c["line_h"] >= 0.05):
@@ -1134,7 +1135,7 @@ def _static_blocks(small: np.ndarray, Dc: np.ndarray, dstep: float, cut_idx: lis
             continue
         st = _sticker(o["box"], o["a"], o["b"], False, False, small, Dc, dstep, gh, gw)
         st.update(kind="static_sticker", kind_zh=STICKER_ZH["static_sticker"], appears_mid_shot=True, confidence="medium",
-                  evidence=T("周围画面在动、这一块不动且边界清楚", "the picture around it moves while this block holds still with a clean edge"))
+                  evidence=T("the picture around it moves while this block holds still with a clean edge", "the picture around it moves while this block holds still with a clean edge"))
         res.append(st)
     return res
 
@@ -1269,16 +1270,16 @@ def visual_events(cues: list[dict], stickers: list[dict], cuts: list[float]) -> 
     for c in cues:
         if c["kind"] == "scene":
             continue
-        what = T("{k}「{t}」出现", "{k} \"{t}\" appears", k=c['kind_zh'], t=" ".join(cue_rows(c))[:16])
+        what = T("{k} \"{t}\" appears", "{k} \"{t}\" appears", k=c['kind_zh'], t=" ".join(cue_rows(c))[:16])
         ev.append({"t": c["t0"], "type": f"{c['kind']}_in", "what": what, "ref": c["id"]})
         if c.get("mid_motion"):
             ev.append({"t": None, "type": "mid", "ref": c["id"]})
     for s in stickers:
-        ev.append({"t": s["t0"], "type": "sticker_in", "what": T("{k}出现", "{k} appears", k=s['kind_zh']), "ref": s["id"]})
+        ev.append({"t": s["t0"], "type": "sticker_in", "what": T("{k} appears", "{k} appears", k=s['kind_zh']), "ref": s["id"]})
         if s.get("disappears_mid_shot"):
-            ev.append({"t": s["t1"], "type": "sticker_out", "what": T("{k}消失", "{k} disappears", k=s['kind_zh']), "ref": s["id"]})
+            ev.append({"t": s["t1"], "type": "sticker_out", "what": T("{k} disappears", "{k} disappears", k=s['kind_zh']), "ref": s["id"]})
     for t in cuts:
-        ev.append({"t": t, "type": "cut", "what": T("切镜", "cut"), "ref": None})
+        ev.append({"t": t, "type": "cut", "what": T("cut", "cut"), "ref": None})
     return [e for e in ev if e["t"] is not None]
 
 
@@ -1386,7 +1387,7 @@ def _shared_word(a: str, b: str) -> str | None:
 
 def line_anchor(t: float, text: str, lines: list[dict]) -> dict | None:
     """Which spoken line an element entering at t belongs to. A shared word with a nearby line wins over plain timing
-    (a 花字 repeating the keyword is placed on that word); otherwise the line being spoken, else the one just
+    (styled text repeating a keyword is placed over that word); otherwise the line being spoken, else the one just
     finished, else the one about to start."""
     near = [ln for ln in lines if ln["t0"] - ANCHOR_BEFORE <= t <= ln["t1"] + ANCHOR_AFTER]
     if not near:
@@ -1409,11 +1410,11 @@ def line_anchor(t: float, text: str, lines: list[dict]) -> dict | None:
 
 
 def anchor_layers(cues: list[dict], stickers: list[dict], cuts: list[float], min_persist_s: float = 2.0) -> None:
-    """Tie each 花字 / title / sticker to the spoken line it lands on, so a remake with new wording moves it with its
+    """Tie each styled-text / title / sticker layer to the spoken line it lands on, so a remake with new wording moves it with its
     line instead of keeping the old second; mark layers that stay on across cuts (a disclaimer, a title bar, a
     corner badge) as persistent, to be laid on once rather than generated shot by shot.
 
-    「文字标注」 also catches text inside the picture (packaging, UI, OCR noise), so a label is anchored only when it
+    The text-label category also catches text inside the picture (packaging, UI, OCR noise), so a label is anchored only when it
     repeats a word of the line, and a non-CJK persistent text only when it is read the same way at least twice."""
     for e in cues + stickers:
         e.pop("anchor", None)
@@ -1454,7 +1455,7 @@ def persistent_groups(elems: list[dict]) -> list[dict]:
 
 
 def overlays_at(pack: dict | None, t0: float, t1: float) -> list[str]:
-    """Kinds of post-production layer on screen anywhere in [t0, t1] (subtitles, 花字, stickers ...), excluding words
+    """Kinds of post-production layer on screen anywhere in [t0, t1] (subtitles, styled text, stickers ...), excluding words
     that are the picture's own content. Used to warn when a frame handed to a generator carries them."""
     if not pack:
         return []
@@ -1464,29 +1465,29 @@ def overlays_at(pack: dict | None, t0: float, t1: float) -> list[str]:
             kinds.append(c.get("kind_zh") or c["kind"])
     for s in pack.get("stickers", []):
         if not s.get("in_picture") and s.get("confidence") != "low" and min(t1, s["t1"]) > max(t0, s["t0"]):
-            kinds.append(T("贴纸", "sticker"))
+            kinds.append(T("sticker", "sticker"))
     return list(dict.fromkeys(kinds))
 
 
 def anchor_text(a: dict) -> str:
     """「line」 + where in it, for the report and summary."""
     line = T("「{t}」", "\"{t}\"", t=a["text"].replace("/", " ")[:18])
-    pos = {"during": T("{l}开始后 {d:.1f}s", "{d:.1f}s into {l}"), "after": T("{l}说完后 {d:.1f}s", "{d:.1f}s after {l}"),
-           "before": T("{l}开始前 {d:.1f}s", "{d:.1f}s before {l}")}[a["rel"]].format(l=line, d=a["dt"])
-    return pos + (T("，对上「{w}」", ", on \"{w}\"", w=a["word"]) if a.get("word") else "")
+    pos = {"during": T("{d:.1f}s into {l}", "{d:.1f}s into {l}"), "after": T("{d:.1f}s after {l}", "{d:.1f}s after {l}"),
+           "before": T("{d:.1f}s before {l}", "{d:.1f}s before {l}")}[a["rel"]].format(l=line, d=a["dt"])
+    return pos + (T(", on \"{w}\"", ", on \"{w}\"", w=a["word"]) if a.get("word") else "")
 
 
 def layer_name(e: dict) -> str:
     if e.get("text"):
         return T("{k}「{t}」", "{k} \"{t}\"", k=e.get("kind_zh", ""), t=" ".join(cue_rows(e))[:14])
-    return str(e.get("what") or e.get("kind_zh") or T("贴纸", "sticker"))[:24]
+    return str(e.get("what") or e.get("kind_zh") or T("sticker", "sticker"))[:24]
 
 
 # ----------------------------------------------------------------------------- top level
 
 def analyze(path: str | Path, info: VideoInfo, cuts: list[float], out_dir: Path | None = None, ocr: bool = True,
             speech: bool | None = None) -> dict:
-    """Whole-video packaging pass: text cues (subtitles / 花字 / titles / labels) and stickers. speech=False (no voice
+    """Whole-video editing-package pass: text cues (subtitles / styled text / titles / labels) and stickers. speech=False (no voice
     in the audio) rules out keywords lighting up as they are said."""
     items, step = ocr_pass(path, info) if ocr else ([], 0.0)
     cues = build_cues(items, step) if items else []
@@ -1683,7 +1684,7 @@ def settle_cues(cues: list[dict], min_s: float = 0.15) -> list[dict]:
 
 
 def to_ass(cues: list[dict], width: int, height: int) -> str:
-    """Subtitles + 花字 + titles + labels with their measured colours, size and position (\\pos), plus a \\fad / \\t
+    """Subtitles + styled text + titles + labels with their measured colours, size and position (\\pos), plus a \\fad / \\t
     pop for the measured entrance. Fonts are not measured: replace "Sans" with the real font."""
     head = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {width}", f"PlayResY: {height}", "",
             "[V4+ Styles]",
@@ -1769,52 +1770,52 @@ def summary_lines(pack: dict, sfx_align: dict | None = None) -> list[str]:
                 anim[k] = anim.get(k, 0) + 1
         lines = max(c["n_lines"] for c in subs)
         bands = {BAND_ZH.get(c["band"], c["band"]) for c in subs}
-        L.append(T("字幕 {n} 句（{b}，最多 {l} 行）：{s}", "{n} subtitle lines ({b}, up to {l} rows): {s}",
+        L.append(T("{n} subtitle lines ({b}, up to {l} rows): {s}", "{n} subtitle lines ({b}, up to {l} rows): {s}",
                    n=len(subs), b='/'.join(sorted(bands)), l=lines, s=style_text(st, float(np.median([c['line_h'] for c in subs]))))
-                 + (T("；入场：{a}", "; entrance: {a}", a=join(f'{k}×{v}' for k, v in sorted(anim.items(), key=lambda kv: -kv[1]))) if anim else "")
-                 + (T("；说到关键词时变色", "; keywords change colour as they are spoken") if any((c.get('style') or {}).get('highlight_timing') == 'spoken' for c in subs) else "")
-                 + (T("；句中有弹跳/变色动效", "; bounce / colour-change motion inside lines") if sum(1 for c in subs if c.get("mid_motion")) >= max(2, 0.2 * len(subs)) else ""))
+                 + (T("; entrance: {a}", "; entrance: {a}", a=join(f'{k}×{v}' for k, v in sorted(anim.items(), key=lambda kv: -kv[1]))) if anim else "")
+                 + (T("; keywords change colour as they are spoken", "; keywords change colour as they are spoken") if any((c.get('style') or {}).get('highlight_timing') == 'spoken' for c in subs) else "")
+                 + (T("; bounce / colour-change motion inside lines", "; bounce / colour-change motion inside lines") if sum(1 for c in subs if c.get("mid_motion")) >= max(2, 0.2 * len(subs)) else ""))
     for kind in ("huazi", "title", "label", "counter"):
         cs = [c for c in cues if c["kind"] == kind]
         if cs:
-            names = join(T("「{t}」", "\"{t}\"", t=" ".join(cue_rows(c))[:14]) for c in cs[:6]) + (T("等", " …") if len(cs) > 6 else "")
+            names = join(T("「{t}」", "\"{t}\"", t=" ".join(cue_rows(c))[:14]) for c in cs[:6]) + (T(" …", " …") if len(cs) > 6 else "")
             extra = ""
             if kind == "huazi":
                 extra = T("（{d}）", " ({d})", d=join(dict.fromkeys(w for c in cs for w in c.get("decor", []))))
             if kind == "label" and any(c.get("follows") for c in cs):
-                extra = T("（其中 {n} 个跟着物体移动）", " ({n} of them follow an object)", n=sum(1 for c in cs if c.get('follows')))
-            L.append(T("{k} {n} 处{e}：{names}", "{k} ×{n}{e}: {names}", k=KIND_ZH[kind], n=len(cs), e=extra, names=names))
+                extra = T(" ({n} of them follow an object)", " ({n} of them follow an object)", n=sum(1 for c in cs if c.get('follows')))
+            L.append(T("{k} ×{n}{e}: {names}", "{k} ×{n}{e}: {names}", k=KIND_ZH[kind], n=len(cs), e=extra, names=names))
     st_all = [s for s in pack.get("stickers", []) if not s.get("in_picture")]
     st = [s for s in st_all if s.get("confidence") != "low"]
     maybe = len(st_all) - len(st)
     if maybe:
-        L.append(T("另有 {n} 处疑似贴纸（画面里一块突然变了，可能只是画面内容），需要看图确认",
+        L.append(T("{n} more possible stickers (a block of the picture changed suddenly; may just be picture content), check the frames",
                    "{n} more possible stickers (a block of the picture changed suddenly; may just be picture content), check the frames", n=maybe))
     if st:
         kinds: dict[str, int] = {}
         for s in st:
             kinds[s["kind_zh"]] = kinds.get(s["kind_zh"], 0) + 1
         loops = sum(1 for s in st if s.get("looping"))
-        L.append(T("贴纸/动图 ", "Stickers / GIFs: ") + join(T("{k} {v} 处", "{k} ×{v}", k=k, v=v) for k, v in kinds.items()) + (T("（{n} 处循环播放）", " ({n} looping)", n=loops) if loops else "")
-                 + (T("；VLM 看到的没有截图，需要核对", "; seen by the VLM without a frame grab, needs checking") if any(s.get("confidence") == "vlm" for s in st) else ""))
+        L.append(T("Stickers / GIFs: ", "Stickers / GIFs: ") + join(T("{k} ×{v}", "{k} ×{v}", k=k, v=v) for k, v in kinds.items()) + (T(" ({n} looping)", " ({n} looping)", n=loops) if loops else "")
+                 + (T("; seen by the VLM without a frame grab, needs checking", "; seen by the VLM without a frame grab, needs checking") if any(s.get("confidence") == "vlm" for s in st) else ""))
     if sfx_align:
         on = sfx_align.get("sfx_on", {})
         if on:
-            L.append(T("音效卡点：", "SFX hits on: ") + join(T("{k} {v} 处", "{k} ×{v}", k=EVENT_ZH.get(k, k), v=v) for k, v in sorted(on.items(), key=lambda kv: -kv[1])))
+            L.append(T("SFX hits on: ", "SFX hits on: ") + join(T("{k} ×{v}", "{k} ×{v}", k=EVENT_ZH.get(k, k), v=v) for k, v in sorted(on.items(), key=lambda kv: -kv[1])))
         maybe_on = sfx_align.get("sfx_on_possible", {})
         if maybe_on:
-            L.append(T("可能的音效卡点（信号候选，待确认）：", "Possible SFX hits (unconfirmed signal candidates) on: ")
-                     + join(T("{k} {v} 处", "{k} ×{v}", k=EVENT_ZH.get(k, k), v=v) for k, v in sorted(maybe_on.items(), key=lambda kv: -kv[1])))
+            L.append(T("Possible SFX hits (unconfirmed signal candidates) on: ", "Possible SFX hits (unconfirmed signal candidates) on: ")
+                     + join(T("{k} ×{v}", "{k} ×{v}", k=EVENT_ZH.get(k, k), v=v) for k, v in sorted(maybe_on.items(), key=lambda kv: -kv[1])))
     elems = [c for c in cues if c["kind"] in ANCHOR_KINDS and not c.get("part_of_picture")] + st
     anchored = sorted((e for e in elems if e.get("anchor")), key=lambda e: (not e["anchor"].get("word"), e["t0"]))
     if anchored:
-        L.append(T("按台词定位 {n} 处（换文案时跟着这句话走，不按原秒数放）：", "Placed by spoken line ×{n} (with new wording they follow the line, not the old second): ", n=len(anchored))
-                 + join(f"{layer_name(e)} → {anchor_text(e['anchor'])}" for e in anchored[:3]) + (T("等", " …") if len(anchored) > 3 else ""))
+        L.append(T("Placed by spoken line ×{n} (with new wording they follow the line, not the old second): ", "Placed by spoken line ×{n} (with new wording they follow the line, not the old second): ", n=len(anchored))
+                 + join(f"{layer_name(e)} → {anchor_text(e['anchor'])}" for e in anchored[:3]) + (T(" …", " …") if len(anchored) > 3 else ""))
     groups = persistent_groups(elems)
     if groups:
-        L.append(T("常驻图层 {n} 个（跨切镜不变，复刻时整段叠一次，不进逐镜生成）：", "{n} persistent layers (unchanged across cuts: lay each on once for its span, not per shot): ", n=len(groups))
-                 + join(f"{g['name']} {g['t0']:.1f}–{g['t1']:.1f}s" + (T("（{k} 段）", " ({k} spans)", k=g["n"]) if g["n"] > 1 else "") for g in groups[:4])
-                 + (T("等", " …") if len(groups) > 4 else ""))
+        L.append(T("{n} persistent layers (unchanged across cuts: lay each on once for its span, not per shot): ", "{n} persistent layers (unchanged across cuts: lay each on once for its span, not per shot): ", n=len(groups))
+                 + join(f"{g['name']} {g['t0']:.1f}–{g['t1']:.1f}s" + (T(" ({k} spans)", " ({k} spans)", k=g["n"]) if g["n"] > 1 else "") for g in groups[:4])
+                 + (T(" …", " …") if len(groups) > 4 else ""))
     return L
 
 
@@ -1823,7 +1824,7 @@ def summary_lines(pack: dict, sfx_align: dict | None = None) -> list[str]:
 # bases whose own picture has things popping in and out (cards, UI, animated objects): a block that appears
 # mid-shot there is content unless it also crosses a cut or loops like a GIF
 CONTENT_BASES = ("code_render", "screen_capture", "cg_3d", "anim_2d", "stop_motion")
-LAYER_ZH = LangDict({"huazi": "花字", "animated_sticker": "动态贴纸/GIF", "static_sticker": "静态贴纸", "pip": "画中画"},
+LAYER_ZH = LangDict({"huazi": "styled text", "animated_sticker": "animated sticker / GIF", "static_sticker": "static sticker", "pip": "picture-in-picture"},
                     en={"huazi": "styled text", "animated_sticker": "animated sticker / GIF", "static_sticker": "static sticker", "pip": "picture-in-picture"})
 
 
@@ -1852,7 +1853,7 @@ def clean_region(stickers: list[dict], t0: float, t1: float, min_area: float = 0
 
 
 def shot_layers(pack: dict, rec: dict, label: str) -> list[dict]:
-    """花字 / sticker layers on one shot. Marks stickers on content bases that are probably part of the picture."""
+    """Styled-text / sticker layers on one shot. Marks stickers on content bases that are probably part of the picture."""
     from .classify import _same_words
 
     t0, t1 = rec["start"], rec["end"]
@@ -1876,7 +1877,7 @@ def shot_layers(pack: dict, rec: dict, label: str) -> list[dict]:
         if (label in CONTENT_BASES and s.get("confirmed") is None and s.get("bbox") and not (s.get("crosses_cut") or s.get("looping"))
                 and ov >= 0.5 * (s["t1"] - s["t0"])):
             s["in_picture"] = True  # a thing appearing inside an animated / rendered picture, not a pasted layer
-            s["in_picture_why"] = T("出现在{l}画面里、不跨切镜也不循环：更像画面内容本身", "appears inside a {l} picture, does not cross a cut or loop: more likely picture content", l=label)
+            s["in_picture_why"] = T("appears inside a {l} picture, does not cross a cut or loop: more likely picture content", "appears inside a {l} picture, does not cross a cut or loop: more likely picture content", l=label)
             continue
         if not s.get("in_picture") and s.get("confidence") != "low":
             band = _band(s["bbox"][1] + s["bbox"][3] / 2) if s.get("bbox") else None
@@ -1898,7 +1899,7 @@ def merge_vlm(pack: dict, whole: dict | None) -> None:
             continue
         pack.setdefault("stickers", []).append({"id": f"sticker_vlm_{len(pack['stickers']) + 1:02d}", "kind": "animated_sticker"
                                                 if any(w in str(s.get("what", "")).lower() for w in ("gif", "anim")) or "动" in str(s.get("what", "")) else "static_sticker",
-                                                "kind_zh": str(s.get("what") or T("贴纸", "sticker")), "t0": round(a, 2), "t1": round(b, 2),
+                                                "kind_zh": str(s.get("what") or T("sticker", "sticker")), "t0": round(a, 2), "t1": round(b, 2),
                                                 "where": s.get("where", ""), "bbox": None, "confidence": "vlm", "source": "vlm"})
     pack["vlm_text_effects"] = [e for e in (whole.get("text_effects") or []) if isinstance(e, dict)][:60]
 
@@ -1949,7 +1950,7 @@ def apply_review(pack: dict) -> None:
             st["in_picture"] = True
             from .pipeline import reviewer_name
 
-            st["in_picture_why"] = T("{by} 看图：画面本身的东西", "{by} looked at the frames: part of the picture itself", by=reviewer_name(rv.get('by', 'agent')))
+            st["in_picture_why"] = T("{by} looked at the frames: part of the picture itself", "{by} looked at the frames: part of the picture itself", by=reviewer_name(rv.get('by', 'agent')))
     # the reviewer's missed stickers are this review's list: drop the ones an earlier apply added, then add the current ones
     pack["stickers"] = [st for st in pack.get("stickers", []) if not str(st.get("id", "")).startswith("sticker_agent_")]
     ids = {st["id"] for st in pack.get("stickers", [])}
@@ -1962,7 +1963,7 @@ def apply_review(pack: dict) -> None:
             t1 = float(m.get("t1", t0 + 1.0))
         except (TypeError, ValueError):
             continue
-        what = str(m.get("what") or T("贴纸", "sticker"))
+        what = str(m.get("what") or T("sticker", "sticker"))
         pack.setdefault("stickers", []).append({"id": sid, "kind": "animated_sticker" if (any(w in what.lower() for w in ("gif", "anim")) or "动" in what) else "static_sticker",
                                                 "kind_zh": what, "t0": round(t0, 2), "t1": round(max(t1, t0 + 0.2), 2), "bbox": None,
                                                 "where": str(m.get("where", "")), "confidence": "confirmed", "source": "agent"})

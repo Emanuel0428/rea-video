@@ -1,618 +1,618 @@
-# 这条视频是怎么做的：v10_oiioii_gen_coding_first.mp4
+# How this video was made: v10_oiioii_gen_coding_first.mp4
 
-**一句话**：OiiOi「视频复刻」功能的上线宣传片：不靠旁白，用一套代码做的界面动画把“上传爆款 → 一句话改写 → 批量出片”整个流程演示一遍。
-**怎么做的**：代码/模板渲染 100%
+**In one line**: Launch promo for OiiOi's Video Remake feature: no voice-over, just one set of code-built UI animations that walks through "upload a hit → rewrite it in one sentence → batch out videos".
+**How it was made**: code / template render 100%
 
-- 1:10 · 横屏 16:9 · 9 个镜头，平均 7.8 秒一个
-- 判断可靠度 89%，依据：工具测量 + AI 助手看图复核 9 镜
-- ⚠️ 有 4 处拿不准，见「不确定点」
+- 1:10 · horizontal 16:9 · 9 shots, 7.8s each on average
+- Confidence 89%, based on: tool measurements + AI assistant reviewed 9 shots
+- ⚠️ 4 points are uncertain, see “Open questions”
 
 <!--mix-->
 
-![storyboard](storyboard.jpg)
+![storyboard](storyboard_en.jpg)
 
-## 核心看点
+## What makes it work
 
-- **开头怎么抓人**：0–4 秒白底只有一行淡紫色「OiiOi 视频复刻 现已上线」逐词浮现，4.4 秒软件界面斜着滑进来，光标立刻选中「视频复刻」、移向「开始复刻」：开场先报产品名，马上进入操作。
-- 19–26 秒在输入框里逐字打出完整提示词「参考这条带货视频，把产品换成我的保温杯……」：观众看完就知道只要说一句话，不用学软件
-- 35–37 秒把这句话变成一段“复刻脚本”代码（shot_01…shot_05、generate、variants），38.9–41 秒三张卡片的进度数字跳到「✓ 已完成」：把看不见的 AI 过程做成看得见的步骤和结果
-- 41–44 秒参考视频（黑白）和复刻成片（彩色）并排，中间标「钩子 / 卖点 / 证明 / 促单」：去色对比一眼看出哪个是原片，标签说明结构被原样保留
-- 47–55 秒批量投放表单里填出版本A / B 的时长、卖点、画幅和预计完播率 31% / 38%：直接说投放人员关心的指标，而不是只讲“能生成”
+- **The hook**: 0–4 s: a white screen with only the pale-purple line "OiiOi 视频复刻 现已上线" surfacing word by word; at 4.4 s the app UI slides in at an angle and the cursor immediately picks "视频复刻" and heads for "开始复刻": t
+- 19–26 s the full prompt types out letter by letter in the input box ("参考这条带货视频，把产品换成我的保温杯……"): viewers learn that one sentence is all it takes, no software to learn
+- 35–37 s that sentence becomes a "remake script" in code (shot_01…shot_05, generate, variants), and 38.9–41 s the progress numbers on three cards jump to "✓ 已完成": the invisible AI process becomes visib
+- 41–44 s the reference (black-and-white) and the remake (color) sit side by side with "钩子 / 卖点 / 证明 / 促单" between them: desaturation tells you at a glance which is the original, and the tags show the s
+- 47–55 s the batch form fills in versions A / B with length, selling point, aspect ratio and predicted completion rates of 31% / 38%: it speaks the metrics media buyers care about instead of just sayin
 
-## 一眼看懂：画面、包装、声音三层
+## At a glance: picture, packaging, sound
 
-短视频都可以拆成三层：底下是画面本身，上面叠字幕、花字、贴纸，再配上声音。复刻时一层一层做。
+Any short video splits into three layers: the picture, what is laid on top of it (subtitles, styled text, stickers), and the sound. Remake it one layer at a time.
 
-| 层 | 这条视频里是什么 | 怎么做 | 细节 |
+| Layer | In this video | How to make it | Detail |
 |---|---|---|---|
-| **画面**（底层） | 代码/模板渲染 9 镜 | 录屏 / 代码做动效 | 「自己复刻」 |
-| **包装**（叠在画面上） | 没有 | — | 「剪辑包装层」 |
-| **声音** | 背景音乐（112 BPM、待确认）、音效 1 处 | 配乐：按节奏和情绪找同类曲；音效：按时间点从音效库加 | 「声音」 |
+| **Picture** (base) | code / template render 9 shots | screen recording / motion graphics in code | “Remake it yourself” |
+| **Packaging** (on top) | none | — | “Packaging layer” |
+| **Sound** | music (112 BPM, to confirm), 1 sound effects | music: find a track with the same tempo and mood; effects: add from a library at the listed times | “Sound” |
 
-## 内容与结构
+## Content and structure
 
-- 下面的叙事线来自逐镜看图；台词没有单独整理，字幕原文见「剪辑包装层」
+- The narrative line below comes from reading each shot; the lines were not transcribed separately, subtitle text is under “Packaging layer”
 
-**叙事线**
+**Narrative line**
 
-复刻时保留这条线：每一步的顺序和作用照搬，讲的那一点换成自己的案例、数据和素材，就不只是换个主角。
+Keep this line in a remake: same order, same job at each step, with the point refilled from your own cases, numbers and material, so it is more than a change of subject.
 
-| 时间 | 镜头 | 作用 | 在讲什么 |
+| Time | Shots | Job | What it says |
 |---|---|---|---|
-| 0.0–8.8s | #1 | 抓注意 | 先亮出产品名和“已上线”，紧接着演示第一步操作，让人知道这是个可以马上用的工具 |
-| 8.8–26.6s | #2 | 补信息 | 讲清工具怎么工作：先把参考视频逐镜拆开，再用一句话说出要怎么改 |
-| 26.6–28.4s | #3 | 转折 | 用亮转暗的换场表示指令已经发出，从“输入”转到“生成” |
-| 28.4–38.9s | #4 | 补信息 | 把一句指令翻译成看得见的“复刻脚本”，说明工具会按原片结构逐镜生成，并能一次出多个版本 |
-| 38.9–44.5s | #5、#6 | 给证据 | 一条输入同时产出三种用途的成片，用进度数字跳到“已完成”给出结果 → 原片和复刻片并排放，中间标出钩子、卖点、证明、促单，证明保留了原片的结构 |
-| 44.5–55.5s | #7、#8 | 补信息 | 用一句承接语引出下一个能力：批量出投放版本 → 展示可以按时长、卖点、画幅批量配出多个投放版本，并给出预计完播率 |
-| 55.5–70.0s | #9 | 给结论 | 用一句“更简单”收束卖点，彩点聚成播放键再落回产品界面，最后停在品牌标识上 |
+| 0.0–8.8s | #1 | grab attention | Show the product name and "now live" first, then the first click right away, so viewers see a tool they can use today |
+| 8.8–26.6s | #2 | add information | Explain how the tool works: break the reference video down shot by shot, then say in one sentence what to change |
+| 26.6–28.4s | #3 | turn | A light-to-dark change of scene signals the instruction has been sent: from "input" to "generating" |
+| 28.4–38.9s | #4 | add information | Turn the one-line instruction into a visible "remake script", showing the tool rebuilds the original's structure shot by shot and can output several versions at once |
+| 38.9–44.5s | #5, #6 | show evidence | One input yields finished videos for three different uses, and progress numbers jumping to "done" deliver the result → Put the original and the remake side by side with hook, selling point, proof and close marked between them, proving the structure was kept |
+| 44.5–55.5s | #7, #8 | add information | A bridging line introduces the next capability: batch-producing ad versions → Show that versions can be configured in batches by length, selling point and aspect ratio, with a predicted completion rate |
+| 55.5–70.0s | #9 | deliver the conclusion | Close the pitch with "easier", turn colored dots into a play button that lands back on the product UI, and end on the brand mark |
 
-## 分镜表
+## Shot list
 
-「画面」「运镜」「叠加层」是画面里看得到的；「制作方式」「素材来源」是工具推断的，依据见附录逐镜取证。
+Picture, Camera and Overlays are what is visible on screen; Made with and Material are the tools' inference, with the basis in the shot-by-shot appendix.
 
-| # | 截图 | 时间 | 时长 | 在讲什么 | 画面 | 运镜 | 叠加层 | 制作方式（推断） | 素材来源（推断） | 复刻 |
+| # | Frames | Time | Length | What it says | Picture | Camera | Overlays | Made with (inferred) | Material (inferred) | Remake |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 8.8s | 抓注意：先亮出产品名和“已上线”，紧接着演示第一步操作，让人知道这是个可以马上用的工具 | 白底；1–4 秒中间一行淡紫色文字「OiiOi 视频复刻 现已上线」逐词淡入后淡… | 平滑运镜 | — | 代码/模板渲染 90% | 制作方渲染 | 代码渲染 · 段1 |
-| 2 | ![#2](shots/shot_002_first.jpg) | 0:08.8 | 17.8s | 补信息：讲清工具怎么工作：先把参考视频逐镜拆开，再用一句话说出要怎么改 | 四段叠化接在一起的代码动效：①白底标语「开启 一种 复刻爆款 的新方式」逐词淡入… | 固定 | — | 代码/模板渲染 92% | Logo/品牌标识 | 代码渲染 · 段1 |
-| 3 | ![#3](shots/shot_003_first.jpg) | 0:26.6 | 1.8s | 转折：用亮转暗的换场表示指令已经发出，从“输入”转到“生成” | 深蓝近黑背景加细网格线；正中灰白「OiiOi」字标，下方圆角输入框里是完整的提示… | 固定 | — | 代码/模板渲染 94% | 制作方渲染 | 代码渲染 · 段1 |
-| 4 | ![#4](shots/shot_004_first.jpg) | 0:28.4 | 10.5s | 补信息：把一句指令翻译成看得见的“复刻脚本”，说明工具会按原片结构逐镜生成，并能一次出多个版本 | 深蓝近黑背景加细网格线；28.4–30 秒几十个淡紫色小字从画面四周飞向中间，拼… | 固定 | — | 代码/模板渲染 94% | 制作方渲染 | 代码渲染 · 段1 |
-| 5 | ![#5](shots/shot_005_first.jpg) | 0:38.9 | 2.3s | 给证据：一条输入同时产出三种用途的成片，用进度数字跳到“已完成”给出结果 | 深蓝网格背景上三张卡片横排：左边竖版卡片「电商带货」是举保温杯的女主播，中间横版… | 固定 | — | 代码/模板渲染 85% | 制作方渲染；待确认是否真实：嵌入视频片段 | 代码渲染 · 段1 |
-| 6 | ![#6](shots/shot_006_first.jpg) | 0:41.2 | 3.3s | 给证据：原片和复刻片并排放，中间标出钩子、卖点、证明、促单，证明保留了原片的结构 | 白底界面：左上「OiiOi 视频复刻 · 保温杯带货」，右上浅紫气泡里是用户提示… | 整图推拉/平移 | — | 代码/模板渲染 55% | 制作方渲染 | 代码渲染 · 段1 |
-| 7 | ![#7](shots/shot_007_first.jpg) | 0:44.5 | 2.4s | 补信息：用一句承接语引出下一个能力：批量出投放版本 | 纯白背景，正中一行淡紫色文字「以及 按需 批量生成的 投放版本」，从左到右逐词淡… | 固定 | — | 代码/模板渲染 90% | 制作方渲染 | 代码渲染 · 段1 |
-| 8 | ![#8](shots/shot_008_first.jpg) | 0:46.9 | 8.6s | 补信息：展示可以按时长、卖点、画幅批量配出多个投放版本，并给出预计完播率 | 白底界面，先是参考视频 / 复刻成片对比页，随后整页上滚：顶部「批量投放版本」标… | 固定 | — | 代码/模板渲染 79% | 制作方渲染 | 代码渲染 · 段1 |
-| 9 | ![#9](shots/shot_009_first.jpg) | 0:55.5 | 14.5s | 给结论：用一句“更简单”收束卖点，彩点聚成播放键再落回产品界面，最后停在品牌标识上 | 纯白背景；55.5–58 秒淡紫色文字「现在， 复刻任何爆款 都更简单」逐词出现… | 平滑运镜 | — | 代码/模板渲染 94% | Logo/品牌标识 | 代码渲染 · 段1 |
+| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 8.8s | grab attention: Show the product name and "now l… | White background; 1–4 s a pale-purple li… | smooth move | — | code / template render 90% | rendered by the creator | code render · Part 1 |
+| 2 | ![#2](shots/shot_002_first.jpg) | 0:08.8 | 17.8s | add information: Explain how the tool works: bre… | Four code-animated segments joined by di… | static | — | code / template render 92% | logo / brand mark | code render · Part 1 |
+| 3 | ![#3](shots/shot_003_first.jpg) | 0:26.6 | 1.8s | turn: A light-to-dark change of scene signals th… | Navy-black background with fine grid lin… | static | — | code / template render 94% | rendered by the creator | code render · Part 1 |
+| 4 | ![#4](shots/shot_004_first.jpg) | 0:28.4 | 10.5s | add information: Turn the one-line instruction i… | Navy-black background with fine grid lin… | static | — | code / template render 94% | rendered by the creator | code render · Part 1 |
+| 5 | ![#5](shots/shot_005_first.jpg) | 0:38.9 | 2.3s | show evidence: One input yields finished videos … | Three cards in a row on the navy grid: a… | static | — | code / template render 85% | rendered by the creator; real or not, to confirm: embedded video clip | code render · Part 1 |
+| 6 | ![#6](shots/shot_006_first.jpg) | 0:41.2 | 3.3s | show evidence: Put the original and the remake s… | White UI: "OiiOi 视频复刻 · 保温杯带货" top left,… | whole-frame zoom / pan | — | code / template render 55% | rendered by the creator | code render · Part 1 |
+| 7 | ![#7](shots/shot_007_first.jpg) | 0:44.5 | 2.4s | add information: A bridging line introduces the … | Plain white background; one pale-purple … | static | — | code / template render 90% | rendered by the creator | code render · Part 1 |
+| 8 | ![#8](shots/shot_008_first.jpg) | 0:46.9 | 8.6s | add information: Show that versions can be confi… | White UI, first the reference / remake c… | static | — | code / template render 79% | rendered by the creator | code render · Part 1 |
+| 9 | ![#9](shots/shot_009_first.jpg) | 0:55.5 | 14.5s | deliver the conclusion: Close the pitch with "ea… | Plain white background; 55.5–58 s the pa… | smooth move | — | code / template render 94% | logo / brand mark | code render · Part 1 |
 
-## 自己复刻：按这个顺序做
+## Remake it yourself: do it in this order
 
-复刻的是做法和节奏，不是照抄画面。
+Copy the method and the rhythm, not the pictures.
 
-1. **定内容**：照「内容与结构」的叙事线写自己的脚本
-2. **备素材**：见下方「要准备的素材」
-3. **录屏和动效**：见下方「代码合成」
-4. **剪辑**：见下方「剪辑」
-5. **声音**：见「声音」，每处音效都能先试听
-6. **对照检查**：成片和原片并排看一遍：镜头长短、字幕位置、音乐起落对不对得上
+1. **Plan the content**: write your script on the narrative line under “Content and structure”
+2. **Collect material**: see “What to prepare” below
+3. **Screen and motion graphics**: see “Code build” below
+4. **Edit**: see “Edit” below
+5. **Sound**: see “Sound”; every effect can be played first
+6. **Compare**: watch yours next to the original: shot lengths, subtitle positions, where the music comes in and drops
 
-### 要准备的素材
+### What to prepare
 
-- 画面里直接用的真实文件（截图、照片、录屏，要拿到原文件）：
-  - **Logo/品牌标识**（画面局部），彩色「OiiOi」字标（每个字母不同颜色）：镜头 #2，共 17.8s
-  - **Logo/品牌标识**（画面局部），片尾 OiiOi 彩色渐变圆环 Logo 与「OiiOi 视频复刻」字标：镜头 #9，共 14.5s
+- Real files shown in the picture (screenshots, photos, recordings; get the originals):
+  - **logo / brand mark** (part of the frame), Colorful "OiiOi" wordmark (each letter a different color): shots #2, 17.8s in all
+  - **logo / brand mark** (part of the frame), Closing OiiOi gradient-ring logo with the "OiiOi 视频复刻" wordmark: shots #9, 14.5s in all
 
-### 代码合成
+### Code build
 
-一个 Remotion/HTML 工程，按文字轨和版式重建（文字、界面 100% 可控，改文案只改数据）；可以让 LLM 直接写这个工程。
+One Remotion / HTML project rebuilt from the text tracks and layout (text and UI are 100% controllable; changing copy is a data change). An LLM can write this project directly.
 
-- 段1：镜头 #1–#9（0.0–70.0s）
+- Part 1: shots #1–#9 (0.0–70.0s)
 
-复刻资产（都在报告目录里，复刻时和下面的数据一起交给写代码的人或 LLM）：
-- `shots/shot_XXX_first.jpg` / `_last.jpg`：每镜首尾帧原分辨率，对版式、字号、留白
-- `shots/shot_XXX_strip.jpg`：约每 0.5 秒一张的关键帧条，看动画过程
-- `shots/shot_XXX_elements.jpg` 和 `_el_NN.jpg` / `_st_NN.jpg` / `_ly_NN.jpg`：每个元素停稳后的原分辨率截图，编号对应动效时间轴；图形照着重画，图标、Logo、插画这类画不出来的可以直接抠图用
-- `packaging/overlays.ass`、`packaging/timeline.json`：文字的时间、位置、颜色
+Remake assets (all in the report folder; hand them over together with the data below to whoever writes the code, or to an LLM):
+- `shots/shot_XXX_first.jpg` / `_last.jpg`: first / last frame of each shot at full size, for layout, type size and margins
+- `shots/shot_XXX_strip.jpg`: key frames about every 0.5 s, to follow the animation
+- `shots/shot_XXX_elements.jpg` and `_el_NN.jpg` / `_st_NN.jpg` / `_ly_NN.jpg`: full-size crop of every element once settled, numbered as in the motion timeline; redraw shapes from them, cut out icons, logos and illustrations that cannot be redrawn
+- `packaging/overlays.ass`, `packaging/timeline.json`: timing, position and colour of the text
 
-画面做法（按工具测得的画面类型）：
-- 数据图表：SVG/D3 比例尺画坐标和图形，数字用 interpolate() 逐帧计数，柱/线按 spring() 生长
-- 线稿/点阵：SVG 路径用 stroke-dashoffset 逐帧描线，或 Canvas 按噪声场画流线 / 按目标形状排点；线宽、颜色、密度按画面量
-- 粒子/点云：Three.js 粒子系统（点按目标形状采样，形状间插值变形，加辉光后期），用 @remotion/three 逐帧渲染
-- 矢量图形：SVG 图形 + interpolate()/spring() 关键帧，按画面量出位置和节奏
+How to build the pictures (by the measured picture type):
+- data chart: SVG / D3 scales for axes and marks, numbers counted up with interpolate(), bars / lines grown with spring()
+- line art / dots: SVG paths drawn on with stroke-dashoffset, or Canvas flow lines from a noise field / dots placed on a target shape; match stroke width, colour and density from the frame
+- particles / point cloud: Three.js particle system (points sampled on the target shape, morph between shapes, bloom), rendered frame by frame with @remotion/three
+- vector shapes: SVG shapes + interpolate() / spring() keyframes, positions and timing measured from the frame
 
-粒子类镜头：每一镜粒子拼成什么形状、怎么动是复刻好坏的关键，章节牌、标注、数字等 HUD 文字用 HTML 层叠在上面，按下表逐镜做，不要所有镜头共用一个背景。
+Particle shots: what shape the particles form in each shot and how it moves decides whether the remake works; chapter cards, labels and counters go in an HTML layer on top. Build shot by shot from the table below, not one shared background.
 
-| 镜头 | 时间 | 做法 | 画面 | 运镜 | 主色 | 画面文字 |
+| Shot | Time | Build | Picture | Camera | Colours | On-screen text |
 |---|---|---|---|---|---|---|
-| #1 | 0.0–8.8s | 数据图表 | 白底；1–4 秒中间一行淡紫色文字「OiiOi 视频复刻 现已上线」逐词淡入后淡出；4.4 秒一张斜放的软件界面（左侧图标栏、顶部「创作 / 模板 / 复刻 / 素材库 / 我的作品」标签、中间「参考视频.mp4」卡片带女主播缩略图、右侧「模式」下拉框和蓝色「开始复刻」按钮）从右下向上滑入，虚拟镜头缓慢推近并向左平移；6.5 秒光标点开下拉框，菜单展开三项，选中「视频复刻」；8 秒光标移到「开始复刻」按钮，画面叠化到下一镜。 | 推近 2%/s，画面向左移 | 底 #fbfcfd · #f1f4f9 #e3cec5 #caa290 #4171fc | 00:15 |
-| #2 | 8.8–26.6s | 线稿/点阵 | 四段叠化接在一起的代码动效：①白底标语「开启 一种 复刻爆款 的新方式」逐词淡入；②斜放的拉片分析界面：上排 5 张女主播缩略图，下面是分镜表（镜头01 0.0–2.1s 特写「开场钩子·主播举杯」、镜头02 2.1–4.8s 中景「卖点·倒入热水」、镜头03 近景「证明·12小时仍冒热气」、镜头04 全景「场景·通勤与办公」），画面缓慢平移；③白底标语「逐帧拉片，读懂 每一个 爆款结构」；④白底正中彩色字标「OiiOi」，下方圆角输入框（紫蓝渐变描边）显示「问问OiiOi，想复刻什么？」，随后逐字打出提示词「参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材」，右下角蓝色发送按钮；结尾整屏变灰压暗。 | 固定 | 底 #f9fcfd · #f4f3f8 #d9dee3 #bfc7c9 | — |
-| #3 | 26.6–28.4s | 粒子/点云 | 深蓝近黑背景加细网格线；正中灰白「OiiOi」字标，下方圆角输入框里是完整的提示词，边框从灰变成发光的蓝色描边，右下角蓝色发送按钮；左下角一团蓝色径向渐变光晕缓慢明暗呼吸；画面固定，1.8 秒后叠化进入暗场段落。 | 固定 | 底 #070d15 · #060f1d #0a132a #101724 #101d37 | Oiioi |
-| #4 | 28.4–38.9s | 粒子/点云 | 深蓝近黑背景加细网格线；28.4–30 秒几十个淡紫色小字从画面四周飞向中间，拼成一行「解锁 电商带货 · 广告片 · 投放视频」（关键词蓝紫色）；31.9 秒标语淡出，32.9 秒「实时生成 分镜 与 素材」逐词出现，下方一条细线从左向右扫过；35 秒左下角出现等宽字体代码块，逐行打出「# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])」，左下角蓝色光晕呼吸；37.6 秒代码块上移淡出，三张圆角卡片线框从下往上展开。 | 固定 | 底 #070d15 · #161b28 #0f1723 #061018 #070e1a | 复刻脚本·保温杯带货·9：16 |
-| #5 | 38.9–41.2s | 数据图表 | 深蓝网格背景上三张卡片横排：左边竖版卡片「电商带货」是举保温杯的女主播，中间横版卡片「品牌广告」是雾气水面上的玻璃香水瓶，右边竖版卡片「信息流投放」是逆光街道上看智能手表的跑步男生；38.9 秒三张卡片内容都是模糊状态，下方显示「生成中 xx%」和蓝色进度条，左卡最先变清晰并切成「✓ 已完成」胶囊按钮，中卡、右卡依次跟上，41 秒三张全部完成；画面固定。 | 固定 | 底 #070d15 · #cdbbac #f1e4d7 #a79384 #2d2b36 | 生成数量 / 钩子 / 卖点 / 证明 / oiioi / 视频复刻·保温杯带货 |
-| #6 | 41.2–44.5s | 矢量图形 | 白底界面：左上「OiiOi 视频复刻 · 保温杯带货」，右上浅紫气泡里是用户提示词；中间左右两个视频框，左「参考视频」（黑白）、右「复刻成片」（彩色），都是举保温杯微笑的女主播，中间竖排四个蓝紫小标签「钩子 / 卖点 / 证明 / 促单」把两边结构一一对应；左下蓝色「▶ 播放对比」按钮和「导出」按钮，下方露出「批量投放版本」表单开头；光标移到「播放对比」点击，右框下方进度条向右走；整页缓慢推近；44 秒画面模糊淡出。 | 固定机位，画面内元素在动 | 底 #fbfcfd · #ededed #e1ddda #d6cec8 #918a88 | 生成数量 / 促单 / oiioi / 视频复刻·保温杯带货 / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 |
-| #7 | 44.5–46.9s | 矢量图形 | 纯白背景，正中一行淡紫色文字「以及 按需 批量生成的 投放版本」，从左到右逐词淡入，关键词颜色稍深；2.4 秒后叠化进入下一镜界面。 | 固定 | 底 #fbfcfd ·  | — |
-| #8 | 46.9–55.5s | 线稿/点阵 | 白底界面，先是参考视频 / 复刻成片对比页，随后整页上滚：顶部「批量投放版本」标题和说明「在同一套爆款结构上，按投放需求生成多个版本」，下面「生成数量」输入框，光标点进去把数字改成 3、再改成 12；下方出现两列版本卡片「版本A / 版本B …」，每张卡片有蓝色小方块标题和字段：时长 15秒 / 30秒、主打卖点「12小时长效保温」「一键开盖·单手可喝」、画幅 9:16竖屏 / 1:1方屏、素材条数 2 / 6、预计完播率 31% / 38%；数字和文字逐项淡入填好；55 秒画面淡出变白。 | 固定 | 底 #f1f4f9 · #f9fcfd #dee2e9 #c8cdda | 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 参考视频 / 复刻成片 / 促单 / 播放对比 |
-| #9 | 55.5–70.0s | 线稿/点阵 | 纯白背景；55.5–58 秒淡紫色文字「现在， 复刻任何爆款 都更简单」逐词出现后淡出，58.5 秒「成片 也更懂 你的品牌」同样出现；60.3 秒数百个红、粉、紫、蓝彩色圆点（带柔光）从中心向四周爆开铺满画面，61.5 秒往回收拢，62.7 秒聚成一个由细小彩点围成的圆环，中间一个蓝色三角播放键；63.9 秒镜头拉远，圆环落在一张斜放的界面上（顶部「复刻成片 · 品牌动效」，左侧图标栏，若干灰色占位文字行），界面缓慢平移；67.5 秒界面淡出，68.5 秒白底正中出现 OiiOi 彩色渐变圆环 Logo + 黑色「OiiOi」+ 灰色「视频复刻」，定格到结束。 | 固定机位，画面内元素在动 | 底 #fbfcfd · #e4e6ea | — |
+| #1 | 0.0–8.8s | data chart | White background; 1–4 s a pale-purple line "OiiOi 视频复刻 现已上线" (OiiOi Video Remake, now live) fades in word by word and fades out; at 4.4 s a tilted app window (icon rail on the left, tabs "创作 / 模板 / 复刻 / 素材库 / 我的作品" on top, a "参考视频.mp4" card with the host thumbnail in the middle, a "模式" dropdown and a blue "开始复刻" button on the right) slides up from the lower right while the virtual camera slowly pushes in and pans left; at 6.5 s the cursor opens the dropdown, three items unfold and "视频复刻" is picked; at 8 s the cursor moves to "开始复刻" and the shot dissolves to the next. | push in 2%/s, picture drifts left | ground #fbfcfd · #f1f4f9 #e3cec5 #caa290 #4171fc | 00:15 |
+| #2 | 8.8–26.6s | line art / dots | Four code-animated segments joined by dissolves: (1) white tagline "开启 一种 复刻爆款 的新方式" (a new way to remake hit videos) fading in word by word; (2) a tilted shot-breakdown UI: five host thumbnails on top, a shot table below (shot 01 0.0–2.1s close-up "开场钩子·主播举杯", shot 02 2.1–4.8s medium "卖点·倒入热水", shot 03 close "证明·12小时仍冒热气", shot 04 wide "场景·通勤与办公"), slowly panning; (3) white tagline "逐帧拉片，读懂 每一个 爆款结构" (frame-by-frame breakdown, understand every hit's structure); (4) the colorful "OiiOi" wordmark centered on white, a rounded input box (purple-blue gradient outline) reading "问问OiiOi，想复刻什么？", then the prompt types out letter by letter: "参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材" (use this sales video, swap in my insulated cup, keep the pacing, shots and selling-point structure, and also make a brand ad and three paid-media cuts), blue send button bottom right; at the end the whole screen dims to grey. | static | ground #f9fcfd · #f4f3f8 #d9dee3 #bfc7c9 | — |
+| #3 | 26.6–28.4s | particles / point cloud | Navy-black background with fine grid lines; a grey-white "OiiOi" wordmark in the center and a rounded input box holding the full prompt below it; the outline turns from grey to a glowing blue stroke, blue send button bottom right; a blue radial-gradient glow in the lower left slowly pulses; static frame, dissolving into the dark section after 1.8 s. | static | ground #070d15 · #060f1d #0a132a #101724 #101d37 | Oiioi |
+| #4 | 28.4–38.9s | particles / point cloud | Navy-black background with fine grid lines; 28.4–30 s dozens of small pale-purple words fly in from the edges and assemble into one line "解锁 电商带货 · 广告片 · 投放视频" (unlock live-commerce · brand ads · paid-media videos), key words in blue-violet; 31.9 s the line fades out and at 32.9 s "实时生成 分镜 与 素材" (storyboards and assets generated live) appears word by word, a thin line sweeping left to right beneath it; at 35 s a monospaced code block types out line by line in the lower left: "# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])", with the blue glow breathing in the lower left; at 37.6 s the code block slides up and fades, and three rounded card outlines unfold from the bottom. | static | ground #070d15 · #161b28 #0f1723 #061018 #070e1a | 复刻脚本·保温杯带货·9：16 |
+| #5 | 38.9–41.2s | data chart | Three cards in a row on the navy grid: a portrait card "电商带货" (live commerce) with the host holding the insulated cup on the left, a landscape card "品牌广告" (brand ad) with a glass perfume bottle on misty water in the middle, a portrait card "信息流投放" (feed ads) with a runner checking a smartwatch on a backlit street on the right; at 38.9 s all three pictures are blurred with "生成中 xx%" and a blue progress bar beneath; the left card sharpens first and turns into a "✓ 已完成" pill, the middle and right follow, and by 41 s all three are done; static frame. | static | ground #070d15 · #cdbbac #f1e4d7 #a79384 #2d2b36 | 生成数量 / 钩子 / 卖点 / 证明 / oiioi / 视频复刻·保温杯带货 |
+| #6 | 41.2–44.5s | vector shapes | White UI: "OiiOi 视频复刻 · 保温杯带货" top left, the user's prompt in a pale-purple bubble top right; two video boxes side by side, "参考视频" (reference, black-and-white) on the left and "复刻成片" (remake, color) on the right, both the smiling host holding the insulated cup; between them four small blue-violet tags "钩子 / 卖点 / 证明 / 促单" (hook / selling point / proof / close) map the two structures one to one; a blue "▶ 播放对比" button and an "导出" (export) button bottom left, with the top of the "批量投放版本" form peeking in below; the cursor moves to "播放对比" and clicks, the progress bar under the right box advances; the page slowly pushes in; at 44 s it blurs out. | static frame, elements move inside it | ground #fbfcfd · #ededed #e1ddda #d6cec8 #918a88 | 生成数量 / 促单 / oiioi / 视频复刻·保温杯带货 / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 |
+| #7 | 44.5–46.9s | vector shapes | Plain white background; one pale-purple line centered, "以及 按需 批量生成的 投放版本" (plus paid-media versions batch-generated on demand), fading in word by word from left to right with key words slightly darker; dissolves into the next UI after 2.4 s. | static | ground #fbfcfd ·  | — |
+| #8 | 46.9–55.5s | line art / dots | White UI, first the reference / remake comparison page, then the whole page scrolls up: the "批量投放版本" (batch ad versions) title and the line "在同一套爆款结构上，按投放需求生成多个版本" (several versions on the same hit structure, per your media needs), a "生成数量" field below where the cursor clicks in and changes the number to 3, then 12; two columns of version cards "版本A / 版本B …" appear below, each with a small blue square title and fields: length 15秒 / 30秒, main selling point "12小时长效保温" / "一键开盖·单手可喝", aspect 9:16竖屏 / 1:1方屏, asset count 2 / 6, predicted completion rate 31% / 38%; numbers and text fade in field by field; at 55 s the frame fades to white. | static | ground #f1f4f9 · #f9fcfd #dee2e9 #c8cdda | 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 参考视频 / 复刻成片 / 促单 / 播放对比 |
+| #9 | 55.5–70.0s | line art / dots | Plain white background; 55.5–58 s the pale-purple line "现在， 复刻任何爆款 都更简单" (now remaking any hit is easier) appears word by word and fades, then at 58.5 s "成片 也更懂 你的品牌" (and the result understands your brand better) does the same; at 60.3 s hundreds of red, pink, purple and blue glowing dots burst from the center to fill the frame, pull back at 61.5 s and at 62.7 s gather into a ring of tiny colored dots with a blue triangular play icon in the middle; at 63.9 s the camera pulls back and the ring lands on a tilted UI ("复刻成片 · 品牌动效" on top, icon rail on the left, a few grey placeholder text lines) that slowly pans; at 67.5 s the UI fades out and at 68.5 s the OiiOi gradient-ring logo + black "OiiOi" + grey "视频复刻" appear centered on white and hold to the end. | static frame, elements move inside it | ground #fbfcfd · #e4e6ea | — |
 
-逐镜动效时间轴（工具测量：位置是占画面宽高的百分比，颜色是元素稳定后的取色；配合关键帧条看）
+Per-shot motion timeline (measured: positions in % of frame width / height, colours sampled once the element settles; read together with the key-frame strip)
 
-<details class="ref"><summary>动效 #1 0.0–8.8s · 9 个</summary>
+<details class="ref"><summary>Motion #1 0.0–8.8s · 9 events</summary>
 
 ![#1 0.0–8.8s](shots/shot_001_strip.jpg)
 
-- 背景 #fbfcfd；其他主色 #f1f4f9 #e3cec5 #caa290 #4171fc
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #fbfcfd; other main colours #f1f4f9 #e3cec5 #caa290 #4171fc
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#1 0.0–8.8s](shots/shot_001_elements.jpg)
 
-1. 1.13–4.13s · 中（x 36%–56%，y 48%–56%） · 出现，向右移入，先快后慢 · #e7e5fd · 文字「OiiOi 视频复刻 / OiiOi 视频复刻现已上线」 · [截图](shots/shot_001_el_01.jpg)
-2. 4.13–5.13s · 中（x 44%–62%，y 44%–56%） · 消失，先快后慢 · #dad8fb · 文字「OiiOi 视频复刻现已上线」 · [截图](shots/shot_001_el_02.jpg)
-3. 4.53–8.73s · 中左（x 2%–40%，y 32%–88%） · 出现，向上移入，匀速 · #e6d7cf · 文字「Oiioi / OiiOi 视频复刻 / 我的作品」 · [截图](shots/shot_001_el_03.jpg)
-4. 4.53–5.13s · 中右（x 80%–96%，y 52%–64%） · 出现，匀速 · #486ffd · 文字「开始复刻」 · [截图](shots/shot_001_el_04.jpg)
-5. 4.53–5.53s · 下（x 40%–42%，y 68%–80%） · 出现，向上移入，匀速 · #d8d7de · [截图](shots/shot_001_el_05.jpg)
-6. 4.60–7.73s · 中（x 44%–67%，y 24%–64%） · 变化，向上移动，先快后慢 · #ecedf6 · 文字「OiiOi 视频复刻现已上线 / 视频生成 / 上传」 · [截图](shots/shot_001_el_06.jpg)
-7. 6.47–7.87s · 中右（x 60%–89%，y 20%–48%） · 变化，向右移动，缓入缓出 · #efeef7 · 文字「视频生成 / 图片生成 / 视频复刻」 · [截图](shots/shot_001_el_07.jpg)
-8. 6.93–7.73s · 中右（x 58%–87%，y 24%–48%） · 变化，向下移动，缓入缓出 · #fdfdfd · 文字「视频生成 / 图片生成 / 视频复刻」 · [截图](shots/shot_001_el_08.jpg)
-9. 8.13–8.73s · 中右（x 67%–96%，y 44%–68%） · 变化，向上移动，先慢后快 · #a7bafd · 文字「开始复刻」 · [截图](shots/shot_001_el_09.jpg)
+1. 1.13–4.13s · middle (x 36%–56%, y 48%–56%) · appears, slides rightward, ease-out · #e7e5fd · text “OiiOi 视频复刻 / OiiOi 视频复刻现已上线” · [crop](shots/shot_001_el_01.jpg)
+2. 4.13–5.13s · middle (x 44%–62%, y 44%–56%) · disappears, ease-out · #dad8fb · text “OiiOi 视频复刻现已上线” · [crop](shots/shot_001_el_02.jpg)
+3. 4.53–8.73s · middle left (x 2%–40%, y 32%–88%) · appears, slides upward, linear · #e6d7cf · text “Oiioi / OiiOi 视频复刻 / 我的作品” · [crop](shots/shot_001_el_03.jpg)
+4. 4.53–5.13s · middle right (x 80%–96%, y 52%–64%) · appears, linear · #486ffd · text “开始复刻” · [crop](shots/shot_001_el_04.jpg)
+5. 4.53–5.53s · bottom (x 40%–42%, y 68%–80%) · appears, slides upward, linear · #d8d7de · [crop](shots/shot_001_el_05.jpg)
+6. 4.60–7.73s · middle (x 44%–67%, y 24%–64%) · changes, moves upward, ease-out · #ecedf6 · text “OiiOi 视频复刻现已上线 / 视频生成 / 上传” · [crop](shots/shot_001_el_06.jpg)
+7. 6.47–7.87s · middle right (x 60%–89%, y 20%–48%) · changes, moves rightward, ease-in-out · #efeef7 · text “视频生成 / 图片生成 / 视频复刻” · [crop](shots/shot_001_el_07.jpg)
+8. 6.93–7.73s · middle right (x 58%–87%, y 24%–48%) · changes, moves downward, ease-in-out · #fdfdfd · text “视频生成 / 图片生成 / 视频复刻” · [crop](shots/shot_001_el_08.jpg)
+9. 8.13–8.73s · middle right (x 67%–96%, y 44%–68%) · changes, moves upward, ease-in · #a7bafd · text “开始复刻” · [crop](shots/shot_001_el_09.jpg)
 
 </details>
 
-<details class="ref"><summary>动效 #2 8.8–26.6s（叠化切入） · 0 个</summary>
+<details class="ref"><summary>Motion #2 8.8–26.6s (dissolve in) · 0 events</summary>
 
-![#2 8.8–26.6s（叠化切入）](shots/shot_002_strip.jpg)
+![#2 8.8–26.6s (dissolve in)](shots/shot_002_strip.jpg)
 
-- 背景 #f9fcfd；其他主色 #f4f3f8 #d9dee3 #bfc7c9
-- 没有测到元素运动（静止画面或只有细微变化）
+- Ground #f9fcfd; other main colours #f4f3f8 #d9dee3 #bfc7c9
+- No element motion measured (still picture or only slight changes)
 
 </details>
 
-<details class="ref"><summary>动效 #3 26.6–28.4s · 1 个</summary>
+<details class="ref"><summary>Motion #3 26.6–28.4s · 1 events</summary>
 
 ![#3 26.6–28.4s](shots/shot_003_strip.jpg)
 
-- 背景 #070d15；其他主色 #060f1d #0a132a #101724 #101d37
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #070d15; other main colours #060f1d #0a132a #101724 #101d37
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#3 26.6–28.4s](shots/shot_003_elements.jpg)
 
-- [截图 L1](shots/shot_003_ly_01.jpg) [截图 L2](shots/shot_003_ly_02.jpg) · 持续运动层：6% 的画面整镜都在动（x 22%–78%，y 40%–64%），如漂移的渐变、粒子流、辉光呼吸
-1. 28.23–28.30s · 中（x 27%–73%，y 24%–60%） · 变化，瞬间 · #2f3648 · 文字「Oiioi / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材」 · [截图](shots/shot_003_el_01.jpg)
+- [crop L1](shots/shot_003_ly_01.jpg) [crop L2](shots/shot_003_ly_02.jpg) · Continuous layer: 6% of the frame moves through the whole shot (x 22%–78%, y 40%–64%), e.g. drifting gradients, particle flow, breathing glow
+1. 28.23–28.30s · middle (x 27%–73%, y 24%–60%) · changes, instant · #2f3648 · text “Oiioi / 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材” · [crop](shots/shot_003_el_01.jpg)
 
 </details>
 
-<details class="ref"><summary>动效 #4 28.4–38.9s（叠化切入） · 10 个</summary>
+<details class="ref"><summary>Motion #4 28.4–38.9s (dissolve in) · 10 events</summary>
 
-![#4 28.4–38.9s（叠化切入）](shots/shot_004_strip.jpg)
+![#4 28.4–38.9s (dissolve in)](shots/shot_004_strip.jpg)
 
-- 背景 #070d15；其他主色 #161b28 #0f1723 #061018 #070e1a
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #070d15; other main colours #161b28 #0f1723 #061018 #070e1a
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-![#4 28.4–38.9s（叠化切入）](shots/shot_004_elements.jpg)
+![#4 28.4–38.9s (dissolve in)](shots/shot_004_elements.jpg)
 
-1. 28.43–28.50s · 下（x 29%–71%，y 60%–100%） · 变化，瞬间 · #090d14 · 文字「解锁 / 海出 / 品牌广告」 · [截图](shots/shot_004_el_01.jpg)
-2. 29.37–31.30s · 下（x 38%–42%，y 80%–92%） · 消失，向上移动，先快后慢 · #171530 · 文字「解锁」 · [截图](shots/shot_004_el_02.jpg)
-3. 29.70–29.90s · 中（x 56%–71%，y 32%–44%） · 变化，向右移动，匀速 · #090d14 · 文字「投放视频」 · [截图](shots/shot_004_el_03.jpg)
-4. 32.83–32.90s · 中右（x 67%–87%，y 44%–48%） · 出现，瞬间 · #1b1e31 · 文字「保留」 · [截图](shots/shot_004_el_04.jpg)
-5. 35.23–37.43s · 中（x 38%–53%，y 32%–40%） · 变化，向右移动，匀速 · #111422 · 文字「电商带货」 · [截图](shots/shot_004_el_05.jpg)
-6. 36.03–37.97s · 中左（x 9%–13%，y 20%–52%） · 消失，向上移动，缓入缓出 · #1e253e · [截图](shots/shot_004_el_06.jpg)
-7. 36.23–37.43s · 中（x 18%–56%，y 20%–64%） · 消失，向左移动，匀速 · #202842 · 文字「电商带货 / 广告片 / 解锁」 · [截图](shots/shot_004_el_07.jpg)
-8. 36.83–37.43s · 中左（x 7%–13%，y 16%–60%） · 消失，向下移动，缓入缓出 · #20283e · [截图](shots/shot_004_el_08.jpg)
-9. 37.63–38.83s · 中（x 0%–84%，y 20%–100%） · 出现，向上展开（描线/生长/擦除），缓入缓出 · #171b28 · 文字「电商带货 / 保留 / 解锁」 · [截图](shots/shot_004_el_09.jpg)
-10. 38.70–38.77s · 中右（x 89%–96%，y 24%–68%） · 变化，瞬间 · #090d14 · [截图](shots/shot_004_el_10.jpg)
-
-</details>
-
-<details class="ref"><summary>动效 #5 38.9–41.2s（叠化切入） · 3 个</summary>
-
-![#5 38.9–41.2s（叠化切入）](shots/shot_005_strip.jpg)
-
-- 背景 #070d15；其他主色 #cdbbac #f1e4d7 #a79384 #2d2b36
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
-
-![#5 38.9–41.2s（叠化切入）](shots/shot_005_elements.jpg)
-
-- S1. 整镜不动：图形/文字块 · x 48%–54%，y 60%–64% · #3f455b · 文字「品牌广告 / 促单」 · [截图](shots/shot_005_st_01.jpg)
-- S2. 整镜不动：图形/文字块 · x 24%–30%，y 72%–76% · #4b4d67 · 文字「电商带货」 · [截图](shots/shot_005_st_02.jpg)
-- S3. 整镜不动：图形/文字块 · x 72%–79%，y 72%–76% · #454865 · 文字「信息流投放」 · [截图](shots/shot_005_st_03.jpg)
-- [截图 L1](shots/shot_005_ly_01.jpg) [截图 L2](shots/shot_005_ly_02.jpg) · 持续运动层：15% 的画面整镜都在动（x 38%–84%，y 20%–84%），如漂移的渐变、粒子流、辉光呼吸
-1. 38.93–39.60s · 中（x 18%–64%，y 20%–72%） · 出现，向下移入，先快后慢 · #b99f96 · 文字「品牌广告 / 生成中46% / 生成中86%」 · [截图](shots/shot_005_el_01.jpg)
-2. 38.93–39.00s · 中右（x 84%–87%，y 20%–72%） · 变化，瞬间 · #090d14 · [截图](shots/shot_005_el_02.jpg)
-3. 39.40–39.60s · 下左（x 22%–33%，y 76%–84%） · 出现，先慢后快 · #3c69f2 · 文字「电商带货 / 生成中73% / √已完成」 · [截图](shots/shot_005_el_03.jpg)
+1. 28.43–28.50s · bottom (x 29%–71%, y 60%–100%) · changes, instant · #090d14 · text “解锁 / 海出 / 品牌广告” · [crop](shots/shot_004_el_01.jpg)
+2. 29.37–31.30s · bottom (x 38%–42%, y 80%–92%) · disappears, moves upward, ease-out · #171530 · text “解锁” · [crop](shots/shot_004_el_02.jpg)
+3. 29.70–29.90s · middle (x 56%–71%, y 32%–44%) · changes, moves rightward, linear · #090d14 · text “投放视频” · [crop](shots/shot_004_el_03.jpg)
+4. 32.83–32.90s · middle right (x 67%–87%, y 44%–48%) · appears, instant · #1b1e31 · text “保留” · [crop](shots/shot_004_el_04.jpg)
+5. 35.23–37.43s · middle (x 38%–53%, y 32%–40%) · changes, moves rightward, linear · #111422 · text “电商带货” · [crop](shots/shot_004_el_05.jpg)
+6. 36.03–37.97s · middle left (x 9%–13%, y 20%–52%) · disappears, moves upward, ease-in-out · #1e253e · [crop](shots/shot_004_el_06.jpg)
+7. 36.23–37.43s · middle (x 18%–56%, y 20%–64%) · disappears, moves leftward, linear · #202842 · text “电商带货 / 广告片 / 解锁” · [crop](shots/shot_004_el_07.jpg)
+8. 36.83–37.43s · middle left (x 7%–13%, y 16%–60%) · disappears, moves downward, ease-in-out · #20283e · [crop](shots/shot_004_el_08.jpg)
+9. 37.63–38.83s · middle (x 0%–84%, y 20%–100%) · appears, unfolds upward (draw-on / grow / wipe), ease-in-out · #171b28 · text “电商带货 / 保留 / 解锁” · [crop](shots/shot_004_el_09.jpg)
+10. 38.70–38.77s · middle right (x 89%–96%, y 24%–68%) · changes, instant · #090d14 · [crop](shots/shot_004_el_10.jpg)
 
 </details>
 
-<details class="ref"><summary>动效 #6 41.2–44.5s · 6 个</summary>
+<details class="ref"><summary>Motion #5 38.9–41.2s (dissolve in) · 3 events</summary>
+
+![#5 38.9–41.2s (dissolve in)](shots/shot_005_strip.jpg)
+
+- Ground #070d15; other main colours #cdbbac #f1e4d7 #a79384 #2d2b36
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
+
+![#5 38.9–41.2s (dissolve in)](shots/shot_005_elements.jpg)
+
+- S1. never moves: shape / text block · x 48%–54%, y 60%–64% · #3f455b · text “品牌广告 / 促单” · [crop](shots/shot_005_st_01.jpg)
+- S2. never moves: shape / text block · x 24%–30%, y 72%–76% · #4b4d67 · text “电商带货” · [crop](shots/shot_005_st_02.jpg)
+- S3. never moves: shape / text block · x 72%–79%, y 72%–76% · #454865 · text “信息流投放” · [crop](shots/shot_005_st_03.jpg)
+- [crop L1](shots/shot_005_ly_01.jpg) [crop L2](shots/shot_005_ly_02.jpg) · Continuous layer: 15% of the frame moves through the whole shot (x 38%–84%, y 20%–84%), e.g. drifting gradients, particle flow, breathing glow
+1. 38.93–39.60s · middle (x 18%–64%, y 20%–72%) · appears, slides downward, ease-out · #b99f96 · text “品牌广告 / 生成中46% / 生成中86%” · [crop](shots/shot_005_el_01.jpg)
+2. 38.93–39.00s · middle right (x 84%–87%, y 20%–72%) · changes, instant · #090d14 · [crop](shots/shot_005_el_02.jpg)
+3. 39.40–39.60s · bottom left (x 22%–33%, y 76%–84%) · appears, ease-in · #3c69f2 · text “电商带货 / 生成中73% / √已完成” · [crop](shots/shot_005_el_03.jpg)
+
+</details>
+
+<details class="ref"><summary>Motion #6 41.2–44.5s · 6 events</summary>
 
 ![#6 41.2–44.5s](shots/shot_006_strip.jpg)
 
-- 背景 #fbfcfd；其他主色 #ededed #e1ddda #d6cec8 #918a88
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #fbfcfd; other main colours #ededed #e1ddda #d6cec8 #918a88
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
 ![#6 41.2–44.5s](shots/shot_006_elements.jpg)
 
-- [截图 L1](shots/shot_006_ly_01.jpg) [截图 L2](shots/shot_006_ly_02.jpg) · 持续运动层：31% 的画面整镜都在动（x 11%–89%，y 0%–96%），如漂移的渐变、粒子流、辉光呼吸
-1. 41.27–43.13s · 下（x 42%–89%，y 68%–72%） · 消失，向右移动，匀速 · #edd2c8 · [截图](shots/shot_006_el_01.jpg)
-2. 41.47–41.87s · 下（x 40%–58%，y 80%–88%） · 消失，向左移动，匀速 · #7b7b7b · [截图](shots/shot_006_el_02.jpg)
-3. 42.67–43.13s · 下（x 33%–82%，y 68%–72%） · 消失，向右移动，匀速 · #e1cbc1 · [截图](shots/shot_006_el_03.jpg)
-4. 44.00–44.47s · 中（x 11%–91%，y 28%–68%） · 消失，向左移动，先慢后快 · #c4b3a8 · 文字「参考视频 / 复刻成片 / 钩子」 · [截图](shots/shot_006_el_04.jpg)
-5. 44.00–44.47s · 下左（x 11%–20%，y 76%–80%） · 出现，缓入缓出 · #e5e5e7 · 文字「播放对比 / 批量投放版本」 · [截图](shots/shot_006_el_05.jpg)
-6. 44.20–44.47s · 中右（x 80%–89%，y 32%–44%） · 消失，向上移动，缓入缓出 · #edcfb5 · [截图](shots/shot_006_el_06.jpg)
+- [crop L1](shots/shot_006_ly_01.jpg) [crop L2](shots/shot_006_ly_02.jpg) · Continuous layer: 31% of the frame moves through the whole shot (x 11%–89%, y 0%–96%), e.g. drifting gradients, particle flow, breathing glow
+1. 41.27–43.13s · bottom (x 42%–89%, y 68%–72%) · disappears, moves rightward, linear · #edd2c8 · [crop](shots/shot_006_el_01.jpg)
+2. 41.47–41.87s · bottom (x 40%–58%, y 80%–88%) · disappears, moves leftward, linear · #7b7b7b · [crop](shots/shot_006_el_02.jpg)
+3. 42.67–43.13s · bottom (x 33%–82%, y 68%–72%) · disappears, moves rightward, linear · #e1cbc1 · [crop](shots/shot_006_el_03.jpg)
+4. 44.00–44.47s · middle (x 11%–91%, y 28%–68%) · disappears, moves leftward, ease-in · #c4b3a8 · text “参考视频 / 复刻成片 / 钩子” · [crop](shots/shot_006_el_04.jpg)
+5. 44.00–44.47s · bottom left (x 11%–20%, y 76%–80%) · appears, ease-in-out · #e5e5e7 · text “播放对比 / 批量投放版本” · [crop](shots/shot_006_el_05.jpg)
+6. 44.20–44.47s · middle right (x 80%–89%, y 32%–44%) · disappears, moves upward, ease-in-out · #edcfb5 · [crop](shots/shot_006_el_06.jpg)
 
 </details>
 
-<details class="ref"><summary>动效 #7 44.5–46.9s（叠化切入） · 5 个</summary>
+<details class="ref"><summary>Motion #7 44.5–46.9s (dissolve in) · 5 events</summary>
 
-![#7 44.5–46.9s（叠化切入）](shots/shot_007_strip.jpg)
+![#7 44.5–46.9s (dissolve in)](shots/shot_007_strip.jpg)
 
-- 背景 #fbfcfd；其他主色 —
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #fbfcfd; other main colours —
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-![#7 44.5–46.9s（叠化切入）](shots/shot_007_elements.jpg)
+![#7 44.5–46.9s (dissolve in)](shots/shot_007_elements.jpg)
 
-- [截图 L1](shots/shot_007_ly_01.jpg) [截图 L2](shots/shot_007_ly_02.jpg) · 持续运动层：3% 的画面整镜都在动（x 31%–78%，y 48%–56%），如漂移的渐变、粒子流、辉光呼吸
-1. 44.60–44.67s · 上（x 47%–87%，y 8%–16%） · 变化，瞬间 · #fdfdfd · [截图](shots/shot_007_el_01.jpg)
-2. 44.60–44.67s · 中右（x 53%–91%，y 24%–68%） · 消失，瞬间 · #f3ede8 · [截图](shots/shot_007_el_02.jpg)
-3. 44.60–44.67s · 中左（x 11%–47%，y 24%–80%） · 消失，瞬间 · #e8e8e9 · 文字「以及 / 以及按需」 · [截图](shots/shot_007_el_03.jpg)
-4. 46.87–46.93s · 中左（x 11%–38%，y 44%–84%） · 变化，瞬间 · #e7e5f5 · 文字「以及 / 以及按需」 · [截图](shots/shot_007_el_04.jpg)
-5. 46.87–46.93s · 下（x 47%–87%，y 88%–100%） · 出现，瞬间 · #ededef · [截图](shots/shot_007_el_05.jpg)
-
-</details>
-
-<details class="ref"><summary>动效 #8 46.9–55.5s（淡入切入） · 8 个</summary>
-
-![#8 46.9–55.5s（淡入切入）](shots/shot_008_strip.jpg)
-
-- 背景 #f1f4f9；其他主色 #f9fcfd #dee2e9 #c8cdda
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
-
-![#8 46.9–55.5s（淡入切入）](shots/shot_008_elements.jpg)
-
-1. 47.00–49.13s · 中（x 24%–91%，y 0%–100%） · 出现，向上展开（描线/生长/擦除），瞬间 · #fae9db · 文字「证明 / 促单 / 版本B」 · [截图](shots/shot_008_el_01.jpg)
-2. 47.00–52.00s · 下左（x 22%–42%，y 64%–76%） · 变化，向下移动，先快后慢 · #efeff4 · 文字「导出 / 在同一套爆款结构上，按投放需求生成多个版本」 · [截图](shots/shot_008_el_02.jpg)
-3. 47.53–48.80s · 下（x 13%–89%，y 44%–100%） · 消失，向下移动，先慢后快 · #d6c5be · 文字「证明 / 促单 / 播放对比」 · [截图](shots/shot_008_el_03.jpg)
-4. 47.60–51.87s · 上（x 24%–91%，y 0%–24%） · 消失，向右移动，先快后慢 · #eceffb · 文字「参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 复刻成片」 · [截图](shots/shot_008_el_04.jpg)
-5. 51.53–52.00s · 中右（x 91%–100%，y 0%–96%） · 变化，向下移动，缓入缓出 · #f0f6f9 · [截图](shots/shot_008_el_05.jpg)
-6. 55.20–55.47s · 上左（x 0%–36%，y 16%–44%） · 消失，向上移动，缓入缓出 · #d3dbe2 · 文字「参考视频 / 播放对比 / 导出」 · [截图](shots/shot_008_el_06.jpg)
-7. 55.27–55.47s · 上左（x 0%–18%，y 0%–12%） · 消失，匀速 · #5277fc · 文字「参考视频 / 播放对比」 · [截图](shots/shot_008_el_07.jpg)
-8. 55.27–55.47s · 下（x 2%–80%，y 40%–96%） · 消失，向上移动，匀速 · #c6c9d9 · 文字「卖点 / 证明 / 促单」 · [截图](shots/shot_008_el_08.jpg)
+- [crop L1](shots/shot_007_ly_01.jpg) [crop L2](shots/shot_007_ly_02.jpg) · Continuous layer: 3% of the frame moves through the whole shot (x 31%–78%, y 48%–56%), e.g. drifting gradients, particle flow, breathing glow
+1. 44.60–44.67s · top (x 47%–87%, y 8%–16%) · changes, instant · #fdfdfd · [crop](shots/shot_007_el_01.jpg)
+2. 44.60–44.67s · middle right (x 53%–91%, y 24%–68%) · disappears, instant · #f3ede8 · [crop](shots/shot_007_el_02.jpg)
+3. 44.60–44.67s · middle left (x 11%–47%, y 24%–80%) · disappears, instant · #e8e8e9 · text “以及 / 以及按需” · [crop](shots/shot_007_el_03.jpg)
+4. 46.87–46.93s · middle left (x 11%–38%, y 44%–84%) · changes, instant · #e7e5f5 · text “以及 / 以及按需” · [crop](shots/shot_007_el_04.jpg)
+5. 46.87–46.93s · bottom (x 47%–87%, y 88%–100%) · appears, instant · #ededef · [crop](shots/shot_007_el_05.jpg)
 
 </details>
 
-<details class="ref"><summary>动效 #9 55.5–70.0s（叠化切入） · 13 个</summary>
+<details class="ref"><summary>Motion #8 46.9–55.5s (fade in) · 8 events</summary>
 
-![#9 55.5–70.0s（叠化切入）](shots/shot_009_strip.jpg)
+![#8 46.9–55.5s (fade in)](shots/shot_008_strip.jpg)
 
-- 背景 #fbfcfd；其他主色 #e4e6ea
-元素截图（编号对应下面的动效；L 是持续运动层的镜头中段和结尾，S 是整镜不动的元素），原分辨率单张在 `shots/` 里：
+- Ground #f1f4f9; other main colours #f9fcfd #dee2e9 #c8cdda
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-![#9 55.5–70.0s（叠化切入）](shots/shot_009_elements.jpg)
+![#8 46.9–55.5s (fade in)](shots/shot_008_elements.jpg)
 
-- 持续运动层：2% 的画面整镜都在动（x 24%–64%，y 48%–56%），如漂移的渐变、粒子流、辉光呼吸
-1. 60.57–62.57s · 中（x 24%–100%，y 0%–100%） · 出现，向左移入，匀速 · #e9d8f0 · 文字「现在， / 现在，复刻任何爆款都更简单 / 成片」 · [截图](shots/shot_009_el_01.jpg)
-2. 60.57–62.23s · 上左（x 0%–27%，y 16%–32%） · 变化，向右移动，匀速 · #e7d2ec · 文字「复刻 / 我的作」 · [截图](shots/shot_009_el_02.jpg)
-3. 60.57–64.03s · 下（x 13%–58%，y 36%–100%） · 变化，向上移动，先快后慢 · #ededf2 · 文字「现在， / 现在，复刻任何爆款都更简单 / 成片」 · [截图](shots/shot_009_el_03.jpg)
-4. 60.57–62.23s · 下左（x 2%–16%，y 76%–100%） · 变化，向上移动，匀速 · #fdfdfd · [截图](shots/shot_009_el_04.jpg)
-5. 60.57–62.23s · 下（x 49%–80%，y 76%–100%） · 出现，向上移入，缓入缓出 · #decdf2 · [截图](shots/shot_009_el_05.jpg)
-6. 60.90–63.83s · 中（x 51%–60%，y 44%–56%） · 消失，向上移动，匀速 · #f6ebfc · 文字「现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻」 · [截图](shots/shot_009_el_06.jpg)
-7. 61.17–62.17s · 上左（x 0%–20%，y 0%–12%） · 消失，向右移动，缓入缓出 · #e9b3f5 · [截图](shots/shot_009_el_07.jpg)
-8. 61.57–62.37s · 下（x 47%–80%，y 76%–100%） · 消失，向右移动，匀速 · #f5d8f3 · [截图](shots/shot_009_el_08.jpg)
-9. 61.63–62.23s · 上左（x 0%–16%，y 16%–36%） · 消失，向右移动，匀速 · #e1dafa · 文字「模板 / 复刻 / 刻成片·品牌动效」 · [截图](shots/shot_009_el_09.jpg)
-10. 61.77–62.23s · 下左（x 4%–20%，y 76%–96%） · 消失，向下移动，匀速 · #e5a7ef · [截图](shots/shot_009_el_10.jpg)
-11. 63.17–63.77s · 中（x 49%–67%，y 48%–56%） · 消失，向左移动，缓入缓出 · #b6acf7 · 文字「现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻」 · [截图](shots/shot_009_el_11.jpg)
-12. 64.03–66.03s · 下（x 60%–71%，y 72%–88%） · 消失，向上移动，先快后慢 · #ebdff2 · [截图](shots/shot_009_el_12.jpg)
-13. 65.57–67.23s · 中左（x 2%–33%，y 24%–44%） · 消失，向左移动，匀速 · #ededf2 · 文字「紫材库 / 复刻 / 模板」 · [截图](shots/shot_009_el_13.jpg)
+1. 47.00–49.13s · middle (x 24%–91%, y 0%–100%) · appears, unfolds upward (draw-on / grow / wipe), instant · #fae9db · text “证明 / 促单 / 版本B” · [crop](shots/shot_008_el_01.jpg)
+2. 47.00–52.00s · bottom left (x 22%–42%, y 64%–76%) · changes, moves downward, ease-out · #efeff4 · text “导出 / 在同一套爆款结构上，按投放需求生成多个版本” · [crop](shots/shot_008_el_02.jpg)
+3. 47.53–48.80s · bottom (x 13%–89%, y 44%–100%) · disappears, moves downward, ease-in · #d6c5be · text “证明 / 促单 / 播放对比” · [crop](shots/shot_008_el_03.jpg)
+4. 47.60–51.87s · top (x 24%–91%, y 0%–24%) · disappears, moves rightward, ease-out · #eceffb · text “参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖 / 点结构，再出一版广告片和三条投放素材 / 复刻成片” · [crop](shots/shot_008_el_04.jpg)
+5. 51.53–52.00s · middle right (x 91%–100%, y 0%–96%) · changes, moves downward, ease-in-out · #f0f6f9 · [crop](shots/shot_008_el_05.jpg)
+6. 55.20–55.47s · top left (x 0%–36%, y 16%–44%) · disappears, moves upward, ease-in-out · #d3dbe2 · text “参考视频 / 播放对比 / 导出” · [crop](shots/shot_008_el_06.jpg)
+7. 55.27–55.47s · top left (x 0%–18%, y 0%–12%) · disappears, linear · #5277fc · text “参考视频 / 播放对比” · [crop](shots/shot_008_el_07.jpg)
+8. 55.27–55.47s · bottom (x 2%–80%, y 40%–96%) · disappears, moves upward, linear · #c6c9d9 · text “卖点 / 证明 / 促单” · [crop](shots/shot_008_el_08.jpg)
 
 </details>
 
-### 剪辑
+<details class="ref"><summary>Motion #9 55.5–70.0s (dissolve in) · 13 events</summary>
 
-- 按「分镜表」的顺序和时长剪
-- 手法：标语卡和界面演示交替，镜头之间以叠化为主；换场点贴着音乐段落（约 19.5、38.5、55.5 秒）
-- 节奏：每分钟 6.9 刀，平均镜头 7.78s；没有实拍镜头；转场 硬切×2、叠化×5、淡入淡出×1
+![#9 55.5–70.0s (dissolve in)](shots/shot_009_strip.jpg)
 
-## 角色、场景与道具
+- Ground #fbfcfd; other main colours #e4e6ea
+Element crops (numbers match the motion list below; L = the continuously moving layer mid-shot and at the end, S = elements that never move), full-size files in `shots/`:
 
-| 编号 | 称呼 | 类型 | 外观 | 作用 | 声音 | 出场 |
+![#9 55.5–70.0s (dissolve in)](shots/shot_009_elements.jpg)
+
+- Continuous layer: 2% of the frame moves through the whole shot (x 24%–64%, y 48%–56%), e.g. drifting gradients, particle flow, breathing glow
+1. 60.57–62.57s · middle (x 24%–100%, y 0%–100%) · appears, slides leftward, linear · #e9d8f0 · text “现在， / 现在，复刻任何爆款都更简单 / 成片” · [crop](shots/shot_009_el_01.jpg)
+2. 60.57–62.23s · top left (x 0%–27%, y 16%–32%) · changes, moves rightward, linear · #e7d2ec · text “复刻 / 我的作” · [crop](shots/shot_009_el_02.jpg)
+3. 60.57–64.03s · bottom (x 13%–58%, y 36%–100%) · changes, moves upward, ease-out · #ededf2 · text “现在， / 现在，复刻任何爆款都更简单 / 成片” · [crop](shots/shot_009_el_03.jpg)
+4. 60.57–62.23s · bottom left (x 2%–16%, y 76%–100%) · changes, moves upward, linear · #fdfdfd · [crop](shots/shot_009_el_04.jpg)
+5. 60.57–62.23s · bottom (x 49%–80%, y 76%–100%) · appears, slides upward, ease-in-out · #decdf2 · [crop](shots/shot_009_el_05.jpg)
+6. 60.90–63.83s · middle (x 51%–60%, y 44%–56%) · disappears, moves upward, linear · #f6ebfc · text “现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻” · [crop](shots/shot_009_el_06.jpg)
+7. 61.17–62.17s · top left (x 0%–20%, y 0%–12%) · disappears, moves rightward, ease-in-out · #e9b3f5 · [crop](shots/shot_009_el_07.jpg)
+8. 61.57–62.37s · bottom (x 47%–80%, y 76%–100%) · disappears, moves rightward, linear · #f5d8f3 · [crop](shots/shot_009_el_08.jpg)
+9. 61.63–62.23s · top left (x 0%–16%, y 16%–36%) · disappears, moves rightward, linear · #e1dafa · text “模板 / 复刻 / 刻成片·品牌动效” · [crop](shots/shot_009_el_09.jpg)
+10. 61.77–62.23s · bottom left (x 4%–20%, y 76%–96%) · disappears, moves downward, linear · #e5a7ef · [crop](shots/shot_009_el_10.jpg)
+11. 63.17–63.77s · middle (x 49%–67%, y 48%–56%) · disappears, moves leftward, ease-in-out · #b6acf7 · text “现在，复刻任何爆款都更简单 / 成片也更懂你的品牌 / Oiioi视频复刻” · [crop](shots/shot_009_el_11.jpg)
+12. 64.03–66.03s · bottom (x 60%–71%, y 72%–88%) · disappears, moves upward, ease-out · #ebdff2 · [crop](shots/shot_009_el_12.jpg)
+13. 65.57–67.23s · middle left (x 2%–33%, y 24%–44%) · disappears, moves leftward, linear · #ededf2 · text “紫材库 / 复刻 / 模板” · [crop](shots/shot_009_el_13.jpg)
+
+</details>
+
+### Edit
+
+- Cut in the order and lengths of the shot list
+- Approach: Tagline cards alternate with UI demos, mostly joined by dissolves; scene changes follow the music sections (about 19.5, 38.5 and 55.5 s)
+- Rhythm: 6.9 cuts per minute, 7.78s average shot; no live-action shots; transitions cut×2, dissolve×5, fade×1
+
+## Cast, scenes and props
+
+| Id | Name | Kind | Look | Role | Voice | Shots |
 |---|---|---|---|---|---|---|
-| A | 带货女主播 | 真人 | 二十多岁亚洲女性，深棕色长卷发，粉色短袖上衣，露齿微笑，双手捧一个白色带提手盖的保温杯举到镜头前；背景是摆满白色杯子的浅色货架，左上角有环形补光灯 | 界面里被复刻的“参考视频”和“复刻成片”主角 | 无（不出声） | #1、#2、#5、#6、#8 |
-| B | 跑步男生 | 真人 | 年轻亚洲男性，短发，浅灰长袖运动上衣、黑色运动短裤、白色跑鞋，左手腕戴黑色智能手表低头查看；晨光逆光的城市街道，两侧树和高楼 | 「信息流投放」版本的示例画面 | 无 | #5 |
+| A | Live-commerce host | person | Asian woman in her twenties, long dark-brown wavy hair, pink short-sleeve top, toothy smile, holding a white insulated cup with a handle lid up to the camera with both hands; light shelves full of white cups behind her and a ring light top left | Star of the "reference video" and the "remake" shown inside the UI | None (silent) | #1, #2, #5, #6, #8 |
+| B | Runner | person | Young Asian man, short hair, light-grey long-sleeve sports top, black running shorts, white sneakers, looking down at a black smartwatch on his left wrist; city street backlit by morning sun, trees and tall buildings on both sides | Sample picture for the "feed ads" version | None | #5 |
 
-**场景**
+**Scenes**
 
-| 场景 | 地点 | 时间 | 布景 / 光线 | 镜头 |
+| Scene | Where | When | Set / light | Shots |
 |---|---|---|---|---|
-| S1 | 白色背景上的 OiiOi 软件界面和标语卡 | 不适用 | 纯白 / 极浅灰底，淡紫色文字，蓝色按钮，界面常斜放带柔和投影 | #1、#2、#6–#9 |
-| S2 | 深蓝暗场网格背景 | 不适用 | 近黑深蓝底加细网格线，左下角蓝色光晕，淡紫蓝发光文字和代码块 | #3–#5 |
+| S1 | OiiOi app UI and tagline cards on white | Not applicable | Pure white / very light grey background, pale-purple text, blue buttons, UI often tilted with a soft drop shadow | #1, #2, #6–#9 |
+| S2 | Navy dark grid background | Not applicable | Near-black navy with fine grid lines, a blue glow in the lower left, pale purple-blue glowing text and a code block | #3–#5 |
 
-**道具 / 商品 / Logo**
+**Props / products / logos**
 
-- 白色保温杯（镜头 #1、#2、#5、#6、#8）：带提手翻盖的白色保温杯，是被复刻视频里换上的“我的产品”
-- 玻璃香水瓶（镜头 #5）：「品牌广告」示例画面里的方形透明香水瓶，立在雾气水面上
-- OiiOi Logo（镜头 #2、#3、#9）：彩色字母字标和红紫蓝渐变圆环图标，开头输入框上方和片尾出现
+- White insulated cup (shots #1, #2, #5, #6, #8): White insulated cup with a flip handle lid: "my product" swapped into the remade video
+- Glass perfume bottle (shots #5): Square clear perfume bottle standing on misty water in the "brand ad" sample
+- OiiOi logo (shots #2, #3, #9): Multicolor letter wordmark and red-purple-blue gradient ring icon, above the input box early on and at the end
 
-## 拍法与打光
+## Camera and lighting
 
-- 视觉风格：白底 + 淡紫蓝强调色的极简 SaaS 界面风格，中段切深蓝网格暗场，文字用细体无衬线字，关键词变色；界面多用 CSS 3D 斜放透视
-- 打光：不适用（平面图形）；白底段落干净无阴影，暗场段落靠左下角蓝色径向光晕制造氛围（看图判断；像素测量见下方折叠）
+- Visual style: Minimal SaaS UI look on white with pale purple-blue accents, switching to a navy grid dark section mid-way; thin sans-serif type with colored key words; UI often tilted in CSS 3D perspective
+- Lighting: Not applicable (flat graphics); the white sections are clean and shadowless, the dark sections get their mood from a blue radial glow in the lower left (image reading; pixel measurements in the fold below)
 
-- 说明：光比、软硬、色温、景别由主体像素测得（有人脸用人脸，没有用画面清晰区域，后者是估算）；平台转码会压暗部，软硬和补光偏保守；机位角度、光源种类、眼神光、轮廓光以看图结果为准。测量和看图不一致时两者都列出。
+- Note: lighting ratio, soft / hard, colour temperature and shot size are measured on the subject's pixels (the face when there is one, otherwise the in-focus region, which is an estimate); platform transcodes crush the shadows, so hardness and fill read conservative; camera angle, light source, catchlight and rim light follow the image readers. Where measurement and readers disagree, both are listed.
 
-## 剪辑包装层（字幕 / 花字 / 贴纸 / 音效卡点）
+## Packaging layer (subtitles / styled text / stickers / sound-effect hits)
 
-- 没有检出后期叠加的文字或贴纸
-- 导出：`packaging/timeline.json`（SRT 是字幕时间轴；ASS 带颜色、描边、位置和入场动画，字体需要换成原片字体；timeline.json 是完整时间轴）
+- No overlaid text or stickers detected
+- Exports: `packaging/timeline.json` (SRT is the subtitle timeline; ASS carries colour, outline, position and entrance animation, swap in the original font; timeline.json is the full timeline)
 
-复刻：字幕和花字用 `packaging/overlays.ass` 直接压制（ffmpeg -vf ass=overlays.ass），或按 timeline.json 在剪映 / Remotion 里重建；贴纸和动图要找同款素材（表情包库 / GIF 库），截图在 packaging/ 下。
+Remake: burn subtitles and styled text in with `packaging/overlays.ass` (ffmpeg -vf ass=overlays.ass), or rebuild them from timeline.json in CapCut / Remotion; stickers and GIFs need matching assets (meme / GIF libraries), crops are under packaging/.
 
-## 声音
+## Sound
 
-![audio](audio.png)
+![audio](audio_en.png)
 
-- 响度 -17.4 dBFS，峰值 -0.8 dBFS；声音跨切点连续，是后期整体铺的（切点处背景声变化 4.2dB，镜头内 2.9dB）
-- 来源判断：视频类型：纯配乐（无人声） → 音乐现成曲库配乐（倾向，待确认）；音效音效库/剪辑软件后期添加（倾向，待确认）
+- loudness -17.4 dBFS, peak -0.8 dBFS; sound runs across cuts, laid in post as one bed (background changes 4.2dB at cuts vs 2.9dB within shots)
+- Sources: Video type: music bed only (no voice) → music: stock library music (leaning, to confirm); SFX: added in post from an SFX library / editor (leaning, to confirm)
 
-**人声**
+**Voice**
 
-- 无 / 很少
+- None / very little
 
-**背景音乐**
+**Music**
 
-- 节奏：112.3 BPM（也可能是 56.2/224.7）；调性 B minor（置信 0.52）；占 99% 时长（0.0–69.5s）；段落变化点 4.0s, 19.5s, 38.5s, 55.5s, 65.5s；片尾ends_with_video
-- 剪辑与节拍：25% 的切点落在节拍上（随机约 26%）
-- 来源：待确认（现成曲库配乐 52%，AI 生成音乐 30%，现成知名歌曲 17%）
-  - 音乐是给画面垫底的配乐：普通视频的配乐大概率来自现成曲库（先验）
-  - 音乐与视频同时收尾：按片长剪辑或定制过（两种来源都可能，弱证据）
-  - 除了视频形式的先验和片尾形状这类弱证据，没有关于这段音乐本身的证据（没听出来源、没有平台音乐信息）：来源待确认，AI 生成的配乐在这里和曲库配乐分不开
-  - 确认方法：在抖音/小红书原视频页面看音乐标签：显示歌名 → 现成曲目；显示「@作者创作的原声」→ 作者自己上传（MV 类多为 AI 歌）
-  - 确认方法：用汽水音乐/QQ 音乐「听歌识曲」或 ACRCloud 识别：识别得到就是现成歌曲
-- 复刻：原曲倾向现成曲库配乐：按 BPM/情绪/调性在曲库检索同类曲，或用 AI 生成相近风格的免版权曲
+- Tempo: 112.3 BPM (or 56.2/224.7); key B minor (confidence 0.52); 99% of the duration (0.0–69.5s); section changes at 4.0s, 19.5s, 38.5s, 55.5s, 65.5s; ending: ends_with_video
+- Cuts vs beat: 25% of cuts land on a beat (chance: about 26%)
+- Source: to confirm (stock library music 52%, AI-generated music 30%, well-known song 17%)
+  - The music is a bed under the picture: in a regular video the bed usually comes from a stock library (prior)
+  - Music and video end together: edited to length or custom-made (either source possible, weak evidence)
+  - Nothing about this track beyond the format prior and weak cues like the ending (no source heard, no platform music tag): source to confirm; an AI-generated bed cannot be told from a library bed here
+  - How to confirm: Check the music tag on the original Douyin / Xiaohongshu / TikTok post: a song title → existing track; "original sound - @creator" → uploaded by the creator (for music videos, usually an AI song)
+  - How to confirm: Run it through Shazam / ACRCloud or another song-ID service: a hit means an existing song
+- Remake: The original track leans stock library music: search a library by BPM / mood / key for a similar track, or generate a royalty-free track in a similar style with AI
 
-**音效**（1）
+**Sound effects** (1)
 
-| 声音 | 试听 | 类型 | 次数 | 出现在 | 对应画面 |
+| Sound | Listen | Type | Times used | At | On screen |
 |---|---|---|---|---|---|
-| F1 | [试听](sfx/sfx_01.wav) | pop | 1 | 60.6s | — |
+| F1 | [listen](sfx/sfx_01.wav) | pop | 1 | 60.6s | — |
 
-- 复刻：每种声音先点「试听」听一下（已单独分离出来，听不到人声和配乐），到剪辑软件的音效库里找一个同类的，按「出现在」的时间点放到每一处
+- Remake: play each sound first (separated out, without voice or music), find one similar effect in the editor's library, and place it at every time listed under “At”
 
-- 分离出的音轨：`stems/original.wav`（原声）、`stems/vocals.wav`（人声干声）、`stems/music.wav`（配乐 + 环境声）、`stems/effects.wav`（音效轨）
+- Separated stems: `stems/original.wav` (original), `stems/vocals.wav` (dry voice), `stems/music.wav` (music + ambience), `stems/effects.wav` (effects track)
 <!--stems-->
 
-## 不确定点
+## Open questions
 
-- 镜头 #5（38.9–41.2s）：嵌入视频片段 是真实素材还是生成的，待确认
-- 镜头 #6（41.2–44.5s）：代码/模板渲染 只有 55% 置信，次选 code_render
-- 声音没有 AI 听过（复核只看了画面）：人声是真人还是 TTS 是按波形推断的；音效是从单独分离出的音效轨里找的，类型是按声音特征估的。可以在「声音」里试听分轨和每处音效核对
-- 背景音乐来源待确认：更像现成曲库配乐（52%），确认方法见「声音」
+- Shot #5 (38.9–41.2s): embedded video clip: real material or generated, to confirm
+- Shot #6 (41.2–44.5s): code / template render at only 55% confidence, runner-up code_render
+- No AI listened to the soundtrack (the review covered the picture only): real voice versus TTS is inferred from the waveform; the effects were found on the separated effects track and their types are estimated from the sound. Play the stems and each effect under “Sound” to check
+- music source to confirm: most likely stock library music (52%); how to check is under “Sound”
 
-## 附录
+## Appendix
 
-### 逐镜取证
+### Shot by shot
 
-每个镜头分两块：画面里看得到的，和工具推断的制作方式（附判断依据）；最后是复刻提示词。默认折叠，点开看。
+Each shot has two parts: what is visible on screen, and how the tools infer it was made (with the basis); remake prompts last. Folded by default.
 
-<details class="ref"><summary>#1 00:00.000–00:08.800 · 代码/模板渲染</summary>
+<details class="ref"><summary>#1 00:00.000–00:08.800 · code / template render</summary>
 
 ![shot_001](shots/shot_001.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：白底；1–4 秒中间一行淡紫色文字「OiiOi 视频复刻 现已上线」逐词淡入后淡出；4.4 秒一张斜放的软件界面（左侧图标栏、顶部「创作 / 模板 / 复刻 / 素材库 / 我的作品」标签、中间「参考视频.mp4」卡片带女主播缩略图、右侧「模式」下拉框和蓝色「开始复刻」按钮）从右下向上滑入，虚拟镜头缓慢推近并向左平移；6.5 秒光标点开下拉框，菜单展开三项，选中「视频复刻」；8 秒光标移到「开始复刻」按钮，画面叠化到下一镜。
-- 文字轨（画面内容文字/middle）：Oiioi / OiiOi 视频复刻 / OiiOi 视频复刻现已上线 / 开始复刻
-- 文字轨（画面内容文字/middle）：d
-- 文字轨（画面内容文字/middle）：视频生成 / 我的作品 / 图片生成 / 视频复到
-- 文字轨（画面内容文字/middle）：复刻 / 模板 / 创作 / 参考视频.mp4
-- 镜头内动效节拍：4.53s
-- [AI 助手 看图] 0–4.4 秒纯白底，只有一行淡紫色标语逐词淡入淡出，没有任何其他元素
-- [AI 助手 看图] 4.4 秒起整块软件界面带透视倾斜滑入，边缘锐利、阴影是均匀的柔和投影，没有材质纹理，是 CSS 3D 透视变换的平面界面
-- [AI 助手 看图] 光标是匀速直线移动的矢量箭头，下拉菜单「图片生成 / 视频生成 / 视频复刻」按缓动展开、选中项高亮
-- [AI 助手 看图] 左侧缩略图里的女主播全程同一姿势不动，是贴进界面的静帧，不是在播放的视频
+**Visible on screen** (check against the frames)
+- Picture: White background; 1–4 s a pale-purple line "OiiOi 视频复刻 现已上线" (OiiOi Video Remake, now live) fades in word by word and fades out; at 4.4 s a tilted app window (icon rail on the left, tabs "创作 / 模板 / 复刻 / 素材库 / 我的作品" on top, a "参考视频.mp4" card with the host thumbnail in the middle, a "模式" dropdown and a blue "开始复刻" button on the right) slides up from the lower right while the virtual camera slowly pushes in and pans left; at 6.5 s the cursor opens the dropdown, three items unfold and "视频复刻" is picked; at 8 s the cursor moves to "开始复刻" and the shot dissolves to the next.
+- Text track (text in the picture/middle): Oiioi / OiiOi 视频复刻 / OiiOi 视频复刻现已上线 / 开始复刻
+- Text track (text in the picture/middle): d
+- Text track (text in the picture/middle): 视频生成 / 我的作品 / 图片生成 / 视频复到
+- Text track (text in the picture/middle): 复刻 / 模板 / 创作 / 参考视频.mp4
+- Motion beats within the shot: 4.53s
+- [AI assistant review] 0–4.4 s: plain white background with only one line of pale-purple tagline fading in word by word and out, nothing else
+- [AI assistant review] From 4.4 s the whole app UI slides in tilted in perspective: crisp edges, an even soft drop shadow, no material texture — a flat UI under a CSS 3D perspective transform
+- [AI assistant review] The cursor is a vector arrow moving in straight lines at constant speed; the dropdown (Image / Video / Video remake) opens with easing and the chosen item highlights
+- [AI assistant review] The host in the thumbnail on the left keeps the same pose throughout: a still pasted into the UI, not a playing video
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 80%，3D 渲染 7%，屏幕录制/截图 4%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 50% 的相邻帧完全重复，只有局部元素在动（典型的模板/MG 动画或定格后局部动效）
-  - 纹理呈渲染特征：平坦色块 82%、95% 像素仅用 5 种颜色、横竖直边 9%
-  - 背景 97% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 80%, 3D render 7%, screen recording / screenshot 4% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 50% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - Rendered texture: 82% flat colour blocks, 95% of pixels use only 5 colours, 9% axis-aligned edges
+  - 97% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#2 00:08.800–00:26.567 · 代码/模板渲染；引入真实素材（Logo/品牌标识）</summary>
+<details class="ref"><summary>#2 00:08.800–00:26.567 · code / template render; brings in real material (logo / brand mark)</summary>
 
 ![shot_002](shots/shot_002.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：四段叠化接在一起的代码动效：①白底标语「开启 一种 复刻爆款 的新方式」逐词淡入；②斜放的拉片分析界面：上排 5 张女主播缩略图，下面是分镜表（镜头01 0.0–2.1s 特写「开场钩子·主播举杯」、镜头02 2.1–4.8s 中景「卖点·倒入热水」、镜头03 近景「证明·12小时仍冒热气」、镜头04 全景「场景·通勤与办公」），画面缓慢平移；③白底标语「逐帧拉片，读懂 每一个 爆款结构」；④白底正中彩色字标「OiiOi」，下方圆角输入框（紫蓝渐变描边）显示「问问OiiOi，想复刻什么？」，随后逐字打出提示词「参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材」，右下角蓝色发送按钮；结尾整屏变灰压暗。
-- 文字轨（画面内容文字/bottom）：开场钩子·主播举杯 / 特写 / 卖点·倒入热水 / 证明·12小时仍冒热气
-- 文字轨（画面内容文字/bottom）：特写 / 卖点·倒入热水 / 中景 / 证明·12小时仍冒热气
-- 文字轨（画面内容文字/bottom）：0.0-2.1s / 近景 / 场景·通勤与办公 / 镜头01
-- 文字轨（画面内容文字/bottom）：镜头01 / 2.1-4.8s / ·限时价格 / 02
-- [AI 助手 看图] 9–12 秒白底只有逐词出现的标语「开启 一种 复刻爆款 的新方式」，关键词变色
-- [AI 助手 看图] 12.9–15.1 秒斜放的「拉片分析」表格整块平移，表格行（镜头01–04、时间段、景别、内容）一次性排好，没有真实滚动和加载
-- [AI 助手 看图] 16.2–18.8 秒又是白底标语「逐帧拉片，读懂 每一个 爆款结构」
-- [AI 助手 看图] 19 秒起彩色 OiiOi 字标下方的输入框边框是彩色渐变描边，提示词逐字打出，速度均匀，像打字机动画
+**Visible on screen** (check against the frames)
+- Picture: Four code-animated segments joined by dissolves: (1) white tagline "开启 一种 复刻爆款 的新方式" (a new way to remake hit videos) fading in word by word; (2) a tilted shot-breakdown UI: five host thumbnails on top, a shot table below (shot 01 0.0–2.1s close-up "开场钩子·主播举杯", shot 02 2.1–4.8s medium "卖点·倒入热水", shot 03 close "证明·12小时仍冒热气", shot 04 wide "场景·通勤与办公"), slowly panning; (3) white tagline "逐帧拉片，读懂 每一个 爆款结构" (frame-by-frame breakdown, understand every hit's structure); (4) the colorful "OiiOi" wordmark centered on white, a rounded input box (purple-blue gradient outline) reading "问问OiiOi，想复刻什么？", then the prompt types out letter by letter: "参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头和卖点结构，再出一版广告片和三条投放素材" (use this sales video, swap in my insulated cup, keep the pacing, shots and selling-point structure, and also make a brand ad and three paid-media cuts), blue send button bottom right; at the end the whole screen dims to grey.
+- Text track (text in the picture/bottom): 开场钩子·主播举杯 / 特写 / 卖点·倒入热水 / 证明·12小时仍冒热气
+- Text track (text in the picture/bottom): 特写 / 卖点·倒入热水 / 中景 / 证明·12小时仍冒热气
+- Text track (text in the picture/bottom): 0.0-2.1s / 近景 / 场景·通勤与办公 / 镜头01
+- Text track (text in the picture/bottom): 镜头01 / 2.1-4.8s / ·限时价格 / 02
+- [AI assistant review] 9–12 s: white background with only the tagline "开启 一种 复刻爆款 的新方式" appearing word by word, key words in a different color
+- [AI assistant review] 12.9–15.1 s: the tilted "拉片分析" (shot breakdown) table moves as one block; its rows (shot 01–04, time ranges, shot sizes, content) are laid out at once, with no real scrolling or loading
+- [AI assistant review] 16.2–18.8 s: another white tagline card "逐帧拉片，读懂 每一个 爆款结构"
+- [AI assistant review] From 19 s the input box under the colorful OiiOi wordmark has a gradient outline and the prompt types out at an even speed, like a typewriter animation
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 88%，屏幕录制/截图 4%，2D 动画 2%（fused_agent）
-- 素材来源：混合（含真实素材）：Logo/品牌标识
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 76% 的相邻帧完全重复，只有局部元素在动（典型的模板/MG 动画或定格后局部动效）
-  - 浅色底上的深色部分几乎全是细线/细点（平滑过渡只占 17%）：线稿、生成式线条或点阵图形，不是有明暗的实拍或 3D 表面
-  - 纹理呈渲染特征：平坦色块 89%、95% 像素仅用 1 种颜色、横竖直边 25%
-  - 背景 99% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 88%, screen recording / screenshot 4%, 2D animation 2% (fused_agent)
+- Material: mixed (includes real material): logo / brand mark
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 76% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - On a light ground the dark part is almost all thin lines / dots (only 17% shade gently): line art, generative strokes or dot graphics, not a shaded photo or 3D surface
+  - Rendered texture: 89% flat colour blocks, 95% of pixels use only 1 colours, 25% axis-aligned edges
+  - 99% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型；需要用户提供真实素材：Logo/品牌标识（画面局部）
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed; real material the user must supply: logo / brand mark (part of the frame)
 
 </details>
 
-<details class="ref"><summary>#3 00:26.567–00:28.367 · 代码/模板渲染</summary>
+<details class="ref"><summary>#3 00:26.567–00:28.367 · code / template render</summary>
 
 ![shot_003](shots/shot_003.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：深蓝近黑背景加细网格线；正中灰白「OiiOi」字标，下方圆角输入框里是完整的提示词，边框从灰变成发光的蓝色描边，右下角蓝色发送按钮；左下角一团蓝色径向渐变光晕缓慢明暗呼吸；画面固定，1.8 秒后叠化进入暗场段落。
-- 文字轨（画面内容文字/middle）：Oiioi
-- 文字轨（画面内容文字/middle）：参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材
-- [AI 助手 看图] 上一镜的白底输入框整体换成深蓝暗场版本，排版完全不变，只有配色和辉光在变
-- [AI 助手 看图] 左下角一团蓝色径向渐变光晕缓慢呼吸，背景是细网格线，没有任何表面材质
-- [AI 助手 看图] 输入框边框蓝色发光由暗变亮，像按下发送后的状态切换
+**Visible on screen** (check against the frames)
+- Picture: Navy-black background with fine grid lines; a grey-white "OiiOi" wordmark in the center and a rounded input box holding the full prompt below it; the outline turns from grey to a glowing blue stroke, blue send button bottom right; a blue radial-gradient glow in the lower left slowly pulses; static frame, dissolving into the dark section after 1.8 s.
+- Text track (text in the picture/middle): Oiioi
+- Text track (text in the picture/middle): 参考这条带货视频，把产品换成我的保温杯，保留原片的节奏、镜头 / 和卖点结构，再出一版广告片和三条投放素材
+- [AI assistant review] The white input-box screen from the previous shot becomes a dark navy version with the exact same layout; only colors and glow change
+- [AI assistant review] A blue radial-gradient glow in the lower left slowly breathes over a fine grid background, with no surface material anywhere
+- [AI assistant review] The input box outline goes from dim to glowing blue, like the state change after pressing send
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 86%，3D 渲染 6%，2D 动画 2%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 90% 的相邻帧完全重复，只有局部元素在动（典型的模板/MG 动画或定格后局部动效）
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 23%，每百个亮像素 21 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 82%、95% 像素仅用 5 种颜色、横竖直边 34%
-  - 背景 99% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 86%, 3D render 6%, 2D animation 2% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 90% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 23% of lit pixels shade gently, 21 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 82% flat colour blocks, 95% of pixels use only 5 colours, 34% axis-aligned edges
+  - 99% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#4 00:28.367–00:38.867 · 代码/模板渲染</summary>
+<details class="ref"><summary>#4 00:28.367–00:38.867 · code / template render</summary>
 
 ![shot_004](shots/shot_004.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：深蓝近黑背景加细网格线；28.4–30 秒几十个淡紫色小字从画面四周飞向中间，拼成一行「解锁 电商带货 · 广告片 · 投放视频」（关键词蓝紫色）；31.9 秒标语淡出，32.9 秒「实时生成 分镜 与 素材」逐词出现，下方一条细线从左向右扫过；35 秒左下角出现等宽字体代码块，逐行打出「# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])」，左下角蓝色光晕呼吸；37.6 秒代码块上移淡出，三张圆角卡片线框从下往上展开。
-- 文字轨（画面内容文字/bottom）：解锁 / 海出 / 地产品
-- 文字轨（画面内容文字/bottom）：电商带货 / 生成中0% / 信息流投放 / 生成中33%
-- 文字轨（画面内容文字/middle）：电商带货 / 复刻脚本·保温杯带货·9:16 / 复刻脚本·保温杯带货·9：16 / ref=拉片（“参考视频.mp4"）5镜头·快-慢-快
-- 文字轨（画面内容文字/middle）：保留 / 电商带货 / 广告片 / 解锁电商带货·广告片·投放视频
-- [AI 助手 看图] 深蓝网格背景上散落的小字（电商带货、广告片、投放视频、解锁…）从四周飞向中间排成一行，字形始终清晰，是文字层位移动画
-- [AI 助手 看图] 33 秒「实时生成 分镜 与 素材」逐词出现，配一条横向扫光线
-- [AI 助手 看图] 35 秒起左下出现等宽字体的代码块（复刻脚本·保温杯带货·9:16、shot_01=Shot(...)、generate(...)、variants([...])）逐行打出
-- [AI 助手 看图] 38 秒三张空卡片的线框从下方展开，为下一镜的生成卡片做准备
+**Visible on screen** (check against the frames)
+- Picture: Navy-black background with fine grid lines; 28.4–30 s dozens of small pale-purple words fly in from the edges and assemble into one line "解锁 电商带货 · 广告片 · 投放视频" (unlock live-commerce · brand ads · paid-media videos), key words in blue-violet; 31.9 s the line fades out and at 32.9 s "实时生成 分镜 与 素材" (storyboards and assets generated live) appears word by word, a thin line sweeping left to right beneath it; at 35 s a monospaced code block types out line by line in the lower left: "# 复刻脚本 · 保温杯带货 · 9:16 / ref = 拉片(“参考视频.mp4”) 5 镜头·快-慢-快 / shot_01…shot_05 = Shot(t=…, 景别=…, 内容=…) / generate(ref.结构, 产品=my_cup, 节奏=ref.节奏) / variants([“电商带货”, “品牌广告”, “信息流投放”])", with the blue glow breathing in the lower left; at 37.6 s the code block slides up and fades, and three rounded card outlines unfold from the bottom.
+- Text track (text in the picture/bottom): 解锁 / 海出 / 地产品
+- Text track (text in the picture/bottom): 电商带货 / 生成中0% / 信息流投放 / 生成中33%
+- Text track (text in the picture/middle): 电商带货 / 复刻脚本·保温杯带货·9:16 / 复刻脚本·保温杯带货·9：16 / ref=拉片（“参考视频.mp4"）5镜头·快-慢-快
+- Text track (text in the picture/middle): 保留 / 电商带货 / 广告片 / 解锁电商带货·广告片·投放视频
+- [AI assistant review] Small scattered words on the navy grid (电商带货, 广告片, 投放视频, 解锁 …) fly in from all sides and line up in the middle; the glyphs stay sharp throughout — animated text layers
+- [AI assistant review] At 33 s "实时生成 分镜 与 素材" appears word by word with a horizontal light sweep
+- [AI assistant review] From 35 s a monospaced code block (复刻脚本·保温杯带货·9:16, shot_01=Shot(...), generate(...), variants([...])) types out line by line in the lower left
+- [AI assistant review] At 38 s the outlines of three empty cards unfold from the bottom, setting up the generation cards of the next shot
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 87%，3D 渲染 5%，2D 动画 2%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 暗底上的亮部几乎全是细碎亮点/细线（亮部平滑过渡只占 9%，每百个亮像素 24 个亮峰）：粒子/点云/线框类图形，不是有明暗过渡的实拍、3D 表面或 AI 画面
-  - 纹理呈渲染特征：平坦色块 86%、95% 像素仅用 2 种颜色、横竖直边 19%
-  - 背景 97% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
-  - 逐帧清晰度呈周期性起伏（周期 None 帧，相关 0.00），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 87%, 3D render 5%, 2D animation 2% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a dark ground the lit part is almost all fine dots / thin lines (only 9% of lit pixels shade gently, 24 bright peaks per 100 lit pixels): particle / point-cloud / wireframe graphics, not a shaded photo, 3D surface or AI picture
+  - Rendered texture: 86% flat colour blocks, 95% of pixels use only 2 colours, 19% axis-aligned edges
+  - 97% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
+  - Per-frame sharpness oscillates periodically (period None frames, correlation 0.00) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#5 00:38.867–00:41.200 · 代码/模板渲染</summary>
+<details class="ref"><summary>#5 00:38.867–00:41.200 · code / template render</summary>
 
 ![shot_005](shots/shot_005.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：深蓝网格背景上三张卡片横排：左边竖版卡片「电商带货」是举保温杯的女主播，中间横版卡片「品牌广告」是雾气水面上的玻璃香水瓶，右边竖版卡片「信息流投放」是逆光街道上看智能手表的跑步男生；38.9 秒三张卡片内容都是模糊状态，下方显示「生成中 xx%」和蓝色进度条，左卡最先变清晰并切成「✓ 已完成」胶囊按钮，中卡、右卡依次跟上，41 秒三张全部完成；画面固定。
-- 文字轨（画面内容文字/bottom）：电商带货 / 信息流投放 / 生成中73% / 生成中19%
-- 文字轨（画面内容文字/bottom）：批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本
-- 文字轨（画面内容文字/bottom）：生成数量
-- 文字轨（画面内容文字/middle）：品牌广告 / 生成中46% / 生成中86% / 促单
-- [AI 助手 看图] 三张圆角卡片排在同一深蓝网格背景上，卡片下方的「生成中 0% → 33% → 83%」数字跳动、蓝色进度条增长，随后切成蓝色胶囊「✓ 已完成」，是界面动效
-- [AI 助手 看图] 卡片里的画面先模糊后变清晰（模糊淡入），清晰后人物姿势不再变化：是贴进卡片的静帧，不是在播放的视频
-- [AI 助手 看图] 卡片内画面是 AI 生成风格：女主播与前后镜头同一张脸、香水瓶立在水面雾气中、跑步男生在逆光街道看手表，光线过于均匀完美
-- [AI 助手 看图] 卡片本身没有厚度和材质，只有平面阴影，不是 3D 渲染
+**Visible on screen** (check against the frames)
+- Picture: Three cards in a row on the navy grid: a portrait card "电商带货" (live commerce) with the host holding the insulated cup on the left, a landscape card "品牌广告" (brand ad) with a glass perfume bottle on misty water in the middle, a portrait card "信息流投放" (feed ads) with a runner checking a smartwatch on a backlit street on the right; at 38.9 s all three pictures are blurred with "生成中 xx%" and a blue progress bar beneath; the left card sharpens first and turns into a "✓ 已完成" pill, the middle and right follow, and by 41 s all three are done; static frame.
+- Text track (text in the picture/bottom): 电商带货 / 信息流投放 / 生成中73% / 生成中19%
+- Text track (text in the picture/bottom): 批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本
+- Text track (text in the picture/bottom): 生成数量
+- Text track (text in the picture/middle): 品牌广告 / 生成中46% / 生成中86% / 促单
+- [AI assistant review] Three rounded cards on the same navy grid; the "生成中 0% → 33% → 83%" numbers under each card count up, a blue progress bar grows, then it switches to a blue "✓ 已完成" (done) pill — UI animation
+- [AI assistant review] The pictures inside the cards go from blurred to sharp (blur fade-in) and then stop changing pose: stills placed in the cards, not playing videos
+- [AI assistant review] The card pictures look AI-generated: the host has the same face as in the other shots, the perfume bottle stands on water in mist, the runner checks his watch on a backlit street, all with unnaturally even, perfect light
+- [AI assistant review] The cards themselves have no thickness or material, only flat shadows — not a 3D render
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 58%，3D 渲染 23%，AI 生成视频 9%（fused_agent）
-- 素材来源：制作方渲染；待确认是否真实：嵌入视频片段
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 纹理呈渲染特征：平坦色块 54%、95% 像素仅用 92 种颜色、横竖直边 35%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 58%, 3D render 23%, AI-generated video 9% (fused_agent)
+- Material: rendered by the creator; real or not, to confirm: embedded video clip
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Rendered texture: 54% flat colour blocks, 95% of pixels use only 92 colours, 35% axis-aligned edges
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#6 00:41.200–00:44.533 · 代码/模板渲染</summary>
+<details class="ref"><summary>#6 00:41.200–00:44.533 · code / template render</summary>
 
 ![shot_006](shots/shot_006.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：白底界面：左上「OiiOi 视频复刻 · 保温杯带货」，右上浅紫气泡里是用户提示词；中间左右两个视频框，左「参考视频」（黑白）、右「复刻成片」（彩色），都是举保温杯微笑的女主播，中间竖排四个蓝紫小标签「钩子 / 卖点 / 证明 / 促单」把两边结构一一对应；左下蓝色「▶ 播放对比」按钮和「导出」按钮，下方露出「批量投放版本」表单开头；光标移到「播放对比」点击，右框下方进度条向右走；整页缓慢推近；44 秒画面模糊淡出。
-- 文字轨（画面内容文字/bottom）：播放对比 / 批量投放版本
-- 文字轨（画面内容文字/bottom）：批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 生成数量
-- 文字轨（画面内容文字/bottom）：生成数量
-- 文字轨（画面内容文字/middle）：参考视频 / 复刻成片 / 钩子
-- [AI 助手 看图] 整页界面整体缓慢放大，同时光标在 41.2–41.7 秒之间移动到「播放对比」按钮：画面里有独立运动的元素，不只是一张图推拉
-- [AI 助手 看图] 「复刻成片」下方的蓝色进度条在镜头内持续增长
-- [AI 助手 看图] 左右两个视频框里的女主播表情和姿势三秒内完全不变，是静帧缩略图；左边做了去色处理当作“原片”
-- [AI 助手 看图] 界面版式、字体、配色与镜头 #1、#8 完全一致，是同一套代码画的界面，不是录屏
+**Visible on screen** (check against the frames)
+- Picture: White UI: "OiiOi 视频复刻 · 保温杯带货" top left, the user's prompt in a pale-purple bubble top right; two video boxes side by side, "参考视频" (reference, black-and-white) on the left and "复刻成片" (remake, color) on the right, both the smiling host holding the insulated cup; between them four small blue-violet tags "钩子 / 卖点 / 证明 / 促单" (hook / selling point / proof / close) map the two structures one to one; a blue "▶ 播放对比" button and an "导出" (export) button bottom left, with the top of the "批量投放版本" form peeking in below; the cursor moves to "播放对比" and clicks, the progress bar under the right box advances; the page slowly pushes in; at 44 s it blurs out.
+- Text track (text in the picture/bottom): 播放对比 / 批量投放版本
+- Text track (text in the picture/bottom): 批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 生成数量
+- Text track (text in the picture/bottom): 生成数量
+- Text track (text in the picture/middle): 参考视频 / 复刻成片 / 钩子
+- [AI assistant review] The whole page scales up slowly while the cursor moves to the "播放对比" (play comparison) button between 41.2 and 41.7 s: there is independently moving content, not just one image being pushed in
+- [AI assistant review] The blue progress bar under "复刻成片" keeps growing within the shot
+- [AI assistant review] The host's expression and pose in both video boxes stay identical for three seconds: still thumbnails; the left one is desaturated to stand for the "original"
+- [AI assistant review] Layout, fonts and colors match shots #1 and #8 exactly: the same code-drawn UI, not a screen recording
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：静态图 + 推拉动效 32%，代码/模板渲染 31%，2D 动画 16%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 整帧按单一刚体变换运动（拟合内点 100%，残差 0.08px，无局部运动）→ 静态图推拉：缩放 -0.1%/s，平移 3px/s
-  - 纹理呈渲染特征：平坦色块 52%、95% 像素仅用 53 种颜色、横竖直边 33%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: still image + pan/zoom 32%, code / template render 31%, 2D animation 16% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Whole frame moves as one rigid transform (100% inliers, 0.08px residual, no local motion) → pan/zoom on a still image: zoom -0.1%/s, pan 3px/s
+  - Rendered texture: 52% flat colour blocks, 95% of pixels use only 53 colours, 33% axis-aligned edges
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#7 00:44.533–00:46.933 · 代码/模板渲染</summary>
+<details class="ref"><summary>#7 00:44.533–00:46.933 · code / template render</summary>
 
 ![shot_007](shots/shot_007.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：纯白背景，正中一行淡紫色文字「以及 按需 批量生成的 投放版本」，从左到右逐词淡入，关键词颜色稍深；2.4 秒后叠化进入下一镜界面。
-- 文字轨（画面内容文字/middle）：以及 / 以及按需 / 以及按需批量生成的投放版本
-- [AI 助手 看图] 纯白底只有一行淡紫色文字，关键词逐个淡入
-- [AI 助手 看图] 没有任何其他图形，结尾右下角露出下一镜界面的淡影
+**Visible on screen** (check against the frames)
+- Picture: Plain white background; one pale-purple line centered, "以及 按需 批量生成的 投放版本" (plus paid-media versions batch-generated on demand), fading in word by word from left to right with key words slightly darker; dissolves into the next UI after 2.4 s.
+- Text track (text in the picture/middle): 以及 / 以及按需 / 以及按需批量生成的投放版本
+- [AI assistant review] Plain white background with only one pale-purple line, key words fading in one by one
+- [AI assistant review] No other graphics; at the end a faint ghost of the next shot's UI shows in the lower right
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 90%，静帧停留 7%，屏幕录制/截图 3%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 画面几乎完全静止：96% 的相邻帧逐像素重复，首尾帧差 0.81
-  - 纹理呈渲染特征：平坦色块 96%、95% 像素仅用 1 种颜色、横竖直边 17%
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 90%, static hold 7%, screen recording / screenshot 3% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - Picture is almost entirely still: 96% of adjacent frames are pixel-identical, first-to-last frame difference 0.81
+  - Rendered texture: 96% flat colour blocks, 95% of pixels use only 1 colours, 17% axis-aligned edges
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#8 00:46.933–00:55.500 · 代码/模板渲染</summary>
+<details class="ref"><summary>#8 00:46.933–00:55.500 · code / template render</summary>
 
 ![shot_008](shots/shot_008.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：白底界面，先是参考视频 / 复刻成片对比页，随后整页上滚：顶部「批量投放版本」标题和说明「在同一套爆款结构上，按投放需求生成多个版本」，下面「生成数量」输入框，光标点进去把数字改成 3、再改成 12；下方出现两列版本卡片「版本A / 版本B …」，每张卡片有蓝色小方块标题和字段：时长 15秒 / 30秒、主打卖点「12小时长效保温」「一键开盖·单手可喝」、画幅 9:16竖屏 / 1:1方屏、素材条数 2 / 6、预计完播率 31% / 38%；数字和文字逐项淡入填好；55 秒画面淡出变白。
-- 文字轨（画面内容文字/bottom）：播放对比 / 导出 / 生成数量 / 主打卖点
-- 文字轨（画面内容文字/bottom）：批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 3 / 9:16竖屏
-- 文字轨（画面内容文字/bottom）：生成数量 / 3 / 版本A / 版本B
-- 文字轨（画面内容文字/bottom）：15秒 / 30秒
-- 镜头内动效节拍：51.33s
-- [AI 助手 看图] 开头是镜头 #6 同一页面，随后整页平滑上滚到「批量投放版本」表单，滚动是缓入缓出曲线，没有真实浏览器的滚动条和逐级跳动
-- [AI 助手 看图] 光标在「生成数量」输入框里，数字从 3 变到 12，版本卡片里的字段（时长、主打卖点、画幅、素材条数、预计完播率）随之逐项填入
-- [AI 助手 看图] 两侧缩略图中的女主播静止不动
-- [AI 助手 看图] 所有文字边缘干净、没有屏幕摩尔纹或压缩块，界面风格与前面代码渲染的页面一致
+**Visible on screen** (check against the frames)
+- Picture: White UI, first the reference / remake comparison page, then the whole page scrolls up: the "批量投放版本" (batch ad versions) title and the line "在同一套爆款结构上，按投放需求生成多个版本" (several versions on the same hit structure, per your media needs), a "生成数量" field below where the cursor clicks in and changes the number to 3, then 12; two columns of version cards "版本A / 版本B …" appear below, each with a small blue square title and fields: length 15秒 / 30秒, main selling point "12小时长效保温" / "一键开盖·单手可喝", aspect 9:16竖屏 / 1:1方屏, asset count 2 / 6, predicted completion rate 31% / 38%; numbers and text fade in field by field; at 55 s the frame fades to white.
+- Text track (text in the picture/bottom): 播放对比 / 导出 / 生成数量 / 主打卖点
+- Text track (text in the picture/bottom): 批量投放版本 / 在同一套爆款结构上，按投放需求生成多个版本 / 3 / 9:16竖屏
+- Text track (text in the picture/bottom): 生成数量 / 3 / 版本A / 版本B
+- Text track (text in the picture/bottom): 15秒 / 30秒
+- Motion beats within the shot: 51.33s
+- [AI assistant review] It opens on the same page as shot #6, then the whole page scrolls smoothly to the "批量投放版本" form with an ease-in-out curve, with no browser scrollbar or stepped scrolling
+- [AI assistant review] The cursor is in the "生成数量" (quantity) field and the number changes from 3 to 12; the fields in the version cards (length, main selling point, aspect, asset count, predicted completion rate) fill in one by one
+- [AI assistant review] The host thumbnails at the top stay still
+- [AI assistant review] All text edges are clean with no screen moiré or compression blocks, and the UI style matches the earlier code-rendered pages
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 75%，屏幕录制/截图 16%，2D 动画 2%（fused_agent）
-- 素材来源：制作方渲染
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 58% 的相邻帧完全重复，只有局部元素在动（典型的模板/MG 动画或定格后局部动效）
-  - 浅色底上的深色部分几乎全是细线/细点（平滑过渡只占 17%）：线稿、生成式线条或点阵图形，不是有明暗的实拍或 3D 表面
-  - 纹理呈渲染特征：平坦色块 65%、95% 像素仅用 6 种颜色、横竖直边 32%
-  - 背景 98% 像素逐帧完全不变、只有局部元素在动：2D 合成/代码动效特征
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 75%, screen recording / screenshot 16%, 2D animation 2% (fused_agent)
+- Material: rendered by the creator
+- Basis (tool measurements, not necessarily visible to the eye):
+  - 58% of adjacent frames are exact duplicates, only local elements move (typical of template / motion-graphics animation, or a hold with local motion)
+  - On a light ground the dark part is almost all thin lines / dots (only 17% shade gently): line art, generative strokes or dot graphics, not a shaded photo or 3D surface
+  - Rendered texture: 65% flat colour blocks, 95% of pixels use only 6 colours, 32% axis-aligned edges
+  - 98% of background pixels never change frame to frame while local elements move: 2D compositing / code-driven motion graphics
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed
 
 </details>
 
-<details class="ref"><summary>#9 00:55.500–01:10.000 · 代码/模板渲染；引入真实素材（Logo/品牌标识）</summary>
+<details class="ref"><summary>#9 00:55.500–01:10.000 · code / template render; brings in real material (logo / brand mark)</summary>
 
 ![shot_009](shots/shot_009.jpg)
 
-**画面里看得到的**（可以对照截图核实）
-- 画面：纯白背景；55.5–58 秒淡紫色文字「现在， 复刻任何爆款 都更简单」逐词出现后淡出，58.5 秒「成片 也更懂 你的品牌」同样出现；60.3 秒数百个红、粉、紫、蓝彩色圆点（带柔光）从中心向四周爆开铺满画面，61.5 秒往回收拢，62.7 秒聚成一个由细小彩点围成的圆环，中间一个蓝色三角播放键；63.9 秒镜头拉远，圆环落在一张斜放的界面上（顶部「复刻成片 · 品牌动效」，左侧图标栏，若干灰色占位文字行），界面缓慢平移；67.5 秒界面淡出，68.5 秒白底正中出现 OiiOi 彩色渐变圆环 Logo + 黑色「OiiOi」+ 灰色「视频复刻」，定格到结束。
-- 文字轨（画面内容文字/middle）：现在， / 现在，复刻任何爆款都更简单 / 成片 / 成片也更懂
-- 文字轨（画面内容文字/middle）：我的作品 / 紫材库 / 复刻 / 模板
-- 文字轨（画面内容文字/middle）：复刻 / 模板 / 创作 / 复刻成片·品牌动效
-- 文字轨（画面内容文字/middle）：我的作品 / 我的作
-- [AI 助手 看图] 白底淡紫标语逐词出现再淡出
-- [AI 助手 看图] 60.3–62 秒几百个红、粉、紫、蓝圆点从中心爆开铺满画面，再收拢成一个由小点组成的圆环，圆点是纯色圆形带柔光，没有体积和光影：是粒子动效
-- [AI 助手 看图] 圆环中间是蓝色三角播放键，随后缩进一张斜放的界面「复刻成片 · 品牌动效」，界面同镜头 #1 的透视样式
-- [AI 助手 看图] 结尾 OiiOi 渐变圆环 Logo 和灰色「视频复刻」字样逐个淡入
+**Visible on screen** (check against the frames)
+- Picture: Plain white background; 55.5–58 s the pale-purple line "现在， 复刻任何爆款 都更简单" (now remaking any hit is easier) appears word by word and fades, then at 58.5 s "成片 也更懂 你的品牌" (and the result understands your brand better) does the same; at 60.3 s hundreds of red, pink, purple and blue glowing dots burst from the center to fill the frame, pull back at 61.5 s and at 62.7 s gather into a ring of tiny colored dots with a blue triangular play icon in the middle; at 63.9 s the camera pulls back and the ring lands on a tilted UI ("复刻成片 · 品牌动效" on top, icon rail on the left, a few grey placeholder text lines) that slowly pans; at 67.5 s the UI fades out and at 68.5 s the OiiOi gradient-ring logo + black "OiiOi" + grey "视频复刻" appear centered on white and hold to the end.
+- Text track (text in the picture/middle): 现在， / 现在，复刻任何爆款都更简单 / 成片 / 成片也更懂
+- Text track (text in the picture/middle): 我的作品 / 紫材库 / 复刻 / 模板
+- Text track (text in the picture/middle): 复刻 / 模板 / 创作 / 复刻成片·品牌动效
+- Text track (text in the picture/middle): 我的作品 / 我的作
+- [AI assistant review] Pale-purple taglines on white appear word by word and fade out
+- [AI assistant review] 60.3–62 s: hundreds of red, pink, purple and blue dots burst out from the center and fill the frame, then gather into a ring of small dots; the dots are flat circles with a soft glow, no volume or shading — a particle animation
+- [AI assistant review] A blue triangular play icon sits in the ring, which then shrinks into a tilted UI "复刻成片 · 品牌动效" drawn in the same perspective style as shot #1
+- [AI assistant review] At the end the OiiOi gradient-ring logo and the grey "视频复刻" wordmark fade in one after the other
 
-**工具推断的制作方式**（是推断，不是看到的）
-- 推断：代码/模板渲染 88%，3D 渲染 4%，2D 动画 2%（fused_agent）
-- 素材来源：混合（含真实素材）：Logo/品牌标识
-- 判断依据（工具测量，肉眼不一定看得出）：
-  - 浅色底上的深色部分几乎全是细线/细点（平滑过渡只占 14%）：线稿、生成式线条或点阵图形，不是有明暗的实拍或 3D 表面
-  - 纹理呈渲染特征：平坦色块 90%、95% 像素仅用 1 种颜色、横竖直边 10%
-  - 逐帧清晰度呈周期性起伏（周期 2 帧，相关 0.24），但没有重复帧：可能是插帧/帧率转换，也可能只是重新压缩留下的节奏（去掉了平台标记的转码文件也会这样），单凭这一条不能定 AI
-  - 画面几乎无彩色（饱和度 0.01）、只用 1 种颜色：界面/文档类平面画面，不是有光影的 3D 渲染
+**How it was made, as inferred by the tools** (inferred, not seen)
+- Inference: code / template render 88%, 3D render 4%, 2D animation 2% (fused_agent)
+- Material: mixed (includes real material): logo / brand mark
+- Basis (tool measurements, not necessarily visible to the eye):
+  - On a light ground the dark part is almost all thin lines / dots (only 14% shade gently): line art, generative strokes or dot graphics, not a shaded photo or 3D surface
+  - Rendered texture: 90% flat colour blocks, 95% of pixels use only 1 colours, 10% axis-aligned edges
+  - Per-frame sharpness oscillates periodically (period 2 frames, correlation 0.24) with no duplicate frames: frame interpolation / rate conversion, or just the rhythm of a re-encode (transcodes whose platform tags were stripped show it too); not enough on its own to call AI
+  - Nearly colourless frame (saturation 0.01) with only 1 colours: a flat UI / document picture, not a shaded 3D render
 
-- 复刻：代码渲染：用 Remotion/HTML 按文字轨与版式重建，100% 可控，不需要生成模型；需要用户提供真实素材：Logo/品牌标识（画面局部）
+- Remake: Code render: rebuild in Remotion / HTML from the text tracks and layout, 100% controllable, no generative model needed; real material the user must supply: logo / brand mark (part of the frame)
 
 </details>
 
-### 元数据线索
+### Metadata clues
 
-- 编码器：`Lavf61.7.100`
+- Encoder: `Lavf61.7.100`
 
-### 说明
+### Notes
 
-- 确定性取证对「是否在动、是否整图推拉、是否渲染纹理、是否 24→30 帧率转换」很可靠；对实拍 / AI / 3D 的区分要靠看图（看图模型或 AI 助手复核），最好再自己对照截图看一眼。
-- 元数据经平台转码常被清除，缺失不代表没有。
-- 完整数据在 `breakdown.json`；给模型读的拆片包从 `VIDEO.md` 开始。
+- Deterministic forensics is reliable on motion, whole-frame pan/zoom, rendered texture and 24→30 fps conversion; telling live action from AI from 3D needs image reading (a VLM or an AI assistant's review), and a look at the frames yourself.
+- Platform transcoding usually strips metadata; missing metadata proves nothing.
+- The full data is in `breakdown.json`; the package for models starts at `VIDEO.md`.

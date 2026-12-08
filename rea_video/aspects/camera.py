@@ -11,7 +11,7 @@ from .base import Aspect, Field, ShotCtx, field_table, filmed_shots, register, s
 
 SUPPORT = {"handheld_like": "handheld", "smooth_move": "moving", "static": "fixed", "static_with_subject_motion": "fixed",
            "planar_zoom_pan": "fixed"}
-SUPPORT_ZH = LangDict({"handheld": "手持", "moving": "移动机位（稳定器/手持平移）", "fixed": "固定机位（三脚架/支架/放在桌上）"},
+SUPPORT_ZH = LangDict({"handheld": "handheld", "moving": "moving camera (gimbal / handheld pan)", "fixed": "fixed camera (tripod / mount / on the desk)"},
                       en={"handheld": "handheld", "moving": "moving camera (gimbal / handheld pan)", "fixed": "fixed camera (tripod / mount / on the desk)"})
 
 
@@ -33,11 +33,11 @@ class Camera(Aspect):
         move = None
         z, pan = f.get("zoom_per_s", 0.0) or 0.0, f.get("pan_px_per_s", 0.0) or 0.0
         if abs(z) > 0.01:
-            move = T("推", "push-in") if z > 0 else T("拉", "pull-out")
+            move = T("push-in", "push-in") if z > 0 else T("pull-out", "pull-out")
         elif traj in ("push_in", "pull_out"):
-            move = T("推", "push-in") if traj == "push_in" else T("拉", "pull-out")
+            move = T("push-in", "push-in") if traj == "push_in" else T("pull-out", "pull-out")
         elif pan > 6 or traj in ("pan_left", "pan_right", "tilt_up", "tilt_down"):
-            move = T("摇/移", "pan / track")
+            move = T("pan / track", "pan / track")
         return {"support": SUPPORT.get(cam), "motion": cam, "move": move, "trajectory": traj,
                 "shake": round(float(f.get("sign_flip_rate", 0.0) or 0.0), 3)}
 
@@ -60,9 +60,9 @@ class Camera(Aspect):
         support = "mixed" if second and second[0][1] >= 0.3 else sup
         moves, _ = weighted_mode([(res[r["index"]].get("move"), r["duration"]) for r in main])
         text = join(f"{SUPPORT_ZH.get(k, k)} {v:.0%}" for k, v in shares.items())
-        lines = [T("机位：{t}", "Camera: {t}", t=text or T("未测出", "not measured")) + (semi() + T("常见运镜 {m}", "typical move {m}", m=moves) if moves else "")]
+        lines = [T("Camera: {t}", "Camera: {t}", t=text or T("not measured", "not measured")) + (semi() + T("typical move {m}", "typical move {m}", m=moves) if moves else "")]
         return {"result": {"support": support}, "support_shares": shares, "lines": lines,
-                "fields": field_table(self, main, b, {"camera_support": SUPPORT_ZH.get(support, T("混合：", "mixed: ") + text) if support else None})}
+                "fields": field_table(self, main, b, {"camera_support": SUPPORT_ZH.get(support, T("mixed: ", "mixed: ") + text) if support else None})}
 
 
 register(Camera())

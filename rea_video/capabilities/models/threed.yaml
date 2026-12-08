@@ -1,4 +1,4 @@
-# 3D 生成（商品多角度一致 / 转台 / 白模参考）
+# 3D generation (consistent product views / turntables / clay-model references)
 
 models:
   - id: hunyuan-3d
@@ -9,10 +9,10 @@ models:
     access: [api, open-weights]
     primitives: [threed.image_to_3d]
     strengths:
-      - 三者中最稳定，很少出现破面
-      - 支持指定视角输入；可选 PBR 材质，4K PBR 纹理需额外付费
-      - 最适合高保真商品展示
-    license: {commercial: true, note: 托管版可商用；开源权重许可需单独核对}
+      - Most stable of the three, with few mesh artifacts
+      - Supports specified input views; optional PBR materials, with 4K PBR textures available at extra cost
+      - Best suited to high-fidelity product showcases
+    license: {commercial: true, note: Hosted version is available for commercial use; check the open-weight license separately}
     sources:
       - https://www.3daistudio.com/blog/rodin-2-5-vs-tripo-vs-hunyuan-3d-comparison
     verified: {date: 2026-10-29, basis: third-party}
@@ -26,8 +26,8 @@ models:
     access: [api, app]
     primitives: [threed.image_to_3d]
     strengths:
-      - 5 档质量；接受 2–5 张视角图
-      - 可去除原图的烘焙光照；有对称开关，适合车辆等对称物体
+      - Five quality levels; accepts 2–5 view images
+      - Can remove baked lighting from the source image; symmetry toggle is useful for symmetrical objects such as vehicles
     license: {commercial: true}
     sources:
       - https://www.3daistudio.com/blog/rodin-2-5-vs-tripo-vs-hunyuan-3d-comparison
@@ -42,9 +42,9 @@ models:
     access: [api, app]
     primitives: [threed.image_to_3d]
     strengths:
-      - 网格干净（约 2 万面以内），带 PBR 纹理；适合游戏用的低模
+      - Clean meshes (about 20,000 faces or fewer) with PBR textures; suitable for low-poly game assets
     weaknesses:
-      - 不适合高保真商品展示
+      - Not suitable for high-fidelity product showcases
     license: {commercial: true}
     sources:
       - https://www.3daistudio.com/blog/rodin-2-5-vs-tripo-vs-hunyuan-3d-comparison

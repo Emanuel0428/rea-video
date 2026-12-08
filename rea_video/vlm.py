@@ -61,7 +61,7 @@ class VLMConfig:
                    max_tokens_ceiling=max_tokens_ceiling())
 
     def describe(self) -> str:
-        host = re.sub(r"^https?://", "", self.base_url).split("/")[0].rsplit("@", 1)[-1]  # 去掉 user:pass@
+        host = re.sub(r"^https?://", "", self.base_url).split("/")[0].rsplit("@", 1)[-1]  # Strip user:pass@
         return f"{','.join(self.models)} @ {host}"
 
 
@@ -127,7 +127,7 @@ def vlm_note(info: dict, review: dict | None = None) -> str:
 
     base = _vlm_note(info)
     if review and review.get("shots"):
-        seen = T("由 {by} 看图复核 {n}/{of} 个镜头，已并入结论", "{by} reviewed {n}/{of} shots by eye; merged into the verdict",
+        seen = T("{by} reviewed {n}/{of} shots by eye; merged into the verdict", "{by} reviewed {n}/{of} shots by eye; merged into the verdict",
                  by=review.get("by", "agent"), n=review["shots"], of=review.get("of", "?"))
         return seen if (info.get("status") or "off") == "off" else f"{base.split(semi())[0]}{semi()}{seen}"
     return base
@@ -139,24 +139,24 @@ def _vlm_note(info: dict) -> str:
     status = info.get("status") or ("ok" if info.get("used") else "off")
     asked, total = info.get("asked_shots", 0), info.get("total_shots", 0)
     # more shots than the call cap: the rest never went to the VLM, which "active" alone would hide
-    capped = T("；只送了 {a}/{n} 个镜头，其余只靠确定性取证（--max-vlm-shots 可调）",
+    capped = T("; only {a}/{n} shots were sent, the rest rely on deterministic forensics (raise --max-vlm-shots)",
                "; only {a}/{n} shots were sent, the rest rely on deterministic forensics (raise --max-vlm-shots)", a=asked, n=total) if 0 < asked < total else ""
     if status == "ok":
-        return T("VLM 已生效（{m}）", "VLM active ({m})", m=info.get("model", "")) + capped
+        return T("VLM active ({m})", "VLM active ({m})", m=info.get("model", "")) + capped
     if status == "partial":
-        return T("VLM 部分生效（{m}：{ok}/{asked} 个镜头有结果，整片分析{w}）；失败的镜头只靠确定性取证",
+        return T("VLM partly active ({m}: {ok}/{asked} shots answered, whole-video pass {w}); failed shots rely on deterministic forensics only",
                  "VLM partly active ({m}: {ok}/{asked} shots answered, whole-video pass {w}); failed shots rely on deterministic forensics only",
                  m=info.get("model", ""), ok=info.get("ok_shots", 0), asked=info.get("asked_shots", 0),
-                 w=(T("有", "succeeded") if info.get("whole_ok") else T("失败", "failed"))) + capped
-    limited = T("实拍/AI/3D 的区分只靠像素统计，可信度有限", "live action / AI / 3D are told apart from pixel statistics only, so confidence is limited")
+                 w=(T("succeeded", "succeeded") if info.get("whole_ok") else T("failed", "failed"))) + capped
+    limited = T("live action / AI / 3D are told apart from pixel statistics only, so confidence is limited", "live action / AI / 3D are told apart from pixel statistics only, so confidence is limited")
     if status == "failed":
         err = (info.get("errors") or [""])[0]
-        return T("VLM 已请求但全部调用失败（{m}：{e}），本次等同未开 VLM；{l}。可稍后重试或换模型",
+        return T("VLM requested but every call failed ({m}: {e}), so this run is the same as no VLM; {l}. Retry later or switch models",
                  "VLM requested but every call failed ({m}: {e}), so this run is the same as no VLM; {l}. Retry later or switch models",
                  m=info.get("model", ""), e=err[:80], l=limited)
     if status == "not_configured":
-        return T("VLM 已请求但没找到配置，本次未开 VLM；{l}。{h}", "VLM requested but no configuration found, so this run had no VLM; {l}. {h}", l=limited, h=T(SETUP_HINT, SETUP_HINT_EN))
-    return T("未开 VLM；{l}。能看图的 agent：运行 rea-video review 逐镜看图并 apply-review 并入；否则{h}",
+        return T("VLM requested but no configuration found, so this run had no VLM; {l}. {h}", "VLM requested but no configuration found, so this run had no VLM; {l}. {h}", l=limited, h=T(SETUP_HINT, SETUP_HINT_EN))
+    return T("No VLM; {l}. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise {h}",
              "No VLM; {l}. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise {h}", l=limited, h=T(SETUP_HINT, SETUP_HINT_EN))
 
 
@@ -202,7 +202,7 @@ class VLMClient:
         self._lock = threading.Lock()
         host = re.sub(r"^https?://", "", cfg.base_url).split("/")[0].rsplit("@", 1)[-1].split(":")[0]
         if cfg.base_url.lower().startswith("http://") and host not in ("localhost", "127.0.0.1", "::1", "[::1]"):
-            LOG.warning("REA_VLM_BASE_URL 不是 https，API key 会明文发送到 %s", host)
+            LOG.warning("REA_VLM_BASE_URL is not HTTPS; the API key will be sent in plaintext to %s", host)
         if cache_dir:
             cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -359,79 +359,72 @@ class VLMClient:
         raise RuntimeError(f"all VLM models failed: {last}")
 
 
-SHOT_PROMPT = """你是视频制作逆向工程专家。判断这个镜头的「底层画面」是用什么方式制作的，并给出可复刻的描述。
-只依据你在画面里看到的证据；不确定时如实给出概率分布。
+SHOT_PROMPT = """You are an expert in reverse-engineering video production. Determine how the underlying image in this shot was created and describe how to reproduce it.
+Use only visible evidence. When uncertain, provide an honest probability distribution.
 
-底层画面类别（label_probs 的 key，概率和为 1）：
-- live_action：真实摄像机/手机实拍（真实人物与环境、真实光影与物理、传感器噪声、手持抖动、对焦呼吸、运动模糊自然）
-- ai_video：AI 生成视频（文生/图生/参考生视频）。常见破绽：物体或手指形变、纹理"沸腾"闪烁、物理不合理、文字乱码、背景人物畸形、过于完美的光线与皮肤、动作缓慢漂浮、镜头结尾定格
-- avatar：数字人口播（一张人像被音频驱动说话，嘴型驱动、头部轻微摆动、身体几乎不动）
-- cg_3d：传统 3D 渲染（Blender/C4D/UE），几何干净、材质规则、光影一致、运动精确无形变
-- code_render：代码/模板渲染的画面（MG 动效、文字排版、UI、图表、PPT 式卡片、渐变/毛玻璃/霓虹辉光背景、分形和着色器生成的色场，以及暗底上的粒子/点云/线框数据可视化：Remotion/HTML/Canvas、Three.js、Manim、AE Plexus/Trapcode 这类按参数生成的图形）
-- screen_capture：屏幕录制或网页/应用截图（真实界面元素、光标、滚动）
-- still_motion：一张静态图片做推拉摇移（Ken Burns），画面内部无独立运动
-- static_hold：静帧定格（图片或卡片停留不动）
-- anim_2d：2D 动画（手绘逐帧、Live2D、AE/Spine 角色动画、扁平插画风动画）：线条和平涂色块、角色有骨骼或逐帧动作，常见"一拍二"（每两帧才变一次）
-- stop_motion：定格动画（黏土、毛毡、纸偶、乐高等实物逐帧拍摄）：真实材质和灯光、动作一顿一顿、帧间轻微闪烁、指纹和纹理细节
-- film_footage：剪进来的已有影视作品画面（电影、电视剧、网剧、竖屏短剧的片段，影视解说、混剪、名场面合集常见）：认得出的演员或剧集、专业剧组的布光和多机位、大量群演和成套布景、片头片尾字幕、台标或平台水印、嵌在黑边里的宽画幅
+Underlying image categories (keys for label_probs; probabilities sum to 1):
+- live_action: footage shot with a real camera/phone (real people and settings, natural light and physics, sensor noise, handheld shake, focus breathing, natural motion blur)
+- ai_video: AI-generated video (text-to-video/image-to-video/reference-to-video). Common artifacts: distorted objects/fingers, flickering or boiling textures, implausible physics, garbled text, malformed background people, unnaturally perfect lighting/skin, slow floating motion, frozen ending frames
+- avatar: talking digital avatar (portrait driven by audio, lip-sync, slight head movement, almost no body movement)
+- cg_3d: conventional 3D render (Blender/C4D/UE), clean geometry, regular materials, consistent lighting, precise motion without deformation
+- code_render: code/template-rendered imagery (motion graphics, typography, UI, charts, slide-style cards, gradients/frosted glass/neon glow, fractal or shader-generated color fields, particle/point-cloud/wireframe visualizations on dark backgrounds; parameter-generated graphics from tools such as Remotion/HTML/Canvas, Three.js, Manim, or AE Plexus/Trapcode)
+- screen_capture: screen recording or webpage/app capture (real interface elements, cursor, scrolling)
+- still_motion: a static image with pan/zoom (Ken Burns); no independent motion inside the image
+- static_hold: a held still image or card with no motion
+- anim_2d: 2D animation (hand-drawn frame-by-frame, Live2D, AE/Spine character animation, flat illustration style); stable lines and flat colors, rigged or frame-by-frame movement, sometimes changing every other frame
+- stop_motion: stop-motion animation with physical materials such as clay, felt, paper puppets, or Lego; real texture and lighting, stepped movement, slight frame-to-frame flicker, fingerprints and material detail
+- film_footage: footage from an existing film/TV production (movies, series, web dramas, vertical short dramas; common in commentary, montages, and highlight compilations): recognizable actors/shows, professional multi-camera lighting, extras and built sets, opening/end credits, station/platform watermark, widescreen image within letterboxing
 
-如果画面是实拍或写实画面，再拆「怎么拍、怎么打光」（aspects 里各项），纯图形/文字/界面画面这些字段写"不适用"。
+For live-action or photorealistic imagery, also assess how it was shot and lit (the aspects fields). Mark these fields as not applicable for purely graphical, text, or interface imagery.
 
-另外判断画面里有没有「引入的真实素材」：实拍片段、真实照片、商品实拍图、品牌 Logo、网页/App 截图或录屏。
-请在 embedded_assets 里逐个列出。注意两种情况不同：画面本身由 AI 生成 / 3D 建模 / 实拍时，里面出现的商品、Logo、人物
-只是复刻要准备的参考（照样列出，系统会归为「参考素材」）；只有贴进版式里的录屏、截图、照片、视频片段才是真实像素。
+Identify any introduced real materials: live-action clips, real photos, product photos, brand logos, webpage/app screenshots, or screen recordings. List each in embedded_assets. Distinguish references from actual inserted pixels: products, logos, and people inside an AI-generated, 3D, or live-action image are references for reproduction (list them; the system classifies them as reference material); only screen recordings, screenshots, photos, or clips composited into a layout are real inserted pixels.
 
-注意区分：卡通/3D 风格的 AI 视频（形变、闪烁、不精确）与真正的 3D 渲染（几何稳定、精确）；
-AI 生成的写实视频与实拍（看手、文字、背景细节、物理）；AI 生成的动画风视频（形变、线条游移）与真正的 2D 动画（线条稳定、按帧精确）；
-AI 仿定格风格（材质在帧间漂移）与真正的定格动画（同一实物、光照不变、只有逐帧位移）；
-影视片段（剪自已有的电影/电视剧/短剧：live_action 只用于视频作者或客户自己拍的画面）与 AI 短剧（脸过于完美且千人一面、手和文字出错、群演和背景稀少、物体形变）；"影视效果""剧情需要"这类免责声明在 AI 短剧解说里也常见，不能单独作为影视片段的证据；
-暗底发光粒子拼成的器官、人体、地球、分子等科普画面是代码渲染（粒子系统），不是 3D 实体模型，也不是 AI 视频或实拍：亮部由成千上万个点或细线组成、没有连续的明暗表面，常配 HUD 式章节牌和引线标注。
-代码绘制的画面没有材质纹理：大面积平滑渐变、纯色块、辉光、毛玻璃卡片、CSS 3D 翻转卡片都是代码渲染，不是 3D 渲染（3D 渲染有布料/木纹/金属等材质、有投影和物体间的光影关系）；分形缩放、plasma 之类彩虹色场是着色器生成，不是实拍或 AI 视频。
+Distinguish: cartoon/3D-style AI video (deformation, flicker, imprecision) from true 3D rendering (stable, precise geometry); photorealistic AI video from live action (inspect hands, text, background detail, physics); AI animation from true 2D animation (wandering lines/deformation vs. stable, frame-precise lines); simulated stop-motion from real stop motion (materials drift between frames vs. the same physical object under unchanged lighting); existing film/TV footage (live_action is reserved for video made by its own creator/client) from AI dramas (overly perfect, uniform faces, faulty hands/text, few extras/backgrounds, object deformation). Disclaimers such as "cinematic look" or "for dramatic effect" in AI-drama commentary are not evidence of real film footage by themselves.
+Educational images of organs, people, Earth, molecules, etc. made of glowing particles on a dark background are code-rendered particle systems, not solid 3D models, AI video, or live action: highlights consist of thousands of dots/lines without continuous light-and-dark surfaces, often with HUD-style chapter cards and callout lines.
+Code-drawn imagery has no material texture: broad smooth gradients, flat color, glow, frosted-glass cards, and CSS 3D flip cards are code-rendered, not 3D renders (3D renders have fabric/wood/metal materials, shadows, and interactions between objects and light). Fractal zooms and shader-generated fields such as plasma are not live action or AI video.
 
-实拍（或定格）画面如果被 AI 二次加工过，在 ai_edits 里逐个列出：换脸、对口型/改台词、整段风格化重绘、AI 换装、抠像换背景/绿幕、
-加删换物体、美颜瘦脸。依据要写看得到的破绽（脸部边缘、嘴型和下巴不跟、头发与背景交界、光线不一致）。没有就写 []。
+If live-action or stop-motion footage has been modified by AI, list each edit in ai_edits: face swap, lip sync/dialogue change, full-shot restyling, outfit change, background replacement/green screen, object addition/removal/replacement, or face/body beautification. Cite visible artifacts (face edges, mismatched lips/jaw, hair/background boundary, inconsistent lighting). Otherwise use [].
 
 <<PERFORMANCE>>
 
-确定性分析给出的参考信号（可能有误，以画面为准）：
+Deterministic analysis provides these reference signals (they may be wrong; visual evidence takes priority):
 {hints}
 
-只返回 JSON，不要任何其他文字：
+Return JSON only, with no other text:
 {{
   "label_probs": {{"live_action": 0, "ai_video": 0, "avatar": 0, "cg_3d": 0, "code_render": 0, "screen_capture": 0, "still_motion": 0, "static_hold": 0, "anim_2d": 0, "stop_motion": 0, "film_footage": 0}},
   "image_source": "ai_image|photo|graphic|screenshot|unknown",
-  "evidence": ["具体可见证据，尽量指明位置/时间"],
-  "generator_guess": "可能的生成模型或工具（如 Seedance/Kling/Veo/Hailuo/Blender/Remotion/剪映 模板），无法判断写 unknown",
-  "description": "镜头内容：主体、动作、场景、景别、运镜、光线；代码渲染画面写清图形元素是什么（粒子/渐变/图表/卡片/文字/矢量图形）、拼成什么形状、颜色、怎么动（进场方式、流向、变形、镜头推/环绕）、文字和数字组件在哪",
+  "evidence": ["specific visible evidence, with location/time where possible"],
+  "generator_guess": "likely generation model or tool (e.g. Seedance/Kling/Veo/Hailuo/Blender/Remotion/CapCut template), or unknown",
+  "description": "shot content: subject, action, setting, shot size, camera movement, lighting; for code-rendered imagery identify graphic elements (particles/gradients/charts/cards/text/vector shapes), their arrangement, color, movement (entrance, flow, deformation, camera push/orbit), and the position of text/numbers",
   "shot_size": "特写|近景|中景|全景|远景",
-  "camera_move": "固定|推|拉|摇|移|跟|环绕|手持（参考 hints 里的实测 camera_traj 与 net_zoom_pct；camera_traj 只是线索：人物前后移动、手持晃动和漏检的切镜都会让它误报，和画面对不上时以画面为准）",
-  "style": "四维画风与质感关键词：①渲染介质（严格区分：无描边 3D CG 光追硬表面/次表面渲染、真机实拍光学、2.5D 厚涂插画、2D 线稿平涂，严禁把无描边 3D CG 泛化写成二次元插画）②材质微观肌理（如皮肤毛孔、织物经纬、拉丝/磨损金属、水体植被颗粒）③光影反差（如高反差暗调逆光、柔光漫射、硬朗轮廓光）④镜头光学特征（如前景失焦遮挡、大光圈散景光斑 Bokeh、高光辉光溢出 Bloom）",
-  "overlay_text": ["后期叠加在画面上的文字（字幕/标题），不含场景里的实物文字"],
+  "camera_move": "固定|推|拉|摇|移|跟|环绕|手持 (use measured camera_traj and net_zoom_pct in hints only as clues: subject movement toward/away from camera, handheld shake, or a missed cut may cause false positives; defer to the image if they disagree)",
+  "style": "four dimensions of look/texture: (1) rendering medium (clearly distinguish unoutlined 3D CG ray-traced hard-surface/subsurface rendering, real-camera optics, 2.5D painterly illustration, 2D line art/flat color; never generalize unoutlined 3D CG as anime), (2) fine material texture (skin pores, fabric weave, brushed/worn metal, water/foliage particles), (3) lighting contrast (high-contrast dark backlight, soft diffuse light, hard rim light), (4) lens characteristics (out-of-focus foreground occlusion, wide-aperture bokeh, highlight bloom)",
+  "overlay_text": ["text added in post (subtitles/titles), excluding text on physical objects in the scene"],
   "aspects": <<SHOT_ASPECTS>>,
-  "material_origin": "real|ai_generated|rendered|mixed（画面主要来自真实素材 / AI 生成 / 制作方渲染 / 混合）",
-  "embedded_assets": [{{"kind": "real_footage|photo|screenshot|screen_recording|product_photo|logo|ai_image", "description": "是什么、在画面哪里", "is_real_material": true}}],
-  "ai_edits": [{{"kind": "face_swap|lip_sync|restyle|outfit_swap|bg_replace|object_edit|beautify", "evidence": "看到的破绽"}}],
+  "material_origin": "real|ai_generated|rendered|mixed (mainly real material / AI-generated / creator-rendered / mixed)",
+  "embedded_assets": [{{"kind": "real_footage|photo|screenshot|screen_recording|product_photo|logo|ai_image", "description": "what it is and where it appears", "is_real_material": true}}],
+  "ai_edits": [{{"kind": "face_swap|lip_sync|restyle|outfit_swap|bg_replace|object_edit|beautify", "evidence": "visible artifact"}}],
   "performance": {{"who": "", "emotion": "", "intensity": "low|mid|high", "face": "", "body": "", "arc": [], "voice": "", "key": false, "move": "", "movers": 0, "full_body": null, "backdrop": "", "en": ""}},
   "replication": {{
-    "image_prompt": "复刻首帧的中文图像提示词：写清景别、机位俯仰、主体在画面中的位置与朝向，以及四维质感（渲染介质、材质微观肌理、光影反差、前景虚化/散景 Bokeh/辉光 Bloom；无描边 3D CG 须写明无黑色描边线稿），具体可执行；有人物时写首帧自然神态",
-    "video_prompt": "复刻该镜头的中文视频提示词：参考实测运动信号（camera_traj 与 motion_regime；camera_traj 只是线索：人物前后移动、手持晃动和漏检的切镜都会让它误报，和画面对不上时以画面为准）写清动作过程、环境次级物理动态、结束状态与运镜方向幅度；当 motion_regime=anchored_pose 时说明主体核心姿态与朝向保持锚定，动态主要来自运镜视差及风吹发丝衣摆/水流/光影粒子/微表情，足量写出这些次级动态但严禁脑补未发生的转身、迈步或抬手等大幅肢体动作；当 motion_regime=articulated_action 时按起止帧真实变化写清肢体动作轨迹与落幅；面部表情写克制可见肌肉变化，只写正向内容，不写否定句",
-    "video_prompt_en": "same video prompt in English (use measured camera_traj and motion_regime as hints, the frames win when they disagree; preserve full secondary physics and 3D parallax without inventing unmeasured limb/torso actions)",
-    "motion_prompt": "图生视频（首帧/首尾帧模式）的纯动态提示词：只写主体接下来的真实运动变化、环境物理动态（风动/流体/粒子/光影变化）、结束状态和运镜方向幅度，不重复描述首帧图里已有的静态外貌、服饰和布景",
-    "motion_prompt_en": "same motion-only prompt in English (verified action progression, secondary physics, end state and camera trajectory only, without repeating static look/scene)"
+    "image_prompt": "Image prompt in the report language to reproduce the first frame: specify shot size, camera tilt/angle, subject position/orientation, and four dimensions (rendering medium, fine material texture, lighting contrast, foreground blur/bokeh/bloom; explicitly state that unoutlined 3D CG has no black outline). Be specific and executable; describe a natural first-frame expression when people appear.",
+    "video_prompt": "Video prompt in the report language to reproduce this shot: use measured motion signals (camera_traj and motion_regime) only as clues; trust frames when they disagree. Specify action, secondary environmental physics, end state, and camera movement direction/extent. For motion_regime=anchored_pose, keep the subject's core pose/orientation anchored and describe motion from parallax, wind in hair/clothes, water, particles/light, and subtle expression; include realistic secondary motion but do not invent large unobserved body movements. For motion_regime=articulated_action, describe the actual body-motion trajectory and final composition between first/last frames. Describe restrained, visible facial-muscle changes; use positive descriptions, not negative prompts.",
+    "video_prompt_en": "same video prompt in English (use measured camera_traj and motion_regime as hints; frames win when they disagree; preserve secondary physics and 3D parallax without inventing unmeasured limb/torso actions)",
+    "motion_prompt": "Motion-only prompt in the report language for image-to-video (first-frame/first-and-last-frame mode): describe only actual subject motion, environmental physics (wind/fluid/particles/light), end state, and camera movement direction/extent. Do not repeat static appearance, clothing, or set already visible in the first frame.",
+    "motion_prompt_en": "same motion-only prompt in English (verified action progression, secondary physics, end state, and camera trajectory only; do not repeat static appearance/setting)"
   }}
 }}"""
 
-
 # appended to SHOT_PROMPT when one clip covers several jump-cut pieces of the same take
 # which clip the shot pass gets: with its sound when someone speaks in it, so the delivery is heard, not read off lips
-SOUND_NOTE = "\n这段片段带原声：performance.voice 按听到的写（语气、语速、音量、停顿、句尾上扬还是下沉），不要只看口型猜。\n"
-SILENT_NOTE = "\n这一段没检测到人声，片段不带声音：performance.voice 留空。\n"
+SOUND_NOTE = "\nThis segment includes original audio: describe performance.voice based on what you hear (tone, pace, volume, pauses, and whether the voice rises or falls at the end); do not infer it from lip movements alone.\n"
+SILENT_NOTE = "\nNo speech was detected in this segment, and the clip has no audio: leave performance.voice blank.\n"
 
 TAKE_NOTE = """
-这段片子是同一机位、同一条素材剪成的 {n} 段（跳剪），后面几段从片段开头后 {cuts} 秒开始。
-制作方式、拍法和素材（label_probs、aspects、embedded_assets 等）对整段给一次即可；
-另外加一个 segments 数组，按顺序给每一段的内容，共 {n} 项：
-"segments": [{{"description": "这一段的主体、动作和结束状态", "replication": {{"video_prompt": "复刻这一段的中文视频提示词", "video_prompt_en": "same in English", "motion_prompt": "首帧模式纯动态中文提示词", "motion_prompt_en": "motion-only in English"}}}}]
+This clip consists of {n} jump-cut segments from the same camera and source take; later segments start {cuts} seconds after the clip begins.
+Provide the production method, shooting setup, and source-material assessment (label_probs, aspects, embedded_assets, etc.) once for the full take.
+Also add a segments array with one entry per segment, in order:
+"segments": [{{"description": "subject, action, and end state for this segment", "replication": {{"video_prompt": "video prompt in the report language", "video_prompt_en": "same in English", "motion_prompt": "motion-only prompt in the report language for first-frame mode", "motion_prompt_en": "motion-only in English"}}}}]
 """
 
 
@@ -453,53 +446,43 @@ def take_results(raw: dict, n: int) -> list[dict]:
     return out
 
 
-WHOLE_PROMPT = """你是短视频拆解专家。完整观看并**仔细收听**这条视频，拆解它的结构、文案、声音与整体制作方式。
-声音要拆到可以复刻：旁白是真人还是 TTS、音色；人声从哪来：画面里的人开口说、口型对得上、带着现场的空间感和环境声，是拍的时候同期录的（on_camera）；
-画面里看不到说话的人、或人在画面里但嘴没在动 / 口型对不上，是后期另配的旁白或口播（voice_over）；两种都有写 both；没人说话写 none。每句台词也标 on_screen：说这句时画面里能看到这个人开口说。
-背景音乐的风格/情绪/节奏/是否 AI 生成或知名歌曲；
-判断音乐来源时结合视频形式：AI 音乐 MV（整片一首歌、歌词唱的就是画面内容）大概率是 AI 生成的歌；普通视频的垫底配乐大概率是现成曲库；
-能认出歌名就写出来；lyrics_match_content 表示歌词是否在唱这条视频的具体内容/角色/商品。
-每一个音效出现的时间点、类型，以及它对应画面上的什么事件。
-剪辑包装要拆全：字幕之外的花字、标题、章节牌、标签（含跟着物体走的标注）逐个列出时间、样式和动画；
-后期贴上去的表情包、GIF 动图、emoji、贴纸、画中画小窗、箭头圈注逐个列出出现/消失时间和位置（画面本身的内容不算）。
-角色要跨镜头认成同一个：给每个主要角色（人、动物、卡通形象、数字人、作为主角的商品）一个编号，外观写到能据此把同一个角色再画出来；场景同理（同一地点不同机位算一个场景）；道具 / 商品 / Logo 单独列。
-结构要拆出叙事线：segments 每一段除了写 beat（这一段在讲什么，一句话），还要在 role 里选它在叙事上的作用：
+WHOLE_PROMPT = """You are an expert in short-form video analysis. Watch and **listen carefully** to the entire video; analyze its structure, copy, sound, and overall production.
+Describe audio in enough detail to reproduce it: whether narration is human or TTS, voice quality, and source. If an on-screen person speaks with matching lip movements and natural room/ambient sound, mark it as synchronized on-camera audio (on_camera). If no speaker is visible, or visible lips are not moving/do not match, mark it as voice-over (voice_over). Use both if both occur, or none if no one speaks. For each line, mark on_screen if the person speaking is visibly talking.
+Describe background music style, mood, rhythm, and whether it is AI-generated or a known song. Consider video format when estimating source: an AI music video using one song whose lyrics describe the visuals is likely to use an AI-generated song; ordinary background music is more likely from a stock library. Name the song if recognized. Set lyrics_match_content when lyrics describe the specific content, characters, or products in the video.
+Record each sound effect's timestamp, type, and corresponding visual event.
+Analyze the entire editing package: list each non-subtitle styled-text element, title, chapter card, or label (including labels that follow objects), with timing, style, and animation. List every post-production meme, GIF, emoji, sticker, picture-in-picture window, arrow, or circle annotation with its in/out times and position (exclude content that is part of the original image).
+Track identities consistently across shots: assign each main character (person, animal, cartoon, avatar, or featured product) an ID and describe its appearance well enough to redraw it. Do the same for locations (same location from different angles is one scene). List props, products, and logos separately.
+Describe the narrative arc: each segment needs a one-sentence beat and a role describing its function in the story:
 <<NARRATIVE_ROLES>>
-已检测到的镜头切分（秒，按顺序即镜头 #1、#2…）：{shots}
+Detected shot start times (seconds; in order, shot #1, #2, ...): {shots}
 
-只返回 JSON：
+Return JSON only:
 {{
-  "summary": "一句话概括",
+  "summary": "one-sentence summary",
   "format": "口播|剧情|商品展示|知识讲解|MV|混剪|影视解说|其他",
-  "hook": "开头 3 秒如何抓人",
-  "highlights": ["这条视频能火 / 能卖货的关键做法，2–4 条，每条写手法 + 在哪一秒 + 为什么有效，不写空话"],
-  "segments": [{{"start": 0.0, "end": 3.0, "role": "<<NARRATIVE_ENUM>>", "beat": "这一段在讲什么（一句话，换个题材也能照着写的那种）", "copy": "这一段的旁白/字幕文案", "audio": "人声/音乐/音效"}}],
-  "narration": {{"type": "tts|human|none|mixed", "source": "on_camera|voice_over|both|none", "voice": "性别/年龄感/音色", "style": "语速、情绪、口癖", "language": "zh|en|...",
-                 "lines": [{{"start": 0.0, "end": 2.0, "speaker": "角色编号或 旁白", "on_screen": true, "text": "台词/旁白原文（逐句写全，不要省略号）",
-                            "delivery": "这句的语气、语速、音量、停顿（压低声音 / 带笑 / 急促 / 叹气）；和上一句一样就留空"}}]}},
-  "music": {{"present": true, "segments": [{{"start": 0.0, "end": 10.0}}], "style": "风格", "genre": "流派", "mood": "情绪",
-            "instruments": ["主要乐器"], "bpm_estimate": 0, "has_vocals": false,
-            "source_guess": "ai_generated|stock_library|popular_song|original|unknown", "song_guess": "若是知名歌曲写歌名，否则空",
-            "lyrics_excerpt": "若有人声演唱，摘几句歌词", "lyrics_match_content": false,
-            "ending": "natural_end|fade_out|hard_cut",
-            "beat_synced_cuts": false}},
-  "sfx": [{{"t": 0.0, "type": "whoosh|pop|ding|click|typing|impact|laugh|applause|notification|cash|other", "description": "听到的声音",
-           "sync_with": "cut|text_pop|action|transition|none"}}],
-  "ambience": "环境声（街道、室内、无）",
-  "mix": "人声/BGM/音效的音量关系，是否有人声出现时压低音乐（ducking）",
-  "subtitles": {{"present": true, "style": "字体/描边/颜色/位置/逐字高亮等"}},
-  "text_effects": [{{"t": 0.0, "text": "花字/标题/标签上的字", "kind": "花字|标题|章节牌|标签|弹幕", "style": "字体、颜色、描边、底框、大小",
-                    "animation": "弹出/缩放/抖动/打字机/逐字高亮/滑入/无"}}],
-  "stickers": [{{"t0": 0.0, "t1": 1.0, "what": "表情包/GIF 动图/emoji/静态贴纸/画中画小窗/箭头圈注", "where": "画面位置",
-                "description": "贴的是什么", "animated": true}}],
-  "style": "整体视觉风格与调色：画风、质感、色调、可参照的风格（如皮克斯 / 胶片感 / ins 风）",
-  "characters": [{{"id": "A", "name": "称呼（角色名 / 商品名 / 主播 / 旁白者）", "kind": "person|animal|cartoon|avatar|product|other",
-                  "look": "外观：体型、发型或毛色、服装、配饰、标志性特征", "role": "在视频里的作用（主角 / 配角 / 被介绍的商品 / 旁白）",
-                  "voice": "有台词时的音色，没有留空", "shots": [1, 2]}}],
-  "scenes": [{{"id": "S1", "where": "地点 / 环境", "when": "白天|夜晚|室内|不明", "look": "布景、色调、光线", "shots": [1, 2]}}],
-  "props": [{{"name": "道具 / 商品 / Logo / 文件", "note": "出现在哪、起什么作用", "shots": [1]}}],
+  "hook": "how the opening 3 seconds grab attention",
+  "highlights": ["2–4 effective techniques that could make the video popular or sell a product; state the technique, timestamp, and why it works; avoid vague claims"],
+  "segments": [{{"start": 0.0, "end": 3.0, "role": "<<NARRATIVE_ENUM>>", "beat": "one-sentence point that could transfer to another topic", "copy": "spoken/caption text in this segment", "audio": "voice/music/sound effect"}}],
+  "narration": {{"type": "tts|human|none|mixed", "source": "on_camera|voice_over|both|none", "voice": "gender/age quality/timbre", "style": "pace, emotion, verbal habits", "language": "zh|en|...",
+                 "lines": [{{"start": 0.0, "end": 2.0, "speaker": "character ID or narrator", "on_screen": true, "text": "exact complete dialogue/narration, line by line; do not use ellipses",
+                            "delivery": "tone, pace, volume, pauses (quiet/smiling/fast/sighing); leave blank if same as previous line"}}]}},
+  "music": {{"present": true, "segments": [{{"start": 0.0, "end": 10.0}}], "style": "style", "genre": "genre", "mood": "mood",
+            "instruments": ["main instruments"], "bpm_estimate": 0, "has_vocals": false,
+            "source_guess": "ai_generated|stock_library|popular_song|original|unknown", "song_guess": "song title if recognized; otherwise blank",
+            "lyrics_excerpt": "quote a few lines if vocals are present", "lyrics_match_content": false,
+            "ending": "natural_end|fade_out|hard_cut", "beat_synced_cuts": false}},
+  "sfx": [{{"t": 0.0, "type": "whoosh|pop|ding|click|typing|impact|laugh|applause|notification|cash|other", "description": "sound heard", "sync_with": "cut|text_pop|action|transition|none"}}],
+  "ambience": "ambient sound (street/interior/none)",
+  "mix": "relative levels of voice/music/SFX and whether music ducks under speech",
+  "subtitles": {{"present": true, "style": "font/outline/color/position/word-by-word highlighting, etc."}},
+  "text_effects": [{{"t": 0.0, "text": "text in a styled-text/title/label element", "kind": "花字|标题|章节牌|标签|弹幕", "style": "font, color, outline, background panel, size", "animation": "弹出/缩放/抖动/打字机/逐字高亮/滑入/无"}}],
+  "stickers": [{{"t0": 0.0, "t1": 1.0, "what": "meme/GIF/emoji/static sticker/picture-in-picture/arrow/circle annotation", "where": "image location", "description": "what is depicted", "animated": true}}],
+  "style": "overall visual style and grading: art direction, texture, palette, and possible reference style",
+  "characters": [{{"id": "A", "name": "character/product/host/narrator name", "kind": "person|animal|cartoon|avatar|product|other", "look": "body type, hair/fur, clothing, accessories, distinguishing features", "role": "function in video", "voice": "voice quality if speaking; otherwise blank", "shots": [1, 2]}}],
+  "scenes": [{{"id": "S1", "where": "location/setting", "when": "白天|夜晚|室内|不明", "look": "set, palette, lighting", "shots": [1, 2]}}],
+  "props": [{{"name": "prop/product/logo/file", "note": "where it appears and its function", "shots": [1]}}],
   "aspects": <<VIDEO_ASPECTS>>,
-  "overall_production": "整体制作方式判断（实拍/AI生成/代码渲染/混合）与理由",
+  "overall_production": "main production method (live action/AI-generated/code-rendered/mixed) and evidence",
   "warnings": []
 }}"""
 
@@ -517,9 +500,8 @@ WHOLE_PROMPT = WHOLE_PROMPT.replace("<<VIDEO_ASPECTS>>", _aspect_block(video=Tru
 # An image-only reader (REA_VLM_MEDIA=frames, or "both" after the clip failed) gets one frame sheet per shot in the
 # whole-video pass, evenly sampled above this many, and is told so: sent a clip, it refuses it or answers "no video".
 WHOLE_MAX_SHEETS = 24
-WHOLE_FRAMES_NOTE = ("\n\n这次没有附视频和音频：附上的是按时间顺序排列的镜头拼图（共 {n} 张，整片 {total} 个镜头），{list}。"
-                     "请据此拆解画面、文案和结构；没听到声音，narration、music、sfx、ambience、mix 不用填（声音由本地音频分析给出），"
-                     "segments 里的 audio 也留空。")
+WHOLE_FRAMES_NOTE = ("\n\nNo video or audio is attached: the attachment is a chronological contact sheet ({n} images, {total} shots): {list}. "
+                     "Analyze the visuals, copy, and structure from these images. Since you cannot hear audio, omit narration, music, sfx, ambience, and mix (these are provided by local audio analysis); also leave audio blank in segments.")
 # Fields of the whole-video answer that only a model that heard the soundtrack can fill. An answer from frame sheets
 # drops them, so a guess from the pictures does not override the measured audio (audio.py, sound_source.py).
 WHOLE_SOUND_KEYS = ("narration", "music", "sfx", "ambience", "mix")
@@ -651,13 +633,14 @@ def _text(v) -> str:
 
 
 def prompt_lang_note() -> str:
-    """Appended to SHOT_PROMPT / WHOLE_PROMPT: free-text answers follow the report language (enum values stay as given)."""
+    """Appended to prompts: free-text answers follow the report language (enum values stay as given)."""
     from .i18n import lang
 
     if lang() == "en":
         return ("\n\nWrite every free-text value (evidence, description, style, summary, copy, prompts, aspects answers) in English. "
                 "Keep enum values exactly as listed. `image_prompt` and `video_prompt` in English; `video_prompt_en` may repeat it.")
-    return ""
+    return ("\n\nWrite every free-text value in Chinese, except verbatim dialogue/on-screen text and proper names. "
+            "Keep enum values exactly as listed.")
 
 
 def _video_reader(cache_dir: Path | None):

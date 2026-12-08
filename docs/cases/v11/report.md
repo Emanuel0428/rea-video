@@ -1,131 +1,131 @@
-# 这条视频是怎么做的：v11_tiktok_original.mp4
+# How this video was made: v11_tiktok_original.mp4
 
-**一句话**：一条 20 秒的手机第一人称实拍，用便携榨汁杯现场做一杯蛋白奶昔，靠「先下结论、再一步一刀演示到能喝」把卖点讲完。
-**怎么做的**：混合制作：实拍 100%
+**In one sentence**: A 20-second first-person phone video shows a portable blender making a protein shake, selling its benefits by stating the verdict first and demonstrating each step through to the first sip.
+**How it was made**: Mixed production: 100% live action
 
-- 0:20 · 竖屏 9:16 · 14 个镜头，平均 1.5 秒一个
-- 判断可靠度 76%，依据：工具测量 + AI 助手看图复核 14 镜
-- ⚠️ 有 1 处拿不准，见「不确定点」
+- 0:20 · vertical 9:16 · 14 shots, averaging 1.5 seconds each
+- 76% confidence, based on tool measurements and an AI assistant visually reviewing all 14 shots
+- ⚠️ 1 uncertain point; see “Uncertainties”
 
 <!--mix-->
 
 ![storyboard](storyboard.jpg)
 
-## 核心看点
+## Highlights
 
-- **开头怎么抓人**：0–0.7 秒：画面一出来就是手里的香蕉和台面上的榨汁杯，顶部标题直接下结论「This bottle is a GAME CHANGER」，观众先知道要看的是什么、再想知道凭什么。
-- 0.7–8.7 秒每加一样食材就切一刀（香蕉、杏仁奶、蛋白粉、蓝莓、盖盖子），每刀不到 2 秒、口播只报食材名，8 秒交代完配方，观众不会走神。
-- 8.7–13 秒把杯子拿在手里正对镜头启动，底座屏幕从 45 倒数、液体由白变紫：卖点（无线、能打碎水果）直接拍出来，不靠嘴说。
-- 14.6–20.7 秒给两种喝法：先倒进玻璃罐，再拨开饮嘴直接对瓶喝，最后落在「做完就能带走」的便携卖点上。
+- **The hook**: At 0–0.7s, a banana is already in hand beside the blender on the counter. The headline, “This bottle is a GAME CHANGER,” states the verdict upfront: viewers know what they are watching, then want to know why.
+- From 0.7–8.7s, each ingredient gets its own cut (banana, almond milk, protein powder, blueberries, then the lid). Each shot is under two seconds; the voiceover only names the ingredient, so the recipe is clear in eight seconds without losing attention.
+- From 8.7–13s, the blender is held up and switched on facing the camera. Its base counts down from 45 as the liquid changes from white to purple, showing the wireless, fruit-blending benefit rather than merely describing it.
+- From 14.6–20.7s, two ways to drink are shown: pour into a glass jar, then open the spout and drink straight from the bottle. The ending lands on portability: make it and take it with you.
 
-## 一眼看懂：画面、包装、声音三层
+## At a glance: visuals, overlays, and sound
 
-短视频都可以拆成三层：底下是画面本身，上面叠字幕、花字、贴纸，再配上声音。复刻时一层一层做。
+Short videos can be broken into three layers: the footage itself, subtitles and graphic overlays on top, and sound. Recreate them one layer at a time.
 
-| 层 | 这条视频里是什么 | 怎么做 | 细节 |
+| Layer | What this video uses | How to make it | Details |
 |---|---|---|---|
-| **画面**（底层） | 实拍 14 镜 | 分 1 个场景拍 | 「自己复刻」 |
-| **包装**（叠在画面上） | 文字、标题 | 剪辑软件里加：字幕、花字、贴纸照时间轴摆 | 「剪辑包装层」 |
-| **声音** | 人声（真人录音） | 人声：自己录 | 「声音」 |
+| **Visuals** (base layer) | 14 live-action shots | Film in one setting | “Shoot it yourself” |
+| **Overlays** | Text and titles | Add subtitles, graphic text, and stickers in the editor along the timeline | “Editing and overlays” |
+| **Sound** | Human voice (recorded) | Record the voice yourself | “Sound” |
 
-## 内容与结构
+## Content and structure
 
-- 下面的叙事线来自逐镜看图；台词没有单独整理，字幕原文见「剪辑包装层」
+- The narrative line below is based on reviewing each shot. Dialogue has not been transcribed separately; see “Editing and overlays” for the original subtitles.
 
-**叙事线**
+**Narrative line**
 
-复刻时保留这条线：每一步的顺序和作用照搬，讲的那一点换成自己的案例、数据和素材，就不只是换个主角。
+Keep this sequence and each step’s purpose when recreating the video. Replace the example, figures, and footage with your own so the result is more than a simple subject swap.
 
-| 时间 | 镜头 | 作用 | 在讲什么 |
+| Time | Shots | Role | What it communicates |
 |---|---|---|---|
-| 0.0–0.7s | #1 | 抓注意 | 开头直接亮出产品并下结论式标题，先给评价再演示 |
-| 0.7–8.7s | #2–#9 | 补信息 | 第一步放主料，一个动作交代一种食材 → 第二步加液体，拿起来就倒 → 倒奶过程，用跳切压缩等待 → 倒奶收尾，跳切到下一步 → 第三步加蛋白粉，点出这是健身奶昔 →（共 8 点，逐镜见「分镜表」） |
-| 8.7–13.0s | #10 | 给证据 | 在手里直接启动，让观众看到屏幕倒计时和液体变色，证明真能打 |
-| 13.0–14.6s | #11 | 给结论 | 揭晓结果：几十秒就是一杯成品 |
-| 14.6–18.7s | #12 | 补信息 | 喝法一：倒进杯子 |
-| 18.7–19.0s | #13 | 给证据 | 展示倒出来的成品，满满一杯 |
-| 19.0–20.7s | #14 | 给结论 | 喝法二：直接对瓶喝，落在便携这个卖点上 |
+| 0.0–0.7s | #1 | Hook | Open with the product and a verdict-style headline: give the opinion before the demonstration. |
+| 0.7–8.7s | #2–#9 | Add information | Add the main ingredient, one action per ingredient → add liquid → compress the pour with jump cuts → cut to the next step → add protein powder to signal a fitness shake → (8 beats total; see the shot table). |
+| 8.7–13.0s | #10 | Provide evidence | Start the blender in hand so viewers see the countdown and the liquid change colour, proving it works. |
+| 13.0–14.6s | #11 | State the result | Reveal the result: a finished drink in seconds. |
+| 14.6–18.7s | #12 | Add information | First way to drink it: pour into a glass. |
+| 18.7–19.0s | #13 | Provide evidence | Show the finished drink, filling the glass. |
+| 19.0–20.7s | #14 | State the benefit | Second way to drink it: straight from the bottle, emphasizing portability. |
 
-## 分镜表
+## Shot table
 
-「画面」「运镜」「叠加层」是画面里看得到的；「制作方式」「素材来源」是工具推断的，依据见附录逐镜取证。
+“Visuals,” “camera movement,” and “overlays” are directly observable. “Production method” and “source material” are tool inferences; see the shot-by-shot evidence appendix.
 
-| # | 截图 | 时间 | 时长 | 在讲什么 | 画面 | 运镜 | 叠加层 | 制作方式（推断） | 素材来源（推断） | 复刻 |
+| # | Frame | Time | Duration | Narrative role | Visuals | Camera movement | Overlays | Production method (inferred) | Source material (inferred) | Remake |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 0.7s | 抓注意：开头直接亮出产品并下结论式标题，先给评价再演示 | 第一人称略俯拍：右手举着一根香蕉，前方大理石台面上立着灰紫色便携榨汁杯、纸巾卷、… | 平滑运镜 | 文字、标题 | 实拍 77% | 实拍视频素材 | 实拍 · S1 |
-| 2 | ![#2](shots/shot_002_first.jpg) | 0:00.7 | 0.8s | 补信息：第一步放主料，一个动作交代一种食材 | 第一人称略俯拍：手把掰开的香蕉块丢进榨汁杯后向左移出画面，杯子立在大理石台面上，… | 平滑运镜 | — | 实拍 77% | 实拍视频素材 | 实拍 · S1 |
-| 3 | ![#3](shots/shot_003_first.jpg) | 0:01.5 | 0.7s | 补信息：第二步加液体，拿起来就倒 | 第一人称略俯拍：右手从画面右侧拿起一瓶 Almond Breeze 杏仁奶，倾斜… | 平滑运镜 | — | 实拍 78% | 实拍视频素材 | 实拍 · S1 |
-| 4 | ![#4](shots/shot_004_first.jpg) | 0:02.2 | 1.1s | 补信息：倒奶过程，用跳切压缩等待 | 同一角度继续：杏仁奶从瓶口连续倒进榨汁杯，杯内液面上升，手扶瓶身，手机轻晃。 | 平滑运镜 | — | 实拍 75% | 实拍视频素材 | 实拍 · S1 |
-| 5 | ![#5](shots/shot_005_first.jpg) | 0:03.3 | 0.8s | 补信息：倒奶收尾，跳切到下一步 | 倒奶的最后一段：奶流变细，杯子接近半满，机位基本不变。 | 平滑运镜 | — | 实拍 75% | 实拍视频素材 | 实拍 · S1 |
-| 6 | ![#6](shots/shot_006_first.jpg) | 0:04.0 | 1.7s | 补信息：第三步加蛋白粉，点出这是健身奶昔 | 机位后退、视角更平：右手拿量勺把白色蛋白粉倒进榨汁杯，背景木纹墙上的大挂钟完整入… | 平滑运镜 | — | 实拍 74% | 实拍视频素材 | 实拍 · S1 |
-| 7 | ![#7](shots/shot_007_first.jpg) | 0:05.8 | 0.8s | 补信息：第四步加水果，先亮出食材 | 第一人称略俯拍：左手举起一盒蓝莓在镜头前转动展示，背景是装着奶和蛋白粉的榨汁杯、… | 平滑运镜 | — | 实拍 79% | 实拍视频素材 | 实拍 · S1 |
-| 8 | ![#8](shots/shot_008_first.jpg) | 0:06.5 | 0.7s | 补信息：把水果放进去，最后一样食材 | 第一人称略俯拍：右手从上方把一小把蓝莓放进榨汁杯，台面左侧是倒出来的蓝莓，右侧露… | 平滑运镜 | — | 实拍 78% | 实拍视频素材 | 实拍 · S1 |
-| 9 | ![#9](shots/shot_009_first.jpg) | 0:07.2 | 1.5s | 补信息：盖盖子，准备进入核心演示 | 第一人称略俯拍：右手把翻盖式杯盖盖上并按紧，掀开的饮嘴翻下扣好，左侧是蓝莓，右侧… | 平滑运镜 | — | 实拍 76% | 实拍视频素材 | 实拍 · S1 |
-| 10 | ![#10](shots/shot_010_first.jpg) | 0:08.7 | 4.2s | 给证据：在手里直接启动，让观众看到屏幕倒计时和液体变色，证明真能打 | 第一人称：右手把榨汁杯拿起来正对镜头，拇指按下底座开关，杯内高速搅拌，LED 屏… | 平滑运镜 | — | 实拍 75% | 实拍视频素材 | 实拍 · S1 |
-| 11 | ![#11](shots/shot_011_first.jpg) | 0:13.0 | 1.6s | 给结论：揭晓结果：几十秒就是一杯成品 | 第一人称：右手举着搅拌好的榨汁杯展示成品颜色，台面上放着一个空玻璃罐等着倒。 | 固定（主体在动） | — | 实拍 75% | 实拍视频素材 | 实拍 · S1 |
-| 12 | ![#12](shots/shot_012_first.jpg) | 0:14.6 | 4.1s | 补信息：喝法一：倒进杯子 | 第一人称略俯拍：右手把榨汁杯翻过来，把浅紫色奶昔倒进台面上印 logo 的梅森玻… | 平滑运镜 | — | 实拍 75% | 实拍视频素材 | 实拍 · S1 |
-| 13 | ![#13](shots/shot_013_first.jpg) | 0:18.7 | 0.4s | 给证据：展示倒出来的成品，满满一杯 | 短镜：手把装满奶昔的玻璃罐拿起来晃一下展示，再放回台面，榨汁杯在右侧。 | 平滑运镜 | — | 实拍 78% | 实拍视频素材 | 实拍 · S1 |
-| 14 | ![#14](shots/shot_014_first.jpg) | 0:19.0 | 1.7s | 给结论：喝法二：直接对瓶喝，落在便携这个卖点上 | 第一人称：右手拿起榨汁杯凑近镜头，拇指拨开顶部饮嘴，展示可以直接对嘴喝；背景是挂… | 平滑运镜 | — | 实拍 75% | 实拍视频素材 | 实拍 · S1 |
+| 1 | ![#1](shots/shot_001_first.jpg) | 0:00.0 | 0.7s | Hook: Open on the product with a verdict-style headline; state the opinion before demonstrating. | First-person, slightly high angle: the right hand holds a banana; a grey-purple portable blender, paper-towel roll, … stand on the marble counter. | Smooth move | Text, title | Live action 77% | Live-action footage | Live action · S1 |
+| 2 | ![#2](shots/shot_002_first.jpg) | 0:00.7 | 0.8s | Add information: Add the main ingredient; one action introduces one ingredient. | First-person, slightly high angle: the hand drops broken banana pieces into the blender and exits left; the blender stands on the marble counter, … | Smooth move | — | Live action 77% | Live-action footage | Live action · S1 |
+| 3 | ![#3](shots/shot_003_first.jpg) | 0:01.5 | 0.7s | Add information: Add liquid for the second step; pick it up and pour. | First-person, slightly high angle: the right hand picks up a bottle of Almond Breeze almond milk from the right and tilts it… | Smooth move | — | Live action 78% | Live-action footage | Live action · S1 |
+| 4 | ![#4](shots/shot_004_first.jpg) | 0:02.2 | 1.1s | Add information: Show the milk pouring; use jump cuts to compress the wait. | Continuing from the same angle: almond milk pours continuously into the blender, the liquid level rises, the hand steadies the bottle, and the phone moves slightly. | Smooth move | — | Live action 75% | Live-action footage | Live action · S1 |
+| 5 | ![#5](shots/shot_005_first.jpg) | 0:03.3 | 0.8s | Add information: Finish pouring the milk, then jump cut to the next step. | The final part of the pour: the stream narrows, the cup is almost half full, and the camera position barely changes. | Smooth move | — | Live action 75% | Live-action footage | Live action · S1 |
+| 6 | ![#6](shots/shot_006_first.jpg) | 0:04.0 | 1.7s | Add information: Add protein powder for step three, signaling a fitness shake. | The camera pulls back to a more level angle: the right hand uses a scoop to pour white protein powder into the blender; the large clock on the wood-grain wall comes fully into view… | Smooth move | — | Live action 74% | Live-action footage | Live action · S1 |
+| 7 | ![#7](shots/shot_007_first.jpg) | 0:05.8 | 0.8s | Add information: Show the fruit for step four before adding it. | First-person, slightly high angle: the left hand turns a box of blueberries in front of the camera; behind it are the blender with milk and protein powder, … | Smooth move | — | Live action 79% | Live-action footage | Live action · S1 |
+| 8 | ![#8](shots/shot_008_first.jpg) | 0:06.5 | 0.7s | Add information: Add the fruit, the final ingredient. | First-person, slightly high angle: the right hand drops a handful of blueberries into the blender; spilled blueberries sit on the left side of the counter, … | Smooth move | — | Live action 78% | Live-action footage | Live action · S1 |
+| 9 | ![#9](shots/shot_009_first.jpg) | 0:07.2 | 1.5s | Add information: Close the lid to set up the main demonstration. | First-person, slightly high angle: the right hand closes and presses down the flip-top lid, then folds the drinking spout shut; blueberries are on the left, … | Smooth move | — | Live action 76% | Live-action footage | Live action · S1 |
+| 10 | ![#10](shots/shot_010_first.jpg) | 0:08.7 | 4.2s | Provide evidence: Start it in hand so viewers see the countdown and liquid changing colour, proving it blends. | First-person: the right hand holds the blender toward the camera and presses the base switch; the contents blend rapidly and the LED screen… | Smooth move | — | Live action 75% | Live-action footage | Live action · S1 |
+| 11 | ![#11](shots/shot_011_first.jpg) | 0:13.0 | 1.6s | State the result: Reveal a finished drink in seconds. | First-person: the right hand displays the colour of the blended drink; an empty glass jar waits on the counter. | Static (subject moves) | — | Live action 75% | Live-action footage | Live action · S1 |
+| 12 | ![#12](shots/shot_012_first.jpg) | 0:14.6 | 4.1s | Add information: First way to drink it—pour it into a glass. | First-person, slightly high angle: the right hand turns the blender over and pours the light-purple shake into a Mason jar with a logo on the counter… | Smooth move | — | Live action 75% | Live-action footage | Live action · S1 |
+| 13 | ![#13](shots/shot_013_first.jpg) | 0:18.7 | 0.4s | Provide evidence: Show the full glass of finished shake. | Brief shot: the hand lifts and gently shakes the full glass jar to show it, then sets it back down; the blender is on the right. | Smooth move | — | Live action 78% | Live-action footage | Live action · S1 |
+| 14 | ![#14](shots/shot_014_first.jpg) | 0:19.0 | 1.7s | State the result: Second way to drink it—straight from the bottle, emphasizing portability. | First-person: the right hand brings the blender close to the camera, flips open the drinking spout to show it can be sipped directly; the clock is in the background… | Smooth move | — | Live action 75% | Live-action footage | Live action · S1 |
 
-## 自己复刻：按这个顺序做
+## Recreate it yourself: follow these steps
 
-复刻的是做法和节奏，不是照抄画面。
+Recreate the approach and pacing, not the exact visuals.
 
-1. **定内容**：照「内容与结构」的叙事线写自己的脚本
-2. **拍摄**：1 个场景、2 个机位，见下方「拍摄」
-3. **剪辑**：见下方「剪辑」
-4. **包装**：字幕文件 `packaging/overlays.ass` 可以直接导入剪辑软件；样式和时间轴见「剪辑包装层」
-5. **声音**：见「声音」，每处音效都能先试听
-6. **对照检查**：成片和原片并排看一遍：镜头长短、字幕位置、音乐起落对不对得上
+1. **Plan the content**: Write your own script using the narrative line in “Content and structure.”
+2. **Shoot**: One setting and two camera positions; see “Filming” below.
+3. **Edit**: See “Editing” below.
+4. **Add overlays**: Import `packaging/overlays.ass` into your editor; see “Editing and overlays” for styles and timing.
+5. **Sound**: See “Sound”; preview each sound effect first.
+6. **Compare**: View your result beside the original and check shot lengths, subtitle placement, and music cues.
 
-### 拍摄
+### Filming
 
-同一场景的镜头集中拍完再换场景；场景内先拍大景别再拍特写，不用重新布光。每条前后多留约 1s 余量。
+Film all shots in one setting before moving on. Within a setting, shoot wide shots before close-ups to avoid relighting. Leave about one second of extra footage at both ends of each take.
 
-**S1**：镜头 #1–#14（成片 20.7s）；家庭厨房岛台，浅灰大理石纹台面，背后灰色木纹墙挂着大号金属罗马数字风挂钟，墙角堆着黄黑收纳箱，台面上有纸巾卷、红色零食袋、Almond Breeze 杏仁奶
-- 布光：不布灯：白天窗光 + 室内顶灯，台面反光做补光
-- 机位 近景 · 移动机位（稳定器/手持平移） · 固定/拉/推/摇/移：镜头 #1–#10、#12–#14，成片 19.07s，建议拍 45.1s
-- 机位 近景 · 固定机位（三脚架/支架/放在桌上） · 固定：镜头 #11，成片 1.63s，建议拍 3.6s
+**S1**: Shots #1–#14 (20.7s in the finished video); a home kitchen island with a light-grey marble-pattern counter. A large metal Roman-numeral-style clock hangs on the grey wood-grain wall behind it. Yellow-and-black storage boxes are stacked in the corner; a paper-towel roll, red snack bag, and Almond Breeze almond milk are on the counter.
+- Lighting: no added lights; daytime window light + ceiling light, with counter reflections as fill.
+- Close-up · moving camera (gimbal / handheld pan) · static / pull / push / pan / track: shots #1–#10 and #12–#14, 19.07s in the finished video, 45.1s of footage recommended.
+- Close-up · locked camera (tripod / stand / tabletop) · static: shot #11, 1.63s in the finished video, 3.6s of footage recommended.
 
-### 剪辑
+### Editing
 
-- 按「分镜表」的顺序和时长剪
-- 手法：按步骤跳切：每加一样食材一刀，只留动作最关键的不到 2 秒；倒奶一段切成三刀压缩时长；搅拌和倒杯给 4 秒长镜头
-- 节奏：每分钟 37.7 刀，实拍镜头平均 1.48s；机位/场景 6 个；同机位跳切 1 处、推近切 1 处；插入画面（截图/录屏/卡片/素材）占 0%；62% 的切点落在说话停顿处（剪气口）；转场 硬切×11、跳剪×2
+- Edit in the order and durations in the shot table.
+- Technique: use step-by-step jump cuts, one per ingredient, keeping only the key action (under 2 seconds); split the milk pour into three cuts to compress time; hold the blending and pouring shots for 4 seconds.
+- Pace: 37.7 cuts per minute; average live-action shot 1.48s; 6 camera positions / settings; one same-angle jump cut and one push-in cut; inserts (screenshots / screen recordings / cards / footage) 0%; 62% of cuts fall on pauses in speech (breath edits); transitions: 11 hard cuts, 2 jump cuts.
 
-## 角色、场景与道具
+## Cast, settings, and props
 
-| 编号 | 称呼 | 类型 | 外观 | 作用 | 声音 | 出场 |
+| ID | Name | Type | Appearance | Role | Voice | Appears |
 |---|---|---|---|---|---|---|
-| A | 拍摄者（只露手） | 真人 | 成年男性的手和小臂，肤色偏深，左手腕戴银色金属表带手表；全程不露脸 | 边做边口播的演示者 | 青年男声，随口报步骤，语速快 | #1–#14 |
-| B | 便携榨汁杯 | 商品 | 灰紫色圆柱形无线便携榨汁杯，杯身中部有长条透明视窗，底座黑色 LED 数字屏和两个圆按钮，顶部翻盖带提手和饮嘴 | 主推商品 | — | #1–#14 |
+| A | Filmer (hands only) | Person | Hands and forearms of an adult man with a deeper skin tone; silver metal-band watch on the left wrist; face never shown | Demonstrator narrating while preparing the drink | Young male voice, casually and quickly naming each step | #1–#14 |
+| B | Portable blender | Product | Grey-purple cylindrical cordless portable blender, with a long transparent window at the middle of the cup, black LED display and two round buttons on the base, and a flip-top lid with handle and drinking spout | Featured product | — | #1–#14 |
 
-**场景**
+**Settings**
 
-| 场景 | 地点 | 时间 | 布景 / 光线 | 镜头 |
+| Setting | Location | Time | Set / lighting | Shots |
 |---|---|---|---|---|
-| S1 | 家庭厨房岛台 | 白天 | 浅灰大理石纹台面，背后灰色木纹墙挂着大号金属罗马数字风挂钟，墙角堆着黄黑收纳箱，台面上有纸巾卷、红色零食袋、Almond Breeze 杏仁奶 | #1–#14 |
+| S1 | Home kitchen island | Daytime | Light-grey marble-pattern counter; a large metal Roman-numeral-style clock on the grey wood-grain wall; yellow-and-black storage boxes in the corner; paper-towel roll, red snack bag, and Almond Breeze almond milk on the counter | #1–#14 |
 
-**道具 / 商品 / Logo**
+**Props / products / logos**
 
-- 香蕉（镜头 #1、#2）：第一样食材
-- Almond Breeze 无糖杏仁奶（镜头 #3–#5、#10）：白色大瓶，倒进杯里做液体
-- 蛋白粉和量勺（镜头 #6）：白色粉末
-- 盒装蓝莓（镜头 #7–#9）：透明塑料盒
-- 梅森玻璃罐（镜头 #11–#14）：印「The CRAZY milkshake bar」logo，用来装倒出来的奶昔
+- Banana (shots #1 and #2): first ingredient.
+- Almond Breeze unsweetened almond milk (shots #3–#5 and #10): large white bottle, poured into the cup as the liquid.
+- Protein powder and scoop (shot #6): white powder.
+- Box of blueberries (shots #7–#9): clear plastic container.
+- Mason jar (shots #11–#14): printed with the “The CRAZY milkshake bar” logo; used for the poured shake.
 
-## 拍法与打光
+## Camera setup and lighting
 
-- 视觉风格：手机第一人称实拍，白天家庭厨房，自然窗光，手机直出无调色，UGC 质感
-- 取景：景别 近景 100%；机位角度 略俯拍；主体是画面清晰区域（没有人脸，景别为估算）
-- 机位：移动机位（稳定器/手持平移） 92%、固定机位（三脚架/支架/放在桌上） 8%；常见运镜 摇/移
-- 打光：白天窗光 + 室内顶灯，不布灯；浅色大理石台面反光补暗部，整体柔和偏冷（看图判断；像素测量见下方折叠）
-- 调色：自然（接近原色）；低饱和、对比正常、黑位正常、整体中性
-- 形式：桌面/物品拍摄（桌拍）（人脸为主体 0%、物品/手为主体 100%、手持 92%）；看图判断：第一人称商品演示（UGC 带货），边做边口播步骤
+- Visual style: first-person phone footage in a home kitchen during the day, natural window light, ungraded phone-camera look, UGC feel.
+- Framing: close-up 100%; slightly high camera angle; subject is the in-focus area (estimated because no face is shown).
+- Camera: moving camera (gimbal / handheld pan) 92%, locked camera (tripod / stand / tabletop) 8%; common movement: pan / track.
+- Lighting: daytime window light + ceiling light, no added lights; pale marble counter reflects light into shadows; soft, slightly cool overall (visual assessment; pixel measurements below).
+- Colour grading: natural, close to original; low saturation, normal contrast and blacks, neutral overall.
+- Format: tabletop / product filming (face as subject 0%, object / hands 100%, handheld 92%); visual assessment: first-person product demo (UGC commerce), narrating steps while preparing the drink.
 
-<details class="ref"><summary>逐项测量与看图结果（22 项）</summary>
+<details class="ref"><summary>Measurements and visual assessment by dimension (22 items)</summary>
 
-| 维度 | 项目 | 结论 | 来源 |
+| Dimension | Item | Finding | Source |
 |---|---|---|---|
 | 取景 | 景别 | 近景 | 测量；看图 |
 | 取景 | 机位角度 | 略俯拍 | 看图 |
@@ -152,33 +152,33 @@
 
 </details>
 
-- 说明：光比、软硬、色温、景别由主体像素测得（有人脸用人脸，没有用画面清晰区域，后者是估算）；平台转码会压暗部，软硬和补光偏保守；机位角度、光源种类、眼神光、轮廓光以看图结果为准。测量和看图不一致时两者都列出。
+- Note: Contrast ratio, light softness, colour temperature, and shot size are measured from subject pixels (face pixels when available, otherwise the in-focus area, which is an estimate). Platform transcoding can darken shadows, so softness and fill-light estimates are conservative. Camera angle, light-source type, catchlights, and rim light are assessed visually. Both results are listed when measurement and visual assessment differ.
 
-## 剪辑包装层（字幕 / 花字 / 贴纸 / 音效卡点）
+## Editing and overlays (subtitles / graphic text / stickers / sound cues)
 
-- 标题 2 处：「Thisbottle is 」、「GAMECHANGER」
-- 导出：`packaging/overlays.ass`、`packaging/timeline.json`（SRT 是字幕时间轴；ASS 带颜色、描边、位置和入场动画，字体需要换成原片字体；timeline.json 是完整时间轴）
+- Two title overlays: “Thisbottle is ” and “GAMECHANGER”.
+- Exports: `packaging/overlays.ass` and `packaging/timeline.json` (SRT is the subtitle timeline; ASS includes colour, outline, position, and entrance animation, and its font should be replaced with the original; timeline.json is the complete timeline).
 
-| 时间 | 类型 | 文字 | 样式 | 入场 / 出场 | 音效 |
+| Time | Type | Text | Style | Entrance / exit | Sound effect |
 |---|---|---|---|---|---|
 | 0.00–0.70s | 标题 | Thisbottle is a | 白字、黑描边、字高 3.6%（约 31px） | 直接消失 | — |
 | 0.00–0.70s | 标题 | GAMECHANGER | 黑字、字高 3.0%（约 26px） | 直接消失 | — |
 
-复刻：字幕和花字用 `packaging/overlays.ass` 直接压制（ffmpeg -vf ass=overlays.ass），或按 timeline.json 在剪映 / Remotion 里重建；贴纸和动图要找同款素材（表情包库 / GIF 库），截图在 packaging/ 下。
+Recreate: burn in subtitles and styled text with `packaging/overlays.ass` (`ffmpeg -vf ass=overlays.ass`), or rebuild them in Jianying / Remotion using timeline.json. Find matching sticker or GIF assets in sticker / GIF libraries; screenshots are under packaging/.
 
-## 声音
+## Sound
 
 ![audio](audio.png)
 
-- 响度 -33.3 dBFS，峰值 -10.5 dBFS；声音跨切点连续，是后期整体铺的（切点处背景声变化 4.8dB，镜头内 4.0dB）
-- 来源判断：视频类型：实拍（同期声 + 后期配乐） → 人声真人录音；音效实拍同期声
+- Loudness -33.3 dBFS, peak -10.5 dBFS; audio continues across cuts, indicating a continuous post-production bed (background sound changes 4.8dB at cuts and 4.0dB within shots).
+- Source assessment: live-action video (production sound + post-production music) → human-recorded voice; production sound effects.
 
 **人声**
 
-- 占 36% 时长；基频约 107.3Hz（偏男声）
-- 来源：真人录音（真人录音 73%，TTS 配音 20%，AI 视频原生对白（随画面生成） 7%）
-  - 100% 的画面是实拍：人声多为同期录音或真人配音
-- 复刻：自己录：手机或领夹麦贴近嘴，安静房间里录；台词照「内容与结构」的脚本表改写
+- Covers 36% of the runtime; fundamental frequency about 107.3Hz (masculine-sounding).
+- Source: human recording (73% human recording, 20% TTS, 7% native AI-video dialogue generated with the visuals).
+  - All visuals are live action; the voice is most likely production audio or a human voice-over.
+- Recreate: record it yourself with a phone or lavalier mic close to the mouth in a quiet room; adapt the lines in the “Content and structure” script table.
 
 **背景音乐**
 
@@ -186,20 +186,20 @@
 
 **音效**（0）
 
-- 没有找到后期加的音效
+- No post-production sound effects were detected.
 
 - 分离出的音轨：`stems/original.wav`（原声）、`stems/vocals.wav`（人声干声）、`stems/music.wav`（配乐 + 环境声）、`stems/effects.wav`（音效轨）
 <!--stems-->
 
-## 不确定点
+## Uncertainties
 
-- 声音没有 AI 听过（复核只看了画面）：人声是真人还是 TTS 是按波形推断的；音效是从单独分离出的音效轨里找的，类型是按声音特征估的。可以在「声音」里试听分轨和每处音效核对
+- The audio was not reviewed by AI (the review covered visuals only): whether the voice is human or TTS was inferred from the waveform; effects were located in the separated effects track and classified by their acoustic features. Listen to the stems and each effect under “Sound” to verify.
 
-## 附录
+## Appendix
 
-### 逐镜取证
+### Shot-by-shot evidence
 
-每个镜头分两块：画面里看得到的，和工具推断的制作方式（附判断依据）；最后是复刻提示词。默认折叠，点开看。
+Each shot has two sections: what is visible and the inferred production method (with supporting evidence), followed by a recreation prompt. Sections are collapsed by default; expand to view.
 
 <details class="ref"><summary>#1 00:00.000–00:00.733 · 实拍 + 代码/剪辑叠加（文字标注、标题）；引入真实素材（实拍视频素材）</summary>
 
@@ -562,11 +562,11 @@
 
 </details>
 
-### 元数据线索
+### Metadata clues
 
 - 编码器：`Lavf61.7.100`
 
-### 说明
+### Notes
 
 - 确定性取证对「是否在动、是否整图推拉、是否渲染纹理、是否 24→30 帧率转换」很可靠；对实拍 / AI / 3D 的区分要靠看图（看图模型或 AI 助手复核），最好再自己对照截图看一眼。
 - 元数据经平台转码常被清除，缺失不代表没有。

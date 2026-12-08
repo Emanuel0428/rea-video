@@ -480,11 +480,11 @@ REF_TAG = re.compile(r"@(图片|视频)(\d+)")
 
 
 def _swap_line(sw: dict) -> str:
-    # the words describe what the shot shows, not an edit: Seedance-style models read 换成 / 替换 / 改成 as an edit task
-    f = sw.get("from") or T("主体", "subject")
-    t = sw.get("to") or sw.get("tag") or T("用户给的主体", "the user's subject")
-    return (T("原片里{f}的位置，这次是{t}", "where the source has {f}, this video has {t}", f=f, t=t)
-            + (T("（参考 {k}）", " (see {k})", k=sw["tag"]) if sw.get("tag") else ""))
+    # These words describe shot content, not an edit; Seedance-style models interpret replacement verbs as edit instructions.
+    f = sw.get("from") or T("subject", "subject")
+    t = sw.get("to") or sw.get("tag") or T("the user's subject", "the user's subject")
+    return (T("where the source has {f}, this video has {t}", "where the source has {f}, this video has {t}", f=f, t=t)
+            + (T(" (see {k})", " (see {k})", k=sw["tag"]) if sw.get("tag") else ""))
 
 
 def _format_audio_bits(x: dict, fmt: dict, en: bool) -> str:
@@ -494,7 +494,7 @@ def _format_audio_bits(x: dict, fmt: dict, en: bool) -> str:
     for s in x.get("sfx") or []:
         if en and not s.isascii():
             continue
-        bits.append(sfx_tpl.format(speaker="", lang="English", text=s, emotion="") if sfx_tpl else T("音效：{s}", "SFX: {s}", s=s))
+        bits.append(sfx_tpl.format(speaker="", lang="English", text=s, emotion="") if sfx_tpl else T("SFX: {s}", "SFX: {s}", s=s))
     dlg_tpl = fmt.get("dialogue_fmt")
     for idx, d in enumerate(x.get("dialogue") or [], 1):
         spk = d.get("speaker") or f"S{idx}"
@@ -546,20 +546,20 @@ def _draft(strategy: str, refs: list[dict], brief: list[dict], swaps: list[dict]
         vids = T("、", ", ").join(dict.fromkeys(r["tag"] for r in refs if r["tag"].startswith("@视频")))
         head = []
         if strategy == "edit":
-            head.append(T("{v} 是基准原片：严格锁死它的每一个切镜时间点、3D 机位运镜轨迹、主体朝向、肢体姿态变化节奏与背景空间构图，不做二次分镜重演；仅体现下面的增量设定变化",
+            head.append(T("{v} is the base video: strictly lock every shot-cut timestamp, 3D camera trajectory, subject orientation, body pose progression and spatial layout without re-staging actions; apply only the delta changes below",
                           "{v} is the base video: strictly lock every shot-cut timestamp, 3D camera trajectory, subject orientation, body pose progression and spatial layout without re-staging actions; apply only the delta changes below", v=vids or "@视频1"))
         elif strategy == "remix":
             if video_ref == "depth":
-                head.append(T("{v} 是这段的灰度深度控制视频：严格对齐它的镜头切点、推拉运镜轨迹、前景遮挡与三维空间纵深，不要渲染成黑白灰阶；人物外观、材质、色彩和光影完全按参考图与下面的描述全彩渲染",
+                head.append(T("{v} is a grayscale depth control video: strictly follow its shot cuts, camera movement, foreground occlusion and 3D spatial depth while rendering full rich color, lighting and textures from the reference images and descriptions below (never output grayscale)",
                               "{v} is a grayscale depth control video: strictly follow its shot cuts, camera movement, foreground occlusion and 3D spatial depth while rendering full rich color, lighting and textures from the reference images and descriptions below (never output grayscale)", v=vids))
             elif video_ref == "edge":
-                head.append(T("{v} 是这段的结构边缘控制视频：严格对齐它的镜头切点、轮廓构图比例、运镜和动作节奏，不要渲染成线框或黑白线条；色彩、材质和光影完全按参考图与下面的描述全彩渲染",
+                head.append(T("{v} is a structural edge control video: strictly follow its shot cuts, silhouette framing, camera movement and motion rhythm while rendering full rich color, lighting and textures from the reference images and descriptions below (never output wireframe or line-art)",
                               "{v} is a structural edge control video: strictly follow its shot cuts, silhouette framing, camera movement and motion rhythm while rendering full rich color, lighting and textures from the reference images and descriptions below (never output wireframe or line-art)", v=vids))
             else:
-                head.append(T("{v} 是原片：照它的分镜生成，镜头数、每个镜头的时长、景别、机位、运镜、动作和剪辑节奏都跟它一致，画面内容照下面写",
+                head.append(T("{v} is the source: follow its shots (count, length, size, camera, movement, action and cutting rhythm); the picture is as written below",
                               "{v} is the source: follow its shots (count, length, size, camera, movement, action and cutting rhythm); the picture is as written below", v=vids))
         elif strategy == "keyframes":
-            head.append(T("按下面的镜头顺序一次生成，镜头之间硬切；每个镜头的构图、景别和机位参考对应的原片画面图",
+            head.append(T("Generate the shots below in order in one go, hard cuts between them; each shot takes composition, size and camera from its source frame image",
                           "Generate the shots below in order in one go, hard cuts between them; each shot takes composition, size and camera from its source frame image"))
         head += [_swap_line(sw) for sw in swaps]
         # in first/last-frame or motion-locked edit mode, repeating static scene descriptions weakens motion/pose locking
@@ -568,22 +568,22 @@ def _draft(strategy: str, refs: list[dict], brief: list[dict], swaps: list[dict]
             if st:
                 head.append(st)
         if fmt.get("negatives_line", True):
-            head.append(T("画面里不要出现字幕、文字和水印", "No subtitles, captions or watermarks in the picture"))
+            head.append(T("No subtitles, captions or watermarks in the picture", "No subtitles, captions or watermarks in the picture"))
         lines = []
         if strategy == "edit" and not any(x.get("dialogue") or x.get("sfx") or x.get("composition") for x in brief):
-            lines.append(T("其余所有画面内容保持完全不变（所有切镜时刻、运镜、人物朝向姿态、动作幅度、服饰道具、场景与光影全部照旧）",
+            lines.append(T("Keep everything else the same (preserve every cut timestamp, camera movement, subject orientation, pose motion, outfit, props, scene and lighting unchanged)",
                            "Keep everything else the same (preserve every cut timestamp, camera movement, subject orientation, pose motion, outfit, props, scene and lighting unchanged)"))
         else:
             for i, x in enumerate(brief, 1):
                 if strategy == "edit":
-                    text = T("沿用 {v} 对应片段的全部机位运镜、主体朝向、动作姿态与光线构图，仅保持上述设定一致",
+                    text = T("Preserve the exact camera trajectory, subject orientation, pose motion and lighting layout of the matching segment in {v}, applying only the specified delta",
                              "Preserve the exact camera trajectory, subject orientation, pose motion and lighting layout of the matching segment in {v}, applying only the specified delta",
                              v=vids or "@视频1")
                     if x.get("composition"):
-                        text += T("（外观参考 {k}）", " (appearance reference: {k})", k=x["composition"])
+                        text += T(" (appearance reference: {k})", " (appearance reference: {k})", k=x["composition"])
                 elif strategy == "frames":
                     text = (x.get("motion_en") if en and x.get("motion_en") else x.get("motion") or x.get("action")) \
-                        or T("（缺镜头描述：先看图复核补写）", "(no description: write one in the image review)")
+                        or T("(no description: write one in the image review)", "(no description: write one in the image review)")
                     mv = x.get("camera_move_en") if en else x.get("camera_move")
                     if fmt.get("camera_brackets") and x.get("bracket") and "[" not in text:
                         text = f"{x['bracket']} {text}"
@@ -591,12 +591,12 @@ def _draft(strategy: str, refs: list[dict], brief: list[dict], swaps: list[dict]
                         text = mv + T("，", ", ") + text
                 else:
                     text = (x.get("action_en") if en and x.get("action_en") else x["action"]) \
-                        or T("（缺镜头描述：先看图复核补写）", "(no description: write one in the image review)")
+                        or T("(no description: write one in the image review)", "(no description: write one in the image review)")
                     framing = x.get("framing_en") if en else x.get("framing")
                     if strategy == "keyframes" and not x.get("composition") and framing:
                         text = framing + T("。", ". ") + text
                     if x.get("composition"):
-                        text += T("（构图参考 {k}）", " (composition: {k})", k=x["composition"])
+                        text += T(" (composition: {k})", " (composition: {k})", k=x["composition"])
                     if fmt.get("camera_brackets") and x.get("bracket") and "[" not in text:
                         text = f"{x['bracket']} {text}"
                 audio_tail = _format_audio_bits(x, fmt, en)
@@ -615,9 +615,9 @@ def _draft(strategy: str, refs: list[dict], brief: list[dict], swaps: list[dict]
                 elif len(brief) == 1:
                     lines.append(text)
                 elif strategy in ("remix", "edit"):
-                    lines.append(T("镜头{i}：{t}", "Shot {i}: {t}", i=i, t=text))
+                    lines.append(T("Shot {i}: {t}", "Shot {i}: {t}", i=i, t=text))
                 else:
-                    lines.append(T("镜头{i}（从 {a:.1f} 秒起）：{t}", "Shot {i} (from {a:.1f}s): {t}", i=i, a=a, t=text))
+                    lines.append(T("Shot {i} (from {a:.1f}s): {t}", "Shot {i} (from {a:.1f}s): {t}", i=i, a=a, t=text))
         sep = T("。", ". ")
         join_str = fmt.get("join") if isinstance(fmt.get("join"), str) else "\n"
         body_lines = join_str.join(ln.rstrip(".") + "." if join_str == " " and not ln.rstrip().endswith((".", "!", "?", '"')) else ln for ln in lines)
@@ -642,39 +642,39 @@ def _inputs(strategy: str, refs: list[dict], seg: list[dict], spec: dict, b: dic
     own = [r for r in refs if r.get("user")]
     kf = [r for r in refs if r.get("keyframe")]
     vids = [r for r in refs if r["tag"].startswith("@视频")]
-    out = [{"kind": "text", "need": "yes", "source": T("见下面的提示词", "see the prompt below"),
-            "why": T("按这个模型的写法写最终版（remake/prompts.json）", "final version in this model's format (remake/prompts.json)")}]
+    out = [{"kind": "text", "need": "yes", "source": T("see the prompt below", "see the prompt below"),
+            "why": T("final version in this model's format (remake/prompts.json)", "final version in this model's format (remake/prompts.json)")}]
     if vids:
         out.append({"kind": "ref_video", "need": "yes", "source": semi().join(f"`{r['tag']}` " + r["what"] for r in vids),
-                    "why": T("模型照它出同样的镜头切换、运镜和动作，一次出完这段的镜头", "the model copies its cuts, camera and action and makes the stretch in one go")})
+                    "why": T("the model copies its cuts, camera and action and makes the stretch in one go", "the model copies its cuts, camera and action and makes the stretch in one go")})
     if own:
         out.append({"kind": "ref_image", "need": "yes", "source": semi().join(f"`{r['tag']}` " + r["what"] for r in own),
-                    "why": T("换进去的人、动物、商品，跨镜头一致", "what is swapped in, the same in every shot")})
+                    "why": T("what is swapped in, the same in every shot", "what is swapped in, the same in every shot")})
     if kf:
-        out.append({"kind": "ref_image", "need": "yes", "source": T("原片镜头 {s} 的画面（擦掉字幕）", "source frames of shots {s} (subtitles erased)",
+        out.append({"kind": "ref_image", "need": "yes", "source": T("source frames of shots {s} (subtitles erased)", "source frames of shots {s} (subtitles erased)",
                                                                      s=join(f"#{r['keyframe']}" for r in kf)),
-                    "why": T("每个镜头一帧原片定构图和机位", "one source frame per shot fixes composition and camera")})
+                    "why": T("one source frame per shot fixes composition and camera", "one source frame per shot fixes composition and camera")})
     if strategy == "frames":
         r = seg[0]
-        out.append({"kind": "first_frame", "need": "yes", "source": T("原片 `{f}`（擦掉字幕；换人、换物时先照着重画）", "source `{f}` (subtitles erased; redraw it first when people or products change)",
+        out.append({"kind": "first_frame", "need": "yes", "source": T("source `{f}` (subtitles erased; redraw it first when people or products change)", "source `{f}` (subtitles erased; redraw it first when people or products change)",
                                                                        f=r["assets"]["first_frame"]),
-                    "why": T("锁住构图、景别和主体位置", "locks composition, size and subject position")})
+                    "why": T("locks composition, size and subject position", "locks composition, size and subject position")})
         rf = r.get("features") or {}
         moves = (rf.get("camera") not in (None, "static", "unknown")
                  or rf.get("camera_traj") not in (None, "static")
                  or rf.get("motion_regime") == "articulated_action")
         if spec["last"] and (moves or r["duration"] >= 3):
-            out.append({"kind": "last_frame", "need": "opt", "source": T("原片 `{f}`，处理同首帧", "source `{f}`, treated like the first frame", f=r["assets"]["last_frame"]),
-                        "why": T("有运镜或动作时给终点，动作和落幅更接近原片", "with a move, pinning the end keeps action and final framing close to the source")})
+            out.append({"kind": "last_frame", "need": "opt", "source": T("source `{f}`, treated like the first frame", "source `{f}`, treated like the first frame", f=r["assets"]["last_frame"]),
+                        "why": T("with a move, pinning the end keeps action and final framing close to the source", "with a move, pinning the end keeps action and final framing close to the source")})
     if b and spec.get("ref_audio") and (strategy != "frames" or not spec.get("exclusive")) and ((b.get("stems") or {}).get("ok")):
         vtype = (((b.get("sound_sources") or {}).get("format_context") or {}).get("video_type") or "")
         audio = b.get("audio") or {}
         if vtype == "music_mv" or any(r["base"]["label"] == "avatar" for r in seg):
-            out.append({"kind": "ref_audio", "need": "opt", "source": T("人声干声 `stems/vocals.wav`（换歌/换台词时传新干声）", "vocal stem `stems/vocals.wav` (or your new vocal track)"),
-                        "why": T("驱动演唱/说话口型与节奏对齐", "drives singing / lip-sync timing")})
+            out.append({"kind": "ref_audio", "need": "opt", "source": T("vocal stem `stems/vocals.wav` (or your new vocal track)", "vocal stem `stems/vocals.wav` (or your new vocal track)"),
+                        "why": T("drives singing / lip-sync timing", "drives singing / lip-sync timing")})
         elif audio.get("beat_synced_edit") and (audio.get("music") or {}).get("present"):
-            out.append({"kind": "ref_audio", "need": "opt", "source": T("配乐轨 `stems/music.wav`（或替换后的同 BPM 配乐）", "music stem `stems/music.wav` (or your replacement track at the same BPM)"),
-                        "why": T("辅助动作与切镜卡在节拍上", "helps align motion and cuts to the beat")})
+            out.append({"kind": "ref_audio", "need": "opt", "source": T("music stem `stems/music.wav` (or your replacement track at the same BPM)", "music stem `stems/music.wav` (or your replacement track at the same BPM)"),
+                        "why": T("helps align motion and cuts to the beat", "helps align motion and cuts to the beat")})
     return out
 
 
@@ -698,9 +698,9 @@ def build_unit(seg: list[dict], k: int, strategy: str, spec: dict, own: list[dic
     if strategy in ("remix", "edit"):
         each = min(REF_CLIP_S, spec["ref_total"])
         v_desc_tpl = {
-            "depth": (T("原片 {s} 的灰度深度控制视频（只参考空间景深、运镜与切镜节奏）", "grayscale depth video of {s} (3D spatial depth, camera and cuts only)"), "depth"),
-            "edge": (T("原片 {s} 的结构边缘控制视频（只参考轮廓构图、运镜与切镜节奏）", "structural edge video of {s} (silhouette framing, camera and cuts only)"), "edge"),
-            "source": (T("原片 {s}（擦掉字幕和贴纸）", "source {s} (subtitles and stickers erased)"), "source"),
+            "depth": (T("grayscale depth video of {s} (3D spatial depth, camera and cuts only)", "grayscale depth video of {s} (3D spatial depth, camera and cuts only)"), "depth"),
+            "edge": (T("structural edge video of {s} (silhouette framing, camera and cuts only)", "structural edge video of {s} (silhouette framing, camera and cuts only)"), "edge"),
+            "source": (T("source {s} (subtitles and stickers erased)", "source {s} (subtitles and stickers erased)"), "source"),
         }
         for part in range(parts):
             a0 = t0 + dur * part / parts
@@ -709,7 +709,7 @@ def build_unit(seg: list[dict], k: int, strategy: str, spec: dict, own: list[dic
                 span_s = join(f"{a:.1f}–{z:.1f}s" for a, z in rr)
                 desc_txt, vkind = v_desc_tpl.get(eff_vref, v_desc_tpl["source"])
                 refs.append({"tag": f"@视频{c}", "part": part + 1, "ranges": rr, "video_kind": vkind,
-                             "what": (T("第 {k} 次：", "call {k}: ", k=part + 1) if parts > 1 else "") + desc_txt.format(s=span_s)})
+                             "what": (T("call {k}: ", "call {k}: ", k=part + 1) if parts > 1 else "") + desc_txt.format(s=span_s)})
         # For appearance-free control videos (depth / edge) or edit_v2v without global swap image, attach per-shot appearance keyframes if available
         if eff_vref in ("depth", "edge") and can_ref_img and not own:
             room = max(0, planned_images(spec) - sum(1 for x in refs if x["tag"].startswith("@图片")))
@@ -720,7 +720,7 @@ def build_unit(seg: list[dict], k: int, strategy: str, spec: dict, own: list[dic
                 tag = f"@图片{sum(1 for x in refs if x['tag'].startswith('@图片')) + 1}"
                 keyframe_tag[r["index"]] = tag
                 refs.append({"tag": tag, "keyframe": r["index"], "t": round(r["start"] + min(0.3, r["duration"] / 2), 3),
-                             "what": T("镜头 #{i} 的首帧外观参考图（优先读 remake/redrawn/shot{i:03d}.png）", "appearance keyframe for shot #{i} (uses remake/redrawn/shot{i:03d}.png when present)", i=r["index"])})
+                             "what": T("appearance keyframe for shot #{i} (uses remake/redrawn/shot{i:03d}.png when present)", "appearance keyframe for shot #{i} (uses remake/redrawn/shot{i:03d}.png when present)", i=r["index"])})
     elif strategy == "keyframes":
         # image slots left after the user's own: when they run short, the longest shots keep their source frame and the
         # rest get their framing in words (a call kept whole beats a frame for every shot when subjects have no image)
@@ -732,7 +732,7 @@ def build_unit(seg: list[dict], k: int, strategy: str, spec: dict, own: list[dic
             tag = f"@图片{sum(1 for x in refs if x['tag'].startswith('@图片')) + 1}"
             keyframe_tag[r["index"]] = tag
             refs.append({"tag": tag, "keyframe": r["index"], "t": round(r["start"] + min(0.3, r["duration"] / 2), 3),
-                         "what": T("原片镜头 #{i} 的画面（擦掉字幕）：只参考构图、景别和机位", "source shot #{i} (subtitles erased): composition, size and camera only", i=r["index"])})
+                         "what": T("source shot #{i} (subtitles erased): composition, size and camera only", "source shot #{i} (subtitles erased): composition, size and camera only", i=r["index"])})
     can_audio = effective_native_audio(spec, strategy)
     vsrc = (((b or {}).get("sound_sources") or {}).get("voice") or {}).get("source")
     want_dlg = can_audio and (vsrc == "ai_video_native" or bool(((b or {}).get("intent") or {}).get("native_dialogue")))
@@ -756,10 +756,10 @@ def build_unit(seg: list[dict], k: int, strategy: str, spec: dict, own: list[dic
         unit["acting"] = acting
     if unframed:
         unit["unframed"] = unframed
-        unit["note"] = T("参考图名额不够：镜头 {s} 没配原片画面，构图写在提示词里", "not enough image slots: shots {s} have no source frame, their framing is written in the prompt",
+        unit["note"] = T("not enough image slots: shots {s} have no source frame, their framing is written in the prompt", "not enough image slots: shots {s} have no source frame, their framing is written in the prompt",
                          s=shot_ids(unframed))
     if len(ranges) > 1:
-        unit["note"] = (unit.get("note", "") + semi() if unit.get("note") else "") + T("这几镜在成片里被插入画面隔开：连着生成，剪辑时把插入画面放回去",
+        unit["note"] = (unit.get("note", "") + semi() if unit.get("note") else "") + T("these shots are separated by inserts in the cut: generate them together and put the inserts back in the edit",
                          "these shots are separated by inserts in the cut: generate them together and put the inserts back in the edit")
     return unit
 
@@ -782,9 +782,9 @@ def _fallback_image_prompt(r: dict, style_str: str, aspect_ratio: str) -> str:
     p = shot_prompts(r)
     if lang() == "zh" and p.get("image_prompt"):
         return p["image_prompt"]
-    orient = {"9:16": T("竖屏 9:16", "Vertical 9:16"), "16:9": T("横屏 16:9", "Horizontal 16:9"),
-              "1:1": T("方形 1:1", "Square 1:1"), "3:4": T("竖屏 3:4", "Vertical 3:4"),
-              "4:3": T("横屏 4:3", "Horizontal 4:3")}.get(aspect_ratio, aspect_ratio)
+    orient = {"9:16": T("Vertical 9:16", "Vertical 9:16"), "16:9": T("Horizontal 16:9", "Horizontal 16:9"),
+              "1:1": T("Square 1:1", "Square 1:1"), "3:4": T("Vertical 3:4", "Vertical 3:4"),
+              "4:3": T("Horizontal 4:3", "Horizontal 4:3")}.get(aspect_ratio, aspect_ratio)
     fr_loc, fr_en = framing_words(r)
     fr = fr_en if lang() == "en" else fr_loc
     desc = (p.get("video_prompt_en") if lang() == "en" else None) or shot_description(r) or _shot_text(r)
@@ -811,7 +811,7 @@ def build_image_tasks(b: dict, units: list[dict], intent: dict) -> list[dict]:
         if len(c_shots) >= 2:
             anchor = c_shots[0]
             anchor_shots.add(anchor)
-            cname = str(ch.get("name") or ch.get("id") or T("主角", "character"))
+            cname = str(ch.get("name") or ch.get("id") or T("character", "character"))
             for s_idx in c_shots[1:]:
                 recurring_anchor.setdefault(s_idx, (anchor, cname))
     tasks: list[dict] = []
@@ -825,70 +825,70 @@ def build_image_tasks(b: dict, units: list[dict], intent: dict) -> list[dict]:
         base_p = _fallback_image_prompt(r, style_str, ar)
         if swaps:
             method = "i2i"
-            method_zh = T("图生图（保留原片构图换主体）", "image-to-image (keep composition, swap subject)")
+            method_zh = T("image-to-image (keep composition, swap subject)", "image-to-image (keep composition, swap subject)")
             ctrl_ref = f"remake/refs/shot{idx:03d}_{img_ref}.jpg" if img_ref in ("depth", "edge") else first_ref
-            refs_in = ([f"`{ctrl_ref}`" + (T("（结构控制图定空间构图）", " (structural control frame for spatial layout)") if img_ref in ("depth", "edge")
-                                           else T("（原片首帧定构图与光影）", " (source first frame for composition and lighting)"))] if ctrl_ref else [])
-            refs_in += [f"`{Path(s['image']).name}`" + (T("（{w}）", " ({w})", w=s.get("to") or T("替换主体", "replacement subject"))) for s in swaps if s.get("image")]
+            refs_in = ([f"`{ctrl_ref}`" + (T(" (structural control frame for spatial layout)", " (structural control frame for spatial layout)") if img_ref in ("depth", "edge")
+                                           else T(" (source first frame for composition and lighting)", " (source first frame for composition and lighting)"))] if ctrl_ref else [])
+            refs_in += [f"`{Path(s['image']).name}`" + (T("（{w}）", " ({w})", w=s.get("to") or T("replacement subject", "replacement subject"))) for s in swaps if s.get("image")]
             swap_txt = semi().join(_swap_line(s) for s in swaps)
             prompt = (f"{swap_txt}。{base_p}" if lang() == "zh" else f"{swap_txt}. {base_p}").strip(" 。.")
         elif idx in recurring_anchor:
             anchor, cname = recurring_anchor[idx]
             method = "i2i"
-            method_zh = T("图生图 / 多图参考生图（锁角色外观）", "image-to-image / reference edit (lock character look)")
-            refs_in = [T("镜头 #{a} 生成的首帧基准图（锁 {n} 外观服饰）", "anchor frame from shot #{a} (locks {n} look and outfit)", a=anchor, n=cname)]
+            method_zh = T("image-to-image / reference edit (lock character look)", "image-to-image / reference edit (lock character look)")
+            refs_in = [T("anchor frame from shot #{a} (locks {n} look and outfit)", "anchor frame from shot #{a} (locks {n} look and outfit)", a=anchor, n=cname)]
             if img_ref in ("depth", "edge"):
-                refs_in.append(f"`remake/refs/shot{idx:03d}_{img_ref}.jpg`" + T("（结构控制图定本镜景别与机位）", " (structural frame for shot framing and pose)"))
+                refs_in.append(f"`remake/refs/shot{idx:03d}_{img_ref}.jpg`" + T(" (structural frame for shot framing and pose)", " (structural frame for shot framing and pose)"))
             elif img_ref != "none" and first_ref:
-                refs_in.append(f"`{first_ref}`" + T("（原片首帧：对照本镜景别与构图）", " (source first frame: shot framing and pose reference)"))
-            prefix = T("保持与镜头 #{a} 基准图完全一致的人物五官与服装：", "Keep the exact facial features and outfit from shot #{a}'s anchor image: ", a=anchor)
+                refs_in.append(f"`{first_ref}`" + T(" (source first frame: shot framing and pose reference)", " (source first frame: shot framing and pose reference)"))
+            prefix = T("Keep the exact facial features and outfit from shot #{a}'s anchor image: ", "Keep the exact facial features and outfit from shot #{a}'s anchor image: ", a=anchor)
             prompt = (prefix + base_p).strip()
         elif img_ref == "none":
             method = "t2i"
-            method_zh = (T("纯文生图（不垫原片帧；兼作后续镜头角色基准图）", "pure text-to-image (no source frame; serves as character anchor)")
+            method_zh = (T("pure text-to-image (no source frame; serves as character anchor)", "pure text-to-image (no source frame; serves as character anchor)")
                          if idx in anchor_shots else
-                         T("纯文生图（不垫原片帧，完全凭提示词独立生成）", "pure text-to-image (independent generation without source frame)"))
+                         T("pure text-to-image (independent generation without source frame)", "pure text-to-image (independent generation without source frame)"))
             refs_in = []
             prompt = base_p
         elif img_ref == "source":
             method = "i2i"
-            method_zh = T("图生图（垫擦除字幕的原片首帧：锁渲染介质、光影反差、景深散景与机位，重绘全新角色与主体）",
+            method_zh = T("image-to-image (from cleaned source first frame: lock rendering medium, lighting contrast, DOF bokeh and camera angle, redraw new subject)",
                           "image-to-image (from cleaned source first frame: lock rendering medium, lighting contrast, DOF bokeh and camera angle, redraw new subject)")
             clean_ref = f"remake/refs/shot{idx:03d}_clean.jpg"
-            refs_in = [f"`{clean_ref}`" + T("（已擦除字幕的原片首帧）", " (cleaned source first frame)")]
-            prefix = T("严格继承参考图的渲染介质质感、光影反差、景深散景与机位仰俯角，将人物与主体替换为全新设计：",
+            refs_in = [f"`{clean_ref}`" + T(" (cleaned source first frame)", " (cleaned source first frame)")]
+            prefix = T("Strictly inherit the reference image's rendering medium, lighting contrast, depth-of-field bokeh and camera angle while replacing the character and subject with a fresh design: ",
                        "Strictly inherit the reference image's rendering medium, lighting contrast, depth-of-field bokeh and camera angle while replacing the character and subject with a fresh design: ")
             prompt = (prefix + base_p).strip()
         elif img_ref in ("depth", "edge"):
             method = "i2i"
-            kind_lbl = T("深度图", "depth map") if img_ref == "depth" else T("软边缘图", "soft-edge map")
-            method_zh = T("结构参考图生图（垫原片首帧{k}：锁三维构图比例，彻底剥离原片像素与文字）",
+            kind_lbl = T("depth map", "depth map") if img_ref == "depth" else T("soft-edge map", "soft-edge map")
+            method_zh = T("structure-guided I2I (from source {k}: lock 3D spatial layout, strip source pixels and text)",
                           "structure-guided I2I (from source {k}: lock 3D spatial layout, strip source pixels and text)", k=kind_lbl)
             ctrl_ref = f"remake/refs/shot{idx:03d}_{img_ref}.jpg"
-            refs_in = [f"`{ctrl_ref}`" + T("（本镜首帧{k}）", " (shot first-frame {k})", k=kind_lbl)]
-            prefix = T("按参考{k}的空间前后层次、主体比例与机位构图进行全彩高精度渲染（不要输出黑白灰阶或线框）：",
+            refs_in = [f"`{ctrl_ref}`" + T(" (shot first-frame {k})", " (shot first-frame {k})", k=kind_lbl)]
+            prefix = T("Follow the reference {k} for 3D spatial layering, subject scale and camera framing while rendering full rich color and textures (never output grayscale or wireframe): ",
                        "Follow the reference {k} for 3D spatial layering, subject scale and camera framing while rendering full rich color and textures (never output grayscale or wireframe): ", k=kind_lbl)
             prompt = (prefix + base_p).strip()
         else:
             method = "t2i"
-            method_zh = (T("文生图（兼作后续镜头角色基准图）", "text-to-image (also serves as character anchor image)")
+            method_zh = (T("text-to-image (also serves as character anchor image)", "text-to-image (also serves as character anchor image)")
                          if idx in anchor_shots else
-                         T("文生图（或垫原片首帧做构图参考图生图）", "text-to-image (or low-denoise I2I from source frame)"))
-            refs_in = ([f"`{first_ref}`" + T("（原片首帧：构图与画风对照）", " (source first frame: composition and style reference)")] if first_ref else [])
+                         T("text-to-image (or low-denoise I2I from source frame)", "text-to-image (or low-denoise I2I from source frame)"))
+            refs_in = ([f"`{first_ref}`" + T(" (source first frame: composition and style reference)", " (source first frame: composition and style reference)")] if first_ref else [])
             prompt = base_p
-        tasks.append({"shot": idx, "role": "first_frame", "role_zh": T("首帧图", "first frame"),
+        tasks.append({"shot": idx, "role": "first_frame", "role_zh": T("first frame", "first frame"),
                       "method": method, "method_zh": method_zh, "image_ref": img_ref, "refs": refs_in, "prompt": prompt,
                       "source_frame": first_ref, "t": round(r["start"] + min(0.25, r["duration"] / 3), 3),
                       "target": f"remake/redrawn/shot{idx:03d}.png"})
         if u.get("strategy") == "frames" and wants_last_frame(u):
             last_ref = (r.get("assets") or {}).get("last_frame") or ""
-            l_refs = [T("本镜已生成的首帧图", "this shot's generated first frame")]
+            l_refs = [T("this shot's generated first frame", "this shot's generated first frame")]
             if last_ref:
-                l_refs.append(f"`{last_ref}`" + T("（原片尾帧落幅对照）", " (source last-frame framing reference)"))
-            tasks.append({"shot": idx, "role": "last_frame", "role_zh": T("尾帧图", "last frame"),
-                          "method": "i2i", "method_zh": T("图生图（由首帧推尾帧状态）", "image-to-image (derive end state from first frame)"),
+                l_refs.append(f"`{last_ref}`" + T(" (source last-frame framing reference)", " (source last-frame framing reference)"))
+            tasks.append({"shot": idx, "role": "last_frame", "role_zh": T("last frame", "last frame"),
+                          "method": "i2i", "method_zh": T("image-to-image (derive end state from first frame)", "image-to-image (derive end state from first frame)"),
                           "refs": l_refs,
-                          "prompt": T("在本镜首帧图基础上，按动作结束状态微调画面落幅：{m}",
+                          "prompt": T("From this shot's first frame, adjust to the ending pose and framing: {m}",
                                       "From this shot's first frame, adjust to the ending pose and framing: {m}",
                                       m=_motion_text(r, en=lang() == "en")),
                           "source_frame": last_ref, "target": f"remake/redrawn/{u['id']}_last.png"})
@@ -911,11 +911,11 @@ def _apply_adapt(u: dict, adapt: list[dict], units: list[dict] | None = None) ->
     u["adapt"] = mine
     lines = []
     for x in mine:
-        when = (T("第 {t:.1f} 秒", "At {t:.1f}s", t=max(0.0, x["at"] - u["start"])) if x.get("at") is not None
-                else T("整段", "Throughout"))
-        was = T("（原片：{s}）", " (source: {s})", s=x["source"]) if x.get("source") else ""
+        when = (T("At {t:.1f}s", "At {t:.1f}s", t=max(0.0, x["at"] - u["start"])) if x.get("at") is not None
+                else T("Throughout", "Throughout"))
+        was = T(" (source: {s})", " (source: {s})", s=x["source"]) if x.get("source") else ""
         lines.append(T("{w}{was}：{n}", "{w}{was}: {n}", w=when, was=was, n=x["now"]))
-    u["draft"] = u["draft"].rstrip() + "\n" + T("动作按新主体改写，以这里为准：", "Actions rewritten for the new subject; these win over the source: ") + semi().join(lines)
+    u["draft"] = u["draft"].rstrip() + "\n" + T("Actions rewritten for the new subject; these win over the source: ", "Actions rewritten for the new subject; these win over the source: ") + semi().join(lines)
 
 
 def plan_generation(b: dict, model: dict | None, intent: dict, new_scene: set[int], style, skip: set[int],
@@ -937,7 +937,7 @@ def plan_generation(b: dict, model: dict | None, intent: dict, new_scene: set[in
         if s.get("image"):
             tag = f"@图片{len(own) + 1}"
             own.append({"tag": tag, "user": True, "path": s["image"],
-                        "what": (s["to"] or T("用户给的参考图", "the user's reference image")) + (T("（替换原片的{f}）", " (replaces the source's {f})", f=s["from"]) if s["from"] else "")})
+                        "what": (s["to"] or T("the user's reference image", "the user's reference image")) + (T(" (replaces the source's {f})", " (replaces the source's {f})", f=s["from"]) if s["from"] else "")})
         if s["from"] or s["to"]:
             swaps.append({"from": s["from"], "to": s["to"], "tag": tag})
     gen_shot_ids = [r["index"] for r in b["shots"] if r["base"]["label"] in labels and r["index"] not in skip]
@@ -997,17 +997,17 @@ def lint(text: str, n_images: int, n_videos: int, notes: dict | None) -> list[tu
     imgs = [int(x) for p in TAG_RES for x in re.findall(p, text)] + [int(x) + 1 for x in re.findall(ZERO_TAG_RE, text)]
     vids = [int(x) for p in VIDEO_TAG_RES for x in re.findall(p, text)]
     if imgs and max(imgs) > n_images:
-        errs.append(T("提到了第 {k} 张图，但只传 {n} 张", "refers to image {k} but only {n} are sent", k=max(imgs), n=n_images))
+        errs.append(T("refers to image {k} but only {n} are sent", "refers to image {k} but only {n} are sent", k=max(imgs), n=n_images))
     if vids and max(vids) > n_videos:
-        errs.append(T("提到了第 {k} 段视频，但只传 {n} 段", "refers to video {k} but only {n} are sent", k=max(vids), n=n_videos))
+        errs.append(T("refers to video {k} but only {n} are sent", "refers to video {k} but only {n} are sent", k=max(vids), n=n_videos))
     if rules.get("max_cjk") and len(re.findall(r"[\u3400-\u9fff]", text)) > int(rules["max_cjk"]):
-        errs.append(T("中文 {n} 字，超过这个模型的 {m} 字", "{n} Chinese characters, over this model's {m}",
+        errs.append(T("{n} Chinese characters, over this model's {m}", "{n} Chinese characters, over this model's {m}",
                       n=len(re.findall(r"[\u3400-\u9fff]", text)), m=rules["max_cjk"]))
     if rules.get("max_chars") and len(text) > int(rules["max_chars"]):
-        errs.append(T("{n} 字符，超过这个模型的 {m}", "{n} characters, over this model's {m}", n=len(text), m=rules["max_chars"]))
+        errs.append(T("{n} characters, over this model's {m}", "{n} characters, over this model's {m}", n=len(text), m=rules["max_chars"]))
     for need in rules.get("require") or []:
         if need not in text:
-            errs.append(T("缺少「{x}」", "missing “{x}”", x=need))
+            errs.append(T("missing “{x}”", "missing “{x}”", x=need))
     warns = []
     for f in rules.get("forbid") or []:
         if not isinstance(f, dict) or not f.get("re") or (f.get("when") == "refs" and not (n_images or n_videos)):
@@ -1020,7 +1020,7 @@ def lint(text: str, n_images: int, n_videos: int, notes: dict | None) -> list[tu
         body = re.sub(r"<d>.*?</d>|\"[^\"]*\"", "", text, flags=re.S)  # dialogue and on-screen text keep their own language
         cjk = len(re.findall(r"[㐀-鿿]", body))
         if cjk > 0.05 * max(1, len(body)):
-            errs.append(T("这个模型的提示词要用英文（台词和画面文字除外）", "this model's prompts should be in English (dialogue and on-screen text aside)"))
+            errs.append(T("this model's prompts should be in English (dialogue and on-screen text aside)", "this model's prompts should be in English (dialogue and on-screen text aside)"))
     return [("error", e) for e in errs] + [("warn", w) for w in warns]
 
 
@@ -1114,61 +1114,62 @@ def checks(plan: dict, intent: dict, prompts: dict[str, str], notes: dict | None
         out.append({"level": level, "msg": msg, **({"unit": unit} if unit else {})})
 
     if intent.get("error"):
-        add("error", T("remake/intent.yaml 读不了：{e}", "remake/intent.yaml cannot be read: {e}", e=intent["error"]))
+        add("error", T("remake/intent.yaml cannot be read: {e}", "remake/intent.yaml cannot be read: {e}", e=intent["error"]))
     if intent.get("generate") == "all" and not intent.get("swaps"):
-        add("warn", T("整条重做，但意图里没写要换什么（swaps）", "the whole video is remade but the intent lists nothing to swap (swaps)"))
+        add("warn", T("the whole video is remade but the intent lists nothing to swap (swaps)", "the whole video is remade but the intent lists nothing to swap (swaps)"))
     if intent.get("swaps") and "adapt" not in intent:
-        add("warn", T("换了主体，但还没核对原片动作对新主体是否成立（intent.yaml 的 adapt）：逐镜看原片里人碰到被换主体的动作"
-                      "（拉开 / 拉拉链 / 掀起 / 插兜 / 拿起 / 打开 / 倒出 / 咬一口），新主体的结构、状态、重量做不到或会变样的，写成 adapt 改写；都成立就写 adapt: []",
+        add("warn", T("subjects are swapped but the source actions were not checked against the new subject (intent.yaml adapt): go through every "
+                      "action that touches the swapped subject (open, zip, lift, pocket, pick up, pour, bite); write the ones the new subject's "
+                      "structure, state or weight cannot do as adapt rewrites, or adapt: [] if all hold",
                       "subjects are swapped but the source actions were not checked against the new subject (intent.yaml adapt): go through every "
                       "action that touches the swapped subject (open, zip, lift, pocket, pick up, pour, bite); write the ones the new subject's "
                       "structure, state or weight cannot do as adapt rewrites, or adapt: [] if all hold"))
     stray = [x for x in intent.get("adapt") or [] if x.get("at") is not None and not any(u.get("adapt") and x in u["adapt"] for u in plan.get("units") or [])]
     if stray:
-        add("warn", T("adapt 里这些秒数不在任何生成单元里，没写进提示词：{a}", "these adapt times fall in no generation unit and were not written into a prompt: {a}",
+        add("warn", T("these adapt times fall in no generation unit and were not written into a prompt: {a}", "these adapt times fall in no generation unit and were not written into a prompt: {a}",
                       a=semi().join(f"{x['at']:g}s" for x in stray)))
     for s in intent.get("swaps") or []:
         if s.get("image") and not Path(s["image"]).is_file():
-            add("error", T("参考图找不到，请重新提供：{p}", "reference image missing, provide it again: {p}", p=Path(s["image"]).name))
+            add("error", T("reference image missing, provide it again: {p}", "reference image missing, provide it again: {p}", p=Path(s["image"]).name))
     if spec.get("multi_ref") and not spec.get("images_stated"):
-        add("warn", T("能力地图没写这个模型最多几张参考图，按 {n} 张排的；查到实际数后补进模型资料", "the capability map has no image limit for this model; planned for {n}, add the real one", n=UNKNOWN_IMAGES))
+        add("warn", T("the capability map has no image limit for this model; planned for {n}, add the real one", "the capability map has no image limit for this model; planned for {n}, add the real one", n=UNKNOWN_IMAGES))
     has_swap_img = any(s.get("image") for s in intent.get("swaps") or [])
     no_ref_img = not spec.get("multi_ref") and int(spec.get("images") or 0) <= 0
     if has_swap_img and (spec.get("exclusive") and plan.get("strategy") == "frames" or no_ref_img):
-        add("warn", T("当前模型在首尾帧模式下不接收额外参考图：先把替换主体画进每段的参考帧（存进 remake/redrawn/，文件名见各单元的提示）再生成",
+        add("warn", T("in first/last-frame mode this model takes no extra reference images: redraw each part's reference frames with the swapped subject first (into remake/redrawn/, named in each unit's warning)",
                       "in first/last-frame mode this model takes no extra reference images: redraw each part's reference frames with the swapped subject first (into remake/redrawn/, named in each unit's warning)")
             if plan.get("strategy") == "frames" else
-            T("当前模型不接收参考图：提示词里只保留文字描述，需要严格锁外观时请换支持参考图或首帧的模型",
+            T("this model takes no reference images: only the text description is used; pick a model with reference images or first-frame input to lock appearance",
               "this model takes no reference images: only the text description is used; pick a model with reference images or first-frame input to lock appearance"))
     want_vref = str(intent.get("video_ref") or "")
     if want_vref in ("depth", "edge") and plan.get("video_ref") != want_vref:
-        add("warn", T("要求用{v}视频当参考，但这个模型不吃控制视频（video.control_video），这次没用；要用就换声明了 video.control_video 的模型",
+        add("warn", T("a {v} control video was asked for, but this model takes no control video (video.control_video), so it was not used; pick a model that declares video.control_video",
                       "a {v} control video was asked for, but this model takes no control video (video.control_video), so it was not used; pick a model that declares video.control_video",
-                      v=T("深度", "depth") if want_vref == "depth" else T("轮廓线", "edge")))
+                      v=T("depth", "depth") if want_vref == "depth" else T("edge", "edge")))
     for u in units:
         n_img, n_vid = len(unit_images(u)), len({r["tag"] for r in u["refs"] if r["tag"].startswith("@视频")})
         if u.get("strategy") == "keyframes" and len(u.get("shots") or []) > 1 and not spec.get("pinned_keyframes") and plan.get("discontinuous_montage"):
             m_name = u.get("model_name") or u.get("model") or "?"
-            add("warn", T("{u} 把多个无共享角色、跨场景的独立镜头合进了 {m} 的无时间戳多图池（video.multi_reference），容易跨镜头串角色或丢失首帧朝向：建议改用 --strategy frames 逐镜锁首尾帧，或改用 --strategy edit 锁原片动作",
+            add("warn", T("{u} packs disjoint multi-character shots into {m}'s unpinned image pool (video.multi_reference), risking cross-shot identity bleed and unpinned poses: prefer --strategy frames or --strategy edit",
                           "{u} packs disjoint multi-character shots into {m}'s unpinned image pool (video.multi_reference), risking cross-shot identity bleed and unpinned poses: prefer --strategy frames or --strategy edit",
                           u=u["id"], m=m_name), u["id"])
         if spec.get("images") is not None and n_img > max(spec["images"], 0) and (n_img or spec.get("multi_ref")):
-            add("error", T("{u} 要传 {n} 张图，超过这个模型的 {m} 张", "{u} sends {n} images, over this model's {m}", u=u["id"], n=n_img, m=spec["images"]), u["id"])
+            add("error", T("{u} sends {n} images, over this model's {m}", "{u} sends {n} images, over this model's {m}", u=u["id"], n=n_img, m=spec["images"]), u["id"])
         for part in sorted({r.get("part", 1) for r in u["refs"] if r["tag"].startswith("@视频")}):
             part_vids = [r for r in u["refs"] if r["tag"].startswith("@视频") and r.get("part", 1) == part]
             if len(part_vids) > max(1, int(spec.get("ref_videos") or 1)):
-                add("error", T("{u} 单次要传 {n} 段参考视频，超过这个模型的 {m} 段", "{u} sends {n} reference clips in one call, over this model's {m}",
+                add("error", T("{u} sends {n} reference clips in one call, over this model's {m}", "{u} sends {n} reference clips in one call, over this model's {m}",
                                u=u["id"], n=len(part_vids), m=spec.get("ref_videos", 1)), u["id"])
             secs = sum(z - a for r in part_vids for a, z in r["ranges"])
             if secs > spec.get("ref_total", 1e9) + 1e-3:
-                add("error", T("{u} 参考视频共 {s:.1f} 秒，超过这个模型的 {m:.0f} 秒", "{u} has {s:.1f}s of reference video, over this model's {m:.0f}s",
+                add("error", T("{u} has {s:.1f}s of reference video, over this model's {m:.0f}s", "{u} has {s:.1f}s of reference video, over this model's {m:.0f}s",
                                u=u["id"], s=secs, m=spec["ref_total"]), u["id"])
         if u["generate_s"] < SHORT_UNIT_S:
-            add("warn", T("{u} 只有 {d:.1f} 秒：单独生成不稳，按模型最短时长生成后剪短，或和相邻镜头合到一起",
+            add("warn", T("{u} is only {d:.1f}s: unstable on its own; generate the model's minimum and trim, or join it with a neighbour",
                           "{u} is only {d:.1f}s: unstable on its own; generate the model's minimum and trim, or join it with a neighbour", u=u["id"], d=u["generate_s"]), u["id"])
         stale_frames = _unredrawn_frame_names(u, root) if intent.get("swaps") else []
         if stale_frames:
-            add("warn", T("{u} 的参考帧还是原片里被替换的主体，模型会在镜头中途变来变去：先照换入的主体重画，存成 remake/redrawn/{f}.png",
+            add("warn", T("{u}'s reference frames still show the subject being swapped, so the model may morph it mid-shot: redraw them with the new subject as remake/redrawn/{f}.png",
                           "{u}'s reference frames still show the subject being swapped, so the model may morph it mid-shot: redraw them with the new subject as remake/redrawn/{f}.png",
                           u=u["id"], f="|".join(stale_frames)), u["id"])
         if spec.get("no_real_faces"):
@@ -1178,34 +1179,34 @@ def checks(plan: dict, intent: dict, prompts: dict[str, str], notes: dict | None
                           if x.get("real_face") and (n_vid > 0 or frames_unredrawn or x["shot"] in framed_shots)]
             if face_shots:
                 m_name = u.get("model_name") or u.get("model") or "?"
-                add("warn", T("{u}：{m} 不收带真人脸的参考图或参考视频（镜头 {s} 含实拍/真人画面），请先把参考帧重画成虚拟/授权形象存入 remake/redrawn/，或换其他模型",
+                add("warn", T("{u}: {m} rejects reference images or videos with real human faces (shots {s} show filmed / real people); redraw frames into remake/redrawn/ or pick another model",
                               "{u}: {m} rejects reference images or videos with real human faces (shots {s} show filmed / real people); redraw frames into remake/redrawn/ or pick another model",
                               u=u["id"], m=m_name, s=shot_ids(face_shots)), u["id"])
         final = prompts.get(u["id"])
         if not final:
             m = u.get("model_name") or u.get("model") or "?"
-            add("warn", T("{u} 还是工具草稿（已按 {m} 的格式排好）：对照它的写法核对、改好后放进 remake/prompts.json",
+            add("warn", T("{u} still has the tool's draft (already in {m}'s layout): check it against the model's notes and put the final into remake/prompts.json",
                           "{u} still has the tool's draft (already in {m}'s layout): check it against the model's notes and put the final into remake/prompts.json", u=u["id"], m=m)
                 if u.get("draft_format") else
-                T("{u} 还是通用草稿：按 {m} 的写法写好最终提示词，放进 remake/prompts.json", "{u} still has the generic draft: write the final prompt in {m}'s format into remake/prompts.json", u=u["id"], m=m), u["id"])
+                T("{u} still has the generic draft: write the final prompt in {m}'s format into remake/prompts.json", "{u} still has the generic draft: write the final prompt in {m}'s format into remake/prompts.json", u=u["id"], m=m), u["id"])
         draft_or_final = final or u.get("draft") or ""
         for lv, e in lint(draft_or_final, n_img, n_vid, notes):
             if final or lv == "warn":  # a draft is the tool's own wording: only its risks are worth a line
                 add(lv, f"{u['id']}: {e}", u["id"])
             elif not final and ((notes or {}).get("lint") or {}).get("language") == "en" and ("英文" in e or "English" in e):
-                add("warn", T("{u} 的草稿里还带有中文（如替换主体或镜头描述），这个模型要求英文提示词：请翻译后写入 remake/prompts.json，或运行 rea-video plan --rewrite-prompts",
+                add("warn", T("{u}'s draft still contains non-English text, while this model expects English prompts: translate it into remake/prompts.json or run rea-video plan --rewrite-prompts",
                               "{u}'s draft still contains non-English text, while this model expects English prompts: translate it into remake/prompts.json or run rea-video plan --rewrite-prompts", u=u["id"]), u["id"])
         if final:
             n = shots_written(final)
             if n and len(u["shots"]) > 1 and n != len(u["shots"]):  # written for another split of the shots
-                add("error", T("{u} 的最终提示词写了 {n} 个镜头，单元里有 {m} 个：按现在的单元重写", "{u}'s final prompt numbers {n} shots but the unit has {m}: rewrite it for the current unit",
+                add("error", T("{u}'s final prompt numbers {n} shots but the unit has {m}: rewrite it for the current unit", "{u}'s final prompt numbers {n} shots but the unit has {m}: rewrite it for the current unit",
                                u=u["id"], n=n, m=len(u["shots"])), u["id"])
     stale = sorted(set(prompts) - {u["id"] for u in units})
     if stale:
-        add("warn", T("remake/prompts.json 里的 {s} 已经不在方案里，用不到了", "{s} in remake/prompts.json are not in the plan", s=join(stale)))
+        add("warn", T("{s} in remake/prompts.json are not in the plan", "{s} in remake/prompts.json are not in the plan", s=join(stale)))
     calls = sum(u["calls"] for u in units)
     if units and gen_seconds > 0 and calls / (gen_seconds / 60) > CALLS_PER_MIN:
-        add("warn", T("{c} 次生成做 {s:.0f} 秒，切得太碎", "{c} calls for {s:.0f}s: cut too finely", c=calls, s=gen_seconds))
+        add("warn", T("{c} calls for {s:.0f}s: cut too finely", "{c} calls for {s:.0f}s: cut too finely", c=calls, s=gen_seconds))
     return out
 
 
@@ -1226,7 +1227,7 @@ Hard validation rules your output MUST satisfy:
 - Keep the exact number of shots in each multi-shot unit (if a unit has N shots and the model numbers shots, number 1..N; if the model forbids shot numbering like LTX-2.5, write one continuous paragraph with explicit cut transitions).
 - Address uploaded images and videos ONLY up to the exact count sent in each unit, using this model's exact reference syntax.
 - If the model requires English prompts, translate all scene, subject, swap and action descriptions into natural English, while keeping spoken dialogue or on-screen text in its original language.
-- Respect the model's negative-prompt rule: if the model forbids negative words (no / not / without / 不要), rewrite constraints positively.
+- Respect the model's negative-prompt rule: if it forbids negative terms (no / not / without), phrase constraints positively.
 - Never describe emotions with abstract labels ("happy", "sad"); keep concrete visible facial expressions, body actions, camera movements and end states.
 
 Generation units to rewrite:
@@ -1348,13 +1349,13 @@ def image_tasks_md(tasks: list[dict], strategy: str) -> list[str]:
     """Markdown block for the upstream still-image layer (Text-to-Image vs Image-to-Image + reverse-engineered prompts + refs)."""
     if not tasks:
         return []
-    note = (T("先按下表做好每个镜头的画面，再拿去图生视频。", "Make each shot's frame below first, then run image-to-video from it.")
+    note = (T("Make each shot's frame below first, then run image-to-video from it.", "Make each shot's frame below first, then run image-to-video from it.")
             if strategy == "frames" else
-            T("要换人、换物或改成逐镜图生视频时，按下表准备每个镜头的首帧图：",
+            T("When swapping people or products, or switching to shot-by-shot image-to-video, prepare each shot's first frame as below:",
               "When swapping people or products, or switching to shot-by-shot image-to-video, prepare each shot's first frame as below:"))
-    L = ["", "<details><summary>" + T("先做的图（{n} 张）", "Frames to make first ({n})", n=len(tasks)) + "</summary>", "",
+    L = ["", "<details><summary>" + T("Frames to make first ({n})", "Frames to make first ({n})", n=len(tasks)) + "</summary>", "",
          note, "",
-         T("| 镜头 | 用途 | 怎么做 | 参考图 | 存成 |", "| Shot | Role | How | Reference images | Save as |"),
+         T("| Shot | Role | How | Reference images | Save as |", "| Shot | Role | How | Reference images | Save as |"),
          "|---|---|---|---|---|"]
     for t in tasks:
         refs_s = semi().join(t.get("refs") or []) or "—"
@@ -1364,7 +1365,7 @@ def image_tasks_md(tasks: list[dict], strategy: str) -> list[str]:
         if t.get("prompt"):
             L.append(f"- **#{t['shot']} {t['role_zh']}（{t['method_zh']}）**" if lang() == "zh"
                      else f"- **#{t['shot']} {t['role_zh']} ({t['method_zh']})**")
-            L.append(f"  - {T('图片提示词：', 'Image prompt: ')}{t['prompt']}")
+            L.append(f"  - {T('Image prompt: ', 'Image prompt: ')}{t['prompt']}")
     L += ["", "</details>"]
     return L
 
@@ -1378,44 +1379,44 @@ def report_md(plan: dict, prompts: dict[str, str]) -> list[str]:
     st = plan.get("strategy")
     vref = plan.get("video_ref") or rules.get("video_ref") or ("source" if st in ("remix", "edit") else "none")
     remix_how = {
-        "depth": T("原片转成深度视频当参考，模型照它的空间、运镜和切镜节奏出画面，外观和颜色按参考图和提示词重画",
+        "depth": T("a depth video of the source is the reference: the model follows its space, camera and cut timing, and redraws look and colour from the images and prompt",
                    "a depth video of the source is the reference: the model follows its space, camera and cut timing, and redraws look and colour from the images and prompt"),
-        "edge": T("原片转成轮廓线视频当参考，模型照它的构图、运镜和节奏出画面，外观和光影按参考图和提示词重画",
+        "edge": T("an edge video of the source is the reference: the model follows its framing, camera and pacing, and redraws look and lighting from the images and prompt",
                   "an edge video of the source is the reference: the model follows its framing, camera and pacing, and redraws look and lighting from the images and prompt"),
-        "source": T("这段原片擦掉字幕后当参考视频，模型照它的分镜、运镜和节奏一次出完这段的镜头",
+        "source": T("the source stretch, subtitles erased, is the reference video; the model follows its shots, camera and pacing in one go",
                     "the source stretch, subtitles erased, is the reference video; the model follows its shots, camera and pacing in one go"),
     }.get(vref)
-    how = {"edit": T("擦掉字幕的原片当底片，提示词只写要改的地方，切镜、运镜和动作都照原片",
+    how = {"edit": T("the subtitle-erased source is the base video; the prompt states only what changes, cuts, camera and action stay as in the source",
                      "the subtitle-erased source is the base video; the prompt states only what changes, cuts, camera and action stay as in the source"),
            "remix": remix_how,
-           "keyframes": (T("这个模型也能吃参考视频，这里用多张关键帧图：", "the model also takes reference video, but key frames are used here: ")
-                         if spec.get("ref_video") else T("这个模型不吃参考视频，", "the model takes no reference video: "))
-                        + T("每个镜头给一张关键帧图定构图和外观，换进去的东西各给参考图",
+           "keyframes": (T("the model also takes reference video, but key frames are used here: ", "the model also takes reference video, but key frames are used here: ")
+                         if spec.get("ref_video") else T("the model takes no reference video: ", "the model takes no reference video: "))
+                        + T("one key frame per shot fixes composition and look, swapped-in things get their own images",
                             "one key frame per shot fixes composition and look, swapped-in things get their own images"),
-           "frames": T("一次出一个镜头：先做好首帧（和尾帧），提示词只写动作和运镜",
+           "frames": T("one shot per call: make the first (and last) frame first, then a prompt with only motion and camera",
                        "one shot per call: make the first (and last) frame first, then a prompt with only motion and camera"),
-           "text": T("只有文字提示词", "prompt only")}[st]
-    notes_md = [T("- 分组：连着的镜头尽量放进同一次生成，单次 ≤{s:.0f} 秒", "- Grouping: consecutive shots share a call where they fit, ≤{s:.0f}s per call", s=rules.get("max_s") or 0)
-                + (T("、≤{n} 个镜头", ", ≤{n} shots", n=rules["max_shots"]) if rules.get("max_shots") else "")
-                + T("；段太长时优先在换场景处切开", "; a long stretch is cut at a scene change first"),
-                T("- 输入：{h}", "- Inputs: {h}", h=how)]
+           "text": T("prompt only", "prompt only")}[st]
+    notes_md = [T("- Grouping: consecutive shots share a call where they fit, ≤{s:.0f}s per call", "- Grouping: consecutive shots share a call where they fit, ≤{s:.0f}s per call", s=rules.get("max_s") or 0)
+                + (T(", ≤{n} shots", ", ≤{n} shots", n=rules["max_shots"]) if rules.get("max_shots") else "")
+                + T("; a long stretch is cut at a scene change first", "; a long stretch is cut at a scene change first"),
+                T("- Inputs: {h}", "- Inputs: {h}", h=how)]
     if plan.get("audio_note"):
-        notes_md.append(T("- 声音：{a}", "- Audio: {a}", a=plan["audio_note"]))
+        notes_md.append(T("- Audio: {a}", "- Audio: {a}", a=plan["audio_note"]))
     if plan.get("overlay_note"):
-        notes_md.append(T("- 包装层：{a}", "- Packaging: {a}", a=plan["overlay_note"]))
-    L = [T("- **生成方式**：{m}", "- **How it is generated**: {m}", m=strategy_name(st)), "",
-         T("| 段 | 镜头 | 时间 | 时长 | 要准备 |", "| Part | Shots | Time | Length | Prepare |"), "|---|---|---|---|---|"]
+        notes_md.append(T("- Packaging: {a}", "- Packaging: {a}", a=plan["overlay_note"]))
+    L = [T("- **How it is generated**: {m}", "- **How it is generated**: {m}", m=strategy_name(st)), "",
+         T("| Part | Shots | Time | Length | Prepare |", "| Part | Shots | Time | Length | Prepare |"), "|---|---|---|---|---|"]
     for u in units:
         when = join(f"{a:.1f}–{z:.1f}s" for a, z in u["ranges"])
         call = u.get("call_s") or u["generate_s"]
-        length = (T("生成 {m:.0f}s，剪到 {d:.1f}s", "generate {m:.0f}s, trim to {d:.1f}s", m=call, d=u["generate_s"])
+        length = (T("generate {m:.0f}s, trim to {d:.1f}s", "generate {m:.0f}s, trim to {d:.1f}s", m=call, d=u["generate_s"])
                   if call - u["generate_s"] >= 0.5 else f"{u['duration']:.1f}s")
         L.append(f"| {u['id']} | {shot_ids(u['shots'])} | {when} | {length}"
-                 f"{T('（{c} 次）', ' ({c} calls)', c=u['calls']) if u['calls'] > 1 else ''} | {_fed(u) or T('纯文本提示词', 'text prompt')} |")
-    L += ["", '<details class="ref"><summary>' + T("这样分段的原因", "Why it is split this way") + "</summary>", ""] + notes_md + ["", "</details>"]
+                 f"{T(' ({c} calls)', ' ({c} calls)', c=u['calls']) if u['calls'] > 1 else ''} | {_fed(u) or T('text prompt', 'text prompt')} |")
+    L += ["", '<details class="ref"><summary>' + T("Why it is split this way", "Why it is split this way") + "</summary>", ""] + notes_md + ["", "</details>"]
     L += image_tasks_md(plan.get("image_tasks") or [], st)
     for u in units:
-        L += ["", "<details><summary>" + T("{id} · 镜头 {sh} · {d:.1f}s", "{id} · shots {sh} · {d:.1f}s",
+        L += ["", "<details><summary>" + T("{id} · shots {sh} · {d:.1f}s", "{id} · shots {sh} · {d:.1f}s",
                                            id=u["id"], sh=shot_ids(u["shots"]), d=u["duration"]) + "</summary>", "",
               ]
         L += [f"- {T(*INPUT_ZH[x['kind']])}{T('：', ': ')}{x['source']}" for x in u["inputs"] if x["need"] != "no" and x["kind"] != "text"]
@@ -1423,13 +1424,13 @@ def report_md(plan: dict, prompts: dict[str, str]) -> list[str]:
             if u.get(k):
                 L += ["", f"- {u[k]}"]
         for a in u.get("acting") or []:
-            L.append(T("- 表演 #{s}{k}：{l}（{h}，见「表演与情绪」）", "- Acting #{s}{k}: {l} ({h}, see “Acting and emotion”)",
-                       s=a["shot"], k=T("（看点）", " (key)") if a["key"] else "", l=a["line"], h=a["how"]))
+            L.append(T("- Acting #{s}{k}: {l} ({h}, see “Acting and emotion”)", "- Acting #{s}{k}: {l} ({h}, see “Acting and emotion”)",
+                       s=a["shot"], k=T(" (key)", " (key)") if a["key"] else "", l=a["line"], h=a["how"]))
         final = prompts.get(u["id"])
-        L += ["", T("提示词：", "Prompt:") if final
-              else T("提示词草稿（已按 {m} 的格式排好，生成前核对后写进 remake/prompts.json）：", "Draft prompt (in {m}'s layout; check it and put the final into remake/prompts.json before generating):",
+        L += ["", T("Prompt:", "Prompt:") if final
+              else T("Draft prompt (in {m}'s layout; check it and put the final into remake/prompts.json before generating):", "Draft prompt (in {m}'s layout; check it and put the final into remake/prompts.json before generating):",
                      m=u.get("model_name") or u.get("model")) if u.get("draft_format")
-              else T("提示词草稿（通用写法，生成前按 {m} 的写法改写进 remake/prompts.json）：", "Draft prompt (generic; rewrite it in {m}'s format into remake/prompts.json before generating):",
+              else T("Draft prompt (generic; rewrite it in {m}'s format into remake/prompts.json before generating):", "Draft prompt (generic; rewrite it in {m}'s format into remake/prompts.json before generating):",
                      m=u.get("model_name") or u.get("model")),
               "", "```text", final or u["draft"], "```", "", "</details>"]
     return L

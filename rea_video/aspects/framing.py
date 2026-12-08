@@ -11,7 +11,7 @@ from ..i18n import LangDict, T, join, semi
 
 from .base import Aspect, Field, ShotCtx, field_table, filmed_shots, register, seen, weighted_mode
 
-SIZES = LangDict({"ecu": "大特写", "cu": "特写", "mcu": "近景", "ms": "中景", "fs": "全景", "ls": "远景"},
+SIZES = LangDict({"ecu": "extreme close-up", "cu": "close-up", "mcu": "medium close-up", "ms": "medium shot", "fs": "full shot", "ls": "wide shot"},
                  en={"ecu": "extreme close-up", "cu": "close-up", "mcu": "medium close-up", "ms": "medium shot", "fs": "full shot",
                      "ls": "wide shot"})
 # face height / frame height
@@ -58,7 +58,7 @@ class Framing(Aspect):
         elif kind == "focus":
             out["shot_size"] = size_from(AREA_SIZES, area)
             out["shot_size_rough"] = True
-        out["position"] = T("居中", "centred") if abs(cx - 0.5) < 0.12 else (T("偏左", "left of centre") if cx < 0.5 else T("偏右", "right of centre"))
+        out["position"] = T("centred", "centred") if abs(cx - 0.5) < 0.12 else (T("left of centre", "left of centre") if cx < 0.5 else T("right of centre", "right of centre"))
         return out
 
     def interpret(self, shot: dict) -> dict:
@@ -80,11 +80,11 @@ class Framing(Aspect):
         size, sizes = weighted_mode([(res[r["index"]].get("shot_size"), r["duration"]) for r in main])
         angle, angles = weighted_mode([(res[r["index"]].get("camera_angle"), r["duration"]) for r in main])
         subj, subjects = weighted_mode([(res[r["index"]].get("subject"), r["duration"]) for r in main])
-        lines = [T("取景：景别 ", "Framing: shot size ") + (join(f"{k} {v:.0%}" for k, v in list(sizes.items())[:3] if v >= 0.01) or T("未测出", "not measured"))
-                 + (semi() + T("机位角度 {a}", "camera angle {a}", a=angle) if angle else "")
-                 + {"face": semi() + T("主体是人脸（按脸高算景别）", "subject is a face (shot size from face height)"),
-                    "focus": semi() + T("主体是画面清晰区域（没有人脸，景别为估算）", "subject is the in-focus region (no face; shot size is an estimate)"),
-                    "frame": semi() + T("没找到明确主体", "no clear subject found")}.get(subj, "")]
+        lines = [T("Framing: shot size ", "Framing: shot size ") + (join(f"{k} {v:.0%}" for k, v in list(sizes.items())[:3] if v >= 0.01) or T("not measured", "not measured"))
+                 + (semi() + T("camera angle {a}", "camera angle {a}", a=angle) if angle else "")
+                 + {"face": semi() + T("subject is a face (shot size from face height)", "subject is a face (shot size from face height)"),
+                    "focus": semi() + T("subject is the in-focus region (no face; shot size is an estimate)", "subject is the in-focus region (no face; shot size is an estimate)"),
+                    "frame": semi() + T("no clear subject found", "no clear subject found")}.get(subj, "")]
         return {"result": {"shot_size": size, "camera_angle": angle, "subject": subj},
                 "shot_sizes": sizes, "angles": angles, "subjects": subjects, "seconds": round(tot, 2), "lines": lines,
                 "fields": field_table(self, main, b, {"shot_size": size})}

@@ -51,4 +51,4 @@ def show(x: str | None) -> str | None:
         return s
     if lang() == "en":
         return ZH2EN[c]
-    return s if _head(s) == c else c  # Chinese: keep the reader's fuller wording ("顶拍（正上方俯拍桌面）")
+    return s if _head(s) == c else c  # For Chinese output, preserve the reader's fuller wording.
